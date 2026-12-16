@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-003` |
 | **Title** | Selective Hybrid Component Classification Enforcement (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`) & Registry Normalization |
-| **Status** | `PROPOSED` |
+| **Status** | `ACCEPTED` |
 | **Date** | `2026-12-16` |
 | **Version** | `1.1.0` *(Phase 02.2 Refinement)* |
 
@@ -26,8 +26,8 @@ How should Phase 02 enforce tier boundaries across Shared (`@evra-ui/core`), Web
 * **Option A — Uniform Headless Wrappers Everywhere:** Contradicts approved `EVRA-DOC-005` baseline and adds unnecessary wrapper overhead to static `Box`/`Divider`/`Typography` primitives.
 * **Option B — Strict Tier-Bounded Split + Platform-Separated Headless Adapters:** Confines pure platform-independent state models (`FR-042` `PROPOSED`) and TypeScript contracts to `@evra-ui/core`, isolates DOM/ARIA/Focus primitives in `@evra-ui/headless-web` and RN/Press/Modal adapters in `@evra-ui/native/headless` (or standalone `headless-native` if Option D of `ADR-001` is chosen) **strictly** for complex `HEADLESS_AND_STYLED` components (plus internal reuse helpers), and normalizes Phase 03/05 registry metadata to `STYLED_ONLY | STYLED_WITH_BASIC_BEHAVIOR | HEADLESS_AND_STYLED`.
 
-## 5. Proposed Decision *(Awaiting Maintainer Ruling)*
-**Proposed Recommendation: Option B — Enforce strict tier-bounded separation across `@evra-ui/core` (state/contracts), `@evra-ui/headless-web`, `@evra-ui/native/headless`, and styled UI shells while normalizing registry enum identifiers (`Q-020`) without touching Phase 03 category authoring (`Q-005`).**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-16`)*
+**Accepted Decision: Option B — Enforce strict tier-bounded separation across `@evra-ui/core` (state/contracts), `@evra-ui/headless-web`, `@evra-ui/native/headless`, and styled UI shells while normalizing registry enum identifiers (`Q-020`) without touching Phase 03 category authoring (`Q-005`). Every component specification MUST document its classification rationale.**
 
 ## 6. Rationale
 Separating `@evra-ui/core` (zero-theme pure state/types) from `@evra-ui/headless-web` and `@evra-ui/native/headless` eliminates `REC-013` platform leakage while preserving headless composability (`FR-040`, `NFR-008`) for genuinely stateful widgets (`Dialog`, `Select`, `Tabs`, `Menu`, `Popover`). Simple triggers and static layout boxes remain fast, ergonomic, and Next.js RSC-friendly.
@@ -68,6 +68,7 @@ Separating `@evra-ui/core` (zero-theme pure state/types) from `@evra-ui/headless
 ## 15. Review History
 * `2026-12-16` — `1.0.0` (`PROPOSED`): Initial Phase 02 selective hybrid enforcement ADR.
 * `2026-12-16` — `1.1.0` (`PROPOSED`): Reconciled `@evra-ui/native/headless` Option C wording (`COR-004`), RSC server compatibility (`COR-008`), `FR-042` (`PROPOSED`) linkage (`COR-006`), and 20-element ADR template (`COR-007`).
+* `2026-12-16` — `1.1.0` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.3 ruling), affirming the three-tier selective hybrid model (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`) and mandatory classification rationale in every Phase 04 component spec.
 
 ## 16. Supersession Information
-* Supersedes `SRC-003` Sec. 4A `ComponentLayer` string values (`"styled" | "headless" | "both"`) and `SRC-003` Sec. 8 generic headless placement (`REC-013`) upon Maintainer approval. Currently `PROPOSED`.
+* Supersedes `SRC-003` Sec. 4A `ComponentLayer` string values (`"styled" | "headless" | "both"`) and `SRC-003` Sec. 8 generic headless placement (`REC-013`). Status: `ACCEPTED` (`2026-12-16` — `Ezhil`).

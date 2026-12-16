@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-043` |
 | **Title** | Package Dependency and Boundary Rules |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -64,7 +64,7 @@ flowchart BT
 
 ### 2.1 Package-to-Package Allowed & Forbidden Matrix
 
-*(Note: Under recommended 7-package Option C in [EVRA-ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md), Native headless lives at `@evra-ui/native/headless` with isolated imports depending solely on `@evra-ui/core`; under 8-package Option A, `@evra-ui/headless-native` is a standalone package with identical rules.)*
+*(Note: 7-package Option C with `@evra-ui/native/headless` isolated subpath is **`ACCEPTED`** per [EVRA-ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md), `2026-12-16` — `Ezhil`.)*
 
 | From Package \ May Depend On | `tokens` | `theme` | `core` | `headless-web` | `native/headless` | `react` | `native` | `icons` | `react-dom` | `react-native` |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -111,7 +111,7 @@ Within `@evra-ui/react` and `@evra-ui/native`, component-to-component imports mu
 
 ## 4. Public vs. Internal Import Encapsulation (`FR-005`, `DXR-002`, `NFR-030`)
 
-* **Package `exports` & Metro Legacy Fallback Enforcement (`COR-002`, `FND-002`):** Every package declares an explicit `"exports"` field in `package.json` mapping only public entry points (e.g., `"."`, `"./<subpath>"`, `"./styles.css"`, omitting `"./src/*"` and `"./internal/*"`), **plus** top-level legacy resolution fields (`"main"`, `"module"`, `"types"`, and `"react-native"` for native/adapted packages) targeting compiled `dist/` entry files so Metro bundlers on React Native 0.74/Expo SDK 51 (`unstable_enablePackageExports` disabled by default) resolve compiled outputs reliably while Node, Next.js, and TypeScript (`bundler`/`nodenext`) enforce strict `"exports"` encapsulation (`FR-005`, `DXR-002`).
+* **Package `exports` & Metro Legacy Fallback Enforcement (`COR-002`, `ADR-009` `PROPOSED` v1.2.0):** Every package declares an explicit `"exports"` field mapping only public entry points (`"."`, `"./server"` on `@evra-ui/react`, `"./<comp>"`, `"./headless"` on `@evra-ui/native`, `"./styles.css"`, `"./<comp>.css"`, `"./tokens.css"`, `"./reset.css"`, omitting `"./src/*"` and `"./internal/*"`), resolved in deterministic condition order `"types"` → `"react-native"` (native/icons) → `"import"` → `"require"` → `"default"`, **plus** top-level legacy fields (`"main"`, `"module"`, `"types"`, and `"react-native"` for native/adapted packages) targeting compiled `dist/` outputs so Metro (`unstable_enablePackageExports: false` default in Expo 51/52 targeted baselines) resolves compiled outputs reliably (`FR-005`, `DXR-002`). Note: actual runtime support awaits `apps/expo-demo` & `apps/nextjs-demo` CI smoke verification (`ADR-002` `PROPOSED` v1.2.0).
 * **Cross-Package Internal Access Prohibited:** `@evra-ui/react` may import only public entry points of `@evra-ui/core` and `@evra-ui/headless-web` — never relative `../../core/src/...` paths (`NFR-030`).
 
 ---

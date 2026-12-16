@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-062` |
 | **Title** | Architecture Decision Records (Master Index) |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect & Governance Lead |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -21,7 +21,8 @@
 
 Per Phase 00 governance (`EVRA-DOC-008` Sec. 5 & Phase 02 Sec. 8):
 * **Existing `APPROVED` Baselines** (`EVRA-DOC-001`–`036`, including TypeScript, `pnpm` + `Turborepo`, React/Next.js + CSS Modules/Variables, React Native/Expo + `StyleSheet`, selective 3-tier hybrid, `WCAG 2.2 AA` Web target `DEC-P1-001`, `TARGET_PENDING` benchmark gate `DEC-P1-002`, and `Q-005` Phase 03 M1 deferral) remain binding and unaltered.
-* **All `11` New Phase 02 ADRs (`EVRA-ADR-001`–`011`)** carry **`Status: PROPOSED`** until reviewed and explicitly marked **`ACCEPTED`** by the Maintainer (`MANUAL` gate). None have been self-accepted.
+* **`7` ADRs `ACCEPTED` (`2026-12-16` — `Ezhil`, Phase 02.3):** `EVRA-ADR-001`, `003`, `004`, `006`, `007`, `008`, and `010` are explicitly **`ACCEPTED`** with all maintainer conditions preserved.
+* **`4` Revised ADRs `PROPOSED` (`v1.2.0`, Phase 02.4):** `EVRA-ADR-002`, `005`, `009`, and `011` carry **`Status: PROPOSED`** after addressing Phase 02.3 `REVISE` directives and await Maintainer re-review (`Phase 02.5`). See [37-ADR-MAINTAINER-DECISION-REGISTER.md](./37-ADR-MAINTAINER-DECISION-REGISTER.md).
 
 ---
 
@@ -29,17 +30,17 @@ Per Phase 00 governance (`EVRA-DOC-008` Sec. 5 & Phase 02 Sec. 8):
 
 | ADR ID | File | Decision Summary (`PROPOSED` Recommendation) | Addressed Open Qs | Primary Architecture Docs | Status |
 |---|---|---|---|---|---|
-| `EVRA-ADR-001` | [ADR-001-monorepo-package-naming-and-topology.md](./adr/ADR-001-monorepo-package-naming-and-topology.md) | `@evra-ui/*` scope, zero-EVRA-dep `core` & consolidated 7-pkg layout (`@evra-ui/native/headless` subpath; 8-pkg alt) | `Q-002`, `Q-003`, `Q-004` | `EVRA-DOC-041`, `042`, `043` | `PROPOSED` |
-| `EVRA-ADR-002` | [ADR-002-runtime-compatibility-floors-and-peer-dependencies.md](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) | Platform-split floors: Node `>= 20.11`, Web React `^18.2 \|\| ^19` (Next `14`/`15`), Native React `^18.2` + RN `>= 0.74` (`Expo 51`/`52`) | `Q-001`, `Q-011`, `Q-012` | `EVRA-DOC-045`, `046`, `057` | `PROPOSED` |
-| `EVRA-ADR-003` | [ADR-003-selective-hybrid-component-architecture.md](./adr/ADR-003-selective-hybrid-component-architecture.md) | Operational tier boundaries (`core` state vs. platform headless adapters) & `Q-020` registry normalization | `Q-003`, `Q-020` | `EVRA-DOC-044`, `047`, `053` | `PROPOSED` |
-| `EVRA-ADR-004` | [ADR-004-web-styling-and-css-distribution.md](./adr/ADR-004-web-styling-and-css-distribution.md) | Precompiled CSS Modules (`Rollup + PostCSS`) + deduplicated `styles.css` + `--evra-*` cascade in `@layer evra` | `Q-014` | `EVRA-DOC-045`, `049`, `054` | `PROPOSED` |
-| `EVRA-ADR-005` | [ADR-005-native-styling-and-theme-resolution-engine.md](./adr/ADR-005-native-styling-and-theme-resolution-engine.md) | Wrapper-free/Portal/`mode="system"` Web `ThemeProvider` vs. Native structural `themeCacheKey` + bounded LRU `StyleSheet` | `Q-015` | `EVRA-DOC-046`, `049`, `051` | `PROPOSED` |
-| `EVRA-ADR-006` | [ADR-006-design-token-architecture-and-layers.md](./adr/ADR-006-design-token-architecture-and-layers.md) | Layer 1/2 in `tokens`, Layer 3 `--evra-<comp>-*` local in `react`/`native`, single-owner contrast math in `@evra-ui/theme` | `Q-003`, `Q-014`–`015` | `EVRA-DOC-050`, `051`, `052` | `PROPOSED` |
-| `EVRA-ADR-007` | [ADR-007-component-api-composition-events-and-polymorphism.md](./adr/ADR-007-component-api-composition-events-and-polymorphism.md) | Reject `sx`; idiomatic Web `onClick` / Native `onPress`; compound/slot & bounded trigger polymorphism | `Q-004`, `Q-007`, `Q-019` | `EVRA-DOC-048`, `049`, `053` | `PROPOSED` |
-| `EVRA-ADR-008` | [ADR-008-accessibility-architecture-wcag-2-2-aa-and-native.md](./adr/ADR-008-accessibility-architecture-wcag-2-2-aa-and-native.md) | Platform a11y adapters (`WCAG 2.2 AA` `2.4.11`/`2.5.7`/`2.5.8` + Native VoiceOver/TalkBack) & 3-stage verification | `DEC-P1-001`, `Q-003`, `Q-017` | `EVRA-DOC-045`, `046`, `052` | `PROPOSED` |
-| `EVRA-ADR-009` | [ADR-009-build-distribution-esm-cjs-and-package-exports.md](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) | Dual ESM + CJS with Context singleton guard, `Rollup + PostCSS + tsc`, RSC `./server`, `"exports"` + Metro legacy fallbacks | `Q-004`, `Q-010`, `Q-013`, `Q-016` | `EVRA-DOC-041`, `042`, `054` | `PROPOSED` |
-| `EVRA-ADR-010` | [ADR-010-testing-documentation-and-ci-verification-architecture.md](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) | Vitest (Node/Web) + Jest/RNTL (Native) + Playwright + `axe` + single core `apps/docs` (no core Storybook) + GH Actions CI | `Q-004`, `Q-006`, `Q-017` | `EVRA-DOC-041`, `055`, `056` | `PROPOSED` |
-| `EVRA-ADR-011` | [ADR-011-versioning-compatibility-and-supply-chain-governance.md](./adr/ADR-011-versioning-compatibility-and-supply-chain-governance.md) | Permissive SPDX allowlist, near-zero runtime deps, synchronized `Changesets` + provenance gate | `Q-009` | `EVRA-DOC-057`, `058` | `PROPOSED` |
+| `EVRA-ADR-001` | [ADR-001-monorepo-package-naming-and-topology.md](./adr/ADR-001-monorepo-package-naming-and-topology.md) | `@evra-ui/*` scope, zero-EVRA-dep `core` & 7-pkg layout (`@evra-ui/native/headless` isolation) | `Q-002`, `Q-003`, `Q-004` | `EVRA-DOC-041`, `042`, `043` | `ACCEPTED` |
+| `EVRA-ADR-002` | [ADR-002-runtime-compatibility-floors-and-peer-dependencies.md](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) | `Verified` (`NONE`) vs. `Targeted` (`Web 18.2\|\|19` / `Next 14–15`; `Native 18.2` / `RN >=0.74` / `Expo 51–52`; `Node >=20.11`) vs. `Unverified`; 4-gate smoke rule (`v1.2.0`) | `Q-001`, `Q-011`, `Q-012` | `EVRA-DOC-045`, `046`, `057` | `PROPOSED` (`v1.2.0` Revised) |
+| `EVRA-ADR-003` | [ADR-003-selective-hybrid-component-architecture.md](./adr/ADR-003-selective-hybrid-component-architecture.md) | 3-tier selective hybrid enforcement, spec classification rationale & `Q-020` registry enum | `Q-003`, `Q-020` | `EVRA-DOC-044`, `047`, `053` | `ACCEPTED` |
+| `EVRA-ADR-004` | [ADR-004-web-styling-and-css-distribution.md](./adr/ADR-004-web-styling-and-css-distribution.md) | Precompiled CSS Modules (`Rollup + PostCSS`), unified + component CSS, `@layer evra`; deduplication verified downstream | `Q-014` | `EVRA-DOC-045`, `049`, `054` | `ACCEPTED` |
+| `EVRA-ADR-005` | [ADR-005-native-styling-and-theme-resolution-engine.md](./adr/ADR-005-native-styling-and-theme-resolution-engine.md) | Web `<html>` / `getThemeProps()` / `display:contents` caveats, `getThemeInitScript()`, Portals; sorted `themeCacheKey` + pinned/LRU (`v1.2.0`) | `Q-015` | `EVRA-DOC-046`, `049`, `051` | `PROPOSED` (`v1.2.0` Revised) |
+| `EVRA-ADR-006` | [ADR-006-design-token-architecture-and-layers.md](./adr/ADR-006-design-token-architecture-and-layers.md) | 3-layer token ownership & `@evra-ui/theme` contrast calculation (distinguishing calc, policy, CI & runtime validation) | `Q-003`, `Q-014`–`015` | `EVRA-DOC-050`, `051`, `052` | `ACCEPTED` |
+| `EVRA-ADR-007` | [ADR-007-component-api-composition-events-and-polymorphism.md](./adr/ADR-007-component-api-composition-events-and-polymorphism.md) | Exclude `sx`; Web `onClick` / Native `onPress`; shared state callbacks; bounded composition + API/platform-diff docs | `Q-004`, `Q-007`, `Q-019` | `EVRA-DOC-048`, `049`, `053` | `ACCEPTED` |
+| `EVRA-ADR-008` | [ADR-008-accessibility-architecture-wcag-2-2-aa-and-native.md](./adr/ADR-008-accessibility-architecture-wcag-2-2-aa-and-native.md) | Platform a11y adapters (`WCAG 2.2 AA` + Native), 3-stage verification + component specs/manual checks (`A11Y-011`/`017`/`019` `PROPOSED`) | `DEC-P1-001`, `Q-003`, `Q-017` | `EVRA-DOC-045`, `046`, `052` | `ACCEPTED` |
+| `EVRA-ADR-009` | [ADR-009-build-distribution-esm-cjs-and-package-exports.md](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) | Retain Rollup+PostCSS+`tsc`; per-pkg ESM/CJS justification; CJS-singleton Context wrapper; `./server` vs. `'use client'`; smoke-gated (`v1.2.0`) | `Q-004`, `Q-010`, `Q-013`, `Q-016` | `EVRA-DOC-042`, `043`, `054` | `PROPOSED` (`v1.2.0` Revised) |
+| `EVRA-ADR-010` | [ADR-010-testing-documentation-and-ci-verification-architecture.md](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) | Vitest + Jest/`jest-expo`/RNTL + Playwright + `apps/docs` (no core Storybook); pending benchmarks (`DEC-P1-002`) + smoke tests | `Q-004`, `Q-006`, `Q-017` | `EVRA-DOC-041`, `055`, `056` | `ACCEPTED` |
+| `EVRA-ADR-011` | [ADR-011-versioning-compatibility-and-supply-chain-governance.md](./adr/ADR-011-versioning-compatibility-and-supply-chain-governance.md) | Scoped Changesets (`fixed` foundation vs. independent `icons`); transitive SPDX/`NOTICE`/block-ambiguous; 3 separated CI gates (`v1.2.0`) | `Q-009` | `EVRA-DOC-057`, `058` | `PROPOSED` (`v1.2.0` Revised) |
 
 ---
 

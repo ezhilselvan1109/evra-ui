@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-010` |
 | **Title** | Multi-Layer Verification Stack (`Vitest`, `RNTL`, `vitest-axe`, `Playwright`), Unified `apps/docs` Portal & CI Pipeline |
-| **Status** | `PROPOSED` |
+| **Status** | `ACCEPTED` |
 | **Date** | `2026-12-16` |
 | **Version** | `1.1.0` *(Phase 02.2 Refinement)* |
 
@@ -31,8 +31,8 @@ Which testing frameworks, accessibility runners, consumer documentation/showcase
   * **Single Core Docs & Smoke Platform (`COR-009` / `FND-012`):** Consolidate consumer docs & interactive previews in **`apps/docs` (Next.js/MDX driven by TS AST extraction)** backed by `apps/nextjs-demo` and `apps/expo-demo`. **Storybook is excluded from mandatory core workspace infrastructure** (reconciling `REC-007`).
   * **CI Orchestration (`Q-006`):** `GitHub Actions` running Turborepo affected pipelines (`docs:validate`, `build`, `typecheck`, `lint:boundaries`, `test`, `smoke:consumers`, `pack:verify`).
 
-## 5. Proposed Decision *(Awaiting Maintainer Ruling)*
-**Proposed Recommendation: Option B — Adopt Vitest (Shared/Web) + Jest/RNTL (Native) + Playwright (Browser/Next.js/2.2 A11y) + single core `apps/docs` Portal (excluding core Storybook) orchestrated by GitHub Actions + Turborepo.**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-16`)*
+**Accepted Decision: Option B — Adopt Vitest (Shared/Web) + Jest/`jest-expo`/RNTL (Native) + Playwright (Browser/Next.js/2.2 A11y) + single core `apps/docs` Portal (no mandatory Storybook infrastructure) orchestrated by GitHub Actions + Turborepo, preserving `DEC-P1-002` pending benchmark thresholds and requiring real consumer smoke tests.**
 
 ## 6. Rationale
 Matching Vitest to Node/Web ESM packages and Jest/RNTL to React Native's Metro transformer avoids brittle Jest ESM shims on Web while using Native's standard test runtime. Standardizing on `apps/docs` (paired with real Next.js and Expo smoke apps) eliminates double maintenance and drift compared to maintaining Storybook inside the core monorepo (`FND-012`).
@@ -73,6 +73,7 @@ Matching Vitest to Node/Web ESM packages and Jest/RNTL to React Native's Metro t
 ## 15. Review History
 * `2026-12-16` — `1.0.0` (`PROPOSED`): Initial Phase 02 testing, docs & CI ADR.
 * `2026-12-16` — `1.1.0` (`PROPOSED`): Clarified `apps/docs` as sole core documentation showcase excluding core Storybook (`COR-009` / `FND-012`), separated `TARGET_PENDING` / `PROPOSED` statuses cleanly, and standardized 20-element ADR template (`COR-007`).
+* `2026-12-16` — `1.1.0` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.3 ruling), locking Vitest, Jest/`jest-expo`/RNTL, Playwright, `apps/docs` without mandatory Storybook, `DEC-P1-002` pending benchmarks, and real consumer smoke tests.
 
 ## 16. Supersession Information
-* Supersedes `SRC-002` `L512` (Storybook showcase recommendation) cleanly upon Maintainer approval. Remains `PROPOSED`.
+* Supersedes `SRC-002` `L512` (Storybook showcase recommendation). Status: `ACCEPTED` (`2026-12-16` — `Ezhil`).

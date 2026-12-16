@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-007` |
 | **Title** | Platform-Idiomatic Events (`onClick`/`onPress`), `sx` Exclusion, Compound/Slot Composition & Bounded Polymorphism |
-| **Status** | `PROPOSED` |
+| **Status** | `ACCEPTED` |
 | **Date** | `2026-12-16` |
 | **Version** | `1.1.0` *(Phase 02.2 Refinement)* |
 
@@ -37,8 +37,8 @@ Which event contracts (`onClick` vs. `onPress`), `sx` runtime styling boundary, 
    * *Option 3A — Polymorphic `as` Generic Prop Everywhere:* Degrades TypeScript inference latency across 50 component categories and invites unsafe tag swaps on ARIA controls.
    * *Option 3B — Bounded Slot/Compound Composition (`render` prop / opt-in `asChild` strictly on trigger wrappers needing link/custom composition; explicit `tag` prop on `Typography`; compound sub-components for `HEADLESS_AND_STYLED`):* Preserves fast TypeScript types (`DXR-003`) and strict accessibility semantics (`A11Y-001`).
 
-## 5. Proposed Decision *(Awaiting Maintainer Ruling)*
-**Proposed Recommendation: Option 1B (Exclude `sx`), Option 2B (Platform-Idiomatic `onClick` Web / `onPress` Native + Shared State Callbacks), and Option 3B (Compound/Slot Composition + Bounded Trigger Polymorphism).**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-16`)*
+**Accepted Decision: Option 1B (Exclude `sx`), Option 2B (Platform-Idiomatic `onClick` Web / `onPress` Native + Shared State Callbacks `onChange`/`onOpenChange`/`onValueChange`), and Option 3B (Bounded Compound/Slot Composition & Trigger Polymorphism), requiring component-level API and platform-difference documentation (`CBR-015`).**
 
 *(Promoting `FR-002`, `CBR-008`, `CBR-011`, and `CBR-016` from `PROPOSED` to `APPROVED` remains subject to explicit Maintainer ruling on these options; `ThemeProvider` itself uses Root/`display:contents`/`getRootProps()` independently per `EVRA-ADR-005`.)*
 
@@ -83,6 +83,7 @@ Rejecting `sx` guarantees zero runtime CSS-in-JS. Using `onClick` on Web and `on
 ## 15. Review History
 * `2026-12-16` — `1.0.0` (`PROPOSED`): Initial Phase 02 component API ADR.
 * `2026-12-16` — `1.1.0` (`PROPOSED`): Noted decoupling of `ThemeProvider` from `asChild` (`COR-003`), verified exact `PROPOSED` statuses of `FR-002`/`CBR-008`/`CBR-011`/`CBR-016` (`COR-006`), and standardized 20-element ADR template (`COR-007`).
+* `2026-12-16` — `1.1.0` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.3 ruling), affirming `sx` exclusion, Web `onClick` / Native `onPress`, shared state callbacks, bounded compound/slot composition, and mandatory component-level API & platform-difference documentation (`CBR-015`).
 
 ## 16. Supersession Information
-* Supersedes `SRC-002` `L422` (`sx`) and `SRC-003` `L517` (`onPress` on Web) upon Maintainer approval. Remains `PROPOSED`.
+* Supersedes `SRC-002` `L422` (`sx`) and `SRC-003` `L517` (`onPress` on Web). Status: `ACCEPTED` (`2026-12-16` — `Ezhil`).

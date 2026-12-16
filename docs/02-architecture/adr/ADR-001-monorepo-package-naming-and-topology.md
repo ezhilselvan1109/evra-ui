@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-001` |
 | **Title** | Monorepo Package Naming (`@evra-ui/*`) and Consolidated 7-Package Topology (with 8-Package Alternative) |
-| **Status** | `PROPOSED` |
+| **Status** | `ACCEPTED` |
 | **Date** | `2026-12-16` |
 | **Version** | `1.1.0` *(Phase 02.2 Refinement)* |
 
@@ -29,8 +29,8 @@ What official npm scope, package granularity, and internal dependency boundaries
 * **Option C — Consolidated 7-Package Public Architecture (`@evra-ui/*`, Recommended Baseline):** Publishes `@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/core` (**zero EVRA deps**), `@evra-ui/headless-web`, `@evra-ui/react`, `@evra-ui/native` (exposing an isolated, zero-style `@evra-ui/native/headless` subpath depending solely on `@evra-ui/core` + `react-native`), and `@evra-ui/icons` (`react-native-svg` declared optional via `peerDependenciesMeta`), plus workspace-private `internal/` and `tooling/` packages.
 * **Option D — 8-Package Split (`@evra-ui/headless-native` Standalone Package):** Keeps every package above plus a dedicated `@evra-ui/headless-native` npm package (also with zero `tokens`/`theme` dependencies in `@evra-ui/core`).
 
-## 5. Proposed Decision *(Awaiting Maintainer Ruling)*
-**Proposed Recommendation: Option C — Adopt `@evra-ui/*` naming scope, enforce zero EVRA dependencies inside `@evra-ui/core`, and adopt the 7-package topology consolidating native headless utilities at `@evra-ui/native/headless` (with Option D tracked transparently if standalone RN headless installs warrant a separate npm manifest).**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-16`)*
+**Accepted Decision: Option C — Adopt `@evra-ui/*` naming scope, enforce zero EVRA dependencies inside `@evra-ui/core`, and adopt the 7-package topology consolidating native headless isolation at `@evra-ui/native/headless` (with Option D tracked transparently if standalone RN headless installs warrant a separate npm manifest).**
 
 ## 6. Rationale
 Decoupling `@evra-ui/core` from `@evra-ui/tokens` and `@evra-ui/theme` makes `core` a pure Layer-0 foundation (`contracts/`, `state/`, `algorithms/`). Unlike DOM/ARIA focus management (`@evra-ui/headless-web`, widely reused independently on Web without EVRA styling), React Native headless behavior (`Pressable`, `hitSlop`, `Modal` `onRequestClose`, `AccessibilityInfo`) is tight enough to host cleanly under `@evra-ui/native/headless` (`Option C`) with identical code-splitting guarantees (`package.json` `"exports"` subpath isolation and zero `tokens`/`theme` imports).
@@ -76,6 +76,7 @@ Decoupling `@evra-ui/core` from `@evra-ui/tokens` and `@evra-ui/theme` makes `co
 ## 15. Review History
 * `2026-12-16` — `1.0.0` (`PROPOSED`): Authored in Phase 02 proposing 8-package `@evra-ui/*` topology.
 * `2026-12-16` — `1.1.0` (`PROPOSED`): Refined in Phase 02.2 (`COR-004` / `FND-004`, `COR-007` / `FND-007`) to decouple `@evra-ui/core` (`0` EVRA deps), evaluate Option C (7-package `@evra-ui/native/headless` subpath) over Option D, and standardize 20-element ADR format.
+* `2026-12-16` — `1.1.0` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.3 ruling) locking the 7-package architecture and Native headless isolation through `@evra-ui/native/headless`.
 
 ## 16. Supersession Information
-* Supersedes `SRC-002`'s provisional `@ez-ui/*` naming (`CONF-003`) upon Maintainer approval. Currently `PROPOSED` (not yet approved or superseded).
+* Supersedes `SRC-002`'s provisional `@ez-ui/*` naming (`CONF-003`). Status: `ACCEPTED` (`2026-12-16` — `Ezhil`).

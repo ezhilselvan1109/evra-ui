@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-050` |
 | **Title** | Design-Token Architecture |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Design System Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -17,7 +17,7 @@
 
 ---
 
-## 1. Three-Layer Token Hierarchy (`ADR-006` `PROPOSED`)
+## 1. Three-Layer Token Hierarchy (`ADR-006` `ACCEPTED`)
 
 ```mermaid
 flowchart TB
@@ -54,7 +54,11 @@ flowchart TB
 ## 3. Token Ownership, Validation & Build Emitters
 
 1. **Split Layer Ownership (`@evra-ui/tokens` vs. Component Packages, `COR-009` / `FND-009`):** `@evra-ui/tokens` owns strictly **Layer 1 (Primitives)** and **Layer 2 (Semantic)** token contracts (`tokens.css` & TypeScript scales). **Layer 3 (Component Tokens, e.g., `--evra-button-bg`)** are owned locally inside **`@evra-ui/react`** and **`@evra-ui/native`** component folders and MUST default to Layer 2 semantic tokens — keeping `@evra-ui/tokens` completely decoupled from the 50 component definitions (`EVRA-ADR-006`). Raw literal hex/spacing values inside component stylesheets are forbidden (`TSR-010`, `SRC-002` L523).
-2. **Single-Owner Automated Contrast Verification (`A11Y-009`):** **`@evra-ui/theme`** owns the canonical WCAG relative-luminance / contrast-ratio validator (`calculateContrastRatio`). Build-time/CI verification gates execute that single utility over `@evra-ui/tokens` paired semantic surface (`*.bg`), foreground (`*.fg`), and focus-ring (`focus.ring`) tokens across default `light` and `dark` sets (`>= 4.5:1` body text, `>= 3:1` large text & UI boundaries/focus indicators).
+2. **Four Distinct Contrast Governance Layers (`ADR-006` `ACCEPTED` Condition, `A11Y-009`):**
+   * *Contrast Calculation (`@evra-ui/theme`):* Pure TypeScript relative-luminance / contrast math (`calculateContrastRatio`) lives exclusively in `@evra-ui/theme` (`0` duplicate math in `tokens` or components).
+   * *Validation Policy (`A11Y-009`):* Normative contrast policy enforces `>= 4.5:1` for normal text pairings and `>= 3:1` for large text, UI boundaries, and `:focus-visible` rings across default `light` and `dark` token sets.
+   * *Automated CI Token-Pair Checks (`@evra-ui/tokens` build/test gate):* Build-time CI tests execute `@evra-ui/theme`'s `calculateContrastRatio` across all default paired `*.bg`, `*.fg`, and `focus.ring` semantic sets (`0` hardcoded hex failures allowed).
+   * *Runtime Custom-Theme Validation (Optional Dev Helper):* Applications passing custom overrides to `createTheme()` MAY invoke optional `@evra-ui/theme` validation helpers (plus dev-mode contrast warnings when enabled), keeping validation policy distinct from core math and build-time gates.
 3. **Deterministic Emitters:**
    * TypeScript AST / schema generates strongly typed token objects (`as const`) and key union types (`NFR-025`).
    * Static CSS emitter writes `:root, [data-evra-theme="light"] { --evra-... }` and `[data-evra-theme="dark"] { --evra-... }` into `@evra-ui/tokens/tokens.css` cleanly for bundlerless or Next.js SSR usage (`Q-014`, `PLR-006`).

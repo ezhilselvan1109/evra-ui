@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-060` |
 | **Title** | Architecture Validation and Acceptance |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect & QA Lead |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -26,14 +26,13 @@
 | `AVA-003` | **Cross-Platform Separation** | Web (React/Next.js `@evra-ui/react/server` vs. `'use client'` boundaries, DOM focus, ARIA, CSS Modules) and Native (RN primitives, Expo `51`/`52` Metro legacy fallbacks, `Pressable`, `StyleSheet`, RN A11y) strictly distinct (`EVRA-DOC-044`–`046`, `053`). | Inspected `EVRA-DOC-044`–`046`, `048`, `053`, `057`, `REC-013` resolution, and verified `2026-12-16` Next.js/Expo/RN references. | `PASS` (Revalidated Phase 02.2) |
 | `AVA-004` | **Styling, Tokens & Theming** | Hybrid `Rollup + PostCSS + tsc`, Layer 1/2 in `tokens` & Layer 3 local to `react`/`native`, single contrast owner `@evra-ui/theme`, wrapper-free/Portal/`mode="system"` Web `ThemeProvider`, and structural `themeCacheKey` LRU Native `StyleSheet` (`EVRA-DOC-049`–`051`, `054`). | Confirmed resolution of `FND-001`, `FND-003`, `FND-005`, `FND-008`, `FND-009` alongside `CON-003`, `NFR-001`–`002`, and `TSR-007`–`010`. | `PASS` (Revalidated Phase 02.2) |
 | `AVA-005` | **Selective Hybrid & API Contracts** | `STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED` tiers preserved; `WCAG 2.2 AA` `SC 2.4.11`/`2.5.8` & `A11Y-017` `PROPOSED` boundaries (`EVRA-DOC-052`); `apps/docs` sole core portal (`EVRA-DOC-056`); `0` 50-category entries invented (`Q-005`). | Verified `EVRA-DOC-047`, `048`, `052`, `056`, and `EVRA-DOC-013` taxonomy status still `BLOCKED`. | `PASS` (Revalidated Phase 02.2) |
-| `AVA-006` | **ADR Governance & Open Questions** | All `11` ADRs (`EVRA-ADR-001`–`011`) hold **`Status: PROPOSED`**, implement all `20` standardized elements (`COR-007` / `FND-007`), preserve `DEC-P1-002` `TARGET_PENDING` rules, and trace `Q-001`–`Q-021`. | Automated Phase 02.2 check confirmed `11`/`11` ADRs satisfy all 20 required sections with separated `Advantages`/`Disadvantages` & `Status: PROPOSED`. | `PASS` (Revalidated Phase 02.2) |
-| `AVA-007` | **186-Requirement Traceability** | 100% of `186` Phase 01 requirements map 1-to-1 with exact per-row semantics (`FR-041`/`042`, `A11Y-012`–`020`, `NFR-001`–`030`) in [23-ARCHITECTURE-REQUIREMENTS-TRACEABILITY.md](./23-ARCHITECTURE-REQUIREMENTS-TRACEABILITY.md). | Re-verified 1-to-1 match against `EVRA-DOC-027` (`165` `APPROVED`, `20` `PROPOSED`, `1` `DEFERRED`, `0` omitted). | `PASS` (Revalidated Phase 02.2) |
-| `AVA-008` | **Documentation, Mermaid & Boundary Isolation** | Unique IDs `EVRA-DOC-037`–`072` + `EVRA-ADR-001`–`011` (`0` collisions), all docs `Status: IN_REVIEW`, `0` broken relative links, balanced Mermaid diagrams, `0` edits to Phase 00/01, `0` code/config files, `git diff --check` clean, `0` commits/pushes. | Executed via Phase 02.2 Python validator (`EVRA-DOC-071`) and Git diff/status inspection after final edits. | `PASS` (Revalidated Phase 02.2) |
+| `AVA-006` | **ADR Governance & Open Questions** | Maintainer rulings applied (`7` `ACCEPTED`: `ADR-001`, `003`, `004`, `006`, `007`, `008`, `010`; `4` `REVISE` `PROPOSED` `v1.2.0`: `ADR-002`, `005`, `009`, `011`); `20`-element template intact, `DEC-P1-002` `TARGET_PENDING` preserved, `Q-001`–`Q-021` tracked accurately in `EVRA-DOC-073`. | Verified `7`/`11` ADRs `ACCEPTED` (unaltered decisions/conditions) and `4`/`11` `v1.2.0` ADRs `PROPOSED` with 20/20 sections (`EVRA-DOC-076`). | `PASS` (Revalidated Phase 02.4) |
+| `AVA-007` | **186-Requirement Traceability** | 100% of `186` Phase 01 requirements map 1-to-1 with exact per-row semantics (`FR-041`/`042`, `A11Y-012`–`020`, `NFR-001`–`030`) in [23-ARCHITECTURE-REQUIREMENTS-TRACEABILITY.md](./23-ARCHITECTURE-REQUIREMENTS-TRACEABILITY.md). | Re-verified 1-to-1 match against `EVRA-DOC-027` (`165` `APPROVED`, `20` `PROPOSED`, `1` `DEFERRED`, `0` omitted). | `PASS` (Revalidated Phase 02.4) |
+| `AVA-008` | **Documentation, Mermaid & Boundary Isolation** | Unique IDs `EVRA-DOC-037`–`077` + `EVRA-ADR-001`–`011` (`0` collisions), all docs `Status: IN_REVIEW`, `0` broken relative links, balanced Mermaid diagrams, `0` edits to Phase 00/01, `0` code/config files, `git diff --check` clean, `0` commits/pushes. | Executed via Phase 02.4 QA validator ([40-PHASE-02-4-QUALITY-ASSURANCE-REPORT.md](./40-PHASE-02-4-QUALITY-ASSURANCE-REPORT.md)) and Git diff/status inspection after final edits. | `PASS` (Revalidated Phase 02.4) |
 
 ---
 
 ## 2. Maintainer Entry Gate Checklist Before Phase 03
 
-1. Review all `26` architecture documents (`EVRA-DOC-037`–`062`) and `11` ADR proposals (`EVRA-ADR-001`–`011`).
-2. Issue explicit `MANUAL` maintainer rulings (`ACCEPTED`, `REJECTED`, or `DEFERRED` with requested edits) on **`EVRA-ADR-001` through `EVRA-ADR-011`**, settling `Q-001`–`Q-004`, `Q-006`–`Q-007`, `Q-009`–`Q-017`, and `Q-019`.
-3. Authorize Phase 02 promotion (`IN_REVIEW` -> `APPROVED`), authorized commit/push on `dev/create-document`, and entry into **Phase 03 Milestone `M1` (`docs/03-component-catalogue/`)** (`Q-005`, `Q-020`, `Q-021`).
+1. Review the four `v1.2.0` revised ADRs (`EVRA-ADR-002`, `005`, `009`, `011`) and Phase 02.4 reconciliation deliverables (`EVRA-DOC-074`–`077`) in Phase 02.5.
+2. Issue explicit `MANUAL` maintainer acceptance on `EVRA-ADR-002`, `005`, `009`, and `011`, and grant formal Phase 02 approval (`IN_REVIEW` → `APPROVED`), separate commit/push authorization on `dev/create-document`, and separate entry authorization for **Phase 03 Milestone `M1` (`docs/03-component-catalogue/`)** (`Q-005`, `Q-020`, `Q-021`).

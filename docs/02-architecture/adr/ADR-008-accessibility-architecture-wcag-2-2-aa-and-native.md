@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-008` |
 | **Title** | Cross-Platform Accessibility Adapter Architecture (`WCAG 2.2 Level AA` Web & VoiceOver/TalkBack Native) |
-| **Status** | `PROPOSED` |
+| **Status** | `ACCEPTED` |
 | **Date** | `2026-12-16` |
 | **Version** | `1.1.0` *(Phase 02.2 Refinement)* |
 
@@ -30,8 +30,8 @@ How should EVRA UI architect accessibility adapters, default geometry/scroll tok
   * **Native (`@evra-ui/native/headless` / `@evra-ui/native`):** Centralize `accessibilityRole`/`State`/`Label`/`Hint`, `>= 44x44 pt` (iOS) / `>= 48x48 dp` (Android) `hitSlop` expansion (`A11Y-016`), `allowFontScaling` (`A11Y-018`), and `AccessibilityInfo` (`A11Y-020`), while holding optional `A11Y-017` (`PROPOSED`) & `A11Y-019` (`PROPOSED`) gated behind Maintainer authorization.
   * **Three-Stage Verification:** (1) `@evra-ui/theme` pure Node contrast validation (`A11Y-009`), (2) `vitest-axe` / `RNTL` + `Playwright` `SC 2.4.11` & `2.5.8` layout assertions, and (3) documented manual keyboard & VoiceOver/TalkBack/NVDA checklists (`DTR-011`).
 
-## 5. Proposed Decision *(Awaiting Maintainer Ruling)*
-**Proposed Recommendation: Option B — Adopt separated Web/Native accessibility adapters, WCAG 2.2 `2.4.11`/`2.5.7`/`2.5.8` architectural guardrails, and the three-stage verification gate.**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-16`)*
+**Accepted Decision: Option B — Adopt separated Web/Native accessibility adapters, WCAG 2.2 `2.4.11`/`2.5.7`/`2.5.8` design guardrails, component-level accessibility specifications, and the three-stage verification gate (including manual verification), while preserving `A11Y-011`, `A11Y-017`, and `A11Y-019` strictly as `PROPOSED`.**
 
 *(`DEC-P1-001` selecting `WCAG 2.2 AA` is already `APPROVED`; this ADR proposes the engineering architecture implementing that standard while keeping `A11Y-011`, `A11Y-017`, and `A11Y-019` `PROPOSED`.)*
 
@@ -75,6 +75,7 @@ Centralizing accessibility mechanics inside `@evra-ui/headless-web` and `@evra-u
 ## 15. Review History
 * `2026-12-16` — `1.0.0` (`PROPOSED`): Initial Phase 02 Accessibility ADR.
 * `2026-12-16` — `1.1.0` (`PROPOSED`): Added WCAG 2.2 `SC 2.4.11` & `SC 2.5.8` (`24 CSS px` spacing & exceptions) verified `2026-12-16` against `https://www.w3.org/TR/WCAG22/` (`COR-009` / `FND-011`), clarified `A11Y-017` `PROPOSED` status, and standardized 20-element ADR template (`COR-007`).
+* `2026-12-16` — `1.1.0` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.3 ruling), affirming platform-separated adapters, 3-stage verification with component-level a11y specs & manual verification, and strict `PROPOSED` preservation of `A11Y-011`, `A11Y-017`, and `A11Y-019`.
 
 ## 16. Supersession Information
-* No prior ADR superseded. Remains `PROPOSED`.
+* No prior ADR superseded. Status: `ACCEPTED` (`2026-12-16` — `Ezhil`).

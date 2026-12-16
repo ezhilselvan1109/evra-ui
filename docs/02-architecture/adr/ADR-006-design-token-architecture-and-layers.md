@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-006` |
 | **Title** | Three-Layer Design-Token Hierarchy (`Primitive`/`Semantic` in `@evra-ui/tokens` -> Local `Component` Overrides) & Single-Owner Contrast Validation |
-| **Status** | `PROPOSED` |
+| **Status** | `ACCEPTED` |
 | **Date** | `2026-12-16` |
 | **Version** | `1.1.0` *(Phase 02.2 Refinement)* |
 
@@ -31,8 +31,8 @@ Which package owns each layer of the 3-layer token hierarchy (`Primitive`, `Sema
   3. **Layer 3 (Component Tokens — owned locally inside `@evra-ui/react` & `@evra-ui/native`):** Scoped `--evra-<comp>-*` CSS variables / native resolvers defaulting to Layer 2 semantic tokens without touching `@evra-ui/tokens`.
   4. **Single Contrast Validator (`@evra-ui/theme`):** `calculateContrastRatio` / luminance helpers reside strictly in `@evra-ui/theme` and are invoked by CI/build checks validating `@evra-ui/tokens` default sets (`A11Y-009`).
 
-## 5. Proposed Decision *(Awaiting Maintainer Ruling)*
-**Proposed Recommendation: Option C — Confine `@evra-ui/tokens` strictly to Layer 1 + Layer 2, locate Layer 3 component tokens locally inside `react`/`native`, and assign canonical contrast math exclusively to `@evra-ui/theme`.**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-16`)*
+**Accepted Decision: Option C — Confine `@evra-ui/tokens` strictly to Layer 1 + Layer 2, locate Layer 3 component tokens locally inside `react`/`native`, and assign canonical contrast calculation exclusively to `@evra-ui/theme` — cleanly distinguishing (1) contrast calculation math (`@evra-ui/theme`), (2) normative WCAG validation policy (`A11Y-009`), (3) automated CI token-pair checks (`@evra-ui/tokens` defaults), and (4) optional runtime custom-theme validation (`ThemeSchema` / dev warnings).**
 
 ## 6. Rationale
 Isolating Layer 1 + Layer 2 in `@evra-ui/tokens` keeps `tokens` stable across all 50 future component specs (`NFR-007`), while assigning contrast math solely to `@evra-ui/theme` (`EVRA-DOC-042` / `044`) eliminates duplicate luminance code (`FND-009`) and aligns runtime custom-theme checks with CI default-token checks.
@@ -76,6 +76,7 @@ Isolating Layer 1 + Layer 2 in `@evra-ui/tokens` keeps `tokens` stable across al
 ## 15. Review History
 * `2026-12-16` — `1.0.0` (`PROPOSED`): Initial Phase 02 design-token layering ADR.
 * `2026-12-16` — `1.1.0` (`PROPOSED`): Harmonized Layer 3 ownership & single contrast owner `@evra-ui/theme` across all docs (`COR-009` / `FND-009`), and standardized 20-element ADR template (`COR-007`).
+* `2026-12-16` — `1.1.0` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.3 ruling), distinguishing contrast calculation, validation policy, CI checks, and runtime custom-theme validation (`14-DESIGN-TOKEN-ARCHITECTURE.md`).
 
 ## 16. Supersession Information
-* No prior ADR superseded. Remains `PROPOSED`.
+* No prior ADR superseded. Status: `ACCEPTED` (`2026-12-16` — `Ezhil`).

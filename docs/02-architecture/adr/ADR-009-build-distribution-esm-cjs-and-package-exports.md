@@ -3,78 +3,90 @@
 | Field | Value |
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-009` |
-| **Title** | Hybrid `Rollup + PostCSS + tsc` Pipeline, Dual ESM/CJS, RSC Entry Split, Context Singleton Guard & Metro Fallback Exports |
-| **Status** | `PROPOSED` |
+| **Title** | Retained `Rollup + PostCSS + tsc` Pipeline, Per-Package ESM/CJS Policy, Singleton Context Protection, RSC Contract & Smoke-Gated Compatibility |
+| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Updated v1.2.0 awaiting re-review)* |
 | **Date** | `2026-12-16` |
-| **Version** | `1.1.0` *(Phase 02.2 Refinement)* |
+| **Version** | `1.2.0` *(Phase 02.4 Revision)* |
 
 ---
 
 ## 1. Context
-`EVRA-DOC-005` established TypeScript source with compiled JS + `.d.ts` support for both TS and plain JS consumers. `SRC-002` (`L458`, `L510`, `L517`) suggested Vite/Rollup and ESM-only. Phase 02.1 audit revealed three critical build/distribution gaps (`FND-001`, `FND-002`, `FND-008`):
-1. `tsup`/esbuild CSS bundling conflicts with simultaneous generation of deduplicated `dist/styles.css`, per-component CSS files, and preserved `"use client"` banners (`COR-001`).
-2. Relying solely on `package.json` `"exports"` fails default Metro configurations in Expo SDK 51 (`RN 0.74`) and SDK 52 (`RN 0.76`) where `unstable_enablePackageExports` defaults to `false` (`COR-002`).
-3. Dual ESM + CJS output without explicit RSC server/client split and React Context singleton isolation risks `createContext()` split-brain bugs and accidental `"use client"` leakage (`COR-008`).
+During Phase 02.3 review (`Ezhil`, `2026-12-16`), the Maintainer issued **`REVISE`** on `EVRA-ADR-009`: *"Retain Rollup + PostCSS + tsc. Revise dual ESM/CJS justification, React Context singleton protection, RSC boundaries and compatibility claims. Require package and consumer smoke tests before claiming support."* Specifically:
+1. Build tooling (`Rollup + PostCSS + tsc --emitDeclarationOnly`) is retained cleanly.
+2. Module format (`ESM` vs. `CJS`) must be justified **independently per package** rather than assumed dual everywhere.
+3. React Context singleton protection must **NOT** claim `Symbol.for()` alone solves independently bundled copies.
+4. Server-safe vs. client-only RSC contracts and compatibility claims vs. smoke-tested support require strict precision.
 
 ## 2. Problem Statement
-What exact build toolchain, module formats, `package.json` export + fallback fields, RSC boundary strategy, and Context singleton protection should EVRA UI adopt across all `@evra-ui/*` packages?
+For each of the 7 public packages (`@evra-ui/*`), which module format(s), export conditions, legacy Metro fallback fields, RSC boundary rules, and dual-package React Context singleton protections should EVRA UI standardize on atop Rollup + PostCSS + `tsc`, and what consumer smoke tests gate compatibility claims?
 
 ## 3. Decision Drivers
-* Support plain JavaScript and strict TypeScript (`skipLibCheck: false`) consumers (`NFR-012`, `NFR-025`).
-* Emit **both** deduplicated `dist/styles.css` and per-component CSS files cleanly without `tsup` CSS limitations (`COR-001` / `FND-001`).
-* Guarantee Metro compatibility on RN `0.74`/`0.76` (Expo `51`/`52` defaults) alongside modern ESM bundlers (`COR-002` / `FND-002`, `PLR-012`).
-* Prevent ESM/CJS Dual-Package React Context split bugs (`COR-008` / `FND-008`) and preserve `"use client"` vs. server-safe `@evra-ui/react/server` boundaries (`FR-037`, `PLR-005`).
-* Enforce internal encapsulation (`FR-005`, `DXR-002`) and tree-shaking (`FR-048`, `NFR-017`–`018`).
+* Retain **Rollup + PostCSS (`postcss-modules` + `lightningcss`) + `tsc --emitDeclarationOnly`** for deterministic multi-entry JS chunks, CSS extraction (`ADR-004` `ACCEPTED`), and strict `.d.ts` fidelity (`NFR-025`).
+* Justify ESM and CJS independently per package without blanket duplication.
+* Guarantee mixed ESM/CJS Context identity within a single resolved package version without misrepresenting `Symbol.for()` across separate isolated bundles.
+* Enforce hook-free Next.js RSC server entries (`@evra-ui/react/server`) vs. preserved `'use client'` client chunks (`PLR-005`).
+* Separate **intended** compatibility targets (`ADR-002`) from **verified** support requiring packed tarball + consumer smoke tests (`RCR-007`, `DTR-013`).
 
 ## 4. Considered Options
-1. **Module Format & Dual-Package Guard (`Q-013`, `COR-008`):**
-   * *Option 1A — ESM-Only (`SRC-002` L517):* Breaks CommonJS Node/Jest setups and older Metro configs.
-   * *Option 1B — Dual ESM (`.mjs`/`.d.mts`) + CJS (`.cjs`/`.d.cts`) + React Context Singleton Guard:* Serves Vite, Next.js, Metro, Jest, and Node tools cleanly while protecting `ThemeContext` against ESM/CJS duplication (`Symbol.for` / shared state module isolation + `attw`/`pnpm pack` interop smoke checks).
-2. **Build Tooling (`Q-016`, `COR-001`):**
-   * *Option 2A — Raw `tsc` Only:* Lacks CSS Modules / `styles.css` bundling.
-   * *Option 2B — `tsup` (esbuild) Alone:* Struggles to emit unified deduplicated `@layer evra` `styles.css`, per-component CSS files, and preserved per-entry `"use client"` chunks simultaneously.
-   * *Option 2C — Hybrid `Rollup + PostCSS (postcss-modules + lightningcss) + tsc --emitDeclarationOnly` (`PROPOSED` Recommendation):* Emits unbundled/split ESM+CJS chunks with preserved `"use client"` banners, compiles both `styles.css` and per-component `.css`, and preserves exact `tsc` declarations (`NFR-025`).
-3. **Exports, Metro Fallbacks & RSC Entry Split (`Q-010`, `COR-002`, `COR-008`):**
-   * *Option 3A — `"exports"` Only Without Legacy Fields:* Fails Expo SDK 51/52 (`RN 0.74`/`0.76`) Metro defaults (`unstable_enablePackageExports: false`, verified `2026-12-16` at `https://docs.expo.dev` & `https://reactnative.dev`).
-   * *Option 3B — Strict `"exports"` (`"."`, `"./server"`, `"./<comp>"`, `"./headless"`, `"./styles.css"`, `"./tokens.css"`, `"./reset.css"`) + Top-Level Legacy Fallback Fields (`"main"`, `"module"`, `"types"`, `"react-native"`) + `"sideEffects": ["*.css"]` (`PROPOSED` Recommendation).*
+1. **Build Pipeline (Retained):** **Option 2C — Hybrid `Rollup + PostCSS + tsc --emitDeclarationOnly`**.
+2. **Per-Package Module Format Justification (Replacing Blanket Dual ESM+CJS Assumption):**
 
-## 5. Proposed Decision *(Awaiting Maintainer Ruling)*
-**Proposed Recommendation: Option 1B (Dual ESM + CJS with React Context guard), Option 2C (Hybrid Rollup + PostCSS + `tsc`), and Option 3B (Strict `"exports"` + RSC `./server` split + Metro legacy fallback fields).**
+| Package (`ADR-001` `ACCEPTED`) | Intended Format(s) | Independent Technical Justification |
+|---|---|---|
+| `@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/core` | **Dual ESM (`.mjs`) + CJS (`.cjs`)** | Executed across pure Node ESM tools, Vite/Next ESM apps, CommonJS Node scripts (`tokens` CSS build), and CJS Jest test presets (`RN` Jest resolves `core`/`theme` via `require`). |
+| `@evra-ui/headless-web`, `@evra-ui/react` | **Dual ESM (`.mjs`) + CJS (`.cjs`)** (+ static `.css`) | ESM needed for Next.js App Router, Vite, and tree-shaking; CJS retained for Next.js Pages SSR CJS edges, legacy Jest/Node SSR tools, and mixed Node CJS consumers (`PLR-015`). |
+| `@evra-ui/native` | **CJS-first JS (`.cjs`/`.js`) + Conditioned ESM (`.mjs`)** (with `"react-native"` pointing to Metro-ready compiled JS) | React Native Metro (`0.74`/`0.76`) & `jest-expo` resolve CJS cleanly by default (`unstable_enablePackageExports: false`), whereas `.mjs`-only breaks default Metro; dual `.cjs` + `.mjs` avoids friction if Expo web or ESM Metro (`SDK 53+`) enables exports. |
+| `@evra-ui/icons` | **Platform-Split Entries:** Web (`./` `"default"` Dual `.mjs`/`.cjs`), Native (`./native` / `"react-native"` CJS-compatible RN SVG entry) | Web tree-shakes ES modules cleanly per icon; Native resolves `react-native-svg` safely via both `"react-native"` export condition and top-level `"react-native"` fallback without pulling Web DOM `<svg>`. |
 
-*(Supersedes `SRC-002`'s ESM-only guidance cleanly upon Maintainer approval; `NFR-015`, `NFR-016`, and `NFR-017` numeric budgets remain `TARGET_PENDING` per `DEC-P1-002`.)*
+3. **React Context Singleton Protection (Precise Dual-Package Hazard Architecture):**
+   * **What `Symbol.for()` CANNOT Do:** Explicitly note that attaching contexts via `Symbol.for()` on `globalThis` does **NOT** reliably bridge multiple incompatible/isolated bundled versions (different npm package copies with mismatched state schemas, isolated VM contexts/edge workers, or Realm sandboxes).
+   * **Two-Part Concrete Protection:**
+     1. **Same-Package ESM/CJS Isolation (Official CJS State Wrapper Pattern):** Stateful Context definitions (`ThemeContext`, `Portal` stacking context, compound component contexts) are compiled **once** inside an internal CJS context module (`dist/cjs/_internal/theme-context.cjs`), and both `dist/cjs/*` and `dist/esm/*` re-export/bind directly from that single underlying CJS module — guaranteeing Node/bundlers never instantiate two `React.createContext()` instances for ESM vs. CJS within the installed package!
+     2. **Cross-Copy Deduplication Discipline:** Document bundler/package-manager invariants (`pnpm` single peer resolution, Vite `resolve.dedupe`, Next.js server/client sharing) alongside a dev-mode singleton mismatch diagnostic warning if duplicate active providers are nested accidentally, verified via packed ESM+CJS mixed interop smoke tests.
+4. **RSC-Safe vs. Client-Only Entry Contract (`@evra-ui/react`):**
+   * **`@evra-ui/react/server` (Server-Safe Entry):** Built from dedicated hookless/effectless/contextless `STYLED_ONLY` components + token/theme helpers; zero `"use client"` directive; static AST lint gate guarantees zero `useState`/`useEffect`/`useContext`/`createContext` or browser globals (`PLR-004`, `FR-037`).
+   * **Client Entries (`@evra-ui/react` root `"."`, `./button`, `./dialog`, `ThemeProvider`, `@evra-ui/headless-web`):** Compiled via Rollup (`preserveModules: true` + directive-preserving plugin) so **every compiled interactive module retains its verbatim `"use client"` prologue**, allowing Server Components to import interactive components directly without bundler stripping (`PLR-005`).
+5. **Package `"exports"` + Platform Legacy Fallback Fields:**
+   * Explicit `"exports"` map (`"."`, `"./server"`, `"./<comp>"`, `"./headless"`, `"./styles.css"`, `"./<comp>.css"`, `"./tokens.css"`, `"./reset.css"`), omitting `"./src/*"` (`FR-005`), `"sideEffects": ["*.css"]`.
+   * Condition order: `"types"` → `"react-native"` (on native/icons) → `"import"` → `"require"` → `"default"`.
+   * Top-level legacy fallback fields (`"main"`, `"module"`, `"types"`, and `"react-native"` on `@evra-ui/native` & `@evra-ui/icons`) pointing strictly to compiled `dist/` outputs so Metro (`unstable_enablePackageExports: false`) resolves cleanly without importing `src/`.
+
+## 5. Proposed Decision *(Revised Proposal — Awaiting Maintainer Re-Review)*
+**Proposed Recommendation: Retain `Rollup + PostCSS + tsc`, adopt package-justified ESM/CJS builds, enforce the CJS-shared-context wrapper + dedupe singleton protection (without overclaiming `Symbol.for()`), enforce strict `./server` vs. `'use client'` RSC boundaries, ship `"exports"` + Metro fallback fields, and gate ALL compatibility claims on packed-package + consumer smoke tests (`DVG-002`–`006`).**
 
 ## 6. Rationale
-Hybrid Rollup + PostCSS + `tsc` resolves `FND-001` cleanly by separating JS chunking (with verbatim `"use client"` banners and `@evra-ui/react/server` purity) from deterministic CSS extraction (`styles.css` + `<comp>.css`) and compiler-accurate `.d.ts` emission. Adding top-level `"main"`/`"module"`/`"types"`/`"react-native"` alongside `"exports"` fixes RN `0.74`/`0.76` Metro resolution (`FND-002`), while isolating Context singletons prevents mixed-format Context bugs (`FND-008`).
+Tailoring ESM/CJS formats per package eliminates cargo-cult build duplication, routing shared `React.createContext()` instances through a single compiled CJS module stops mixed ESM/CJS split-brain bugs honestly (without relying on fragile `Symbol.for()` assumptions), strict `./server` vs. preserved `'use client'` chunks protect Next.js App Router, and gating support claims on packed-tarball smoke runs honors `ADR-002` (`REVISE`) & `RCR-007`–`008`.
 
 ## 7. Advantages
-* Eliminates `tsup` CSS/RSC bundling contradictions cleanly (`FND-001`).
-* Guaranteed compatibility across Expo `51`/`52` Metro defaults, Next.js `14`/`15` App/Pages Router RSC, Vite, Jest, and plain `.js` consumers (`FND-002`, `FND-008`).
-* Strict `tsc --emitDeclarationOnly` (`skipLibCheck: false`) fidelity (`NFR-025`).
-* Supports both unified `styles.css` and per-component CSS tree-shaking.
+* Retains proven Rollup + PostCSS + `tsc` architecture matching accepted `EVRA-ADR-004`.
+* Scientifically sound React Context singleton protection across ESM & CJS wrappers without `Symbol.for()` misconceptions.
+* Clear per-package format rationale + default Metro (`unstable_enablePackageExports: false`) fallback resolution.
+* Honest separation of intended targets from CI-tested consumer compatibility.
 
 ## 8. Disadvantages
-* Custom Rollup + PostCSS configuration is slightly more verbose to maintain in `tooling/` than zero-config `tsup`.
-* Publishing both `.mjs` and `.cjs` increases unpacked `node_modules` footprint (runtime consumer bundles still tree-shake cleanly via ESM + `"sideEffects": ["*.css"]`).
+* Mixed CJS state wrapper + Rollup `preserveModules` custom `tooling/` presets carry moderate maintenance complexity.
+* `@evra-ui/tokens`/`theme`/`core`/`headless-web`/`react` tarballs still carry both `.mjs` and `.cjs` assets (consumer runtime bundles tree-shake ESM).
+* No compatibility badge or version claim may be published before Phases 05–06 smoke fixtures pass.
 
 ## 9. Consequences
-* Shared Rollup + PostCSS build presets live in workspace-private `tooling/` orchestrated by Turborepo (`EVRA-DOC-041`).
-* CI release gates (`RCR-007`, `DTR-013`) must execute `attw` export validation, dual-format `ThemeContext` interop tests, and `pnpm pack` smoke tests across Next.js App Router, Expo Metro, TS, and plain JS consumers.
+* Phases 05–06 MUST implement packed tarball smoke tests (`pnpm pack` + `attw`, Next.js App/Pages Router, Expo/Metro `packageExports: false` & `true`, plain JS ESM/CJS, strict TS `skipLibCheck: false`) before claiming compatibility (`DVG-002`–`006`).
+* Zero build config files are created in Phase 02.4 (`Sec. 9`).
 
 ## 10. Alternatives Rejected
-* **Option 1A (ESM-only):** Elevated Metro/Jest/CJS breakage risk (`PLR-012`, `PLR-015`).
-* **Option 2A (`tsc` alone) & Option 2B (`tsup` alone):** Fail CSS Module extraction (`styles.css` + `<comp>.css`) and multi-entry `"use client"` requirements (`FND-001`).
-* **Option 3A (`"exports"` without legacy fields):** Breaks RN `0.74`/`0.76` Metro defaults (`FND-002`).
+* **`tsc`-only / `tsup`-only:** Fails unified + per-component CSS & multi-entry `'use client'` splitting (`FND-001`).
+* **`Symbol.for()` Context registry alone:** Insufficient across isolated bundler graphs / duplicate copies.
+* **`"exports"` without Metro fallback fields:** Breaks RN `0.74`/`0.76` Metro defaults (`FND-002`).
+* **Unverified compatibility claims from design docs:** Rejected by Maintainer (`2026-12-16`).
 
 ## 11. Related Requirements
-* **Directly Addressed:** `FR-005` (`APPROVED`), `FR-037` (`APPROVED`), `FR-039` (`APPROVED`), `FR-048` (`APPROVED`), `TSR-008` (`APPROVED`), `PLR-005` (`APPROVED`), `PLR-012` (`APPROVED`), `PLR-015` (`APPROVED`), `DXR-002` (`APPROVED`).
-* **Supporting:** `FR-038` (`APPROVED`), `FR-046` (`APPROVED`), `FR-047` (`APPROVED`), `NFR-012` (`APPROVED`), `NFR-018` (`APPROVED`), `NFR-025` (`APPROVED`), `PLR-017` (`APPROVED`), `DXR-003`–`004` (`APPROVED`), `RCR-007` (`APPROVED`).
-* **Related (`TARGET_PENDING` per `DEC-P1-002`):** `NFR-015` (`TARGET_PENDING`), `NFR-016` (`TARGET_PENDING`), `NFR-017` (`TARGET_PENDING`).
+* **Directly Addressed:** `FR-005`, `FR-037`, `FR-039`, `FR-048`, `TSR-008`, `PLR-005`, `PLR-012`, `PLR-015`, `DXR-002`.
+* **Supporting:** `FR-038`, `FR-046`–`047`, `NFR-012`, `NFR-018`, `NFR-025`, `PLR-017`, `DXR-003`–`004`, `RCR-007`, `RCR-008`.
+* **Related (`TARGET_PENDING` per `DEC-P1-002`):** `NFR-015` (`PROPOSED`), `NFR-016` (`PROPOSED`), `NFR-017`.
 
 ## 12. Related Open Questions
-* `Q-004` (Package export topology), `Q-010` (Root vs. subpath export granularity), `Q-013` (Dual ESM/CJS vs. ESM-only), `Q-014` (CSS bundle distribution), `Q-016` (Build toolchain).
+* `Q-004`, `Q-010`, `Q-013`, `Q-014` (`ADR-004` `ACCEPTED`), `Q-016`. *(Questions `Q-010`, `Q-013`, `Q-016` remain `OPEN` pending Maintainer re-review of this revised ADR and Phase 05–06 verification.)*
 
 ## 13. Related Architecture Documents
-* [05-MONOREPO-AND-TOOLING-ARCHITECTURE.md](../05-MONOREPO-AND-TOOLING-ARCHITECTURE.md) (`EVRA-DOC-041`)
 * [06-PACKAGE-ARCHITECTURE.md](../06-PACKAGE-ARCHITECTURE.md) (`EVRA-DOC-042`)
 * [07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md](../07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md) (`EVRA-DOC-043`)
 * [09-WEB-PLATFORM-ARCHITECTURE.md](../09-WEB-PLATFORM-ARCHITECTURE.md) (`EVRA-DOC-045`)
@@ -83,11 +95,12 @@ Hybrid Rollup + PostCSS + `tsc` resolves `FND-001` cleanly by separating JS chun
 * [18-BUILD-AND-DISTRIBUTION-ARCHITECTURE.md](../18-BUILD-AND-DISTRIBUTION-ARCHITECTURE.md) (`EVRA-DOC-054`)
 
 ## 14. Validation Criteria
-* Pre-publish CI (`pnpm pack` + `@arethetypeswrong/cli` + smoke apps) passes on Next.js RSC (`@evra-ui/react/server` vs. client), Expo SDK `51`/`52` Metro defaults, mixed ESM/CJS `ThemeContext`, and plain `.js` + strict `skipLibCheck: false` TS consumers.
+* CI must execute packed-tarball (`pnpm pack` + `@arethetypeswrong/cli`) + **actual consumer smoke tests**: Next.js App & Pages Router (`./server` vs. `'use client'`), Expo/Metro (`packageExports: false` & `true`), plain JS (`.mjs` + `.cjs`), strict TypeScript (`skipLibCheck: false`), CSS deduplication (`ADR-004`), and mixed ESM+CJS Context interop (`DVG-002`–`006`).
 
 ## 15. Review History
 * `2026-12-16` — `1.0.0` (`PROPOSED`): Initial Phase 02 build/distribution ADR.
-* `2026-12-16` — `1.1.0` (`PROPOSED`): Standardized Hybrid `Rollup + PostCSS + tsc` (`COR-001`), added Metro legacy fallbacks (`COR-002` with `2026-12-16` verified Expo/RN refs), added RSC `./server` entry + Context singleton guard (`COR-008`), corrected `NFR-015`–`017` status, and standardized 20-element ADR template (`COR-007`).
+* `2026-12-16` — `1.1.0` (`PROPOSED`): Standardized Rollup + PostCSS + `tsc`, Metro fallbacks, Context guard (`FND-001`, `002`, `008`).
+* `2026-12-16` — `1.2.0` (`PROPOSED`): **Phase 02.4 Revision (`REVISE` by Maintainer `Ezhil`):** Retained Rollup+PostCSS+`tsc`, added per-package ESM/CJS justification table, replaced `Symbol.for()` reliance with CJS state singleton wrapper + dedupe discipline, hardened `./server` AST/hookless contract vs. `'use client'`, and mandated consumer smoke tests before any compatibility claims.
 
 ## 16. Supersession Information
-* Supersedes `SRC-002` `L517` (ESM-only) upon Maintainer approval. Remains `PROPOSED`.
+* Internally revises `v1.1.0` format, Context, and RSC details; supersedes `SRC-002` `L517` upon Maintainer approval. Remains `PROPOSED`.

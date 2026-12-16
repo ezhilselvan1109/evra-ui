@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-065` |
 | **Title** | ADR Review and Decision Matrix (Phase 02.1) |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Technical Architecture Auditor |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -20,8 +20,8 @@
 ## 1. Cross-ADR Consolidation & Splitting Assessment
 
 * **Should Any ADRs Consolidate or Split?** The `11`-ADR structure maps cleanly onto durable architectural boundaries without duplicate decision ownership (`ADR-001`–`011`). None require splitting into `16` micro-ADRs or merging unrelated styling/testing domains, provided `FND-004`, `FND-002`, and `FND-001`/`008` are corrected in Phase 02.2.
-* **Phase 02.2 Structural & Content Corrections Applied (`EVRA-DOC-069`–`072`):** Every revision below (`FND-001`–`FND-012`) was executed in Phase 02.2: all `11` ADRs (`EVRA-ADR-001`–`011`) now implement the complete 20-element ADR template (with split `## 7. Advantages` & `## 8. Disadvantages`, distinct requirement/question/validation/review/supersession sections) while preserving **`Status: PROPOSED`** pending Maintainer `MANUAL` rulings.
-* **Status Discipline Verified:** `11` / `11` ADRs hold **`Status: PROPOSED`** (`0` silently promoted to `ACCEPTED`).
+* **Phase 02.3–02.4 Status Sync (`EVRA-DOC-073` / `077`):** Following `Phase 02.2` structural remediation (`20`-element template) and `Phase 02.3` Maintainer rulings (`Ezhil`, `2026-12-16`), **`7` ADRs are `ACCEPTED`** (`ADR-001`, `003`, `004`, `006`, `007`, `008`, `010`) and **`4` ADRs were ruled `REVISE`** (`ADR-002`, `005`, `009`, `011`, updated to `v1.2.0` keeping `Status: PROPOSED` pending Phase 02.5 re-review).
+* **Status Discipline Verified (`Phase 02.4`):** `7` / `11` ADRs **`ACCEPTED`** (`Ezhil`, `2026-12-16`); `4` / `11` revised ADRs remain **`PROPOSED` (`v1.2.0`)** awaiting re-review.
 
 ---
 

@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-045` |
 | **Title** | Web Platform Architecture |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Web Platform Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -34,9 +34,9 @@ flowchart TB
 
 ## 2. Next.js Compatibility & RSC Client Boundaries (`COR-008`, `PLR-002`, `PLR-005`, `FR-037`)
 
-EVRA UI splits Server Component-safe exports cleanly from interactive client modules (`EVRA-ADR-009`) so Server Components never crash evaluating React hooks or `createContext`:
-1. **Explicit Server-Safe Entry (`@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/react/server`):** Pure token dictionaries, theme utilities (`createTheme`), and stateless `STYLED_ONLY` components (using zero `useState`/`useContext`/`useEffect`/event handlers, relying purely on CSS custom properties `--evra-*`) compile without `"use client"` directives and render natively in Next.js React Server Components (`RSC`).
-2. **Client-Boundary Tier (`"use client"` preserved on compiled interactive bundles):** Web `ThemeProvider` (`React.createContext`), `@evra-ui/headless-web` hooks/primitives, and interactive `STYLED_WITH_BASIC_BEHAVIOR` / `HEADLESS_AND_STYLED` components preserve per-entry `"use client"` banners in Rollup/build outputs (`EVRA-ADR-009`), allowing Next.js App Router Server Components to import interactive subpaths (`@evra-ui/react/button`, `@evra-ui/react/dialog`) directly without wrapper boilerplate (`CON-007`, `ASM-006`). The root barrel `@evra-ui/react` preserves client directives cleanly on interactive exports while `@evra-ui/react/server` provides explicit Server Component entry isolation.
+EVRA UI splits Server Component-safe exports cleanly from interactive client modules (`EVRA-ADR-009` `PROPOSED`, `v1.2.0`) so Server Components never evaluate client hooks or `createContext` *(note: Next.js `14.x`/`15.x` App & Pages Router compatibility remains a **Targeted Candidate**, unverified until Phase 05–06 `apps/nextjs-demo` smoke tests pass per `EVRA-ADR-002`)*:
+1. **Explicit Server-Safe Entry (`@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/react/server`):** Pure token dictionaries, theme utilities (`createTheme`), and stateless `STYLED_ONLY` components (zero `"use client"`, verified via static AST lint prohibiting `useState`/`useContext`/`useEffect`/browser globals) execute cleanly inside Server Component modules.
+2. **Client-Boundary Tier (`"use client"` preserved on compiled interactive bundles):** Web `ThemeProvider` (`React.createContext`), `@evra-ui/headless-web` hooks/primitives, and interactive `STYLED_WITH_BASIC_BEHAVIOR` / `HEADLESS_AND_STYLED` components preserve verbatim `"use client"` banners per entry via Rollup `preserveModules` + directive-preserving build rules (`EVRA-ADR-009` `PROPOSED`). The root barrel `@evra-ui/react` preserves client boundaries on interactive exports while `@evra-ui/react/server` provides explicit Server Component entry isolation.
 3. **Pages Router & Vite/SPA React (`PLR-001`):** `"use client"` is ignored cleanly as a harmless string literal in Vite, Webpack SPA, and Next.js Pages Router SSR.
 
 ---
@@ -45,7 +45,7 @@ EVRA UI splits Server Component-safe exports cleanly from interactive client mod
 
 * **Zero Module-Scope DOM Access (`PLR-004`):** Neither `@evra-ui/react` nor `@evra-ui/headless-web` may evaluate `window`, `document`, `matchMedia`, or `getComputedStyle` during module import or initial render function bodies. DOM queries occur exclusively inside `useEffect` / `useLayoutEffect` (guarded via `typeof document !== "undefined"` SSR checks) or browser event handlers.
 * **Deterministic SSR IDs (`PLR-006`):** Form associations (`aria-labelledby`, `aria-describedby`, `aria-controls`, `for`) use React's built-in `useId()` (guaranteed under our React floor in [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md)), eliminating client/server mismatch warnings.
-* **No SSR Theme Flash:** Static default theme tokens map cleanly to CSS custom properties (`:root` or wrapper inline `--evra-*` custom properties serialized directly in initial SSR HTML) rather than delaying color resolution until `useEffect`.
+* **No SSR Theme Flash & Pre-Hydration Init (`ADR-005` `PROPOSED`, `PLR-006`):** Static `light`/`dark` modes map directly to `:root` / `data-evra-theme` inline `--evra-*` custom properties in initial SSR HTML; OS-adaptive `mode="system"` pairs optional `<head>` pre-hydration `getThemeInitScript()` (`suppressHydrationWarning` on `<html>`) with post-mount React sync so neither visual flash nor hydration mismatch occurs ([15-THEME-ARCHITECTURE.md](./15-THEME-ARCHITECTURE.md)).
 
 ---
 
@@ -61,4 +61,4 @@ EVRA UI splits Server Component-safe exports cleanly from interactive client mod
 ## 5. Browser Support & Styling Integration (`PLR-003`, `FR-031`)
 
 * **Evergreen Browsers:** Targets modern evergreen desktop and mobile engines (Chromium, Firefox, WebKit/Safari) supporting ES2022, CSS Custom Properties, CSS `:focus-visible`, and `prefers-reduced-motion` without legacy IE/proprietary CSS hacks (`PLR-003`, `A11Y-010`).
-* **Styling (`ADR-004`):** Precompiled CSS Modules + `--evra-*` CSS custom properties with zero runtime CSS-in-JS injection (`NFR-001`).
+* **Styling (`ADR-004` `ACCEPTED`):** Precompiled CSS Modules + `--evra-*` CSS custom properties inside `@layer evra` with zero runtime CSS-in-JS injection (`NFR-001`; CSS deduplication & imports verified downstream per `DVG-005`).

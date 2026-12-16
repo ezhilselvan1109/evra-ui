@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-004` |
 | **Title** | Web CSS Modules Compilation (`Rollup + PostCSS`), `--evra-*` Scoping, `@layer evra` & CSS Distribution |
-| **Status** | `PROPOSED` |
+| **Status** | `ACCEPTED` |
 | **Date** | `2026-12-16` |
 | **Version** | `1.1.0` *(Phase 02.2 Refinement)* |
 
@@ -27,8 +27,8 @@ How should `@evra-ui/tokens` and `@evra-ui/react` compile, scope, deduplicate, a
 * **Option A — Require Consumer Bundlers to Compile Raw `.module.css` Inside `node_modules`:** Breaks Vite/Next/Rollup defaults where `node_modules` excludes CSS Module loader rules or generates mismatched hashed class names.
 * **Option B — Precompile CSS Modules via `Rollup + PostCSS` (`postcss-modules` + `lightningcss`) + Emit Deduplicated `dist/styles.css` (+ Per-Component `.css`, `tokens.css`, Optional `reset.css`) Inside `@layer evra`:** Build pipeline compiles `.module.css` into deterministic scoped class tokens in JS alongside both `@evra-ui/react/styles.css` (comprising tokens + component CSS in deterministic cascade order) and per-component subpaths (`@evra-ui/react/<comp>.css`), wrapping library defaults cleanly inside `@layer evra`.
 
-## 5. Proposed Decision *(Awaiting Maintainer Ruling)*
-**Proposed Recommendation: Option B — Precompile Web CSS Modules via Rollup + PostCSS (`postcss-modules` + `lightningcss`) inside `@layer evra`, emitting unified deduplicated `styles.css`, per-component CSS subpaths, `tokens.css`, and opt-in `reset.css`.**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-16`)*
+**Accepted Decision: Option B — Precompile Web CSS Modules via Rollup + PostCSS (`postcss-modules` + `lightningcss`) inside `@layer evra`, emitting unified deduplicated `styles.css`, component-level CSS subpaths, `tokens.css`, and opt-in `reset.css`. CSS deduplication and import behavior MUST be verified downstream (`DVG-005`).**
 
 ## 6. Rationale
 Precompiling CSS Modules through Rollup + PostCSS removes fragile consumer bundler coupling (`TSR-008`), solves `tsup`/esbuild CSS fragmentation cleanly (`FND-001`), preserves unlayered consumer CSS / Tailwind priority via `@layer evra` (`TSR-011`), and works out-of-the-box with a single CSS import in Next.js App Router RootLayout or granular per-component imports (`PLR-002`, `PLR-006`).
@@ -71,6 +71,7 @@ Precompiling CSS Modules through Rollup + PostCSS removes fragile consumer bundl
 ## 15. Review History
 * `2026-12-16` — `1.0.0` (`PROPOSED`): Initial Phase 02 Web CSS distribution ADR addressing `Q-014`.
 * `2026-12-16` — `1.1.0` (`PROPOSED`): Aligned with Rollup + PostCSS pipeline (`COR-001` / `FND-001`), clarified `NFR-016` `TARGET_PENDING` status, and standardized 20-element ADR template (`COR-007`).
+* `2026-12-16` — `1.1.0` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.3 ruling), with mandatory downstream verification of CSS deduplication and import behavior (`DVG-005`).
 
 ## 16. Supersession Information
-* Supersedes `SRC-002`'s `--ez-*` CSS prefix upon approval. Remains `PROPOSED`.
+* Supersedes `SRC-002`'s `--ez-*` CSS prefix. Status: `ACCEPTED` (`2026-12-16` — `Ezhil`).

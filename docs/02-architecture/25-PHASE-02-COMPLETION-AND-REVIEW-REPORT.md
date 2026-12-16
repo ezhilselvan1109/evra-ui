@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-061` |
 | **Title** | Phase 02 Completion and Review Report |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect & Governance Lead |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -31,10 +31,9 @@ Phase 02 translated EVRA UI's formally approved **Phase 00** (`EVRA-DOC-001`–`
 
 ---
 
-## 3. Architecture Decisions Summary (`0` Self-Accepted / `11` `PROPOSED`)
+## 3. Architecture Decisions Summary (`7` `ACCEPTED` / `4` `PROPOSED` Revised `v1.2.0`)
 
-* **Accepted Decisions Created in Phase 02:** `0` (`0` ADRs self-promoted; all inherited baseline choices remain `APPROVED` in `EVRA-DOC-005`, `006`, `008`, `009`, `032`, `035`).
-* **Decisions Awaiting Explicit Maintainer Approval (`11` `PROPOSED` ADRs):**
+* **Maintainer Rulings Applied (`2026-12-16` — `Ezhil`, Phase 02.3 → Phase 02.4):** **`7` ADRs `ACCEPTED`** (`EVRA-ADR-001`, `003`, `004`, `006`, `007`, `008`, `010`); **`4` ADRs `REVISE` (`Status: PROPOSED` `v1.2.0`)** awaiting Maintainer re-review (`EVRA-ADR-002`, `005`, `009`, `011`):
     1. `EVRA-ADR-001`: Adopt `@evra-ui/*` scope, zero-EVRA-dep `@evra-ui/core`, and consolidated 7-package topology (`@evra-ui/native/headless` subpath; 8-pkg alt noted).
     2. `EVRA-ADR-002`: Ratify platform-split candidate floors (`React ^18.2.0 || ^19.0.0` Web/Core; `React ^18.2.0` + `RN >= 0.74` / `Expo >= 51`–`52` Native; `Next.js >= 14.x`/`15.x`; `Node >= 20.11 LTS`).
   3. `EVRA-ADR-003`: Enforce tier-bounded implementation & normalize `Q-020` registry classification enum.
@@ -51,8 +50,9 @@ Phase 02 translated EVRA UI's formally approved **Phase 00** (`EVRA-DOC-001`–`
 
 ## 4. Open Question Disposition (`Q-001`–`Q-021`)
 
-* **Resolved via `PROPOSED` Phase 02 ADRs (Awaiting Maintainer Ruling — `16` questions):** `Q-001` (`ADR-002`), `Q-002` (`ADR-001`), `Q-003` (`ADR-001`, `003`), `Q-004` (`ADR-001`, `007`, `009`, `010`), `Q-006` (`ADR-010`, CI scripts in Phase 06), `Q-007` (`ADR-007`), `Q-009` (`ADR-011`), `Q-010` (`ADR-009`), `Q-011` (`ADR-002`), `Q-012` (`ADR-002`), `Q-013` (`ADR-009`), `Q-014` (`ADR-004`), `Q-015` (`ADR-005`), `Q-016` (`ADR-009`), `Q-017` (`ADR-010`), `Q-019` (`ADR-007`).
-* **Preserved Open / Deferred (`5` questions):** `Q-005` (`APPROVED` deferral of 50 categories to Phase 03 M1), `Q-008` (Phase 06/07 `.flowpilot/` manifests), `Q-018` (Phase 06/07 CI branch rules), `Q-020` (Phase 03/05 registry alignment recommended by `ADR-003`), `Q-021` (Phase 03 `FR-021` complex suites & `ProductCard` exclusion).
+* **Resolved at ADR Design Level (`2026-12-16` — `Ezhil`):** `Q-002`, `Q-003`, `Q-019` (via `ADR-001`/`003`/`006`/`007`/`008` `ACCEPTED`).
+* **Open Pending Phase 02.4 Revised ADR Re-Review & Downstream Execution (`13` questions):** `Q-001`, `Q-011`, `Q-012` (`ADR-002` `PROPOSED` + CI smoke); `Q-009` (`ADR-011` `PROPOSED`); `Q-010`, `Q-013`, `Q-016` (`ADR-009` `PROPOSED`); `Q-015` (`ADR-005` `PROPOSED`); `Q-004` (`ADR-001`/`007`/`010` accepted, `009` pending); `Q-014` (`ADR-004` accepted, `DVG-005` & `ADR-009` pending); `Q-006`, `Q-017` (`ADR-010` stack accepted, CI/tests Phase 06); `Q-007` (pattern accepted, `PROPOSED` reqs/specs Phase 04); `Q-020` (model aligned in `ADR-003`, registry Phase 03/05).
+* **Preserved Deferred / Approved-Deferral (`4` questions):** `Q-005` (`APPROVED` deferral of 50 categories to Phase 03 M1; `EVRA-DOC-013` `BLOCKED`), `Q-008` (Phase 06/07 `.flowpilot/`), `Q-018` (Phase 06/07 branch rules), `Q-021` (Phase 03 `FR-021` & `ProductCard` exclusion).
 
 ---
 
@@ -75,5 +75,5 @@ Phase 02 translated EVRA UI's formally approved **Phase 00** (`EVRA-DOC-001`–`
 
 ## 7. Final Phase 02 Review Status
 
-* **Final Status:** **`READY_FOR_PHASE_02_3_MAINTAINER_REVIEW`** (see consolidated Phase 02.2 completion package in [36-PHASE-02-2-COMPLETION-AND-REVIEW-REPORT.md](./36-PHASE-02-2-COMPLETION-AND-REVIEW-REPORT.md))
-* *(Note: Phase 02/02.1/02.2 documentation remains in `IN_REVIEW` state; zero documents are self-approved, zero ADRs are self-accepted, no component code was implemented, and no Git commits or pushes occurred.)*
+* **Final Status:** **`READY_FOR_MAINTAINER_REVIEW`** (see consolidated Phase 02.4 remediation package in [41-PHASE-02-4-COMPLETION-AND-REVIEW-REPORT.md](./41-PHASE-02-4-COMPLETION-AND-REVIEW-REPORT.md))
+* *(Note: `7` ADRs are `ACCEPTED` (`Ezhil`, `2026-12-16`) while `4` revised ADRs (`ADR-002`, `005`, `009`, `011`) remain `PROPOSED` (`v1.2.0`) and Phase 02 documentation remains `IN_REVIEW` pending Phase 02.5 review; zero code files, zero commits, and zero pushes occurred.)*

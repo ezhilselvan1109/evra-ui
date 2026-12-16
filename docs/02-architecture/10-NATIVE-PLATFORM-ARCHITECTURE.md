@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-046` |
 | **Title** | Native Platform Architecture |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Native Platform Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -32,11 +32,13 @@ flowchart TB
 
 ---
 
-## 2. React Native & Expo Compatibility (`COR-002`, `PLR-008`, `PLR-009`, `PLR-012`, `CON-008`)
+## 2. Targeted React Native & Expo Design Boundaries (`COR-002`, `ADR-002`/`009` `PROPOSED`)
+
+*(Note: React Native `>=0.74` and Expo SDK `51`/`52` listed below represent **Targeted Candidate** runtimes — `0` versions are verified supported until Phase 05–06 `apps/expo-demo` Metro smoke builds pass per `EVRA-ADR-002` `v1.2.0`.)*
 
 1. **Standard Host Primitives Only:** Native components compose standard React Native primitives (`View`, `Text`, `Pressable`, `TextInput`, `ScrollView`, `Modal`, `AccessibilityInfo`) rather than web DOM wrappers (`<div>`, `<button>`) or proprietary native bridges (`PLR-008`).
-2. **Expo Managed Workflow Safe (`CON-008`, `FR-038`):** Zero custom Swift, Kotlin, Objective-C, or C++ native modules are required for core EVRA UI components (`PLR-009`). Optional vector rendering in `@evra-ui/icons` isolates `react-native-svg` (bundled by Expo managed SDKs and declared as an optional peer via `peerDependenciesMeta`) behind the `@evra-ui/icons/native` entry point.
-3. **Metro Module Resolution & Legacy Fallback Safety (`PLR-012`, `FND-002`):** Because Expo SDK 51 / React Native 0.74 and Expo SDK 52 / React Native 0.76 keep Metro `unstable_enablePackageExports` disabled by default (`EVRA-ADR-009`), published packages declare **both** `"exports"` (including `"react-native"` / `"default"` conditions) **and** top-level legacy fields (`"main"`, `"module"`, `"types"`, `"react-native"` pointing to compiled `dist/` outputs) so Metro resolves native code cleanly with zero `.css` or DOM module leaks (`FR-039`, `PLR-017`).
+2. **Targeted Expo Managed Workflow Alignment (`CON-008`, `FR-038`):** Zero custom Swift, Kotlin, Objective-C, or C++ native modules are planned for core EVRA UI components (`PLR-009`). Optional vector rendering in `@evra-ui/icons` isolates `react-native-svg` (declared optional peer via `peerDependenciesMeta`) behind `@evra-ui/icons/native`.
+3. **Metro Resolution & Legacy Fallback Design (`PLR-012`, `FND-002`):** Because doc-inspected (`2026-12-16`) Expo SDK `51` (`RN 0.74`) and SDK `52` (`RN 0.76`) leave Metro `unstable_enablePackageExports` disabled (`false`) by default (`EVRA-ADR-009` `PROPOSED`), `@evra-ui/native` ships CJS-first JS + conditioned ESM alongside **both** `"exports"` (`"react-native"` / `"default"`) **and** top-level legacy fields (`"main"`, `"module"`, `"types"`, `"react-native"`). Actual compatibility requires passing Phase 05–06 smoke runs under both `unstable_enablePackageExports: false` and `true` (`DVG-003`).
 
 ---
 
@@ -50,10 +52,10 @@ flowchart TB
 
 ---
 
-## 4. `StyleSheet` & Theme Caching Strategy (`COR-005`, `NFR-002`, `TSR-009`, `ADR-005`)
+## 4. Two-Level Structural `StyleSheet` & Cache Strategy (`COR-005`, `NFR-002`, `TSR-009`, `ADR-005` `PROPOSED`)
 
 * Static non-themed structural rules compile once via `StyleSheet.create(...)` at module scope.
-* Theme-derived styles resolve inside `@evra-ui/native` via a **bounded per-component LRU `Map<string, StyleSheetStyles>`** keyed by `themeCacheKey + variant/size/state` (generated structurally by `createTheme()` in `@evra-ui/theme`), avoiding per-render `StyleSheet` cloning on scrolling lists (`NFR-002`) AND eliminating WeakMap misses on inline theme objects while bounding custom theme cache growth (`TSR-006`, `TSR-016` `PROPOSED`).
+* Theme-derived styles resolve inside `@evra-ui/native` using **sorted-key canonical `themeCacheKey`** values computed by `createTheme()` in `@evra-ui/theme` across a two-level cache: (a) a **pinned non-evicting base map** for default `light`/`dark` themes, and (b) a **bounded per-component LRU `Map<string, StyleSheetStyles>`** (default cap e.g. `16`) keyed by `${themeCacheKey}:${variant}:${size}:${disabled}:${pressed}` with exact invalidation on any token change and dev-mode `Object.freeze` checks (`NFR-002` profiling remains `TARGET_PENDING` under `DEC-P1-002`).
 
 ---
 
