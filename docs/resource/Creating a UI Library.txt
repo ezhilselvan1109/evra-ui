@@ -1,0 +1,625 @@
+# Step 1: System design for your React UI library
+
+Your selected architecture:
+
+- **Language:** TypeScript
+- **Repository:** Monorepo
+- **Styling:** CSS Modules + CSS Variables
+- **Product:** Full UI component library similar to MUI
+
+We will approach this as if we are designing a production-grade open-source library that other developers can install using npm.
+
+The first principle is:
+
+**A UI library is not a collection of React components. It is a platform that provides components, design tokens, theming, styling, utilities, and a consistent developer experience.**
+
+## 1. Define the system requirements
+
+Before designing folders or writing code, identify what the system must provide.
+
+### Functional requirements
+
+| Feature | Responsibility |
+|---|---|
+| Components | Button, Input, Select, Dialog, Table |
+| Theme | Colors, typography, spacing, shadows |
+| Styling | Variants, sizes, responsive styles |
+| Provider | Share theme across components |
+| Hooks | useTheme, useMediaQuery |
+| Utilities | Class merging, DOM helpers |
+| Icons | Standardized icon components |
+| Customization | Override styles and theme |
+| Documentation | Component API and examples |
+
+### Non-functional requirements
+
+These are equally important:
+
+1. **Tree shaking:** Users should import only the components they need.
+2. **Type safety:** Strong TypeScript definitions.
+3. **Performance:** Avoid unnecessary rendering and large bundles.
+4. **Accessibility:** Keyboard navigation, ARIA, focus management.
+5. **Extensibility:** Developers can customize components.
+6. **Consistency:** Components follow the same design rules.
+7. **Maintainability:** Components can evolve independently.
+
+## 2. High-level system architecture
+
+Let's establish the major system boundaries.
+
+<box border radius="lg" padding={3} gap={2}>
+  <box background="#24588A" theme="dark" padding={3} radius="md" align="center">
+    **Consumer Application**
+
+    <text color="#FFFFFF" size="xs">React App · Developer's Application</text>
+  </box>
+  <box align="center">
+    <icon name="arrow-down" color="secondary" size="lg"/>
+    <caption>npm install @ez-ui/react</caption>
+  </box>
+  <box border radius="md" padding={3} gap={2}>
+    **Public API Layer**
+
+    <text color="secondary" size="xs">Exports · TypeScript definitions · Package entry points</text>
+    <box background="surface-secondary" radius="md" padding={2}>
+      `@ez-ui/react`
+    </box>
+  </box>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box border radius="md" padding={2} gap={1}>
+        **Components**
+
+        <text color="secondary" size="xs">Button, Input, Dialog, Table</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} gap={1}>
+        **Theme**
+
+        <text color="secondary" size="xs">ThemeProvider, tokens, palette</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} gap={1}>
+        **Styling**
+
+        <text color="secondary" size="xs">CSS Modules, variables, variants</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} gap={1}>
+        **Foundation**
+
+        <text color="secondary" size="xs">Hooks, utilities, accessibility</text>
+      </box>
+    </grid-item>
+  </grid>
+  <box align="center">
+    <icon name="arrow-down" color="secondary" size="lg"/>
+  </box>
+  <box background="surface-secondary" padding={3} radius="md" align="center">
+    **Build and Distribution Infrastructure**
+
+    <text color="secondary" size="xs">TypeScript · Vite/Rollup · npm · Testing</text>
+  </box>
+</box>
+
+This is a logical architecture: each layer has a defined responsibility and communicates through well-defined interfaces.
+
+## 3. Decide the monorepo package boundaries
+
+For your project, I recommend starting with four packages.
+
+```text
+ez-ui/
+│
+├── packages/
+│   ├── react/
+│   ├── theme/
+│   ├── styles/
+│   └── icons/
+│
+├── apps/
+│   ├── docs/
+│   └── playground/
+│
+├── package.json
+├── pnpm-workspace.yaml
+├── tsconfig.base.json
+└── turbo.json
+```
+
+The packages have different responsibilities:
+
+| Package | Responsibility |
+|---|---|
+| `@ez-ui/react` | React components |
+| `@ez-ui/theme` | Theme engine and design tokens |
+| `@ez-ui/styles` | Shared CSS and styling utilities |
+| `@ez-ui/icons` | Icon components |
+
+The documentation and playground are applications, not published library packages.
+
+**Why separate packages?**
+
+Imagine a developer only needs your icons:
+
+```bash
+npm install @ez-ui/icons
+```
+
+They shouldn't have to install your entire React component library.
+
+Similarly, theme definitions should not be tightly coupled to individual components.
+
+## 4. Understand package dependencies
+
+This is an important architectural decision: packages should have clear dependency directions.
+
+<box border radius="lg" padding={3} gap={2}>
+  <box background="#24588A" theme="dark" padding={3} radius="md" align="center">
+    **@ez-ui/react**
+
+    <text color="#FFFFFF" size="xs">Button · Input · Dialog · Select</text>
+  </box>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box background="rgba(36,120,100,0.12)" radius="md" padding={2} align="center">
+        **@ez-ui/theme**
+        <text color="secondary" size="xs">Tokens · ThemeProvider</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box background="rgba(36,120,100,0.12)" radius="md" padding={2} align="center">
+        **@ez-ui/styles**
+        <text color="secondary" size="xs">CSS · Reset · Utilities</text>
+      </box>
+    </grid-item>
+  </grid>
+  <box background="surface-secondary" radius="md" padding={2} align="center">
+    **@ez-ui/icons**
+
+    <text color="secondary" size="xs">Independent icon package</text>
+  </box>
+</box>
+
+The intended dependency graph is:
+
+```text
+@ez-ui/react
+   ├── @ez-ui/theme
+   ├── @ez-ui/styles
+   └── React (peer dependency)
+
+@ez-ui/icons
+   └── React (peer dependency)
+```
+
+Notice something important: `@ez-ui/theme` should not depend on `@ez-ui/react`.
+
+Why?
+
+Because the theme system should be independent of React components. This makes it easier to reuse, test and evolve.
+
+Also, avoid circular dependencies.
+
+For the initial implementation, four packages are sufficient. Don't create a package for every small utility.
+
+## 5. Understand the runtime architecture
+
+Now let's understand what happens when a developer uses your library.
+
+Consider this application:
+
+```tsx
+import {
+  Button,
+  ThemeProvider,
+  createTheme,
+} from "@ez-ui/react";
+
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: "#1976d2",
+    },
+  },
+});
+
+function App() {
+  return (
+    <ThemeProvider theme={theme}>
+      <Button variant="contained" color="primary">
+        Save
+      </Button>
+    </ThemeProvider>
+  );
+}
+```
+
+What happens internally?
+
+<box border radius="lg" padding={3} gap={3}>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      **Application starts**
+
+      React renders `ThemeProvider`.
+    </list-item>
+    <list-item>
+      **Theme initialization**
+
+      `createTheme()` merges user configuration with default tokens.
+    </list-item>
+    <list-item>
+      **Theme distribution**
+
+      `ThemeProvider` makes the theme available through React Context and/or CSS custom properties.
+    </list-item>
+    <list-item>
+      **Component rendering**
+
+      Button reads its props and determines the appropriate variant and color.
+    </list-item>
+    <list-item>
+      **Style resolution**
+
+      CSS Module classes and theme variables determine the visual appearance.
+    </list-item>
+    <list-item>
+      **Browser rendering**
+
+      The browser applies CSS and displays the final button.
+    </list-item>
+  </list>
+</box>
+
+The critical architectural separation is:
+
+- React handles component behavior and composition.
+- Theme handles design configuration.
+- CSS handles visual presentation.
+- Build tooling handles packaging and distribution.
+
+These responsibilities should not be mixed unnecessarily.
+
+## 6. Design the theme engine
+
+Let's go one level deeper because the theme engine is central to a library like MUI.
+
+A theme should contain several design-token categories.
+
+```text
+Theme
+│
+├── palette
+│   ├── primary
+│   ├── secondary
+│   ├── error
+│   ├── warning
+│   ├── success
+│   └── background
+│
+├── typography
+│   ├── fontFamily
+│   ├── fontSize
+│   ├── fontWeight
+│   └── lineHeight
+│
+├── spacing
+│
+├── breakpoints
+│
+├── shape
+│   └── borderRadius
+│
+├── shadows
+│
+└── zIndex
+```
+
+For example:
+
+```tsx
+const theme = {
+  palette: {
+    primary: {
+      main: "#1976d2",
+      light: "#42a5f5",
+      dark: "#1565c0",
+      contrastText: "#ffffff",
+    },
+  },
+
+  typography: {
+    fontFamily: "Arial, sans-serif",
+    fontSize: 14,
+  },
+
+  spacing: 8,
+
+  shape: {
+    borderRadius: 4,
+  },
+};
+```
+
+Your theme engine should support:
+
+1. Default theme.
+2. Custom theme.
+3. Light and dark modes.
+4. Theme extension and merging.
+5. CSS variable generation.
+6. TypeScript theme augmentation.
+
+### How CSS Variables connect to the theme
+
+Suppose your theme contains:
+
+```tsx
+palette: {
+  primary: {
+    main: "#1976d2",
+  },
+}
+```
+
+Your theme engine generates:
+
+```css
+:root {
+  --ez-palette-primary-main: #1976d2;
+}
+```
+
+Your Button CSS Module uses:
+
+```css
+.contained {
+  background-color: var(--ez-palette-primary-main);
+}
+```
+
+This is a useful architectural pattern because changing the theme doesn't require creating a separate CSS file for every theme.
+
+For nested themes, you can scope CSS variables to the provider element instead of always using `:root`.
+
+## 7. Design the public API
+
+A good library architecture also needs a consistent API.
+
+Compare these two APIs:
+
+**Inconsistent API**
+
+```tsx
+<Button buttonType="primary" />
+<Input inputSize="large" />
+<Dialog dialogOpen={true} />
+```
+
+**Consistent API**
+
+```tsx
+<Button variant="contained" color="primary" />
+<Input size="large" />
+<Dialog open={true} />
+```
+
+Establish conventions before building components.
+
+I recommend these shared component properties:
+
+| Property | Purpose |
+|---|---|
+| `variant` | Visual style |
+| `color` | Semantic color |
+| `size` | Component dimensions |
+| `disabled` | Disabled state |
+| `className` | Custom CSS |
+| `sx` | Optional future styling API |
+| `ref` | DOM access |
+
+You don't need every property on every component. Define shared conventions where they make sense.
+
+Also decide whether components support controlled and uncontrolled state.
+
+For example:
+
+```tsx
+// Controlled
+<Input
+  value={name}
+  onChange={(event) => setName(event.target.value)}
+/>
+
+// Uncontrolled
+<Input defaultValue="Ezhil" />
+```
+
+This convention will become especially important for Select, Checkbox, Dialog and other interactive components.
+
+## 8. Build and distribution architecture
+
+Your source code is not what npm consumers should receive directly.
+
+You need a build pipeline.
+
+<box border radius="lg" padding={3} gap={2}>
+  <box background="surface-secondary" radius="md" padding={3} align="center">
+    **TypeScript + TSX + CSS Modules**
+  </box>
+  <box align="center">
+    <icon name="arrow-down" color="secondary"/>
+  </box>
+  <box background="surface-secondary" radius="md" padding={3} align="center">
+    **Build pipeline (Vite / Rollup)**
+  </box>
+  <box align="center">
+    <icon name="arrow-down" color="secondary"/>
+  </box>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        **JavaScript**
+
+        <text color="secondary" size="xs">ESM output</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        **Types**
+
+        <text color="secondary" size="xs">.d.ts files</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        **CSS**
+
+        <text color="secondary" size="xs">Compiled styles</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        **Package metadata**
+
+        <text color="secondary" size="xs">package.json exports</text>
+      </box>
+    </grid-item>
+  </grid>
+  <box align="center">
+    <icon name="arrow-down" color="secondary"/>
+  </box>
+  <box background="#246A52" theme="dark" radius="md" padding={3} align="center">
+    **npm Registry**
+
+    <text color="#FFFFFF" size="xs">@ez-ui/react</text>
+  </box>
+</box>
+
+Recommended tools:
+
+| Tool | Purpose |
+|---|---|
+| pnpm | Monorepo package management |
+| Turborepo | Build orchestration |
+| TypeScript | Type checking |
+| Vite / Rollup | Package bundling |
+| Vitest | Unit testing |
+| Storybook | Component development |
+| Playwright | Browser testing |
+
+For CSS Modules, make sure the build produces distributable CSS and preserves a reliable way for consumers to import it.
+
+For the first version, ESM is sufficient. You can add CommonJS if your target ecosystem requires it.
+
+## 9. Architectural principles to follow
+
+These are the rules I would establish for your library:
+
+1. Components should not hardcode design tokens.
+2. Components should not own global theme configuration.
+3. Theme should not depend on individual components.
+4. Styling should be separated from component behavior.
+5. Shared utilities should not depend on components.
+6. Public exports should be explicitly controlled.
+7. Every component should have a documented API.
+8. Every interactive component should consider accessibility.
+9. Packages should avoid circular dependencies.
+10. Internal implementation details should not become public APIs accidentally.
+
+---
+
+# 10. Our complete learning roadmap
+
+Here is the sequence I recommend following. We'll study the architecture first, then implement it.
+
+<box border radius="lg" padding={3} gap={3}>
+  <title size="lg">UI library engineering roadmap</title>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      <row align="center">
+        **System design**
+        <spacer/>
+        <badge color="success">Current step</badge>
+      </row>
+      <text color="secondary" size="xs">Requirements, architecture, package boundaries, runtime flow.</text>
+    </list-item>
+    <list-item>
+      **Monorepo architecture**
+
+      <text color="secondary" size="xs">pnpm workspaces, Turborepo, package dependencies, workspace configuration.</text>
+    </list-item>
+    <list-item>
+      **Design token architecture**
+
+      <text color="secondary" size="xs">Color systems, typography, spacing, shadows, breakpoints.</text>
+    </list-item>
+    <list-item>
+      **Theme engine**
+
+      <text color="secondary" size="xs">createTheme, ThemeProvider, Context, CSS variables, dark mode.</text>
+    </list-item>
+    <list-item>
+      **Styling architecture**
+
+      <text color="secondary" size="xs">CSS Modules, variants, responsive styling, customization.</text>
+    </list-item>
+    <list-item>
+      **Component architecture**
+
+      <text color="secondary" size="xs">Component contracts, compound components, composition, refs.</text>
+    </list-item>
+    <list-item>
+      **Advanced components**
+
+      <text color="secondary" size="xs">Dialog, Select, Menu, Popover, Table.</text>
+    </list-item>
+    <list-item>
+      **Build and publishing**
+
+      <text color="secondary" size="xs">Vite, Rollup, ESM, TypeScript declarations, npm publishing.</text>
+    </list-item>
+    <list-item>
+      **Testing and documentation**
+
+      <text color="secondary" size="xs">Vitest, Playwright, accessibility, Storybook.</text>
+    </list-item>
+  </list>
+</box>
+
+## 11. Your first architectural assignment
+
+Before writing components, I want you to understand one important decision.
+
+Imagine your library has 100 components:
+
+- Button
+- Input
+- Select
+- Dialog
+- Table
+- DatePicker
+- Autocomplete
+- And many others.
+
+If every component implements its own theme handling, color calculations, CSS variable resolution and variant logic, your library will become difficult to maintain.
+
+Instead, shared infrastructure should provide common functionality.
+
+**Question:** Where should common component styling logic live?
+
+{@body const [answer,setAnswer] = DIL.useState("shared")}
+<box border radius="lg" padding={3} gap={3}>
+  <radio-group direction="col" value={answer} onChange={setAnswer}>
+    <radio value="component">Inside every individual component</radio>
+    <radio value="shared">In a shared styling/foundation layer</radio>
+    <radio value="theme">Inside ThemeProvider</radio>
+  </radio-group>
+  <button block onClick={()=>GenUI.issueNewTurn("My answer to the architecture assignment is: "+answer+". Explain whether this is correct, the trade-offs, and continue to Step 2: Monorepo architecture with TypeScript examples.")}>Submit answer</button>
+</box>
+
+The next step will be designing the actual monorepo, including `pnpm-workspace.yaml`, `package.json`, TypeScript configuration and package dependency management. We'll use JavaScript/TypeScript examples throughout.

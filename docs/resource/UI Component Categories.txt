@@ -1,0 +1,877 @@
+# EVRA UI — Foundation Engineering Blueprint
+
+<row align="center" gap={2}>
+  <badge color="success">Architecture approved</badge>
+  <badge color="info">Cross-platform</badge>
+  <badge>TypeScript</badge>
+</row>
+
+Your decisions are now:
+
+| Architecture decision | Selected |
+|---|---|
+| Project | EVRA UI |
+| Scope | Complete 50-category ecosystem |
+| Platforms | React, Next.js, React Native, Expo |
+| Language | TypeScript |
+| Repository | Monorepo |
+| Package manager | pnpm |
+| Build orchestration | Turborepo |
+| Web styling | CSS Modules + CSS Variables |
+| Native styling | React Native StyleSheet |
+| Component architecture | Hybrid: Headless + Styled |
+
+The existing architecture documents establish an important rule: **share design contracts, tokens and platform-independent logic, but implement web and native components separately.** <FileCite ref_id="turn0file2"/>
+
+We will now design the foundation before implementing the individual components.
+
+## 1. What exactly are we building?
+
+A large component library needs more than a component folder.
+
+EVRA UI needs six engineering layers:
+
+<box border radius="lg" padding={3} gap={2}>
+  <box background="#244D78" theme="dark" radius="md" padding={3} align="center">
+    **EVRA UI Public API**
+
+    <text color="#FFFFFF" size="xs">React · Native · Headless · Styled</text>
+  </box>
+  <box align="center">
+    <icon name="arrow-down" color="secondary" size="lg"/>
+  </box>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box border radius="md" padding={3} gap={1}>
+        **Component System**
+
+        <text color="secondary" size="xs">50 categories · Component contracts · Composition</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={3} gap={1}>
+        **Behavior System**
+
+        <text color="secondary" size="xs">State · Events · Accessibility · Keyboard</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={3} gap={1}>
+        **Design System**
+
+        <text color="secondary" size="xs">Tokens · Themes · Variants · Responsive rules</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={3} gap={1}>
+        **Platform System**
+
+        <text color="secondary" size="xs">DOM · React Native · Next.js · Expo</text>
+      </box>
+    </grid-item>
+  </grid>
+  <box align="center">
+    <icon name="arrow-down" color="secondary" size="lg"/>
+  </box>
+  <box background="surface-secondary" radius="md" padding={3} align="center">
+    **Shared Infrastructure**
+
+    <text color="secondary" size="xs">Core · Types · Utilities · Testing · Build · Documentation</text>
+  </box>
+</box>
+
+These layers have different responsibilities. A component should not independently implement theme resolution, accessibility utilities, class merging and platform detection.
+
+## 2. Establish the complete component taxonomy
+
+We will retain the 50-category catalogue as the planning baseline.
+
+For engineering purposes, group it into eight domains:
+
+| Domain | Categories | Main responsibility |
+|---|---:|---|
+| Foundation | 01–06 | Basic building blocks |
+| Forms | 07–14 | User input and validation |
+| Navigation | 15–17 | Application navigation |
+| Data display | 18–23 | Presenting information |
+| Feedback | 24–29 | System feedback and interactions |
+| Advanced layout | 30–35 | Complex application layouts |
+| Specialized | 36–43 | Domain-specific functionality |
+| Infrastructure | 44–50 | Providers, accessibility and utilities |
+
+One important catalogue rule: each component gets one canonical category, even if it can be used elsewhere.
+
+For example:
+
+- Calendar belongs to Date and Time.
+- EventCalendar belongs to Scheduling.
+- DataTable belongs to Data Tables.
+- ChartTooltip belongs to Data Visualization.
+- Portal belongs to DOM Utilities.
+- ThemeProvider belongs to Providers.
+
+This prevents duplicate implementations and inconsistent exports.
+
+## 3. Build a component specification system
+
+This is the most important foundation task.
+
+Before writing a component, define its specification.
+
+For example, a Button specification:
+
+<box border radius="lg" padding={3} gap={3}>
+  <row align="center" justify="between">
+    **EVRA Button**
+    <badge color="success">Core component</badge>
+  </row>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <text color="secondary" size="xs">Category</text>
+      **Buttons**
+    </grid-item>
+    <grid-item>
+      <text color="secondary" size="xs">Platforms</text>
+      **Web + Native**
+    </grid-item>
+    <grid-item>
+      <text color="secondary" size="xs">Headless</text>
+      **Optional**
+    </grid-item>
+    <grid-item>
+      <text color="secondary" size="xs">Styled</text>
+      **Required**
+    </grid-item>
+  </grid>
+  <divider color="subtle"/>
+  **Variants**
+  - Contained
+  - Outlined
+  - Text
+  - Soft
+  - Gradient (optional future extension)
+
+  **Sizes**
+  - Small
+  - Medium
+  - Large
+
+  **Colors**
+  - Primary
+  - Secondary
+  - Success
+  - Warning
+  - Error
+  - Inherit
+
+  **States**
+  - Default
+  - Hover (web)
+  - Pressed
+  - Focused
+  - Disabled
+  - Loading
+
+  **Accessibility**
+  - Native button semantics
+  - Keyboard activation
+  - Accessible name
+  - Disabled state
+  - Loading announcement where appropriate
+
+  **Customization**
+  - className (web)
+  - style (platform-specific)
+  - Theme tokens
+  - CSS variables (web)
+</box>
+
+Every component will follow this specification structure.
+
+### Component specification template
+
+Use this as the standard engineering document for all components.
+
+```text
+Component Specification
+│
+├── Identity
+│   ├── Name
+│   ├── Category
+│   └── Description
+│
+├── API
+│   ├── Props
+│   ├── Variants
+│   ├── Sizes
+│   ├── States
+│   └── Events
+│
+├── Behavior
+│   ├── State management
+│   ├── Controlled mode
+│   ├── Uncontrolled mode
+│   └── Keyboard interactions
+│
+├── Accessibility
+│   ├── Semantic HTML / Native roles
+│   ├── ARIA
+│   ├── Keyboard support
+│   └── Focus management
+│
+├── Platform
+│   ├── React
+│   ├── Next.js
+│   ├── React Native
+│   └── Expo
+│
+├── Styling
+│   ├── Theme
+│   ├── CSS Modules
+│   └── StyleSheet
+│
+└── Quality
+    ├── Unit tests
+    ├── Accessibility tests
+    ├── Visual tests
+    └── Documentation
+```
+
+## 4. Create a TypeScript component registry
+
+We should not maintain component information only in Markdown documents.
+
+Create a machine-readable registry. It can later power documentation navigation, component status dashboards, testing requirements and package generation.
+
+Recommended location:
+
+```text
+packages/
+└── component-registry/
+    └── src/
+        ├── types.ts
+        ├── registry.ts
+        ├── domains/
+        │   ├── foundation.ts
+        │   ├── forms.ts
+        │   ├── navigation.ts
+        │   ├── data-display.ts
+        │   ├── feedback.ts
+        │   ├── advanced-layout.ts
+        │   ├── specialized.ts
+        │   └── infrastructure.ts
+        └── index.ts
+```
+
+### A. Define registry types
+
+<CodeBlock language="typescript" editable>
+export type Platform =
+  | "web"
+  | "native";
+
+export type ComponentLayer =
+  | "styled"
+  | "headless"
+  | "both";
+
+export type ComponentStatus =
+  | "planned"
+  | "designing"
+  | "development"
+  | "testing"
+  | "stable"
+  | "deprecated";
+
+export interface ComponentDefinition {
+  name: string;
+  slug: string;
+  category: string;
+  domain: string;
+  description: string;
+
+  platforms: Platform[];
+
+  layer: ComponentLayer;
+
+  status: ComponentStatus;
+
+  accessibilityRequired: boolean;
+
+  controlled?: boolean;
+  uncontrolled?: boolean;
+
+  dependencies?: string[];
+}
+</CodeBlock>
+
+### B. Register components
+
+<CodeBlock language="typescript" editable>
+import type {
+  ComponentDefinition,
+} from "./types";
+
+export const foundationComponents = [
+  {
+    name: "Button",
+    slug: "button",
+    category: "buttons",
+    domain: "foundation",
+    description: "Triggers an action.",
+    platforms: ["web", "native"],
+    layer: "styled",
+    status: "planned",
+    accessibilityRequired: true,
+  },
+  {
+    name: "IconButton",
+    slug: "icon-button",
+    category: "buttons",
+    domain: "foundation",
+    description: "A button containing an icon.",
+    platforms: ["web", "native"],
+    layer: "styled",
+    status: "planned",
+    accessibilityRequired: true,
+    dependencies: ["Icon"],
+  },
+  {
+    name: "Checkbox",
+    slug: "checkbox",
+    category: "selection",
+    domain: "forms",
+    description: "A binary selection control.",
+    platforms: ["web", "native"],
+    layer: "both",
+    status: "planned",
+    accessibilityRequired: true,
+    controlled: true,
+    uncontrolled: true,
+  },
+] satisfies ComponentDefinition[];
+</CodeBlock>
+
+### C. Build a central registry
+
+<CodeBlock language="typescript" editable>
+import { foundationComponents } from "./domains/foundation";
+import { formComponents } from "./domains/forms";
+import { navigationComponents } from "./domains/navigation";
+import { dataDisplayComponents } from "./domains/data-display";
+
+export const componentRegistry = [
+  ...foundationComponents,
+  ...formComponents,
+  ...navigationComponents,
+  ...dataDisplayComponents,
+] as const;
+</CodeBlock>
+
+The remaining domains will be added using the same structure.
+
+**Why this is useful:** EVRA UI can eventually generate its documentation sidebar, component inventory, implementation progress and release reports from a single source of truth.
+
+For production, add schema validation and CI checks for duplicate slugs, invalid dependencies and missing platform implementations.
+
+## 5. Establish the shared TypeScript contracts
+
+Your cross-platform architecture needs a strict distinction between shared and platform-specific types.
+
+<box border radius="lg" padding={3} gap={2}>
+  **Shared contracts**
+
+  - Component identifiers
+  - Variants and semantic colors
+  - Sizes
+  - Theme contracts
+  - Platform-independent state models
+  - Shared event concepts
+
+  <divider color="subtle"/>
+  **Web contracts**
+
+  - HTML attributes
+  - DOM event handlers
+  - className
+  - CSSProperties
+  - ARIA attributes
+
+  <divider color="subtle"/>
+  **Native contracts**
+
+  - PressableProps
+  - ViewStyle
+  - TextStyle
+  - Native accessibility properties
+  - Native interaction behavior
+</box>
+
+### A. Shared component types
+
+`@evra-ui/core`
+
+<CodeBlock language="typescript" editable>
+export type ComponentSize =
+  | "small"
+  | "medium"
+  | "large";
+
+export type SemanticColor =
+  | "primary"
+  | "secondary"
+  | "success"
+  | "warning"
+  | "error"
+  | "inherit";
+
+export type InteractionState =
+  | "idle"
+  | "focused"
+  | "pressed"
+  | "disabled"
+  | "loading";
+
+export type ComponentVariant =
+  | "contained"
+  | "outlined"
+  | "text"
+  | "soft";
+</CodeBlock>
+
+The shared core should not import React DOM, React Native or browser APIs.
+
+### B. Web component types
+
+`@evra-ui/react`
+
+<CodeBlock language="tsx" editable>
+import type {
+  ButtonHTMLAttributes,
+  ReactNode,
+} from "react";
+
+import type {
+  ComponentSize,
+  SemanticColor,
+  ComponentVariant,
+} from "@evra-ui/core";
+
+export interface ButtonProps
+  extends Omit<
+    ButtonHTMLAttributes<HTMLButtonElement>,
+    "color" | "size"
+  > {
+  children: ReactNode;
+
+  variant?: ComponentVariant;
+  color?: SemanticColor;
+  size?: ComponentSize;
+
+  loading?: boolean;
+
+  className?: string;
+}
+</CodeBlock>
+
+### C. Native component types
+
+`@evra-ui/native`
+
+<CodeBlock language="tsx" editable>
+import type {
+  ReactNode,
+} from "react";
+
+import type {
+  PressableProps,
+} from "react-native";
+
+import type {
+  ComponentSize,
+  SemanticColor,
+  ComponentVariant,
+} from "@evra-ui/core";
+
+export interface ButtonProps
+  extends Omit<
+    PressableProps,
+    "style" | "onPress"
+  > {
+  children: ReactNode;
+
+  variant?: ComponentVariant;
+  color?: SemanticColor;
+  size?: ComponentSize;
+
+  loading?: boolean;
+
+  onPress?: () => void;
+
+  style?: PressableProps["style"];
+}
+</CodeBlock>
+
+This gives both platforms equivalent core component concepts while preserving their platform capabilities.
+
+For cross-platform components, we will use `onPress` as the common action callback. Web-specific consumers can additionally use native HTML properties where appropriate.
+
+## 6. Define the component dependency graph
+
+A component library can become difficult to maintain if components import each other without rules.
+
+We need dependency boundaries.
+
+For example:
+
+<box border radius="lg" padding={3} gap={2}>
+  <box background="#244D78" theme="dark" padding={3} radius="md" align="center">
+    **Button**
+  </box>
+  <box align="center">
+    <icon name="arrow-down" color="secondary"/>
+  </box>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        **Icon**
+      </box>
+    </grid-item>
+    <grid-item>
+      <box border radius="md" padding={2} align="center">
+        **Spinner**
+      </box>
+    </grid-item>
+  </grid>
+  <box align="center">
+    <icon name="arrow-down" color="secondary"/>
+  </box>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box background="surface-secondary" padding={2} radius="md" align="center">
+        **Theme**
+      </box>
+    </grid-item>
+    <grid-item>
+      <box background="surface-secondary" padding={2} radius="md" align="center">
+        **Core**
+      </box>
+    </grid-item>
+  </grid>
+</box>
+
+Other examples:
+
+| Component | Possible dependencies |
+|---|---|
+| IconButton | Button, Icon |
+| TextField | Input, FormLabel, FormHelperText |
+| Select | Popover, List, Option |
+| Autocomplete | Input, Popover, List |
+| DatePicker | Popover, Calendar, Navigation |
+| Dialog | Portal, FocusScope, Overlay |
+| AlertDialog | Dialog, Button |
+| DataTable | Table, Checkbox, Pagination |
+| FileUpload | Button, Progress, Dropzone |
+| ProductCard | Card, Image, Typography, Button |
+
+These are composition relationships, not mandatory package dependencies.
+
+**Dependency rules:**
+
+1. Core cannot depend on components.
+2. Tokens cannot depend on components.
+3. Theme cannot depend on styled components.
+4. Primitives cannot depend on styled components.
+5. Components can compose lower-level components.
+6. Shared components must not import platform-specific implementations.
+7. Avoid circular dependencies.
+
+## 7. Establish a standard component folder structure
+
+Every component should have a predictable internal organization.
+
+Example: Button.
+
+```text
+button/
+│
+├── Button.tsx
+├── Button.types.ts
+├── Button.styles.module.css
+├── Button.test.tsx
+├── Button.stories.tsx
+├── Button.accessibility.test.tsx
+│
+├── index.ts
+│
+└── __tests__/
+    └── Button.interaction.test.tsx
+```
+
+For a complex component such as Dialog:
+
+```text
+dialog/
+│
+├── styled/
+│   ├── Dialog.tsx
+│   ├── DialogContent.tsx
+│   ├── DialogTitle.tsx
+│   ├── DialogActions.tsx
+│   └── styles.module.css
+│
+├── primitives/
+│   ├── DialogRoot.tsx
+│   ├── DialogTrigger.tsx
+│   ├── DialogPortal.tsx
+│   ├── DialogOverlay.tsx
+│   ├── DialogContent.tsx
+│   ├── DialogContext.ts
+│   └── useDialog.ts
+│
+├── types/
+│   └── dialog.types.ts
+│
+├── __tests__/
+│
+├── index.ts
+└── README.md
+```
+
+Do not force this full structure on every component. Simple components can have fewer files; complex components need more separation.
+
+## 8. Define the hybrid component implementation strategy
+
+We need three implementation classifications.
+
+| Classification | Description | Examples |
+|---|---|---|
+| Styled only | Visual components without complex interaction | Box, Typography, Divider, Card |
+| Headless + Styled | Complex behavior with optional presentation | Dialog, Select, Checkbox, Tabs |
+| Styled with optional behavior | Simple visual components with basic interaction | Button, IconButton, ToggleButton |
+
+For components that require complex interaction, use this architecture:
+
+```text
+Dialog
+│
+├── Public API
+│
+├── Styled Component
+│   ├── DialogContent
+│   ├── DialogTitle
+│   └── DialogActions
+│
+├── Headless Primitive
+│   ├── State management
+│   ├── Focus management
+│   ├── Keyboard handling
+│   └── Accessibility
+│
+└── Platform adapter
+    ├── Web DOM
+    └── Native implementation
+```
+
+Do not implement accessibility behavior independently inside every styled component.
+
+For complex primitives, study established accessibility patterns before implementation. Dialog, Combobox, Menu and Select require particular care.
+
+## 9. Define the implementation lifecycle
+
+Every component should pass through the same engineering lifecycle.
+
+<box border radius="lg" padding={3} gap={3}>
+  <title size="lg">EVRA component lifecycle</title>
+  <list connector="solid" marker="number" gap={3}>
+    <list-item>
+      **Planning**
+
+      Component specification, category, use cases and API contract.
+    </list-item>
+    <list-item>
+      **Design**
+
+      Variants, sizes, states, responsive behavior and theme integration.
+    </list-item>
+    <list-item>
+      **Architecture**
+
+      Decide styled/headless, shared contracts and dependencies.
+    </list-item>
+    <list-item>
+      **Web implementation**
+
+      React, DOM behavior and CSS Modules.
+    </list-item>
+    <list-item>
+      **Native implementation**
+
+      React Native, StyleSheet and native accessibility.
+    </list-item>
+    <list-item>
+      **Testing**
+
+      Unit, integration, accessibility and platform tests.
+    </list-item>
+    <list-item>
+      **Documentation**
+
+      API reference, examples and platform differences.
+    </list-item>
+    <list-item>
+      **Release**
+
+      Exports, declarations, package build and versioning.
+    </list-item>
+  </list>
+</box>
+
+### Component acceptance criteria
+
+A component cannot be marked stable simply because it renders correctly.
+
+| Requirement | Acceptance criteria |
+|---|---|
+| API | Documented TypeScript props |
+| Web | React rendering works |
+| Next.js | SSR and client boundaries tested |
+| Native | Expo/Metro compatibility verified |
+| Theme | Design tokens integrated |
+| Accessibility | Appropriate semantics and keyboard/native interactions |
+| Testing | Required tests pass |
+| Documentation | Examples and API reference available |
+| Packaging | Correct exports and declarations |
+
+Not every component needs every type of test. For example, a static Divider does not need a complex keyboard interaction test.
+
+## 10. Plan the implementation milestones
+
+I recommend dividing the foundation and component development into ten milestones.
+
+| Milestone | Work | Deliverable |
+|---|---|---|
+| M1 | Component taxonomy | 50-category catalogue |
+| M2 | Component specifications | Standard component contracts |
+| M3 | Registry | TypeScript component registry |
+| M4 | Core architecture | Shared types and utilities |
+| M5 | Design tokens | Color, spacing, typography, radius |
+| M6 | Theme engine | createTheme and providers |
+| M7 | Web foundation | CSS variables and CSS Modules |
+| M8 | Native foundation | Native theme and StyleSheet |
+| M9 | Component infrastructure | Composition, accessibility and testing |
+| M10 | Initial components | Button, Typography, Box, Input and Checkbox |
+
+After these milestones, implement the remaining components by category and dependency order.
+
+### Suggested release sequence
+
+<Chart content={{"chartType":"bar","meta":{"description":"Suggested engineering effort allocation, not calendar estimates."},"xKey":"phase","series":[{"dataKey":"effort","label":"Relative effort","valueSuffix":"%"}],"data":[{"phase":"Foundation","effort":25},{"phase":"Basic UI","effort":20},{"phase":"Forms","effort":15},{"phase":"Advanced UI","effort":20},{"phase":"Specialized","effort":10},{"phase":"Infrastructure","effort":10}]}}/>
+
+This is a planning allocation, not a fixed schedule. Actual effort will depend heavily on accessibility and cross-platform complexity.
+
+## 11. Final proposed repository foundation
+
+Combining your existing architecture with the component specification system:
+
+```text
+evra-ui/
+│
+├── apps/
+│   ├── docs/
+│   ├── storybook-web/
+│   ├── storybook-native/
+│   ├── nextjs-demo/
+│   └── expo-demo/
+│
+├── packages/
+│   ├── core/
+│   ├── types/
+│   ├── tokens/
+│   ├── theme/
+│   ├── theme-web/
+│   ├── theme-native/
+│   │
+│   ├── component-registry/
+│   │
+│   ├── react/
+│   │   └── src/
+│   │       └── components/
+│   │
+│   ├── native/
+│   │   └── src/
+│   │       └── components/
+│   │
+│   ├── react-primitives/
+│   ├── native-primitives/
+│   ├── icons/
+│   └── testing/
+│
+├── tooling/
+│   ├── eslint/
+│   ├── typescript/
+│   ├── build/
+│   └── scripts/
+│
+├── docs/
+│   ├── architecture/
+│   ├── specifications/
+│   └── component-catalogue/
+│
+├── package.json
+├── pnpm-workspace.yaml
+├── pnpm-lock.yaml
+├── turbo.json
+├── tsconfig.base.json
+└── README.md
+```
+
+One refinement: keep `types` and `core` separate only if they have genuinely different responsibilities. Avoid creating packages merely to increase the package count.
+
+---
+
+## 12. Foundation completion checklist
+
+This is the checklist I recommend using to track the foundation work.
+
+{@body const tasks = ["Define all 50 component categories","Normalize component ownership and naming","Define the component specification template","Create the TypeScript component registry","Define shared component contracts","Define web-specific component contracts","Define native-specific component contracts","Define component dependency rules","Define styled/headless classification","Define component folder conventions","Define accessibility requirements","Define component testing standards","Define documentation standards","Define implementation and release lifecycle"]}
+{@body const [done,setDone] = DIL.useState([])}
+<box border radius="lg" padding={3} gap={3}>
+  <row justify="between" align="center">
+    **Foundation progress**
+    <title size="xl" color="default" tabularNums>{done.length}/{tasks.length}</title>
+  </row>
+  <box background="surface-tertiary" height="8px" radius="full" clip>
+    <box background="#16A36A" height="8px" radius="full" width={`${done.length/tasks.length*100}%`}/>
+  </box>
+  {#each tasks as task,i}
+    <checkbox key={i} checked={done.includes(i)} onChange={v=>setDone(old=>v?[...old,i]:old.filter(x=>x!==i))}>{task}</checkbox>
+  {/each}
+  <button block color="secondary" variant="outline" onClick={()=>GenUI.copy(tasks.map((t,i)=>(done.includes(i)?"[x] ":"[ ] ")+t).join("\n"))}>
+    <icon name="copy" size="xs"/> Copy checklist
+  </button>
+</box>
+
+## 13. What comes immediately after this foundation?
+
+The next engineering task should be **M1 + M2: the complete EVRA UI Component Inventory and Specification Catalogue**.
+
+We should produce a structured specification for every component in the 50 categories, rather than immediately generating hundreds of TSX files.
+
+The output should include:
+
+1. All component names and canonical categories.
+2. Component descriptions and responsibilities.
+3. Component props and TypeScript contracts.
+4. Variants, sizes and interaction states.
+5. Headless versus styled classification.
+6. Web versus native differences.
+7. Component composition and dependencies.
+8. Accessibility requirements.
+9. Testing requirements.
+10. Implementation priority.
+
+The result becomes the engineering contract for every future component.
+
+**My recommendation:** Freeze the component catalogue and API conventions before starting M3 (the registry implementation). This avoids redesigning component APIs halfway through development.
