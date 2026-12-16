@@ -4,8 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-001` |
 | **Title** | EVRA UI — Project Overview |
-| **Version** | `1.4.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.5.0` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-16` |
+| **Approved By** | Maintainer (`MANUAL` approval) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Serve as the primary entry point explaining what EVRA UI is, why it exists, its architectural baseline, scope, governance, and multi-phase roadmap. |
@@ -148,10 +150,10 @@ The repository `docs/` hierarchy maps directly to EVRA UI's sequential developme
 
 | Phase | Directory | Focus | Current Status |
 |---|---|---|---|
-| **Phase 00** | `docs/00-overview/` | Project foundation, source audit, governance, architecture baseline | `IN_REVIEW` (Pending maintainer approval) |
-| **Phase 01** | `docs/01-requirements/` | Functional/non-functional requirements (`EVRA-REQ-xxx`), target versions, a11y criteria | Reserved (Not started) |
-| **Phase 02** | `docs/02-architecture/` | ADRs (`EVRA-ADR-xxx`), monorepo package map, build/styling/SSR/native technical design | Reserved (Not started) |
-| **Phase 03** | `docs/03-component-catalogue/` | Planned 50-category component ecosystem across 8 domains (01–50), priority tiers, registry (`SRC-003` inspected: 8 domains verified; 50-category enumeration `NOT_SPECIFIED_IN_SOURCE` in `EVRA-DOC-013`, proposed deferral to Phase 03 `M1` under `Q-005`) | Reserved (Not started) |
+| **Phase 00** | `docs/00-overview/` | Project foundation, source audit, governance, architecture baseline | `APPROVED` (`2026-12-16`) |
+| **Phase 01** | `docs/01-requirements/` | Functional/non-functional requirements (`EVRA-REQ-xxx`), target versions, a11y criteria | Reserved (`NOT_STARTED`) |
+| **Phase 02** | `docs/02-architecture/` | ADRs (`EVRA-ADR-xxx`), monorepo package map, build/styling/SSR/native technical design | Reserved (`NOT_STARTED`) |
+| **Phase 03** | `docs/03-component-catalogue/` | Planned 50-category component ecosystem across 8 domains (01–50), priority tiers, registry (`SRC-003` verified 8 domain ranges; 50-category enumeration `BLOCKED` / deferred to Milestone `M1` under `APPROVED` `Q-005`) | Reserved (`NOT_STARTED`) |
 | **Phase 04** | `docs/04-component-specifications/` | Formal component specs (`EVRA-COMP-xxx`): APIs, states, tokens, a11y, platform diffs | Reserved (Not started) |
 | **Phase 05** | `docs/05-foundation/` | Monorepo scaffolding specs, token/theme foundation, tooling setup | Reserved (Not started) |
 | **Phase 06** | `docs/06-engineering-process/` | Coding standards, component implementation workflow, testing & CI/CD gates | Reserved (Not started) |

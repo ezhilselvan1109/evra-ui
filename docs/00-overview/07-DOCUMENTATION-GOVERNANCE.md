@@ -4,8 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-008` |
 | **Title** | Documentation Governance |
-| **Version** | `1.3.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.3.1` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-16` |
+| **Approved By** | Maintainer (`MANUAL` approval) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Establish mandatory identification, metadata, versioning, traceability, authoring, verification, and lifecycle approval rules for all EVRA UI documentation. |

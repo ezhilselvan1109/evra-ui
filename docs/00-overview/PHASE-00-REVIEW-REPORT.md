@@ -4,12 +4,14 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-011` |
 | **Title** | Phase 00 Review Report (Phase 00.1 Audit & Reconciliation) |
-| **Version** | `1.3.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.4.0` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-16` |
+| **Approved By** | Maintainer (`MANUAL` approval) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
-| **Purpose** | Provide the consolidated Phase 00 final review covering all 13 overview documents, source reconciliation, `Q-005` proposed decision, taxonomy validation status, review checklist, and maintainer approval requirements. |
-| **Scope** | Complete Phase 00 documentation suite (`EVRA-DOC-001` through `EVRA-DOC-013`) on `dev/create-document` (`98416e9`). |
+| **Purpose** | Provide the consolidated Phase 00 final review and Phase 00.8 approval record covering all 13 overview documents, source reconciliation, `Q-005` approval, taxonomy deferral status, audit checklist, and boundaries. |
+| **Scope** | Complete Phase 00 documentation suite (`EVRA-DOC-001` through `EVRA-DOC-013`) on `dev/create-document` (`71b634d` -> Phase 00.8 finalization). |
 | **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [01-PROJECT-VISION-AND-MISSION.md](./01-PROJECT-VISION-AND-MISSION.md), [02-PRODUCT-SCOPE-AND-GOALS.md](./02-PRODUCT-SCOPE-AND-GOALS.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md](./PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md), [50-CATEGORY-TAXONOMY-VALIDATION.md](./50-CATEGORY-TAXONOMY-VALIDATION.md) |
 
 ---
@@ -139,30 +141,34 @@ Following `SRC-010` (`MASTER PROMPT 00.5` & `00.6`), both original source files 
 
 | Review Area | Authoritative Docs | Consolidated Review Finding |
 |---|---|---|
-| **Project Overview** | `EVRA-DOC-001` (`1.4.0`) | Clear entry point covering identity, supported platforms (React, Next.js, RN, Expo; TS/JS), baseline table, high-level Mermaid view, phase roadmap (`00`–`08`), and full register of `EVRA-DOC-001`–`013`. |
-| **Vision and Scope** | `EVRA-DOC-002` (`1.1.0`), `EVRA-DOC-003` (`1.3.0`) | Clearly separates Product Vision from Engineering Strategy, defines in-scope/out-of-scope boundaries, states zero code implemented yet, and explicitly ties the 50-category ecosystem to `EVRA-DOC-013` and `Q-005`. |
-| **Architecture Baseline** | `EVRA-DOC-005` (`1.2.0`) | Preserves approved baseline (`pnpm`, Turborepo, TS, CSS Modules+Vars, RN `StyleSheet`), cleanly separates shared state/contracts from web/native interaction adapters across 5 Mermaid diagrams, enforces 3-tier classification (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`), and reconciles `SRC-002`/`003` without prematurely deciding deferred ADRs. |
-| **Source Reconciliation** | `EVRA-DOC-004` (`1.4.0`), `EVRA-DOC-012` (`1.1.0`) | Both `SRC-002` (`625` lines) and `SRC-003` (`877` lines) in `docs/resource/` (`98416e9`) are `AVAILABLE` and `INSPECTED` with full `REC-001`–`REC-014` traceability and conflict register (`CONF-001`–`CONF-005`). |
-| **Assumptions & Constraints** | `EVRA-DOC-006` (`1.4.0`) | Records `ASM-001`–`008`, `CON-001`–`013`, security/a11y/build considerations, 21 open questions (`Q-001`–`Q-021`), and the formal `Q-005` `PROPOSED` Maintainer Decision Record (Section 6). |
-| **Documentation Governance** | `EVRA-DOC-008` (`1.3.0`) | Enforces `EVRA-DOC/ADR/REQ/COMP/TASK` IDs, SemVer, 9 metadata fields, lifecycle statuses, end-to-end traceability, manual approval gates, and independent verification rules. |
-| **Project Boundaries** | `EVRA-DOC-009` (`1.2.0`) | Separates all 10 internal domains and consumer app responsibilities, explicitly excluding business-specific components (e.g., `ProductCard`). |
-| **Taxonomy Validation** | `EVRA-DOC-013` (`1.1.0`) | Fixes `../resource/` links after `98416e9`; clearly distinguishes 8 verified domain ranges (`01–50`), 50 reserved slots, `0` enumerated categories in `SRC-003`, `PROPOSED` Phase 03 `M1` deferral (`Q-005`), and unverified limitations. Taxonomy is **not** marked validated. |
-| **Open Questions & Decisions** | `EVRA-DOC-006` (`Q-001`–`Q-021`) | All 21 open questions remain consistent across `004`, `005`, `006`, `009`, `011`, `013`. Only `Q-005` has an active formal `PROPOSED` maintainer decision ready for sign-off; `Q-001`–`Q-003`, `Q-006`–`Q-021` remain cleanly deferred. |
+| **Project Overview** | `EVRA-DOC-001` (`1.5.0`) | Clear entry point covering identity, supported platforms (React, Next.js, RN, Expo; TS/JS), baseline table, high-level Mermaid view, phase roadmap (`00` `APPROVED`, `01`–`08` `NOT_STARTED`), and full register of `EVRA-DOC-001`–`013`. |
+| **Vision and Scope** | `EVRA-DOC-002` (`1.1.1`), `EVRA-DOC-003` (`1.4.0`) | Clearly separates Product Vision from Engineering Strategy, defines in-scope/out-of-scope boundaries, states zero code implemented yet, and ties the 50-category ecosystem to `EVRA-DOC-013` and `APPROVED` `Q-005`. |
+| **Architecture Baseline** | `EVRA-DOC-005` (`1.2.1`) | Preserves approved baseline (`pnpm`, Turborepo, TS, CSS Modules+Vars, RN `StyleSheet`), cleanly separates shared state/contracts from web/native interaction adapters across 5 Mermaid diagrams, enforces 3-tier classification (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`), and reconciles `SRC-002`/`003` without prematurely deciding deferred ADRs. |
+| **Source Reconciliation** | `EVRA-DOC-004` (`1.5.0`), `EVRA-DOC-012` (`1.1.1`) | Both `SRC-002` (`625` lines) and `SRC-003` (`877` lines) in `docs/resource/` (`98416e9`) are `AVAILABLE` and `INSPECTED` with full `REC-001`–`REC-014` traceability and conflict register (`CONF-001`–`CONF-005`). |
+| **Assumptions & Constraints** | `EVRA-DOC-006` (`1.5.0`) | Records `ASM-001`–`008`, `CON-001`–`013`, security/a11y/build considerations, 21 open questions (`Q-001`–`Q-021`), and the `APPROVED` `Q-005` Maintainer Decision Record (Section 6). |
+| **Documentation Governance** | `EVRA-DOC-008` (`1.3.1`) | Enforces `EVRA-DOC/ADR/REQ/COMP/TASK` IDs, SemVer, mandatory metadata + approval fields, lifecycle statuses, end-to-end traceability, manual approval gates, and independent verification rules. |
+| **Project Boundaries** | `EVRA-DOC-009` (`1.2.1`) | Separates all 10 internal domains and consumer app responsibilities, explicitly excluding business-specific components (e.g., `ProductCard`). |
+| **Taxonomy Validation** | `EVRA-DOC-013` (`1.2.0`) | Clearly distinguishes 8 verified domain ranges (`01–50`), 50 reserved slots, `0` enumerated categories in `SRC-003`, `APPROVED` Phase 03 `M1` deferral (`Q-005`), and pending numbering/overlap/duplication validation. Taxonomy remains explicitly **`BLOCKED`** / not validated. |
+| **Open Questions & Decisions** | `EVRA-DOC-006` (`Q-001`–`Q-021`) | `Q-005` is **`APPROVED`** (`Option A`, `2026-12-16`). `Q-001`–`Q-004` and `Q-006`–`Q-021` remain cleanly open or deferred. |
 
 ### 11.2 Consolidated Review Checklist
 
 | Checklist Item | Result | Evidence |
 |---|---|---|
 | Unique Document IDs (`EVRA-DOC-001`–`013`) | `PASS` | Verified programmatically across all 13 files |
-| Metadata, SemVer & `Status: IN_REVIEW` | `PASS` | All 13 documents carry complete 9-field headers and `IN_REVIEW` status |
-| Relative Markdown Links & `docs/resource/` Paths | `PASS` | Fixed `../resource/` links in `EVRA-DOC-013`; `0` broken links post-edit |
+| Metadata, SemVer & `Status: APPROVED` | `PASS` | All 13 documents carry complete metadata, approval fields, and `APPROVED` status |
+| Relative Markdown Links & `docs/resource/` Paths | `PASS` | `0` broken links post-edit |
 | Mermaid Diagrams Balanced & Valid | `PASS` | `9` Mermaid blocks verified across `EVRA-DOC-001`, `005`, `008`, `009` |
-| `Q-005` Marked `PROPOSED` (Not `APPROVED`) | `PASS` | Formal `PROPOSED` decision record in `EVRA-DOC-006` Sec. 6 with `[ ] APPROVED` checkboxes |
-| Taxonomy Marked Unvalidated (`BLOCKED`) | `PASS` | `EVRA-DOC-013` keeps taxonomy unvalidated (`0` of `50` enumerated in `SRC-003`) |
-| Root Files & Reserved Dirs Untouched | `PASS` | `README.md`, `LICENSE` unchanged (`9561d39`); `docs/01..08/` empty; `0` code/config files |
+| `Q-005` Marked `APPROVED` (Other Questions Open/Deferred) | `PASS` | `Q-005` Option A `APPROVED` (`2026-12-16`) in `EVRA-DOC-006`; `Q-001`–`004` & `Q-006`–`021` untouched |
+| Taxonomy Explicitly Kept `BLOCKED` / Not Validated | `PASS` | `EVRA-DOC-013` keeps taxonomy `BLOCKED` / deferred to Phase 03 `M1` |
+| Root Files, `docs/resource/` & Reserved Dirs Untouched | `PASS` | `README.md`, `LICENSE`, `docs/resource/*` unchanged; `docs/01..08/` empty; `0` code/config files |
 
-### 11.3 Maintainer Approval Requirements
+---
 
-1. Review the Phase 00 documentation suite (`EVRA-DOC-001` through `EVRA-DOC-013`) on `dev/create-document`.
-2. Explicitly rule on **`Q-005`** (`PROPOSED` in `EVRA-DOC-006` Sec. 6): approve deferring 50-category enumeration to Phase 03 Milestone `M1` (preserving the 8 verified domain ranges `01–50`), or supply `turn0file2`.
-3. Provide explicit `MANUAL` maintainer approval to promote `EVRA-DOC-001`–`013` from `IN_REVIEW` to `APPROVED` (none are self-approved) and authorize committing/pushing changes on `dev/create-document` before beginning **Phase 01 (`docs/01-requirements/`)**.
+## 12. Phase 00.8 Maintainer Approval & Finalization Addendum (`2026-12-16`)
+
+1. **Phase 00 Documentation Approval:** By explicit maintainer authorization in Phase 00.8 and passing final audit, `EVRA-DOC-001` through `EVRA-DOC-013` are promoted from `IN_REVIEW` to **`APPROVED`** (`Approved Date: 2026-12-16`).
+2. **`Q-005` Approval (Option A):** `Q-005` is **`APPROVED`** (`2026-12-16`) to defer authoring and validating all 50 individual category names and descriptions to `Phase 03 -> Milestone M1 -> docs/03-component-catalogue/`, preserving the 8 verified domain ranges (`01–50`).
+3. **Taxonomy Enumeration Status:** Remains explicitly **`BLOCKED`** / **Not Validated** in `EVRA-DOC-013`; `Q-005` approval is a deferral, not taxonomy validation.
+4. **Remaining Open Questions:** `Q-001`–`Q-004` and `Q-006`–`Q-021` remain open or deferred in `EVRA-DOC-006` for Phases 01–07.
+5. **Work Explicitly Excluded from Phase 00:** Phase 01 requirements (`NOT_STARTED`), Phase 02 ADRs, Phase 03 component catalogue (`M1`), component implementations, `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.json`, and dependency installation.

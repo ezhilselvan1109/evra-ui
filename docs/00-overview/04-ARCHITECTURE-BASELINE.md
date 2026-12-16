@@ -4,8 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-005` |
 | **Title** | Architecture Baseline |
-| **Version** | `1.2.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.2.1` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-16` |
+| **Approved By** | Maintainer (`MANUAL` approval) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Document EVRA UI's approved baseline architectural decisions, shared vs. platform-specific responsibilities, 3-tier component classification, dependency direction invariants, decision rationales, source reconciliation summary, and reference research strategy. |

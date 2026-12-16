@@ -4,8 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-009` |
 | **Title** | Project Boundaries |
-| **Version** | `1.2.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.2.1` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-16` |
+| **Approved By** | Maintainer (`MANUAL` approval) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Define clear ownership boundaries across EVRA UI's ten architectural/operational domains and separate library responsibilities from consumer application responsibilities. |

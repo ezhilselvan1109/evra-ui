@@ -4,8 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-013` |
 | **Title** | EVRA UI 50-Category Taxonomy Validation |
-| **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.2.0` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-16` |
+| **Approved By** | Maintainer (`MANUAL` approval) |
 | **Phase** | `00` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
@@ -19,8 +21,9 @@
 
 * **Authoring Role:** Senior Software Architect & Technical Documentation Auditor
 * **Authoritative Baseline:** EVRA UI Phase 00 Approved Architecture (`EVRA-DOC-005`) and Documentation Governance (`EVRA-DOC-008`)
-* **Validation Status:** **`BLOCKED`** *(8 domain ranges verified; 50 category-number slots reserved; 0 individually enumerated categories in `SRC-003`; proposed deferral of 50-category authoring to Phase 03 Milestone `M1` tracked as `PROPOSED` decision `Q-005` — NOT yet approved and taxonomy NOT marked validated)*
-* **Repository Context:** `dev/create-document` (`98416e97eae01b02fd989114875a57ca4c04e01a`)
+* **Document Status:** `APPROVED` (`2026-12-16`, Phase 00.8 maintainer sign-off)
+* **Taxonomy Validation Status:** **`BLOCKED`** / **Not Validated** *(8 domain ranges verified; 50 category-number slots reserved; 0 individually enumerated categories in `SRC-003`; category enumeration deferred to Phase 03 Milestone `M1` under `APPROVED` decision `Q-005`; numbering, overlap, duplication, and category-level validation remain pending)*
+* **Repository Context:** `dev/create-document` (`71b634dc7e16d8a353fa11004270dbd14d3e518b`)
 
 ---
 
@@ -268,7 +271,7 @@ The following recommendations are **proposed** for Phase 01–04 governance and 
 
 ## 17. Unresolved Questions
 
-* **`Q-005` (`PROPOSED` Maintainer Decision):** Defer the authoring of all 50 individual component category names/descriptions to Phase 03 (`docs/03-component-catalogue/`) Milestone `M1` while preserving the 8 verified domain ranges (`01–06`, `07–14`, `15–17`, `18–23`, `24–29`, `30–35`, `36–43`, `44–50`) as the Phase 00 structural baseline (full decision proposal in [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md#6-maintainer-decision-proposal--q-005)). Status remains `PROPOSED` until explicit maintainer approval.
+* **`Q-005` (`APPROVED` Maintainer Decision — `2026-12-16`):** Option A approved in Phase 00.8 ([05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md#6-maintainer-decision-record--q-005-approved)): defer authoring and validating all 50 individual component category names and descriptions to `Phase 03 -> Milestone M1 -> docs/03-component-catalogue/`, preserving the 8 verified domain ranges (`01–50`). Note: this approval is a deferral, **not** taxonomy validation.
 * **`Q-019` (`onPress` vs. `onClick`):** Should cross-platform interactive components expose `onPress` on web alongside `onClick`, or use platform-idiomatic handlers (`onClick` on web, `onPress` on native)?
 * **`Q-020` (`ComponentLayer` vs. 3-Tier Classification):** Confirm aligning future registry schemas to `STYLED_ONLY` / `STYLED_WITH_BASIC_BEHAVIOR` / `HEADLESS_AND_STYLED`.
 * **`Q-021` (`ProductCard` & Complex Deferred Components):** Confirm `ProductCard` belongs only in demo apps and clarify Phase 03 inclusion/deferral for `DataTable`, `ChartTooltip`, `EventCalendar`, `FileUpload`, and `Dropzone`.
@@ -294,11 +297,11 @@ The following recommendations are **proposed** for Phase 01–04 governance and 
 | **50 Numbered Categories Extracted** | **`FAIL / BLOCKED`** | `0` of `50` numbered categories are enumerated in `SRC-003`; `"Define all 50 component categories"` is listed as future M1 task (`line 755`, `line 838`) |
 | **Category Numbering & Duplicate Check (`01`–`50`)** | **`BLOCKED`** | Cannot validate numbering or duplicates when numbered categories `01`–`50` are `NOT_SPECIFIED_IN_SOURCE` |
 | **Zero Invented Categories / Members** | `PASS` | All 50 numbered slots marked `NOT_SPECIFIED_IN_SOURCE`; only verbatim examples from `SRC-003` extracted |
-| **Overall Taxonomy Validation Status** | **`BLOCKED`** | **Taxonomy is NOT validated.** 8 domain ranges are verified and 50 slots (`01`–`50`) are reserved, with `0` enumerated categories in `SRC-003`. Enumeration deferral to Phase 03 `M1` is tracked as `PROPOSED` (`Q-005`); remaining limitations (`01–50` numbering, duplicate names, cross-domain overlaps) remain unverified until `M1` or `turn0file2` |
+| **Overall Taxonomy Validation Status** | **`BLOCKED`** / **Not Validated** | **Taxonomy is NOT validated.** (1) Eight domain ranges verified (`01–50`); (2) Fifty category-number slots reserved; (3) Zero individually enumerated categories in `SRC-003` (`NOT_SPECIFIED_IN_SOURCE`); (4) Category enumeration deferred to Phase 03 `M1` under `APPROVED` `Q-005` (`2026-12-16`); (5) Numbering, overlap, duplication, and category-level validation remain pending in Phase 03 `M1`. |
 
 ---
 
 ## 20. Review and Approval Requirements
 
-1. Maintain `Status: IN_REVIEW` (`EVRA-DOC-013` is **not** self-approved, and the 50-category taxonomy is **not** marked validated).
-2. Maintainer decision required on `Q-005` (`PROPOSED` in [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md)): approve deferring the 50-category enumeration to Phase 03 Milestone `M1` (preserving the 8 verified domain ranges `01–50`) **or** supply the upstream 50-category list (`turn0file2`) before Phase 00 approval.
+1. **Document Governance Status:** `APPROVED` (`2026-12-16`, Phase 00.8).
+2. **Taxonomy Validation Status:** Remains explicitly **`BLOCKED`** / **Not Validated** — `Q-005` (`APPROVED` Option A, `2026-12-16`) defers authoring and validating all 50 individual category names and descriptions to `Phase 03 -> Milestone M1 -> docs/03-component-catalogue/`, preserving the 8 verified domain ranges (`01–50`). Phase 04 component specifications remain gated until Phase 03 `M1` completes category-level validation.
