@@ -4,14 +4,14 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-032` |
 | **Title** | Requirements Decision Register (Phase 01 / 01.1) |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Maintainer Governance & Senior Software Architect |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Record decisions surfaced during Phase 01 / 01.1 requirements engineering that genuinely require maintainer authorization without duplicating Phase 00 open questions `Q-001`–`Q-021`. |
-| **Scope** | Phase 01-originated maintainer decisions (`DEC-P1-001`–`DEC-P1-004`); references Phase 00 `Q-001`–`Q-021` tracked in [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md) (`EVRA-DOC-006`). |
-| **Related Documents** | [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md), [08-NON-FUNCTIONAL-REQUIREMENTS.md](./08-NON-FUNCTIONAL-REQUIREMENTS.md), [10-ACCESSIBILITY-REQUIREMENTS.md](./10-ACCESSIBILITY-REQUIREMENTS.md), [15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md](./15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md), [17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md](./17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md), [18-REQUIREMENTS-QUALITY-AUDIT.md](./18-REQUIREMENTS-QUALITY-AUDIT.md) |
+| **Scope** | Phase 01-originated maintainer decisions (`DEC-P1-001`–`DEC-P1-004`), cross-referenced in [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md); references Phase 00 `Q-001`–`Q-021` tracked in [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md) (`EVRA-DOC-006`). |
+| **Related Documents** | [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md), [08-NON-FUNCTIONAL-REQUIREMENTS.md](./08-NON-FUNCTIONAL-REQUIREMENTS.md), [10-ACCESSIBILITY-REQUIREMENTS.md](./10-ACCESSIBILITY-REQUIREMENTS.md), [15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md](./15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md), [17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md](./17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md), [18-REQUIREMENTS-QUALITY-AUDIT.md](./18-REQUIREMENTS-QUALITY-AUDIT.md), [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md) |
 
 ---
 
@@ -43,7 +43,7 @@ This register **does not duplicate** `Q-001`–`Q-021` (`EVRA-DOC-006` Sec. 5), 
 |---|---|
 | **Decision ID** | `DEC-P1-002` |
 | **Question** | Should the `8` quantitative benchmark placeholders (`NFR-001`, `NFR-002`, `NFR-009`, `NFR-015`, `NFR-016`, `NFR-017`, `NFR-027`, `DTR-009`) remain `TARGET_PENDING` until Phase 02/05/06 benchmarking infrastructure is selected, or be assigned provisional numeric floors now? |
-| **Context** | Package topology (`Q-003`), CSS distribution (`Q-014`), native theme caching (`Q-015`), bundler choice (`Q-016`), and test runners (`Q-017`) are unresolved Phase 02 ADRs. Inventing arbitrary ms/KB/% ceilings in Phase 01 violates governance (`EVRA-DOC-008`). |
+| **Acceptance / Context** | Retain `TARGET_PENDING` in Phase 01 under `EVRA-DOC-021` Sec. 3; transitioning any placeholder into a blocking Phase 05–06 threshold requires a recorded benchmark baseline PR and Maintainer/Lead sign-off. Package topology (`Q-003`), CSS distribution (`Q-014`), native theme caching (`Q-015`), bundler choice (`Q-016`), and test runners (`Q-017`) remain unresolved Phase 02 ADRs. Inventing arbitrary ms/KB/% ceilings in Phase 01 violates governance (`EVRA-DOC-008`). |
 | **Options** | **Option A:** Retain all `8` thresholds as `TARGET_PENDING` governed by `EVRA-DOC-021` Sec. 3 (owner role, measurement approach, target phase) and lock exact budgets in Phase 02/05/06.<br>**Option B:** Hold Phase 01 approval and mandate tentative numeric budgets prior to Phase 02 ADRs. |
 | **Impact** | Prevents ungrounded numeric commitments while ensuring every pending metric has an explicit measurement plan and owner. |
 | **Recommendation** | **Option A** — ratify `TARGET_PENDING` governance table and lock exact budgets when `Q-014`–`Q-017` resolve in Phase 02/05/06. |
@@ -69,7 +69,7 @@ This register **does not duplicate** `Q-001`–`Q-021` (`EVRA-DOC-006` Sec. 5), 
 |---|---|
 | **Decision ID** | `DEC-P1-004` |
 | **Question** | Based on Phase 01.1 audit completion (`EVRA-DOC-031`) and validation pass (`EVRA-DOC-029`), should the maintainer authorize promoting `EVRA-DOC-014`–`032` from `IN_REVIEW` to `APPROVED` (and selected requirements from `UNDER_REVIEW` to `APPROVED`), authorizing Git commit/push on `dev/create-document` and opening Phase 02 (`docs/02-architecture/`)? |
-| **Context** | Per `EVRA-DOC-008` Sec. 5 & 8.4, AI agents cannot self-approve documents or begin Phase 02 without explicit `MANUAL` maintainer authorization (`AC-011`). |
+| **Context** | Per `EVRA-DOC-008` Sec. 5 & 8.4, AI agents cannot self-approve documents or begin Phase 02 without explicit `MANUAL` maintainer authorization (`AC-011`). Authoritative sign-off matrix is prepared in [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md) (`EVRA-DOC-033`). |
 | **Options** | **Option A:** Approve `EVRA-DOC-014`–`032` (and `DEC-P1-001`–`003`), authorize commit/push on `dev/create-document`, and unlock Phase 02 Architecture ADRs (`Q-001`–`Q-003`, `Q-007`, `Q-009`–`Q-017`, `Q-019`).<br>**Option B:** Request further revisions on `docs/01-requirements/` before Phase 02 begins. |
 | **Impact** | Gates Phase 02 Architecture & ADR execution while keeping `Q-005` 50-category enumeration deferred to Phase 03 `M1`. |
 | **Recommendation** | **Option A** upon maintainer review of `17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md` and `18-REQUIREMENTS-QUALITY-AUDIT.md`. |

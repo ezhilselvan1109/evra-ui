@@ -4,14 +4,14 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-014` |
 | **Title** | Phase 01 Overview — Requirements Engineering |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Requirements Engineering Lead & Senior Software Architect |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
-| **Purpose** | Define Phase 01 objectives, scope, Phase 00 dependencies, staged execution workflow, deliverable register (`EVRA-DOC-014`–`032`), requirements risk register, and completion criteria. |
+| **Purpose** | Define Phase 01 objectives, scope, Phase 00 dependencies, staged execution workflow, deliverable register (`EVRA-DOC-014`–`033`), requirements risk register, and completion criteria. |
 | **Scope** | All Requirements Engineering activities under `docs/01-requirements/`; excludes Phase 02 ADRs, Phase 03 component taxonomy enumeration (`M1`), and any code or build implementation. |
-| **Related Documents** | [00-PROJECT-OVERVIEW.md](../00-overview/00-PROJECT-OVERVIEW.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md), [07-DOCUMENTATION-GOVERNANCE.md](../00-overview/07-DOCUMENTATION-GOVERNANCE.md), [02-STAKEHOLDER-AND-USER-ANALYSIS.md](./02-STAKEHOLDER-AND-USER-ANALYSIS.md), [04-PRODUCT-REQUIREMENTS-OVERVIEW.md](./04-PRODUCT-REQUIREMENTS-OVERVIEW.md), [14-REQUIREMENTS-TRACEABILITY-MATRIX.md](./14-REQUIREMENTS-TRACEABILITY-MATRIX.md), [15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md](./15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md), [16-PHASE-01-VALIDATION-REPORT.md](./16-PHASE-01-VALIDATION-REPORT.md), [17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md](./17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md), [18-REQUIREMENTS-QUALITY-AUDIT.md](./18-REQUIREMENTS-QUALITY-AUDIT.md), [19-REQUIREMENTS-DECISION-REGISTER.md](./19-REQUIREMENTS-DECISION-REGISTER.md) |
+| **Related Documents** | [00-PROJECT-OVERVIEW.md](../00-overview/00-PROJECT-OVERVIEW.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md), [07-DOCUMENTATION-GOVERNANCE.md](../00-overview/07-DOCUMENTATION-GOVERNANCE.md), [02-STAKEHOLDER-AND-USER-ANALYSIS.md](./02-STAKEHOLDER-AND-USER-ANALYSIS.md), [04-PRODUCT-REQUIREMENTS-OVERVIEW.md](./04-PRODUCT-REQUIREMENTS-OVERVIEW.md), [14-REQUIREMENTS-TRACEABILITY-MATRIX.md](./14-REQUIREMENTS-TRACEABILITY-MATRIX.md), [15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md](./15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md), [16-PHASE-01-VALIDATION-REPORT.md](./16-PHASE-01-VALIDATION-REPORT.md), [17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md](./17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md), [18-REQUIREMENTS-QUALITY-AUDIT.md](./18-REQUIREMENTS-QUALITY-AUDIT.md), [19-REQUIREMENTS-DECISION-REGISTER.md](./19-REQUIREMENTS-DECISION-REGISTER.md), [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md) |
 
 ---
 
@@ -30,7 +30,7 @@ Phase 01 (`Requirements Engineering`) establishes a complete, measurable, atomic
 ## 2. Scope & Out-of-Scope Activities
 
 ### In Scope
-* Authoring `EVRA-DOC-014` through `EVRA-DOC-032` under `docs/01-requirements/`.
+* Authoring `EVRA-DOC-014` through `EVRA-DOC-033` under `docs/01-requirements/`.
 * Tracing every requirement to `APPROVED_PROJECT_BASELINE`, `SOURCE_MATERIAL` (`docs/resource/`), `ENGINEERING_RECOMMENDATION`, `MAINTAINER_DECISION`, or `EXTERNAL_STANDARD`.
 * Surfacing dependencies on open Phase 00 questions (`Q-001`–`Q-004`, `Q-006`–`Q-021`) without silently resolving them.
 
@@ -95,6 +95,7 @@ flowchart LR
 | `EVRA-DOC-030` | [17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md](./17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md) | Group E | `IN_REVIEW` |
 | `EVRA-DOC-031` | [18-REQUIREMENTS-QUALITY-AUDIT.md](./18-REQUIREMENTS-QUALITY-AUDIT.md) | Group E (Phase 01.1) | `IN_REVIEW` |
 | `EVRA-DOC-032` | [19-REQUIREMENTS-DECISION-REGISTER.md](./19-REQUIREMENTS-DECISION-REGISTER.md) | Group E (Phase 01.1) | `IN_REVIEW` |
+| `EVRA-DOC-033` | [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md) | Group E (Phase 01.2) | `IN_REVIEW` |
 
 ---
 
@@ -117,4 +118,4 @@ flowchart LR
 
 ## 7. Completion & Approval Criteria
 
-Phase 01 transitions to `READY_FOR_REVIEW` only when all `19` documents (`EVRA-DOC-014`–`032`) pass automated integrity validation and Phase 01.1 quality review checks ([15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md](./15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md), [16-PHASE-01-VALIDATION-REPORT.md](./16-PHASE-01-VALIDATION-REPORT.md), and [18-REQUIREMENTS-QUALITY-AUDIT.md](./18-REQUIREMENTS-QUALITY-AUDIT.md)), zero implementation files exist, and all documents remain `IN_REVIEW` for `MANUAL` maintainer approval.
+Phase 01 transitions to `READY_FOR_REVIEW` / `READY_FOR_MAINTAINER_APPROVAL` only when all `20` documents (`EVRA-DOC-014`–`033`) pass automated integrity validation and Phase 01.1/01.2 quality review checks ([15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md](./15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md), [16-PHASE-01-VALIDATION-REPORT.md](./16-PHASE-01-VALIDATION-REPORT.md), [18-REQUIREMENTS-QUALITY-AUDIT.md](./18-REQUIREMENTS-QUALITY-AUDIT.md), and [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md)), zero implementation files exist, and all documents remain `IN_REVIEW` for `MANUAL` maintainer approval.
