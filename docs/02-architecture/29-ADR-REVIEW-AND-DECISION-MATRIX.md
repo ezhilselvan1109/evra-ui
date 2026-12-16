@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-065` |
 | **Title** | ADR Review and Decision Matrix (Phase 02.1) |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Technical Architecture Auditor |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -20,7 +20,7 @@
 ## 1. Cross-ADR Consolidation & Splitting Assessment
 
 * **Should Any ADRs Consolidate or Split?** The `11`-ADR structure maps cleanly onto durable architectural boundaries without duplicate decision ownership (`ADR-001`–`011`). None require splitting into `16` micro-ADRs or merging unrelated styling/testing domains, provided `FND-004`, `FND-002`, and `FND-001`/`008` are corrected in Phase 02.2.
-* **Common Structural Defect (`FND-007`):** All `11` ADRs combine `Advantages` and `Disadvantages` under one `## 7.` section and place traceability references solely in the top table. Phase 02.2 will separate `## 7. Advantages` and `## 8. Disadvantages` + dedicated `Traceability` section per Phase 02 Sec. 8.
+* **Phase 02.2 Structural & Content Corrections Applied (`EVRA-DOC-069`–`072`):** Every revision below (`FND-001`–`FND-012`) was executed in Phase 02.2: all `11` ADRs (`EVRA-ADR-001`–`011`) now implement the complete 20-element ADR template (with split `## 7. Advantages` & `## 8. Disadvantages`, distinct requirement/question/validation/review/supersession sections) while preserving **`Status: PROPOSED`** pending Maintainer `MANUAL` rulings.
 * **Status Discipline Verified:** `11` / `11` ADRs hold **`Status: PROPOSED`** (`0` silently promoted to `ACCEPTED`).
 
 ---

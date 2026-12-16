@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-043` |
 | **Title** | Package Dependency and Boundary Rules |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -21,25 +21,21 @@
 
 ```mermaid
 flowchart BT
-    TOK["Layer 0: @evra-ui/tokens (Zero Deps)"]
-    THM["Layer 1: @evra-ui/theme"]
-    COR["Layer 2: @evra-ui/core (Pure TS + React Hooks/State Only)"]
-    ICN["Layer 2b: @evra-ui/icons (Platform-Split Entries)"]
+    TOK["Layer 0a: @evra-ui/tokens (Zero Deps)"]
+    COR["Layer 0b: @evra-ui/core (Zero EVRA Deps — Pure TS + Hooks/State)"]
+    THM["Layer 1: @evra-ui/theme (Schema + Contrast Math)"]
+    ICN["Layer 1b: @evra-ui/icons (Platform-Split Entries)"]
 
-    HW["Layer 3W: @evra-ui/headless-web (DOM + ARIA + Keyboard/Focus)"]
-    HN["Layer 3N: @evra-ui/headless-native (Pressable + RN A11y)"]
+    HW["Layer 2W: @evra-ui/headless-web (DOM + ARIA + Keyboard/Focus)"]
+    HN["Layer 2N: @evra-ui/native/headless (Zero-Style RN Headless Subpath / 8-pkg alt)"]
 
-    WEB["Layer 4W: @evra-ui/react (Web Styled + CSS Modules + ThemeProvider)"]
-    NAT["Layer 4N: @evra-ui/native (Native Styled + StyleSheet + ThemeProvider)"]
+    WEB["Layer 3W: @evra-ui/react (Web Styled + CSS Modules + ThemeProvider)"]
+    NAT["Layer 3N: @evra-ui/native (Native Styled + StyleSheet + ThemeProvider)"]
 
     APP_W["Web Consumer App (React / Next.js)"]
     APP_N["Native Consumer App (RN / Expo)"]
 
     THM --> TOK
-    COR --> THM
-    COR --> TOK
-    ICN --> TOK
-
     HW --> COR
     HN --> COR
 
@@ -58,24 +54,49 @@ flowchart BT
     APP_W -. "Icon opt-in" .-> ICN
 
     APP_N --> NAT
-    APP_N -. "Headless or icon opt-in" .-> HN
+    APP_N -. "Headless subpath opt-in" .-> HN
     APP_N -. "Icon opt-in" .-> ICN
 ```
 
 ---
 
-## 2. Explicit Dependency Matrix
+## 2. Explicit Dependency Matrix & Edge-by-Edge Register (`COR-004` / `FND-004`)
 
-| From Package \ May Depend On | `tokens` | `theme` | `core` | `headless-web` | `headless-native` | `react` | `native` | `icons` | `react-dom` | `react-native` |
+### 2.1 Package-to-Package Allowed & Forbidden Matrix
+
+*(Note: Under recommended 7-package Option C in [EVRA-ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md), Native headless lives at `@evra-ui/native/headless` with isolated imports depending solely on `@evra-ui/core`; under 8-package Option A, `@evra-ui/headless-native` is a standalone package with identical rules.)*
+
+| From Package \ May Depend On | `tokens` | `theme` | `core` | `headless-web` | `native/headless` | `react` | `native` | `icons` | `react-dom` | `react-native` |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `@evra-ui/tokens` | — | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** |
 | `@evra-ui/theme` | **ALLOWED** | — | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** |
-| `@evra-ui/core` | **ALLOWED** | **ALLOWED** | — | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** |
-| `@evra-ui/headless-web` | Optional | Optional | **ALLOWED** | — | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **PEER** | **FORBIDDEN** |
-| `@evra-ui/headless-native` | Optional | Optional | **ALLOWED** | **FORBIDDEN** | — | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **PEER** |
-| `@evra-ui/react` | **ALLOWED** | **ALLOWED** | **ALLOWED** | **ALLOWED** | **FORBIDDEN** | — | **FORBIDDEN** | Optional | **PEER** | **FORBIDDEN** |
-| `@evra-ui/native` | **ALLOWED** | **ALLOWED** | **ALLOWED** | **FORBIDDEN** | **ALLOWED** | **FORBIDDEN** | — | Optional | **FORBIDDEN** | **PEER** |
-| `@evra-ui/icons` | Optional | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | — | Web Entry Only | Native Entry Only |
+| `@evra-ui/core` | **FORBIDDEN** | **FORBIDDEN** | — | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** |
+| `@evra-ui/headless-web` | **FORBIDDEN** | **FORBIDDEN** | **ALLOWED** | — | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **PEER** | **FORBIDDEN** |
+| `@evra-ui/native/headless` | **FORBIDDEN** | **FORBIDDEN** | **ALLOWED** | **FORBIDDEN** | — | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **PEER** |
+| `@evra-ui/react` | **ALLOWED** | **ALLOWED** | **ALLOWED** | **ALLOWED** | **FORBIDDEN** | — | **FORBIDDEN** | Optional Peer | **PEER** | **FORBIDDEN** |
+| `@evra-ui/native` | **ALLOWED** | **ALLOWED** | **ALLOWED** | **FORBIDDEN** | Subpath | **FORBIDDEN** | — | Optional Peer | **FORBIDDEN** | **PEER** |
+| `@evra-ui/icons` | **FORBIDDEN** (runtime) | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | — | Web Entry (`optional`) | Native Entry (`react-native-svg` optional peer) |
+
+### 2.2 Complete Package Edge-by-Edge Dependency Register
+
+| Package | Dependency | Dependency Type | Reason | Platform | Public / Internal |
+|---|---|---|---|---|---|
+| `@evra-ui/tokens` | *(none)* | — | Zero-dependency design token primitives & `--evra-*` CSS artifacts | `SHARED` | Public |
+| `@evra-ui/theme` | `@evra-ui/tokens` | `dependencies` | Resolves `light`/`dark` default token sets, `ThemeSchema`, and contrast validation (`calculateContrastRatio`) | `SHARED` | Public |
+| `@evra-ui/core` | `react` | `peerDependencies` | Provides platform-independent `useControllableState` & React state/ref types | `SHARED` | Public |
+| `@evra-ui/core` | `@types/react` | `devDependencies` | Compile-time TypeScript signatures without shipping runtime bundle | `SHARED` | Internal |
+| `@evra-ui/headless-web` | `@evra-ui/core` | `dependencies` | Reuses shared `useControllableState`, contracts, and collection algorithms (`FR-007`) | `WEB_ONLY` | Public |
+| `@evra-ui/headless-web` | `react`, `react-dom` | `peerDependencies` | DOM focus management, portals, and WAI-ARIA event bindings | `WEB_ONLY` | Public |
+| `@evra-ui/headless-web` | `@types/react`, `@types/react-dom` | `devDependencies` | Web DOM type checking in TypeScript | `WEB_ONLY` | Internal |
+| `@evra-ui/react` | `@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/core`, `@evra-ui/headless-web` | `dependencies` | Token vars, `ThemeProvider`, contracts, and accessible web behaviors | `WEB_ONLY` | Public |
+| `@evra-ui/react` | `react`, `react-dom` | `peerDependencies` | Avoids duplicate React runtime/Context instances (`COR-008`) | `WEB_ONLY` | Public |
+| `@evra-ui/react` | `@evra-ui/icons` | `peerDependencies` (`optional` via `peerDependenciesMeta`) | Allows composite icons inside `IconButton` without forcing icon pack installation (`NFR-018`) | `WEB_ONLY` | Public |
+| `@evra-ui/native` | `@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/core` | `dependencies` | Native token lookups, `ThemeProvider`, contracts, and `@evra-ui/native/headless` state bindings | `NATIVE_ONLY` | Public |
+| `@evra-ui/native` | `react`, `react-native` | `peerDependencies` | Avoids duplicate RN/React runtime copies across Metro/Expo apps | `NATIVE_ONLY` | Public |
+| `@evra-ui/native` | `@evra-ui/icons` | `peerDependencies` (`optional`) | Optional icon composition on Native without bundling full icon set eagerly | `NATIVE_ONLY` | Public |
+| `@evra-ui/icons` | `react` | `peerDependencies` | SVG JSX rendering on Web and Native | `PLATFORM_ADAPTED` | Public |
+| `@evra-ui/icons` | `react-native-svg` | `peerDependencies` (`optional` via `peerDependenciesMeta`) | Required only when consuming the `@evra-ui/icons/native` / `"react-native"` entry (`CBR-013`) | `NATIVE_ONLY` | Public |
+| All public packages | `@evra-ui/testing`, `typescript`, Rollup/PostCSS tooling | `devDependencies` | Workspace-private build, lint, contrast checks, and test harnesses | `SHARED` | Internal |
 
 ---
 
@@ -90,7 +111,7 @@ Within `@evra-ui/react` and `@evra-ui/native`, component-to-component imports mu
 
 ## 4. Public vs. Internal Import Encapsulation (`FR-005`, `DXR-002`, `NFR-030`)
 
-* **Package `exports` Enforcement:** Every package declares an explicit `"exports"` field in `package.json` mapping only public entry points (e.g., `"."`, `"./<subpath>"`, `"./styles.css"`) and omitting `"./src/*"` or `"./internal/*"` so Node, Next.js, TypeScript (`moduleResolution: "bundler"` / `"nodenext"`), and Metro block deep private path imports (`FR-005`, `DXR-002`).
+* **Package `exports` & Metro Legacy Fallback Enforcement (`COR-002`, `FND-002`):** Every package declares an explicit `"exports"` field in `package.json` mapping only public entry points (e.g., `"."`, `"./<subpath>"`, `"./styles.css"`, omitting `"./src/*"` and `"./internal/*"`), **plus** top-level legacy resolution fields (`"main"`, `"module"`, `"types"`, and `"react-native"` for native/adapted packages) targeting compiled `dist/` entry files so Metro bundlers on React Native 0.74/Expo SDK 51 (`unstable_enablePackageExports` disabled by default) resolve compiled outputs reliably while Node, Next.js, and TypeScript (`bundler`/`nodenext`) enforce strict `"exports"` encapsulation (`FR-005`, `DXR-002`).
 * **Cross-Package Internal Access Prohibited:** `@evra-ui/react` may import only public entry points of `@evra-ui/core` and `@evra-ui/headless-web` — never relative `../../core/src/...` paths (`NFR-030`).
 
 ---

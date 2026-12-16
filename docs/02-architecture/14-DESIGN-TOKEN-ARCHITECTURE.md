@@ -4,14 +4,14 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-050` |
 | **Title** | Design-Token Architecture |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Design System Architect |
 | **Reviewer** | Maintainer (Pending Review) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Define the three-layer EVRA UI design-token taxonomy, canonical token naming schema, contrast validation rules, TypeScript contract generation, Web CSS custom-property compilation, and Native token mapping without inventing final palette hex values. |
-| **Scope** | Architecture of `@evra-ui/tokens` across color, typography, spacing, radius, border, elevation, opacity, motion, z-index, and breakpoints (`ADR-006`). |
+| **Scope** | Architecture of Layer 1 (Primitive) and Layer 2 (Semantic) tokens in `@evra-ui/tokens`, plus Layer 3 component-token override ownership in `@evra-ui/react` and `@evra-ui/native` (`ADR-006`). |
 | **Related Documents** | [07-THEMING-AND-STYLING-REQUIREMENTS.md](../01-requirements/07-THEMING-AND-STYLING-REQUIREMENTS.md), [13-STYLING-ARCHITECTURE.md](./13-STYLING-ARCHITECTURE.md), [15-THEME-ARCHITECTURE.md](./15-THEME-ARCHITECTURE.md), [16-ACCESSIBILITY-ARCHITECTURE.md](./16-ACCESSIBILITY-ARCHITECTURE.md), [ADR-006](./adr/ADR-006-design-token-architecture-and-layers.md) |
 | **Related Requirements** | `FR-025`, `FR-028`, `TSR-001`–`TSR-004`, `TSR-007`, `TSR-012`–`TSR-015`, `NFR-006`, `NFR-018`, `A11Y-005`, `A11Y-009`–`A11Y-010` |
 
@@ -21,14 +21,16 @@
 
 ```mermaid
 flowchart TB
-    L1["Layer 1: Primitive Tokens (Context-Free Scale Steps: color.blue.600, space.4, radius.md)"]
-    L2["Layer 2: Semantic Tokens (Intent and Contrast Pairs: color.surface.canvas, color.action.primary.bg, color.action.primary.fg)"]
-    L3["Layer 3: Component Tokens (Scoped Overrides Mapped to Semantic Tokens: button.contained.bg, input.border.invalid)"]
+    L1["Layer 1: Primitive Tokens (@evra-ui/tokens — Context-Free Scale Steps: color.blue.600, space.4, radius.md)"]
+    L2["Layer 2: Semantic Tokens (@evra-ui/tokens — Intent & Contrast Pairs: color.surface.canvas, color.action.primary.bg/fg)"]
+    L3W["Layer 3 Web: Local Component Overrides (@evra-ui/react — --evra-<comp>-* defaulting to Layer 2)"]
+    L3N["Layer 3 Native: Local Component Resolvers (@evra-ui/native — component style resolvers defaulting to Layer 2)"]
 
     L1 -->|"Referenced by"| L2
-    L2 -->|"Bound by default"| L3
-    L3 -->|"Compiled to --evra-*"| WEB["Web CSS Modules"]
-    L3 -->|"Resolved in JS"| NAT["Native StyleSheet"]
+    L2 -->|"Bound by default"| L3W
+    L2 -->|"Bound by default"| L3N
+    L3W -->|"CSS Modules"| WEB["Web CSS Output"]
+    L3N -->|"Memoized StyleSheet"| NAT["Native StyleSheet Output"]
 ```
 
 *(Note: EVRA UI defines the schema, scale categories, and naming structure in Phase 02; concrete brand color hex codes and visual scale literals remain deferred to Phase 05 foundation token authoring & maintainer visual approval.)*
@@ -51,8 +53,8 @@ flowchart TB
 
 ## 3. Token Ownership, Validation & Build Emitters
 
-1. **Single Authoritative Source (`@evra-ui/tokens`):** Every semantic token must reference an existing primitive scale key or an explicit contrast-verified constant; raw literal hex/spacing values inside component stylesheets are forbidden (`TSR-010`, `SRC-002` L523).
-2. **Automated Contrast Verification (`A11Y-009`):** Build-time validation checks every paired semantic surface (`*.bg`) + foreground (`*.fg`) + focus ring (`focus.ring`) across default `light` and `dark` token sets (`>= 4.5:1` body text, `>= 3:1` large text & UI boundaries/focus indicators).
+1. **Split Layer Ownership (`@evra-ui/tokens` vs. Component Packages, `COR-009` / `FND-009`):** `@evra-ui/tokens` owns strictly **Layer 1 (Primitives)** and **Layer 2 (Semantic)** token contracts (`tokens.css` & TypeScript scales). **Layer 3 (Component Tokens, e.g., `--evra-button-bg`)** are owned locally inside **`@evra-ui/react`** and **`@evra-ui/native`** component folders and MUST default to Layer 2 semantic tokens — keeping `@evra-ui/tokens` completely decoupled from the 50 component definitions (`EVRA-ADR-006`). Raw literal hex/spacing values inside component stylesheets are forbidden (`TSR-010`, `SRC-002` L523).
+2. **Single-Owner Automated Contrast Verification (`A11Y-009`):** **`@evra-ui/theme`** owns the canonical WCAG relative-luminance / contrast-ratio validator (`calculateContrastRatio`). Build-time/CI verification gates execute that single utility over `@evra-ui/tokens` paired semantic surface (`*.bg`), foreground (`*.fg`), and focus-ring (`focus.ring`) tokens across default `light` and `dark` sets (`>= 4.5:1` body text, `>= 3:1` large text & UI boundaries/focus indicators).
 3. **Deterministic Emitters:**
    * TypeScript AST / schema generates strongly typed token objects (`as const`) and key union types (`NFR-025`).
    * Static CSS emitter writes `:root, [data-evra-theme="light"] { --evra-... }` and `[data-evra-theme="dark"] { --evra-... }` into `@evra-ui/tokens/tokens.css` cleanly for bundlerless or Next.js SSR usage (`Q-014`, `PLR-006`).

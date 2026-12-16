@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-044` |
 | **Title** | Shared Foundation Architecture |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Shared Platform Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -41,7 +41,6 @@ flowchart TB
     end
 
     M_TOK --> M_THM
-    M_THM --> M_STATE
     M_TYPES --> M_STATE
     M_ALGO --> M_STATE
 ```
@@ -77,11 +76,15 @@ export interface DisclosureStateProps {
 * **Pure Collection & Range Models (`EVRA-DOC-005` Sec. 3.1):** Selection sets (`single` / `multiple`), active index wrapping, typeahead string prefix matching on abstract item arrays, slider/numeric clamping & step snapping, and pagination range computation — completely free of DOM nodes or touch events.
 
 ### 3.3 Design Tokens & Theme Engine (`@evra-ui/tokens`, `@evra-ui/theme`)
-* Owns raw token scales, semantic mappings, schema type validators, `createTheme()` deep merging, and contrast ratio math (`A11Y-009` WCAG relative luminance helper in pure TypeScript — reusable across both unit checks and build-time contrast gates!).
+* `@evra-ui/tokens` owns Layer 1 primitive scales and Layer 2 semantic token mappings (`tokens.css` & TypeScript definitions).
+* **`@evra-ui/theme` is the single canonical owner** of theme schema validation (`createTheme()`), deep merging, CSS/Native serialization helpers, and **WCAG relative-luminance / contrast-ratio calculation (`calculateContrastRatio`, `A11Y-009`)** in pure TypeScript — invoked both at runtime (when dev theme overrides are checked) and at build/CI time over `@evra-ui/tokens` default sets (`COR-009` / `FND-009`). *(Zero duplicate contrast implementations live in `@evra-ui/tokens` or component packages.)*
 
-### 3.4 Pure Utilities & Dev Diagnostics (`DXR-008`, `NFR-026`)
+### 3.4 Pure Behavioral Hook & Utility Export Contract (`FR-042` `PROPOSED`, `COR-006`)
+* **`@evra-ui/core/state` & `@evra-ui/core/algorithms`:** Consumers needing standalone state machines (`useControllableState`, `useDisclosure`, `useSelectionState`, `clamp`, `stepValue`) MUST be able to import them directly from `@evra-ui/core` with **zero `@evra-ui/tokens`, zero `@evra-ui/theme`, zero CSS, zero DOM, and zero React Native weight** (`COR-004` / `FR-042` `PROPOSED`).
+
+### 3.5 Pure Utilities & Dev Diagnostics (`DXR-008`, `NFR-026`)
 * Development-only warning formatter checking missing compound parent context (`CBR-012`), invalid controlled switches (`CBR-003`), or missing accessible labels on non-text triggers (`FR-036`).
 * Platform-agnostic ID counter fallback helpers alongside React's `useId()` hydration-safe ID hook when available in target React floor (`ADR-002`).
 
-### 3.5 Component Classification Metadata Governance (`Q-020`)
+### 3.6 Component Classification Metadata Governance (`Q-020`)
 * Shared metadata aligns to `EVRA-DOC-005` (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`), superseding `SRC-003` Sec. 4A's ambiguous `ComponentLayer` slug `"styled" | "headless" | "both"` in future Phase 03/05 registry definitions without finalizing Phase 03 categories in Phase 02.

@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-057` |
 | **Title** | Versioning and Compatibility Architecture |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Release & Compatibility Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -33,9 +33,16 @@
 
 ---
 
-## 3. Platform Compatibility & Peer-Dependency Governance (`Q-001`, `Q-011`, `Q-012`)
+## 3. Platform Compatibility & Peer-Dependency Governance (`COR-002` / `FND-002`, `Q-001`, `Q-011`, `Q-012`)
 
-EVRA UI strictly **does not invent unverified runtime compatibility claims** (`EVRA-DOC-022` Sec. 1):
-* **Candidate Support Floors (`PROPOSED` in [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md)):** Evaluates actively maintained ecosystems (React `>= 18.2` with React `19` support / React Native `>= 0.74` / Node.js `>= 20.11` LTS / Next.js `>= 14.x` / Expo SDK `>= 51`) **strictly as `PROPOSED` options awaiting Maintainer confirmation**.
-* **Peer Dependency Declaration (`DXR-001`, `RCR-007`):** `react`, `react-dom` (Web), and `react-native` (Native) live strictly in `peerDependencies` (never bundled `dependencies`) to prevent duplicate React instance crashes.
+EVRA UI strictly **does not invent unverified runtime compatibility claims** (`EVRA-DOC-022` Sec. 1) and **separates Web and Native `peerDependencies`** (`ADR-002` `PROPOSED`):
+
+| Layer / Package Set | Candidate Floor (`PROPOSED` — `ADR-002`) | Official Reference Basis (Verified `2026-12-16`) | Status |
+|---|---|---|---|
+| **Web (`headless-web`, `react`, `icons`)** | `react`: `^18.2.0 \|\| ^19.0.0`, `react-dom`: `^18.2.0 \|\| ^19.0.0`; Next.js `>= 14.x` / `15.x` | Next.js docs (`https://nextjs.org/docs`): Next.js `14` pairs with React `18` (`Node >= 18.17.0`); Next.js `15` requires `Node >= 18.18.0`, supports React `18`/`19` on Pages Router and ships React `19` support on App Router. | `PROPOSED` (`Q-001`, `Q-012`) |
+| **Native (`native`, `icons/native`)** | `react`: `^18.2.0` (`^19.0.0` evaluated as Expo SDKs upgrade); `react-native`: `>= 0.74.0`; Expo SDK `>= 51` (SDK `52` target); `react-native-svg` optional peer | Expo docs (`https://docs.expo.dev`) & React Native docs (`https://reactnative.dev`): Expo SDK `51` targets `React Native 0.74` (`React 18.2`/`18.3`); Expo SDK `52` targets `React Native 0.76` (New Architecture enabled by default on new projects). Both keep Metro `unstable_enablePackageExports` `false` by default (enabled by default in `Expo SDK 53` / `RN 0.79`). | `PROPOSED` (`Q-001`, `Q-012`) |
+| **Shared (`core`) & Node Tooling** | `react` peer `^18.2.0 \|\| ^19.0.0` (zero `react-dom`/`react-native`); workspace `engines.node`: `>= 20.11.0` LTS (`PLR-015`) | Exceeds Next.js `14`/`15` minimum Node floors (`18.17.0` / `18.18.0`) on active LTS. | `PROPOSED` (`Q-011`) |
+
+* **Peer Dependency Declaration (`DXR-001`, `RCR-007`):** `react`, `react-dom` (Web only), and `react-native` (Native only, with `react-native-svg` optional via `peerDependenciesMeta` in `@evra-ui/icons`) live strictly in `peerDependencies` — never bundled in `dependencies`.
+* **Metro Fallback Compatibility (`FND-002`):** Because RN `0.74`/`0.76` Metro defaults disable `unstable_enablePackageExports`, published packages ship top-level `"main"`, `"module"`, `"types"`, and `"react-native"` fallback fields alongside `"exports"`.
 * **Verified Matrix Gate (`NFR-011`, `RCR-008`, `RCR-009`):** Published compatibility tables may list only framework versions actively exercised in automated CI integration builds (`apps/nextjs-demo`, `apps/expo-demo`, and plain `.js` smoke fixtures).

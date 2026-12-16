@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-047` |
 | **Title** | Selective Hybrid Component Architecture |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | UI Library Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -37,10 +37,10 @@ flowchart TD
 | Dimension | `STYLED_ONLY` | `STYLED_WITH_BASIC_BEHAVIOR` | `HEADLESS_AND_STYLED` |
 |---|---|---|---|
 | **Behavioral Scope** | Visual layout, typography, surfaces, spacing driven purely by tokens/variants | Simple trigger/press activation, `disabled`/`loading` suppression, basic hover/pressed/focused feedback | Complex controlled/uncontrolled state, multi-part context, roving keyboard/focus traps, overlay portals & dismissal |
-| **Public Headless Export?** | **No** (not justified) | **No** (behavior stays encapsulated in styled component + shared primitive helpers) | **Yes** (`@evra-ui/headless-web` / `@evra-ui/headless-native` hooks & unstyled primitives + styled shell in `react`/`native`) |
+| **Public Headless Export?** | **No** (not justified) | **No** (behavior stays encapsulated in styled component + shared primitive helpers) | **Yes** (`@evra-ui/headless-web` & `@evra-ui/native/headless` subpath [or standalone `headless-native` per `ADR-001`] + styled shells in `react`/`native`) |
 | **Shared State Model (`@evra-ui/core`)** | None required | Optional lightweight contracts (`InteractionState`, `ComponentSize`, `SemanticColor`) | Full platform-independent state reducer / `useControllableState` / collection indexing |
-| **Web Implementation (`@evra-ui/react`)** | Semantic HTML + CSS Module; zero hooks where static (Next.js RSC safe!) | Client trigger component wrapping native `<button>`/`<a>`/`<input>` + `:focus-visible` CSS Module | `'use client'` compound/styled shell wrapping `@evra-ui/headless-web` (`FocusScope`, keyboard, ARIA) |
-| **Native Implementation (`@evra-ui/native`)** | `<View>` / `<Text>` + memoized `StyleSheet` (`allowFontScaling` preserved) | `<Pressable>` + `hitSlop` + `accessibilityRole`/`accessibilityState` + `StyleSheet` | Styled RN compound/overlay shell wrapping `@evra-ui/headless-native` (`Modal`, `onRequestClose`, `AccessibilityInfo`) |
+| **Web Implementation (`@evra-ui/react`)** | Semantic HTML + CSS Module; zero hooks where static (exported via Next.js RSC-safe `@evra-ui/react/server`!) | Client trigger component (`'use client'`) wrapping native `<button>`/`<a>`/`<input>` + `:focus-visible` CSS Module | `'use client'` compound/styled shell wrapping `@evra-ui/headless-web` (`FocusScope`, keyboard, ARIA) |
+| **Native Implementation (`@evra-ui/native`)** | `<View>` / `<Text>` + LRU-cached `StyleSheet` (`allowFontScaling` preserved) | `<Pressable>` + `hitSlop` + `accessibilityRole`/`accessibilityState` + `StyleSheet` | Styled RN compound/overlay shell wrapping `@evra-ui/native/headless` (`Modal`, `onRequestClose`, `AccessibilityInfo`) |
 | **Accessibility Obligations** | Contrast (`A11Y-009`), semantic headings/landmarks (`A11Y-001`), font scaling (`A11Y-018`) | Keyboard activation (`Enter`/`Space`), accessible names (`FR-036`), touch targets (`A11Y-016`), contrast | Full WAI-ARIA APG roles/states, focus trapping/restoration (`FR-035`), arrow navigation (`FR-018`), VoiceOver/TalkBack live state |
 | **Testing Strategy (`DTR-008`)** | Render, variant/token props, contrast & snapshot/layout checks (no redundant keyboard harness) | Render + click/press + `disabled`/`loading` suppression + basic a11y + `ref` forwarding | Pure Node unit tests for shared state + DOM/RN interaction + keyboard/focus + `axe-core` + manual screen-reader checks |
 | **Trade-offs** | Lowest bundle weight, simplest API, RSC compatible; not meant for consumer-driven state logic | Balanced DX & low maintenance; custom visual overhauls use tokens/`className`/`style` rather than headless swap | Maximum customization (`FR-040`) & strict accessibility reuse; highest design/test surface area |
@@ -53,6 +53,6 @@ flowchart TD
 1. **`REC-013` Layering Fix (`HEADLESS_AND_STYLED`):** `SRC-003` Sec. 8 (`L666–670`) grouped `Focus management` and `Keyboard handling` inside a generic `Headless Primitive`. EVRA UI's architecture enforces a cleaner split:
    * `@evra-ui/core`: pure state (`open`/`value`/`activeIndex`) only.
    * `@evra-ui/headless-web`: DOM `FocusScope`, `keydown`/`Escape`, outside-pointer, WAI-ARIA props.
-   * `@evra-ui/headless-native`: `Pressable`, backdrop tap, Android `onRequestClose`, `accessibilityViewIsModal`.
+   * `@evra-ui/native/headless` *(Recommended 7-pkg subpath; or `@evra-ui/headless-native` in 8-pkg alt)*: `Pressable`, backdrop tap, Android `onRequestClose`, `accessibilityViewIsModal` (`A11Y-017` `PROPOSED`).
    * `@evra-ui/react` / `@evra-ui/native`: default styled presentation bound to the platform headless adapter.
 2. **`Q-020` Classification Normalization:** Future Phase 03/05 registry definitions MUST adopt the three canonical strings `STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, and `HEADLESS_AND_STYLED` instead of `SRC-003` Sec. 4A's ambiguous `ComponentLayer` slug.

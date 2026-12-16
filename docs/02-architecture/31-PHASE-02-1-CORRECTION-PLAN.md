@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-067` |
 | **Title** | Phase 02.1 Correction Plan |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Technical Architecture Auditor |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -17,9 +17,9 @@
 
 ---
 
-## 1. Execution Governance Rule
+## 1. Execution Governance Rule & Phase 02.2 Numbering Reconciliation
 
-Per audit governance (Phase 02.1 Sec. 21), substantive architecture & ADR changes were **not** applied unilaterally during Phase 02.1. Instead, Phase 02.2 MUST execute the corrections below in controlled sequence (`COR-001` through `COR-009`), increment revised document SemVer versions cleanly (`1.0.0` -> `1.1.0`, `Status: IN_REVIEW`), keep all ADRs `PROPOSED`, and re-validate before Maintainer approval.
+Per audit governance (Phase 02.1 Sec. 21), substantive architecture & ADR changes were **not** applied unilaterally during Phase 02.1. Instead, Phase 02.2 executed **100% of both `EVRA-DOC-067` (`COR-001`–`COR-009` below) and the Phase 02.2 Master Prompt Sec. 5 numbering** (`COR-006` = `FND-006` Traceability, `COR-007` = `FND-007` 20-Element ADRs, `COR-008` = `FND-001`/`008` RSC & Dual-Pkg Guard, `COR-009` = `FND-009`/`011`/`012` Tokens/A11y/Docs), incremented revised document versions cleanly (`1.0.0` -> `1.1.0`, `Status: IN_REVIEW`), kept all ADRs `Status: PROPOSED`, and recorded complete execution evidence in [33-PHASE-02-2-OVERVIEW.md](./33-PHASE-02-2-OVERVIEW.md) and [34-CORRECTION-EXECUTION-REPORT.md](./34-CORRECTION-EXECUTION-REPORT.md).
 
 ---
 

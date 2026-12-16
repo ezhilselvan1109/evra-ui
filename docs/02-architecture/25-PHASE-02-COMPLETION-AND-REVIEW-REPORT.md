@@ -4,15 +4,15 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-061` |
 | **Title** | Phase 02 Completion and Review Report |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect & Governance Lead |
 | **Reviewer** | Maintainer (Pending Review) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Provide the comprehensive Phase 02 Architecture & ADR Design completion summary, document and ADR inventories, open-question dispositions, validation results, risk review, and maintainer review submission without self-approving Phase 02 or starting Phase 03. |
-| **Scope** | Complete Phase 02 deliverables (`EVRA-DOC-037`–`062` and `EVRA-ADR-001`–`011`) on `dev/create-document` above baseline commit `99a53abd5766088ead7dd8dfe65246c38af103be`. |
-| **Related Documents** | [01-PHASE-02-OVERVIEW.md](./01-PHASE-02-OVERVIEW.md), [22-ARCHITECTURE-SECURITY-AND-RISK-REVIEW.md](./22-ARCHITECTURE-SECURITY-AND-RISK-REVIEW.md), [23-ARCHITECTURE-REQUIREMENTS-TRACEABILITY.md](./23-ARCHITECTURE-REQUIREMENTS-TRACEABILITY.md), [24-ARCHITECTURE-VALIDATION-AND-ACCEPTANCE.md](./24-ARCHITECTURE-VALIDATION-AND-ACCEPTANCE.md), [26-ARCHITECTURE-DECISION-RECORDS.md](./26-ARCHITECTURE-DECISION-RECORDS.md) |
+| **Scope** | Complete Phase 02 deliverables (`EVRA-DOC-037`–`062`, corrected in Phase 02.2 alongside `EVRA-DOC-069`–`072`, and `EVRA-ADR-001`–`011`) on `dev/create-document` above Phase 01 baseline `99a53abd5766088ead7dd8dfe65246c38af103be`, Phase 02 commit `4b34440`, and Phase 02.1 commit `3b53c2d`. |
+| **Related Documents** | [01-PHASE-02-OVERVIEW.md](./01-PHASE-02-OVERVIEW.md), [22-ARCHITECTURE-SECURITY-AND-RISK-REVIEW.md](./22-ARCHITECTURE-SECURITY-AND-RISK-REVIEW.md), [23-ARCHITECTURE-REQUIREMENTS-TRACEABILITY.md](./23-ARCHITECTURE-REQUIREMENTS-TRACEABILITY.md), [24-ARCHITECTURE-VALIDATION-AND-ACCEPTANCE.md](./24-ARCHITECTURE-VALIDATION-AND-ACCEPTANCE.md), [26-ARCHITECTURE-DECISION-RECORDS.md](./26-ARCHITECTURE-DECISION-RECORDS.md), [36-PHASE-02-2-COMPLETION-AND-REVIEW-REPORT.md](./36-PHASE-02-2-COMPLETION-AND-REVIEW-REPORT.md) |
 | **Related Requirements** | All `186` requirements across `EVRA-DOC-018`–`027` |
 
 ---
@@ -35,16 +35,16 @@ Phase 02 translated EVRA UI's formally approved **Phase 00** (`EVRA-DOC-001`–`
 
 * **Accepted Decisions Created in Phase 02:** `0` (`0` ADRs self-promoted; all inherited baseline choices remain `APPROVED` in `EVRA-DOC-005`, `006`, `008`, `009`, `032`, `035`).
 * **Decisions Awaiting Explicit Maintainer Approval (`11` `PROPOSED` ADRs):**
-  1. `EVRA-ADR-001`: Adopt `@evra-ui/*` scope and 8-package public topology (`tokens`, `theme`, `core`, `headless-web`, `headless-native`, `react`, `native`, `icons`).
-  2. `EVRA-ADR-002`: Ratify candidate floors (Node `>= 20.11`, React `^18.2.0 || ^19.0.0`, Next.js `>= 14.2`, RN `>= 0.74`, Expo SDK `>= 51`).
+    1. `EVRA-ADR-001`: Adopt `@evra-ui/*` scope, zero-EVRA-dep `@evra-ui/core`, and consolidated 7-package topology (`@evra-ui/native/headless` subpath; 8-pkg alt noted).
+    2. `EVRA-ADR-002`: Ratify platform-split candidate floors (`React ^18.2.0 || ^19.0.0` Web/Core; `React ^18.2.0` + `RN >= 0.74` / `Expo >= 51`–`52` Native; `Next.js >= 14.x`/`15.x`; `Node >= 20.11 LTS`).
   3. `EVRA-ADR-003`: Enforce tier-bounded implementation & normalize `Q-020` registry classification enum.
-  4. `EVRA-ADR-004`: Precompile Web CSS Modules + deduplicated `styles.css` + `--evra-*` cascade in `@layer evra`.
-  5. `EVRA-ADR-005`: Adopt Web delta CSS-var `ThemeProvider` vs. Native `WeakMap`-cached `StyleSheet` resolver.
-  6. `EVRA-ADR-006`: Adopt 3-layer design-token hierarchy + build-time contrast math.
+    4. `EVRA-ADR-004`: Precompile Web CSS Modules (`Rollup + PostCSS`) + deduplicated `styles.css` + `--evra-*` cascade in `@layer evra`.
+  5. `EVRA-ADR-005`: Adopt wrapper-free / `display:contents` + Portal/`mode="system"` Web `ThemeProvider` vs. Native structural `themeCacheKey` + bounded LRU `StyleSheet` resolver.
+  6. `EVRA-ADR-006`: Adopt 3-layer design-token hierarchy (Layer 1/2 in `tokens`, Layer 3 local in `react`/`native`) + single-owner `@evra-ui/theme` contrast math.
   7. `EVRA-ADR-007`: Reject `sx`, lock platform-idiomatic Web `onClick` / Native `onPress` with shared state callbacks, and adopt compound/slot + bounded `asChild`/`render` polymorphism.
-  8. `EVRA-ADR-008`: Adopt separated accessibility adapters & 3-stage `WCAG 2.2 AA` (`DEC-P1-001`) + Native verification.
-  9. `EVRA-ADR-009`: Adopt Dual ESM + CJS output, `tsup`/Rollup + `tsc` `.d.ts` builds, strict `"exports"`, and `"use client"` banners.
-  10. `EVRA-ADR-010`: Adopt Vitest (Node/Web) + Jest/RNTL (Native) + Playwright + `axe-core` + `apps/docs` MDX/TS-AST + GitHub Actions CI.
+    8. `EVRA-ADR-008`: Adopt separated accessibility adapters (`WCAG 2.2 AA` `2.4.11`/`2.5.7`/`2.5.8` + Native VoiceOver/TalkBack) & 3-stage verification.
+  9. `EVRA-ADR-009`: Adopt Dual ESM + CJS with React Context singleton guard, Hybrid `Rollup + PostCSS + tsc`, RSC `@evra-ui/react/server` vs. `'use client'`, and `"exports"` + legacy Metro fallbacks.
+  10. `EVRA-ADR-010`: Adopt Vitest (Node/Web) + Jest/RNTL (Native) + Playwright + `axe` + single core `apps/docs` Portal (excluding core Storybook) + GitHub Actions CI.
   11. `EVRA-ADR-011`: Adopt permissive SPDX license allowlist, near-zero runtime dependencies, synchronized `Changesets` releases, and provenance gate.
 
 ---
@@ -59,9 +59,9 @@ Phase 02 translated EVRA UI's formally approved **Phase 00** (`EVRA-DOC-001`–`
 ## 5. Validation Results Summary ([24-ARCHITECTURE-VALIDATION-AND-ACCEPTANCE.md](./24-ARCHITECTURE-VALIDATION-AND-ACCEPTANCE.md))
 
 * **Requirement Traceability:** `186` / `186` Phase 01 requirements mapped 1-to-1 in [23-ARCHITECTURE-REQUIREMENTS-TRACEABILITY.md](./23-ARCHITECTURE-REQUIREMENTS-TRACEABILITY.md) (`165` `APPROVED`, `20` `PROPOSED`, `1` `DEFERRED`, `0` omitted).
-* **Package Dependency Graph:** Acyclic DAG across `8` packages (`0` cycles, `0` DOM imports in `@evra-ui/{tokens,theme,core}` or Native packages, `0` RN imports in Shared or Web packages).
-* **Platform & Boundary Enforcement:** Web (`WCAG 2.2 AA`, `'use client'` boundaries, CSS Modules/Vars) and Native (`StyleSheet`, `Pressable`, Expo managed compatibility) remain fully isolated; zero code/package manifests created (`docs/03`–`08/` untouched); `docs/00-overview/` and `docs/01-requirements/` unchanged vs. `99a53ab`.
-* **Acceptance Gates:** All `8` architecture gates (`AVA-001`–`008`) verified `PASS`.
+* **Package Dependency Graph:** Acyclic DAG across consolidated `7` packages (zero internal deps in `@evra-ui/core`; `@evra-ui/native/headless` isolated subpath; `0` cycles, `0` DOM imports in Shared/Native, `0` RN imports in Shared/Web).
+* **Platform & Boundary Enforcement:** Web (`WCAG 2.2 AA`, `@evra-ui/react/server` vs. `'use client'` boundaries, Rollup/PostCSS CSS Modules/Vars) and Native (`StyleSheet` LRU, `Pressable`, Metro legacy fallbacks, Expo `51`/`52` compatibility) remain fully isolated; zero code/package manifests created (`docs/03`–`08/` untouched); `docs/00-overview/` and `docs/01-requirements/` unchanged vs. `99a53ab`.
+* **Acceptance Gates:** All `8` architecture gates (`AVA-001`–`008`) revalidated `PASS` in Phase 02.2 ([35-REVISED-ARCHITECTURE-VALIDATION-REPORT.md](./35-REVISED-ARCHITECTURE-VALIDATION-REPORT.md)).
 
 ---
 
@@ -75,5 +75,5 @@ Phase 02 translated EVRA UI's formally approved **Phase 00** (`EVRA-DOC-001`–`
 
 ## 7. Final Phase 02 Review Status
 
-* **Final Status:** **`READY_FOR_MAINTAINER_REVIEW`**
-* *(Note: Phase 02 documentation is submitted in `IN_REVIEW` state; zero documents are self-approved, zero ADRs are self-accepted, no component code was implemented, and no Git commits or pushes occurred.)*
+* **Final Status:** **`READY_FOR_PHASE_02_3_MAINTAINER_REVIEW`** (see consolidated Phase 02.2 completion package in [36-PHASE-02-2-COMPLETION-AND-REVIEW-REPORT.md](./36-PHASE-02-2-COMPLETION-AND-REVIEW-REPORT.md))
+* *(Note: Phase 02/02.1/02.2 documentation remains in `IN_REVIEW` state; zero documents are self-approved, zero ADRs are self-accepted, no component code was implemented, and no Git commits or pushes occurred.)*

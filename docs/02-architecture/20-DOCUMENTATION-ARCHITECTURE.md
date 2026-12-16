@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-056` |
 | **Title** | Documentation Architecture |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Documentation Engineering Lead & DX Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -46,4 +46,4 @@ flowchart LR
    * **Accessibility Guidance** (`DTR-004`: ARIA roles, keyboard map, consumer `aria-label`/label obligations, VoiceOver/TalkBack behavior).
    * **Customization & Theming Hooks** (CSS custom properties `--evra-*`, native `StyleSheet` overrides, or headless primitive usage).
 3. **Platform Setup, Theming & Upgrade Guides (`DTR-006`, `DTR-007`, `DXR-013`–`014`):** Dedicated top-level guides document Next.js App Router `'use client'` boundaries & `styles.css` imports, Expo Metro setup, `createTheme()` light/dark/nested providers, contributor spec-first workflows (`DXR-011`), and major/deprecation migration guides (`RCR-005`).
-4. **Docs & Showcase Architecture (`ADR-010` `PROPOSED`):** Proposes an integrated **MDX/Next.js Docs App (`apps/docs`)** backed by isolated `nextjs-demo` and `expo-demo` smoke apps (evaluated against `SRC-002` Storybook `L512`), keeping interactive visual Sandboxes cleanly aligned with Next.js SSR and Metro testing.
+4. **Single Core Docs & Showcase Architecture (`COR-009` / `FND-012`, `EVRA-ADR-010` `PROPOSED`):** EVRA UI standardizes on **one integrated Next.js/MDX Docs Portal (`apps/docs`)** paired with `apps/nextjs-demo` (Next.js App/Pages RSC smoke suite) and `apps/expo-demo` (Expo Metro smoke suite) as the core workspace documentation and visual verification platform. Storybook (`SRC-002` L512) is **excluded from core workspace infrastructure** (reconciled in `REC-007` / `EVRA-ADR-010`) so visual sandboxes never drift from real Next.js RSC and Metro build behavior; an isolated optional contributor workshop remains out of core maintenance scope unless explicitly approved later.
