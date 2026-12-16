@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-043` |
 | **Title** | Package Dependency and Boundary Rules |
-| **Version** | `1.2.0` |
+| **Version** | `1.3.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -111,7 +111,7 @@ Within `@evra-ui/react` and `@evra-ui/native`, component-to-component imports mu
 
 ## 4. Public vs. Internal Import Encapsulation (`FR-005`, `DXR-002`, `NFR-030`)
 
-* **Package `exports` & Metro Legacy Fallback Enforcement (`COR-002`, `ADR-009` `PROPOSED` v1.2.0):** Every package declares an explicit `"exports"` field mapping only public entry points (`"."`, `"./server"` on `@evra-ui/react`, `"./<comp>"`, `"./headless"` on `@evra-ui/native`, `"./styles.css"`, `"./<comp>.css"`, `"./tokens.css"`, `"./reset.css"`, omitting `"./src/*"` and `"./internal/*"`), resolved in deterministic condition order `"types"` → `"react-native"` (native/icons) → `"import"` → `"require"` → `"default"`, **plus** top-level legacy fields (`"main"`, `"module"`, `"types"`, and `"react-native"` for native/adapted packages) targeting compiled `dist/` outputs so Metro (`unstable_enablePackageExports: false` default in Expo 51/52 targeted baselines) resolves compiled outputs reliably (`FR-005`, `DXR-002`). Note: actual runtime support awaits `apps/expo-demo` & `apps/nextjs-demo` CI smoke verification (`ADR-002` `PROPOSED` v1.2.0).
+* **Package `exports`, Matched Declarations & Metro Legacy Fallback Enforcement (`COR-002`, `ADR-009` `PROPOSED` v1.3.0):** Every package declares an explicit `"exports"` field mapping only public entry points (`"."`, `"./server"` on `@evra-ui/react`, `"./<comp>"`, `"./headless"` on `@evra-ui/native`, `"./styles.css"`, `"./<comp>.css"`, `"./tokens.css"`, `"./reset.css"`, omitting `"./src/*"` and `"./internal/*"`), supplying **matched per-condition `"types"`** inside `"react-native"` (native/icons), `"import"`, `"require"`, and `"default"` (verified via `@arethetypeswrong/cli` and `skipLibCheck: false`), **plus** top-level legacy fields targeting compiled `dist/` outputs (`"react-native"` and `"main"` pointing to compiled RN CJS on `@evra-ui/native`/`icons` because Metro default `resolverMainFields: ['react-native', 'browser', 'main']` ignores `"module"`). `"sideEffects": ["./dist/**/*.css"]` preserves stylesheet tree-shaking (`FR-005`, `DXR-002`). Strict-ESM Edge compatibility remains explicitly **`UNVERIFIED`**, and runtime compatibility awaits `SMK-01`–`SMK-12` smoke verification (`ADR-002` `v1.3.0`).
 * **Cross-Package Internal Access Prohibited:** `@evra-ui/react` may import only public entry points of `@evra-ui/core` and `@evra-ui/headless-web` — never relative `../../core/src/...` paths (`NFR-030`).
 
 ---
@@ -121,5 +121,5 @@ Within `@evra-ui/react` and `@evra-ui/native`, component-to-component imports mu
 Every CI build and lint check validates these boundaries automatically via four layers:
 1. **TypeScript `tsconfig` Isolation:** `@evra-ui/tokens`, `@evra-ui/theme`, and `@evra-ui/core` compile with `"lib": ["ES2022"]` (explicitly excluding `"DOM"` and `@types/react-native`), turning any accidental `window`, `document`, `HTMLElement`, or `ViewStyle` reference into a hard compile error (`PLR-014`).
 2. **`pnpm` Strict Dependency Graph:** Disables hoisted phantom deps (`shamefully-hoist=false`) so cross-layer imports outside declared package manifests fail resolution immediately.
-3. **ESLint / AST Import Restrictions:** `no-restricted-imports` + `eslint-plugin-import` rules enforce zero cycles (`import/no-cycle`) and reject `react-dom`/CSS imports in `native`/`headless-native`, `react-native` imports in `react`/`headless-web`, and intra-component upward imports.
+3. **ESLint / AST Import Restrictions:** `no-restricted-imports` + `eslint-plugin-import` rules enforce zero cycles (`import/no-cycle`) and reject `react-dom`/CSS imports in `native` (including `@evra-ui/native/headless`), `react-native` imports in `react`/`headless-web`, and intra-component upward imports.
 4. **Consumer Bundler Smoke Verification (`DTR-013`):** Automated builds of `apps/nextjs-demo` and `apps/expo-demo` assert packed tarballs resolve cleanly without DOM references in Node SSR or CSS/HTML references in Metro.

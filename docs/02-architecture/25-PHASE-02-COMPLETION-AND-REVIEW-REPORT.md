@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-061` |
 | **Title** | Phase 02 Completion and Review Report |
-| **Version** | `1.2.0` |
+| **Version** | `1.3.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect & Governance Lead |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -31,27 +31,27 @@ Phase 02 translated EVRA UI's formally approved **Phase 00** (`EVRA-DOC-001`–`
 
 ---
 
-## 3. Architecture Decisions Summary (`7` `ACCEPTED` / `4` `PROPOSED` Revised `v1.2.0`)
+## 3. Architecture Decisions Summary (`7` `ACCEPTED` / `4` `PROPOSED` Revised `v1.3.0`)
 
-* **Maintainer Rulings Applied (`2026-12-16` — `Ezhil`, Phase 02.3 → Phase 02.4):** **`7` ADRs `ACCEPTED`** (`EVRA-ADR-001`, `003`, `004`, `006`, `007`, `008`, `010`); **`4` ADRs `REVISE` (`Status: PROPOSED` `v1.2.0`)** awaiting Maintainer re-review (`EVRA-ADR-002`, `005`, `009`, `011`):
-    1. `EVRA-ADR-001`: Adopt `@evra-ui/*` scope, zero-EVRA-dep `@evra-ui/core`, and consolidated 7-package topology (`@evra-ui/native/headless` subpath; 8-pkg alt noted).
-    2. `EVRA-ADR-002`: Ratify platform-split candidate floors (`React ^18.2.0 || ^19.0.0` Web/Core; `React ^18.2.0` + `RN >= 0.74` / `Expo >= 51`–`52` Native; `Next.js >= 14.x`/`15.x`; `Node >= 20.11 LTS`).
-  3. `EVRA-ADR-003`: Enforce tier-bounded implementation & normalize `Q-020` registry classification enum.
-    4. `EVRA-ADR-004`: Precompile Web CSS Modules (`Rollup + PostCSS`) + deduplicated `styles.css` + `--evra-*` cascade in `@layer evra`.
-  5. `EVRA-ADR-005`: Adopt wrapper-free / `display:contents` + Portal/`mode="system"` Web `ThemeProvider` vs. Native structural `themeCacheKey` + bounded LRU `StyleSheet` resolver.
-  6. `EVRA-ADR-006`: Adopt 3-layer design-token hierarchy (Layer 1/2 in `tokens`, Layer 3 local in `react`/`native`) + single-owner `@evra-ui/theme` contrast math.
-  7. `EVRA-ADR-007`: Reject `sx`, lock platform-idiomatic Web `onClick` / Native `onPress` with shared state callbacks, and adopt compound/slot + bounded `asChild`/`render` polymorphism.
-    8. `EVRA-ADR-008`: Adopt separated accessibility adapters (`WCAG 2.2 AA` `2.4.11`/`2.5.7`/`2.5.8` + Native VoiceOver/TalkBack) & 3-stage verification.
-  9. `EVRA-ADR-009`: Adopt Dual ESM + CJS with React Context singleton guard, Hybrid `Rollup + PostCSS + tsc`, RSC `@evra-ui/react/server` vs. `'use client'`, and `"exports"` + legacy Metro fallbacks.
-  10. `EVRA-ADR-010`: Adopt Vitest (Node/Web) + Jest/RNTL (Native) + Playwright + `axe` + single core `apps/docs` Portal (excluding core Storybook) + GitHub Actions CI.
-  11. `EVRA-ADR-011`: Adopt permissive SPDX license allowlist, near-zero runtime dependencies, synchronized `Changesets` releases, and provenance gate.
+* **Maintainer Rulings Applied (`2026-12-16` — `Ezhil`, Phase 02.3 → Phase 02.5.2):** **`7` ADRs `ACCEPTED`** (`EVRA-ADR-001`, `003`, `004`, `006`, `007`, `008`, `010`); **`4` ADRs `REVISE` (`Status: PROPOSED` `v1.3.0`)** awaiting Maintainer re-review (`EVRA-ADR-002`, `005`, `009`, `011`):
+    1. `EVRA-ADR-001` (`ACCEPTED`): Adopt `@evra-ui/*` scope, zero-EVRA-dep `@evra-ui/core`, and consolidated 7-package topology (`@evra-ui/native/headless` subpath; 8-pkg alt noted).
+    2. `EVRA-ADR-002` (`PROPOSED` `v1.3.0`): Preserve `Verified = NONE`; adopt bounded Native peers (`RN >=0.74 <0.78` + `React ^18.2`), bare RN vs. Expo `51`/`52`, split Next.js `14`/`15`, `Chromium`/`Firefox`/`WebKit`, and per-cell 4-gate promotion.
+    3. `EVRA-ADR-003` (`ACCEPTED`): Enforce tier-bounded implementation & normalize `Q-020` registry classification enum.
+    4. `EVRA-ADR-004` (`ACCEPTED`): Precompile Web CSS Modules (`Rollup + PostCSS`) + deduplicated `styles.css` + `--evra-*` cascade in `@layer evra` (deduplication verified downstream).
+    5. `EVRA-ADR-005` (`PROPOSED` `v1.3.0`): Adopt `target="document"` / `getThemeProps()` + inert constrained `display: contents` fallback, two-phase SSR pre-hydration (`getThemeInitScript` + post-mount `useSyncExternalStore`, `JSON.stringify`, CSP `nonce`), and Native bijective canonical `themeCacheKey` + pinned/bounded LRU.
+    6. `EVRA-ADR-006` (`ACCEPTED`): Adopt 3-layer design-token hierarchy (Layer 1/2 in `tokens`, Layer 3 local in `react`/`native`) + single-owner `@evra-ui/theme` contrast math.
+    7. `EVRA-ADR-007` (`ACCEPTED`): Reject `sx`, lock platform-idiomatic Web `onClick` / Native `onPress` with shared state callbacks, and adopt compound/slot + bounded `asChild`/`render` polymorphism (`CBR-015`).
+    8. `EVRA-ADR-008` (`ACCEPTED`): Adopt separated accessibility adapters (`WCAG 2.2 AA` `2.4.11`/`2.5.7`/`2.5.8` + Native VoiceOver/TalkBack) & 3-stage verification (`A11Y-011`/`017`/`019` stay `PROPOSED`).
+    9. `EVRA-ADR-009` (`PROPOSED` `v1.3.0`): Retain `Rollup + PostCSS + tsc`, per-package ESM/CJS & matched conditional `"types"`, Metro `react-native`/`main` CJS fallbacks, CJS-singleton limits (**`Strict-ESM Edge: UNVERIFIED`** per Decision B), AST `./server` vs. `'use client'`, and `SMK-01`–`12`.
+    10. `EVRA-ADR-010` (`ACCEPTED`): Adopt Vitest (Node/Web) + Jest/`jest-expo`/RNTL (Native) + Playwright + `axe` + single core `apps/docs` Portal (no mandatory Storybook) + `DEC-P1-002` pending benchmarks + consumer smoke tests.
+    11. `EVRA-ADR-011` (`PROPOSED` `v1.3.0`): Retain `Changesets` per **Decision A** (`fixed` `[tokens, theme, core]`, `linked` `[headless-web, react]`, independent `native` & `icons` with `workspace:^`), `4`-tier `THIRD_PARTY_NOTICES`/optional-peer rules, and Gates 1–3 with isolated OIDC `id-token: write`.
 
 ---
 
 ## 4. Open Question Disposition (`Q-001`–`Q-021`)
 
-* **Resolved at ADR Design Level (`2026-12-16` — `Ezhil`):** `Q-002`, `Q-003`, `Q-019` (via `ADR-001`/`003`/`006`/`007`/`008` `ACCEPTED`).
-* **Open Pending Phase 02.4 Revised ADR Re-Review & Downstream Execution (`13` questions):** `Q-001`, `Q-011`, `Q-012` (`ADR-002` `PROPOSED` + CI smoke); `Q-009` (`ADR-011` `PROPOSED`); `Q-010`, `Q-013`, `Q-016` (`ADR-009` `PROPOSED`); `Q-015` (`ADR-005` `PROPOSED`); `Q-004` (`ADR-001`/`007`/`010` accepted, `009` pending); `Q-014` (`ADR-004` accepted, `DVG-005` & `ADR-009` pending); `Q-006`, `Q-017` (`ADR-010` stack accepted, CI/tests Phase 06); `Q-007` (pattern accepted, `PROPOSED` reqs/specs Phase 04); `Q-020` (model aligned in `ADR-003`, registry Phase 03/05).
+* **Design Direction Accepted — Downstream Spec/Runtime Execution Pending (`2026-12-16` — `Ezhil`):** `Q-002` (registry availability & manifests Phase 05–07 pending), `Q-003` (Phase 03 M1 catalogue & Phase 05 CI boundary checks pending), `Q-019` (Phase 04 `CBR-015` specs pending).
+* **Open Pending Phase 02.5.2 Revised ADR Re-Review & Downstream Execution (`13` questions):** `Q-001`, `Q-011`, `Q-012` (`ADR-002` `PROPOSED` + CI smoke); `Q-009` (`ADR-011` `PROPOSED`); `Q-010`, `Q-013`, `Q-016` (`ADR-009` `PROPOSED`); `Q-015` (`ADR-005` `PROPOSED`); `Q-004` (`ADR-001`/`007`/`010` accepted, `009` pending); `Q-014` (`ADR-004` accepted, `DVG-005` & `ADR-009` pending); `Q-006`, `Q-017` (`ADR-010` stack accepted, CI/tests Phase 06); `Q-007` (pattern accepted, `PROPOSED` reqs/specs Phase 04); `Q-020` (model aligned in `ADR-003`, registry Phase 03/05).
 * **Preserved Deferred / Approved-Deferral (`4` questions):** `Q-005` (`APPROVED` deferral of 50 categories to Phase 03 M1; `EVRA-DOC-013` `BLOCKED`), `Q-008` (Phase 06/07 `.flowpilot/`), `Q-018` (Phase 06/07 branch rules), `Q-021` (Phase 03 `FR-021` & `ProductCard` exclusion).
 
 ---
@@ -75,5 +75,5 @@ Phase 02 translated EVRA UI's formally approved **Phase 00** (`EVRA-DOC-001`–`
 
 ## 7. Final Phase 02 Review Status
 
-* **Final Status:** **`READY_FOR_MAINTAINER_REVIEW`** (see consolidated Phase 02.4 remediation package in [41-PHASE-02-4-COMPLETION-AND-REVIEW-REPORT.md](./41-PHASE-02-4-COMPLETION-AND-REVIEW-REPORT.md))
-* *(Note: `7` ADRs are `ACCEPTED` (`Ezhil`, `2026-12-16`) while `4` revised ADRs (`ADR-002`, `005`, `009`, `011`) remain `PROPOSED` (`v1.2.0`) and Phase 02 documentation remains `IN_REVIEW` pending Phase 02.5 review; zero code files, zero commits, and zero pushes occurred.)*
+* **Final Status:** **`READY_FOR_MAINTAINER_REVIEW`** (see Phase 02.4 report [41-PHASE-02-4-COMPLETION-AND-REVIEW-REPORT.md](./41-PHASE-02-4-COMPLETION-AND-REVIEW-REPORT.md) and Phase 02.5.2 reconciliation deliverables under `./phase-02-5-2/`)
+* *(Note: `7` ADRs are `ACCEPTED` (`Ezhil`, `2026-12-16`) while `4` revised ADRs (`ADR-002`, `005`, `009`, `011`) remain `PROPOSED` (`v1.3.0`) and Phase 02 documentation remains `IN_REVIEW` pending Maintainer re-review; zero code files, zero commits, and zero pushes occurred.)*

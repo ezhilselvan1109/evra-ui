@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-041` |
 | **Title** | Monorepo and Tooling Architecture |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Monorepo & Build Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -20,23 +20,22 @@
 ## 1. Approved Foundation vs. Proposed Monorepo Design
 
 * **Approved Baseline (`EVRA-DOC-005`, `CON-002`):** Repository uses **monorepo architecture**, **`pnpm` workspaces**, and **`Turborepo`** orchestration authored in strict **TypeScript**.
-* **Proposed Extensions (`PROPOSED` via `EVRA-ADR-001`, `EVRA-ADR-002`, `EVRA-ADR-010`):** Exact `@evra-ui/*` workspace scoping (`Q-002`), 8-package + private tooling layout (`Q-003`), Node.js LTS floor (`Q-011`), and CI verification runner stack (`Q-006`, `Q-017`).
+* **Adopted & Proposed Extensions (`EVRA-ADR-001` & `010` `ACCEPTED`; `EVRA-ADR-002` `PROPOSED` `v1.3.0`):** Exact `@evra-ui/*` workspace scoping (`Q-002`), consolidated 7-package + `@evra-ui/native/headless` subpath + private tooling layout (`Q-003`), Node.js LTS candidate floor (`Q-011`), and CI verification runner stack (`Q-006`, `Q-017`).
 
 ---
 
-## 2. Logical Repository Topology (`PROPOSED` — `EVRA-ADR-001`)
+## 2. Logical Repository Topology (`ACCEPTED` 7-Package Model — `EVRA-ADR-001`)
 
 ```text
 evra-ui/
 ├── docs/                                # Documentation phases (00-overview .. 08-audit, resource)
 ├── packages/                            # Published library packages (@evra-ui/*)
-│   ├── tokens/                          # @evra-ui/tokens      — Raw, semantic & component tokens + CSS var emitters
-│   ├── theme/                           # @evra-ui/theme       — Shared theme schema, createTheme, merging & contrast checks
-│   ├── core/                            # @evra-ui/core        — Platform-agnostic TS contracts, state models & pure utilities
+│   ├── tokens/                          # @evra-ui/tokens      — Raw & semantic tokens + CSS var emitter
+│   ├── theme/                           # @evra-ui/theme       — Shared theme schema, createTheme, merging & contrast math
+│   ├── core/                            # @evra-ui/core        — Platform-agnostic TS contracts, state models (0 EVRA deps)
 │   ├── headless-web/                    # @evra-ui/headless-web    — Web interaction, focus, keyboard & ARIA hooks/primitives
-│   ├── headless-native/                 # @evra-ui/headless-native — Native touch, press & accessibility hooks/primitives
 │   ├── react/                           # @evra-ui/react       — Web styled components + CSS Modules + Web ThemeProvider
-│   ├── native/                          # @evra-ui/native      — Native styled components + StyleSheet + Native ThemeProvider
+│   ├── native/                          # @evra-ui/native      — Native styled components + StyleSheet + ThemeProvider + ./headless subpath
 │   └── icons/                           # @evra-ui/icons       — Independent cross-platform vector icon entries
 ├── internal/                            # Private workspace-only packages (never published to npm)
 │   └── testing/                         # @evra-ui/testing     — Shared test harnesses, a11y matchers & SSR/RN mocks
@@ -70,11 +69,13 @@ evra-ui/
 ```mermaid
 flowchart LR
     T_GEN["tokens:build (^build)"] --> T_THM["theme:build"]
-    T_THM --> T_COR["core:build"]
-    T_COR --> T_HW["headless-web:build"]
-    T_COR --> T_HN["headless-native:build"]
-    T_HW --> T_WEB["react:build"]
-    T_HN --> T_NAT["native:build"]
+    T_GEN --> T_WEB["react:build"]
+    T_THM --> T_WEB
+    T_GEN --> T_NAT["native:build"]
+    T_THM --> T_NAT
+    T_COR["core:build (0 EVRA deps)"] --> T_HW["headless-web:build"]
+    T_COR --> T_NAT
+    T_HW --> T_WEB
     T_WEB --> T_TYPE["typecheck / lint:boundaries"]
     T_NAT --> T_TYPE
     T_TYPE --> T_UNIT["test:unit (Pure Node)"]

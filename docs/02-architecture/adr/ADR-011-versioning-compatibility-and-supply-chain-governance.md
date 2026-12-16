@@ -3,69 +3,84 @@
 | Field | Value |
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-011` |
-| **Title** | Scoped `Changesets` Grouping, Transitive License/`NOTICE` Governance & Separated Vulnerability/Integrity/Provenance Gates |
-| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Updated v1.2.0 awaiting re-review)* |
+| **Title** | Changesets Grouping (`Fixed` Foundation, `Linked` Web, `Independent` Native & Icons), Transitive License/`NOTICE` Attribution & Three Hardened Security Gates |
+| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Updated v1.3.0 in Phase 02.5.2 awaiting re-review)* |
 | **Date** | `2026-12-16` |
-| **Version** | `1.2.0` *(Phase 02.4 Revision)* |
+| **Version** | `1.3.0` *(Phase 02.5.2 Revision — Decision A & `P251-COR-009`, `P251-COR-010`, `P251-COR-011`)* |
 
 ---
 
 ## 1. Context
-EVRA UI ships under the `MIT` License (`LICENSE`, `ASM-003`), restricts runtime third-party dependencies (`NFR-014`, `Q-009`), and enforces strict SemVer governance (`RCR-001`–`010`). During Phase 02.3 review (`Ezhil`, `2026-12-16`), the Maintainer issued **`REVISE`** on `EVRA-ADR-011`: *"Retain Changesets and supply-chain controls. Revise fixed versus independent package versioning, transitive license evaluation, NOTICE obligations, ambiguous metadata handling, and separate vulnerability/integrity/provenance gates."*
+EVRA UI ships under the `MIT` License (`LICENSE`, `ASM-003`), restricts runtime third-party dependencies (`NFR-014`, `Q-009`), and enforces strict SemVer governance (`RCR-001`–`010`). During Phase 02.3 (`Ezhil`, `2026-12-16`), the Maintainer issued **`REVISE`** on `EVRA-ADR-011`. Phase 02.4 (`v1.2.0`) attempted to use `Changesets` `linked` across `@evra-ui/headless-web`, `@evra-ui/react`, and `@evra-ui/native` while expecting Native to release independently from Web. Independent Phase 02.5.1 verification (`P251-FND-009`, `github.com/changesets/changesets` docs) proved that `linked` ties Web and Native version tracks together whenever both publish or after Web advances major versions. Consequently, the Maintainer issued **binding Decision A** for Phase 02.5.2: **keep `@evra-ui/native` and `@evra-ui/icons` strictly independent** (outside both `fixed` and `linked`), place `[@evra-ui/tokens, @evra-ui/theme, @evra-ui/core]` in the **`fixed` Foundation group**, and place `[@evra-ui/headless-web, @evra-ui/react]` in a **Web-only `linked` group** (with `workspace:^` + `Changesets` `updateInternalDependencies` handling dependency cascades cleanly), alongside hardened `NOTICE`/peer scope (`D2`) and Gate 1–3 permissions/waivers (`D3`).
 
 ## 2. Problem Statement
-Across EVRA UI's accepted 7-package topology (`EVRA-ADR-001`), which packages genuinely require synchronized versioning vs. independent releases, how are transitive dependency licenses, `NOTICE` attributions, and malformed/ambiguous license fields enforced, and how are vulnerability scanning, package integrity, and release provenance separated into independent release-blocking gates?
+How should EVRA UI's `Changesets` configuration align exact `fixed`, Web-only `linked`, and truly independent versioning with `workspace:^` dependency propagation across all `8` concrete release scenarios; how do bundled vs. external vs. optional-peer dependencies govern `THIRD_PARTY_NOTICES` and SPDX checks; and how do Gates 1–3 enforce CVE triage, tarball integrity, and least-privilege OIDC `--provenance` without bypasses?
 
 ## 3. Decision Drivers
-* Retain `Changesets` (`RCR-001`–`006`), `MIT` root licensing (`ASM-003`), and minimal runtime dependency discipline (`NFR-014`, `Q-009`).
-* Eliminate spurious version bumps on unaffected independent packages (`@evra-ui/icons`) while synchronizing tightly coupled theme/core/UI foundation packages where contract skew hurts consumers.
-* Inspect the **entire transitive dependency graph** (never direct `dependencies` alone) for SPDX allowlist compliance, `NOTICE`/attribution propagation, and missing/ambiguous metadata rejection.
-* Separate **Vulnerability Scanning**, **Package Integrity Verification**, and **Provenance Attestation** cleanly into non-overlapping CI release gates (`RCR-009`, `DTR-014`).
+* Implement Maintainer **Decision A** faithfully (`Fixed` foundation, `Web-linked` `[headless-web, react]`, `Independent` `native`, `Independent` `icons`) without confusing `linked` pacing semantics with full independence (`P251-COR-009`).
+* Preserve automatic `workspace:^` dependency range propagation (`Changesets` `updateInternalDependencies` + `< 1.0.0` caret SemVer handling) even for independently versioned `@evra-ui/native`.
+* Distinguish bundled third-party assets (`THIRD_PARTY_NOTICES` inside EVRA tarballs), external consumer runtime `dependencies`, optional consumer peers (`react-native-svg`), and `devDependencies` (`P251-COR-010`).
+* Enforce strict audit trails, waiver expiry, tarball checksums, and isolated GitHub Actions `id-token: write` provenance permissions across Gates 1–3 with zero silent bypasses (`P251-COR-011`).
 
 ## 4. Considered Options
-* **Option A — All-7 `fixed` Lockstep Versioning + Direct-Only License Checks + Combined Release Gate:** Forces unnecessary `@evra-ui/icons` bumps when a CSS bug fixes `@evra-ui/react`, misses transitive GPL/missing license fields, and blurs vulnerability vs. artifact integrity vs. provenance checks.
-* **Option B — Fully Independent Versioning Everywhere:** Allows `@evra-ui/theme` and `@evra-ui/core` contract breaks to skew out of sync with `@evra-ui/react`/`native` during rapid `0.x` evolution.
-* **Option C — Scoped Hybrid `Changesets` Strategy + Transitive SPDX/`NOTICE` Policy + Three Separated Pre-Publish Gates (`PROPOSED` Revision):**
-  1. **Versioning Strategy (`Changesets` Retained — Scoped Hybrid):**
-     * *Fixed Shared Foundation Group (`fixed` pre-`1.0.0`, evaluated for `linked` post-`1.0.0`):* `@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/core` (must align cleanly on token/theme/state schema versions).
-     * *Linked Platform UI & Headless Packages (`linked` / dependency-driven `workspace:^`):* `@evra-ui/headless-web`, `@evra-ui/react`, `@evra-ui/native` bump independently for platform-local fixes (`@evra-ui/native` bugfix does **not** bump `@evra-ui/react`!), while automatically receiving synchronized major/minor dependency updates via `Changesets` whenever the shared foundation (`tokens`/`theme`/`core`) introduces breaking/minor contract changes.
-     * *Independent Package:* `@evra-ui/icons` releases completely independently (new SVG icons never force phantom bumps on core/tokens/UI libraries).
-     * *Affected vs. Unaffected Package Behavior:* Only packages modified directly, inside an explicitly changed `fixed` foundation group, or crossing an upstream `peer`/`dependency` range bump are released with a generated `CHANGELOG`; genuinely unaffected platform/icon packages stay untouched (`0` empty version churn).
-  2. **Transitive Dependency, SPDX Allowlist, `NOTICE` & Ambiguous Metadata Policy (`Q-009`, `NFR-014`):**
-     * *Runtime Budget:* `@evra-ui/tokens`, `@evra-ui/theme`, and `@evra-ui/core` maintain **`0` third-party runtime `dependencies`** (peer `react` only in `core`); higher packages require ADR/review justification for any runtime dependency.
-     * *Transitive Closure Check:* Automated license tool inspects the **full resolved transitive tree** (`runtime` closure separately audited strictly; `devDependencies` audited against workspace hygiene rules to prevent unintended runtime bundling).
-     * *Permissive SPDX Allowlist:* `{MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD}`.
-     * **`NOTICE` & Attribution Obligations:** If any approved `Apache-2.0` or attribution-requiring `BSD` package (including transitive runtime deps) ships inside npm tarballs or bundled output, all required copyright notices and Apache `NOTICE` files MUST be collected into `THIRD_PARTY_NOTICES` / bundled `NOTICE` and validated before `pnpm pack` passes.
-     * **Missing, Malformed, or Ambiguous License Metadata:** Treated as **`UNAPPROVED / FAIL` (Hard Release Blocker)** — any package missing `license`, declaring non-SPDX `"SEE LICENSE IN ..."` without verified license file text, specifying copyleft (`GPL`, `AGPL`, `LGPL`, `SSPL`, `MPL`), or using disjunctive expressions (`(GPL-3.0 OR MIT)`) without explicit Maintainer documented selection blocks the pipeline until manually inspected and explicitly resolved.
-  3. **Three Separated Verification & Release-Blocking Gates (`RCR-009`, `DTR-014`):**
-     * **Gate 1 — Vulnerability Scanning Gate:** Runs `pnpm audit` / advisory checks over exact `pnpm-lock.yaml` transitive closures. *Blocking condition:* Any unresolved `Critical` or `High` vulnerability in runtime dependency paths (or unmitigated advisory bypassing approved exception expiry) blocks release; `Moderate` requires logged triage note.
-     * **Gate 2 — Package Integrity & Tarball Verification Gate:** Verifies `--frozen-lockfile` hash integrity, `pnpm pack` tarball contents (`dist/` JS/CJS/ESM + `.d.ts` + CSS + `LICENSE` + required `NOTICE`), zero leaked `src/`/`__tests__/` (`RCR-007`), `attw` exports check (`DVG-002`), and SHA-512 tarball digest verification. *Blocking condition:* Missing `LICENSE`/`NOTICE`, leaked source files, broken exports, or lockfile tampering blocks release.
-     * **Gate 3 — Provenance & Signing Attestation Gate:** Trusted `GitHub Actions` OIDC release workflow executes `npm publish --provenance` bound to clean tagged commit SHA. *Blocking condition:* Dirty working tree, missing signed release tag / Maintainer release approval, or non-OIDC manual developer-machine publish blocks registry upload.
+* **Option A — All-7 `fixed` Lockstep:** Causes cross-platform & icon phantom version bumps; rejected.
+* **Option B — `linked` Group Including `@evra-ui/headless-web`, `@evra-ui/react`, and `@evra-ui/native` (Phase 02.4 Draft):** Defect under official Changesets semantics (`P251-FND-009`) — a Web `2.0.0` release forces `@evra-ui/native` straight to `2.0.0` on its next tiny Native fix!
+* **Option C — Maintainer Decision A `Changesets` Groups + `4`-Tier Attribution Rules + Three Hardened Release Gates (`PROPOSED` v1.3.0 Revision):**
+  1. **Exact `Changesets` Versioning Groups & `workspace:^` Interaction (`Decision A`, `P251-COR-009`):**
+     * **Foundation Fixed Group (`fixed`: `[["@evra-ui/tokens", "@evra-ui/theme", "@evra-ui/core"]]`):** All three always publish together at the exact same highest calculated version (`0` internal schema/token/state skew).
+     * **Web-Linked Group (`linked`: `[["@evra-ui/headless-web", "@evra-ui/react"]]`):** Untouched Web member stays unbumped when only one changes, **AND** per official Changesets `linked` rules, both synchronize version tracks toward the highest active Web version whenever published (aligning Web headless primitives cleanly with styled Web React components without touching Native).
+     * **Native Independent (`@evra-ui/native` — omitted from `fixed` & `linked`):** Releases completely independently on its own SemVer sequence (`1.x` stays `1.x` even if `@evra-ui/react` reaches `2.0.0`). Independence of **version track** does **NOT** stop dependency updates: `Changesets` replaces `workspace:^` with explicit semver ranges at publish time and via `updateInternalDependencies` bumps dependent manifests/versions cleanly whenever `@evra-ui/tokens`, `theme`, or `core` publish a breaking or out-of-range foundation release (`0.y.z` minor counts as caret-breaking pre-`1.0.0`).
+     * **Icons Independent (`@evra-ui/icons` — omitted from `fixed` & `linked`):** Releases on its own independent SemVer sequence with zero cross-library version noise.
 
-## 5. Proposed Decision *(Revised Proposal — Awaiting Maintainer Re-Review)*
-**Proposed Recommendation: Option C — Retain `Changesets` with scoped Foundation-Fixed (`tokens`/`theme`/`core`) + Platform-Linked (`headless-web`/`react`/`native`) + Independent (`@evra-ui/icons`) versioning, full transitive SPDX/`NOTICE`/ambiguous-metadata blocking rules, and three separately enforced Vulnerability, Integrity, and Provenance gates.**
+     **All 8 Concrete Changesets Scenario Outcomes:**
+
+     | # | Trigger Scenario | Resulting Bumps & Dependency Updates |
+     |---|---|---|
+     | **1** | Foundation-only `patch` (`tokens`) | `tokens`, `theme`, `core` ALL bump `patch` (`fixed`). `react`, `headless-web`, `native`, `icons` keep existing versions unless internal range policy triggers patch update; zero code/changelog noise on `icons`. |
+     | **2** | Foundation `breaking` change (`theme` `minor` pre-`1.0` or `major` post-`1.0`) | `tokens`, `theme`, `core` bump identically to breaking version (`fixed`). `workspace:^` range breaks -> `Changesets` updates dependency bounds on `headless-web`, `react`, and `native` and issues automatic dependent updates/releases (`icons` unaffected unless icon size tokens broke). |
+     | **3** | Web-only `patch` (`react` only) | `@evra-ui/react` bumps `patch` (aligning against `headless-web` max if behind under `linked`); `headless-web` (if untouched) is NOT published; `tokens`/`theme`/`core`/`native`/`icons` stay untouched. |
+     | **4** | Web `breaking` change (`headless-web` `major` + `react` `minor` or solo) | `headless-web` bumps `major`, `react` bumps `major` (as dependent + Web `linked`); **`@evra-ui/native` remains untouched on its own version line**. |
+     | **5** | Native-only `patch` (`native` only, even if `react` is at `2.0.0`) | ONLY `@evra-ui/native` bumps `patch` (`e.g., 1.0.0 -> 1.0.1`); `@evra-ui/react`, `headless-web`, `tokens`/`theme`/`core`, `icons` stay completely untouched! |
+     | **6** | Native `breaking` change (`native` `major`) | ONLY `@evra-ui/native` bumps `major`; Web (`react`, `headless-web`), Foundation, and `icons` stay completely untouched! |
+     | **7** | Icons-only `patch` (`icons` only) | ONLY `@evra-ui/icons` bumps `patch`; all `6` remaining packages stay untouched. |
+     | **8** | Cross-platform dependency update (`tokens` adds semantic color + `react` & `native` consume it) | `tokens`, `theme`, `core` bump `minor` together (`fixed`); `react` updates its own minor (`linked` pacing with `headless-web` if both touched); `native` updates its own independent version + rewritten `@evra-ui/tokens`/`theme` semver ranges; `@evra-ui/icons` untouched. |
+
+  2. **Transitive License, `4`-Tier Attribution (`THIRD_PARTY_NOTICES`) & Disjunctive Metadata Policy (`P251-COR-010`):**
+     * **Permissive SPDX Allowlist:** `{MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD}`. `@evra-ui/tokens`, `theme`, `core` hold `0` third-party runtime `dependencies`.
+     * **Dependency-Type Attribution Matrix:**
+       - *Bundled / Inlined Third-Party Code in `dist/`:* MUST aggregate upstream copyright notices and Apache-2.0 `NOTICE` files into `THIRD_PARTY_NOTICES` inside the published package tarball (`Gate 2` blocker if absent).
+       - *Externalized Transitive Runtime `dependencies`:* Full resolved transitive runtime closure MUST satisfy SPDX allowlist; `Apache-2.0`/`BSD` notice obligations documented/preserved per package distribution.
+       - *Optional Peer Dependencies (`react-native-svg` in `@evra-ui/icons`, `react`, `react-dom`, `react-native`):* Consumer-installed in the host app lockfile rather than bundled in `@evra-ui/*` tarballs — documented as consumer graph dependencies and NOT packed inside `THIRD_PARTY_NOTICES` unless code is copied/inlined.
+       - *Dev-Only Dependencies (`devDependencies`):* Excluded from published tarballs; audited to verify zero accidental bundling into `dist/` and clean workspace hygiene.
+     * **Missing, Malformed, or Disjunctive License Metadata:** `UNLICENSED`, `UNKNOWN`, `"SEE LICENSE IN ..."` without verified text, copyleft (`GPL`, `AGPL`, `LGPL`, `SSPL`, `MPL`), or disjunctive `OR` containing any non-allowlisted option **BLOCKS release** unless a logged, time-stamped Maintainer exception record explicitly documents the selected allowlisted branch. *(Governance disclaimer: automated SPDX/`NOTICE` checks enforce engineering policy rather than substituting for formal legal counsel.)*
+  3. **Three Hardened Release-Blocking Security Gates (`RCR-009`, `DTR-014`, `P251-COR-011`):**
+     * **Gate 1 — Vulnerability Scanning Gate:** `pnpm audit` over `--frozen-lockfile` transitive graph. *Blocking:* Any unresolved `Critical`/`High` runtime CVE blocks release. *Dev-Tooling & Waivers:* Build-only `devDependencies` advisories that do not enter `dist/` or compromise CI trust require documented triage; ANY temporary waiver MUST record affected CVE ID, rationale, Maintainer explicit sign-off (`Ezhil`), and **mandatory expiry date** (expired waivers re-block CI automatically; zero silent bypass).
+     * **Gate 2 — Package Integrity & Tarball Verification Gate:** Inspects `--frozen-lockfile`, `pnpm pack` `.tgz` allowlist (`dist/`, `package.json`, `README.md`, `MIT LICENSE`, conditional `THIRD_PARTY_NOTICES`), `0` leaked `src/`/`__tests__/` (`RCR-007`), `attw` clean (`SMK-02`), and recorded **SHA-512 tarball digest** before registry publish.
+     * **Gate 3 — OIDC Provenance & Signing Gate:** Trusted GitHub Actions release workflow only; **`id-token: write` permission MUST be isolated strictly to the final protected release job** (never enabled on PR build/test jobs). Executes `npm publish --provenance` (`Sigstore` transparency log attestation) bound cleanly to Maintainer-approved release tag & exact commit SHA across both `latest` and prerelease `--tag next` publishes; manual developer-machine publishes without OIDC are blocked (`branch/npm trusted publisher protection`).
+
+## 5. Proposed Decision *(Revised Proposal v1.3.0 — Awaiting Maintainer Re-Review)*
+**Proposed Recommendation: Option C — Adopt Decision A `Changesets` grouping (`fixed` Foundation `[tokens, theme, core]`, `linked` Web `[headless-web, react]`, independent `native` & `icons` with `workspace:^` cascade), `4`-tier `THIRD_PARTY_NOTICES`/optional-peer/`dev` attribution policy, and Three Hardened Release Gates with waiver audit trails and isolated OIDC `id-token: write` provenance.**
 
 ## 6. Rationale
-Synchronizing `tokens`/`theme`/`core` prevents internal schema skew while freeing `@evra-ui/react`, `@evra-ui/native`, and `@evra-ui/icons` from phantom version bumps; auditing transitive closures + `NOTICE` files + treating ambiguous/missing metadata as hard failures closes real supply-chain loopholes (`Q-009`, `ASM-003`); and separating Vulnerability, Integrity, and Provenance gates ensures CI checks cannot hide artifact leaks or unverified manual publishes behind a clean CVE report.
+Decoupling `@evra-ui/native` and `@evra-ui/icons` from `fixed`/`linked` stops Web majors from dragging Native versions forward while keeping foundation schema compatibility synchronized via `workspace:^` and `updateInternalDependencies`; distinguishing bundled tarballs vs. optional consumer peers (`react-native-svg`) makes `THIRD_PARTY_NOTICES` accurate; and explicitly bounding waivers and OIDC permissions prevents silent CI bypasses.
 
 ## 7. Advantages
-* Eliminates phantom bumps on `@evra-ui/icons` and cross-platform churn while protecting core contract alignment.
-* Full transitive license closure safety with `NOTICE` attribution preservation and zero silent pass on malformed metadata.
-* Objective, non-overlapping release-blocking definitions for Security Vulnerabilities, Tarball Integrity, and OIDC Provenance.
-* Preserves `MIT` clarity (`LICENSE`), `RCR-004` (`@deprecated` window `PROPOSED`), and `RCR-010` (`PROPOSED`).
+* Eliminates `linked` cross-platform Web/Native version coupling while preserving Web `headless-web`/`react` alignment (`Decision A`).
+* Explicit `8`-scenario matrix leaves zero ambiguity in `.changeset/config.json` design (`D1`).
+* Accurate attribution boundaries across bundled code, external transitive deps, `react-native-svg` optional peers, and `devDependencies` (`D2`).
+* Enforces least-privilege OIDC `id-token: write`, expiry-bound CVE waivers, and SHA-512 unpacked tarball verification (`D3`).
 
 ## 8. Disadvantages
-* Contributors must author Changesets across PRs touching public packages, and foundation schema breaks still cascade cleanly into dependent packages.
-* Transitive license + `NOTICE` automation requires maintaining custom CI verification scripts in `tooling/scripts` (Phase 05–06).
-* OIDC provenance blocks quick ad-hoc manual `npm publish` workflows from local machines (intentional security trade-off).
+* Mixed `fixed` + Web `linked` + independent `native`/`icons` requires contributor clarity in `.changeset/` review (`DXR-013`).
+* Phase 05–06 must implement custom tarball inspection (`THIRD_PARTY_NOTICES`, `attw`, SHA-512) and CVE waiver-expiry enforcement scripts in `tooling/`.
 
 ## 9. Consequences
-* Phase 05–07 `.changeset/config.json` configures `fixed` (`tokens`, `theme`, `core`), `linked` / dependency-driven platform UI, and independent `@evra-ui/icons`.
-* Phase 06–07 CI enforces Gate 1 (Vulnerabilities), Gate 2 (Integrity + `NOTICE` + `attw`), and Gate 3 (OIDC Provenance) independently.
+* Phase 05–07 `.changeset/config.json` implements `fixed` (`tokens`, `theme`, `core`), `linked` (`headless-web`, `react`), and independent `native` & `icons` (zero config files authored in Phase 02.5.2).
+* Phase 06–07 CI enforces Gates 1, 2, and 3 sequentially without skipping or silently waiving failures.
 
 ## 10. Alternatives Rejected
-* **Option A (All-7 forced `fixed` + combined gates):** Causes unneeded icon/cross-platform version churn and hides gate failures.
-* **Option B (All-independent without core synchronization):** Risks core token/theme/state version drift during `0.x`.
+* **Option A (All-7 `fixed`):** Phantom bumps across Web, Native, and Icons.
+* **Option B (`linked` Web+Native draft v1.2.0):** Breaks Native version independence under real Changesets rules (`P251-COR-009`).
 
 ## 11. Related Requirements
 * **Directly Addressed:** `NFR-014`, `NFR-029`, `NFR-030`, `RCR-001`–`003`, `RCR-005`–`009`, `DTR-014`.
@@ -73,21 +88,23 @@ Synchronizing `tokens`/`theme`/`core` prevents internal schema skew while freein
 * **Related (`PROPOSED` Extensions):** `RCR-004`, `RCR-010`.
 
 ## 12. Related Open Questions
-* `Q-009` (Third-party dependency & MIT/SPDX governance — remains `OPEN` awaiting Maintainer acceptance of this revised ADR and Phase 05–07 CI gate implementation).
+* `Q-009` (Third-party dependency & MIT/SPDX governance — remains `OPEN` pending Maintainer acceptance of `ADR-011` v1.3.0 and Phase 05–07 CI gate implementation).
 
 ## 13. Related Architecture Documents
 * [21-VERSIONING-AND-COMPATIBILITY-ARCHITECTURE.md](../21-VERSIONING-AND-COMPATIBILITY-ARCHITECTURE.md) (`EVRA-DOC-057`)
 * [22-ARCHITECTURE-SECURITY-AND-RISK-REVIEW.md](../22-ARCHITECTURE-SECURITY-AND-RISK-REVIEW.md) (`EVRA-DOC-058`)
 * [18-BUILD-AND-DISTRIBUTION-ARCHITECTURE.md](../18-BUILD-AND-DISTRIBUTION-ARCHITECTURE.md) (`EVRA-DOC-054`)
+* [44-PHASE-02-5-1-TECHNICAL-VALIDATION-MATRICES.md](../phase-02-5-1/44-PHASE-02-5-1-TECHNICAL-VALIDATION-MATRICES.md) (`EVRA-DOC-080`)
 
 ## 14. Validation Criteria
-* Changesets config test confirms `@evra-ui/icons` bump leaves core untouched, while `@evra-ui/theme` breaking bump cascades to dependent UI packages cleanly.
-* CI negative fixture tests confirm Gate 1 blocks High/Critical CVE, Gate 2 blocks missing `LICENSE`/`NOTICE` or malformed SPDX metadata (`"UNKNOWN"` / disjunctive `OR`), and Gate 3 enforces OIDC `--provenance`.
+* Phase 05–07 Changesets dry-run fixtures (`changeset version`) verify all `8` scenarios (`D1`: specifically Scenario 4/5 proving Web `2.0.0` leaves `@evra-ui/native` at `1.0.x`).
+* CI negative fixture tests confirm Gate 1 blocks runtime CVEs & expired waivers, Gate 2 blocks leaked `src/`, missing `LICENSE`/`THIRD_PARTY_NOTICES`, or unapproved disjunctive SPDX (`(GPL-3.0 OR MIT)`), and Gate 3 enforces OIDC `--provenance` strictly in protected release jobs.
 
 ## 15. Review History
 * `2026-12-16` — `1.0.0` (`PROPOSED`): Initial Phase 02 supply-chain & release ADR.
-* `2026-12-16` — `1.1.0` (`PROPOSED`): Standardized 20-element template (`FND-007`).
-* `2026-12-16` — `1.2.0` (`PROPOSED`): **Phase 02.4 Revision (`REVISE` by Maintainer `Ezhil`):** Replaced blanket all-package lockstep with Scoped Hybrid (`fixed` foundation vs. independent `@evra-ui/icons` & unaffected packages), mandated transitive license closure + `NOTICE` + missing/ambiguous metadata `BLOCK` rule, and separated Vulnerability, Integrity, and Provenance gates cleanly.
+* `2026-12-16` — `1.1.0` (`PROPOSED`): Standardized 20-element template.
+* `2026-12-16` — `1.2.0` (`PROPOSED`): Phase 02.4 revision (`REVISE` by `Ezhil`): scoped versioning, transitive SPDX/NOTICE, separated 3 gates.
+* `2026-12-16` — `1.3.0` (`PROPOSED`): **Phase 02.5.2 Revision (`Decision A` & `P251-COR-009`–`011`):** Separated `fixed` `[tokens, theme, core]`, `linked` `[headless-web, react]`, independent `@evra-ui/native`, independent `@evra-ui/icons` with `workspace:^` cascade + `8` explicit release scenarios; partitioned bundled `THIRD_PARTY_NOTICES` vs. external/optional peer (`react-native-svg`) vs. `devDeps`; added Gate 1 waiver expiry/authority rules, Gate 2 SHA-512/allowlist checks, and Gate 3 OIDC `id-token: write` isolation.
 
 ## 16. Supersession Information
-* Internally revises `v1.1.0` versioning and supply-chain gate wording. Remains `PROPOSED` awaiting Maintainer re-review.
+* Internally revises `v1.2.0` Changesets grouping, `NOTICE` peer scope, and Gate 1–3 auditability rules. Remains `PROPOSED` awaiting Maintainer re-review.

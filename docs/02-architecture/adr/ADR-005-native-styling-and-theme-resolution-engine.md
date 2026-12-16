@@ -3,92 +3,99 @@
 | Field | Value |
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-005` |
-| **Title** | Subtree & Pre-Hydration Web `ThemeProvider` vs. Two-Level Structural Native `StyleSheet` Cache |
-| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Updated v1.2.0 awaiting re-review)* |
+| **Title** | Subtree Inertness, Two-Phase SSR Pre-Hydration Web `ThemeProvider` & Bijective Canonical Native `StyleSheet` Cache |
+| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Updated v1.3.0 in Phase 02.5.2 awaiting re-review)* |
 | **Date** | `2026-12-16` |
-| **Version** | `1.2.0` *(Phase 02.4 Revision)* |
+| **Version** | `1.3.0` *(Phase 02.5.2 Revision — Implements `P251-COR-003`, `P251-COR-004`, `P251-COR-005`)* |
 
 ---
 
 ## 1. Context
-`EVRA-DOC-005` established CSS Modules + CSS Variables on Web and `React Native StyleSheet` on Native, with theme delivery mechanics deferred to `Q-015`. During Phase 02.3 review (`Ezhil`, `2026-12-16`), the Maintainer issued **`REVISE`** on `EVRA-ADR-005`: *"Revise subtree rendering, SSR/pre-hydration theme initialization, and Native structural cache correctness before acceptance."* Specifically, defaulting blindly to `display: contents` creates accessibility/layout caveats, `mode="system"` pre-hydration FOUC vs. React hydration mismatch behavior needed rigorous specification, and Native structural theme caching needed exact key canonicalization, cache invalidation, and default-theme eviction protection.
+`EVRA-DOC-005` established CSS Modules + CSS Variables on Web and `React Native StyleSheet` on Native (`Q-015`). During Phase 02.3 (`Ezhil`, `2026-12-16`), the Maintainer issued **`REVISE`** on `EVRA-ADR-005`: *"Revise subtree rendering, SSR/pre-hydration theme initialization, and Native structural cache correctness before acceptance."* Phase 02.4 (`v1.2.0`) introduced `getThemeProps()`, `getThemeInitScript()`, and sorted `themeCacheKey` caching. Phase 02.5.1 review (`P251-FND-003`, `004`, `005`) identified three remaining precision defects: (1) fallback `display: contents` lacked explicit TypeScript/runtime prohibition against `role`/`aria-*`/`tabIndex`/box props per MDN accessibility-tree/box caveats, (2) SSR `mode="system"` needed an explicit **two-phase hydration contract** (`useSyncExternalStore` + deterministic SSR first-render parity, CSP `nonce`, `JSON.stringify` injection defense, router placement, nested `mode="system"` semantics, and honest non-assertion until browser evidence exists), and (3) `themeCacheKey` falsely claimed a fixed-width hash had *"zero collisions"* while omitting exact canonical grammar for arrays/numbers/strings/`null`/non-serializable rejection.
 
 ## 2. Problem Statement
-How should EVRA UI's separated Web (`@evra-ui/react`) and Native (`@evra-ui/native`) `ThemeProvider` architectures deliver light, dark, OS-adaptive `system`, and nested brand themes without unnecessary DOM wrappers, SSR flash/hydration mismatches, or Native `StyleSheet` cache thrashing / stale hits?
+How should EVRA UI's separated Web (`@evra-ui/react`) and Native (`@evra-ui/native`) `ThemeProvider` engines deliver root, subtree, `mode="system"`, and custom themes with zero unnecessary DOM wrappers, guarded fallback safety, explicit two-phase SSR/client state synchronization, and mathematically collision-safe Native `StyleSheet` caching?
 
 ## 3. Decision Drivers
 * Preserve strict Web (`--evra-*` CSS Vars) and Native (`StyleSheet`) platform separation (`CON-003`, `CON-006`).
-* Render nested Web subtree themes without injecting unwanted Flex/Grid block wrappers **and** without depending on `display: contents` side effects or unapproved `asChild` (`CBR-011` `PROPOSED`).
-* Resolve SSR/pre-hydration initial `light`/`dark`/`system` theme state cleanly prior to paint **without** React hydration mismatches (`PLR-006`).
-* Guarantee Native theme caching works reliably even when consumers construct inline `createTheme(...)` objects on re-render, with exact invalidation and bounded memory (`NFR-002` `TARGET_PENDING`).
-* Support zero-provider fallback rendering (`TSR-016` `PROPOSED`, `NFR-004`) and `FR-041` (`PROPOSED`) TypeScript augmentation compatibility.
+* Eliminate Flex/Grid layout wrapper distortion and MDN `display: contents` semantic/box hazards without relying on unapproved `asChild` (`CBR-011` `PROPOSED`).
+* Contract deterministic SSR vs. client hydration alignment and strict `NFR-013` sanitization / CSP compatibility without claiming browser-proven FOUC/hydration results prematurely.
+* Enforce bijective canonical structural cache serialization in `@evra-ui/theme` with exact invalidation and pinned defaults (`NFR-002` `TARGET_PENDING`).
+* Support zero-provider fallback rendering (`TSR-016` `PROPOSED`, `NFR-004`) and `FR-041` (`PROPOSED`) TypeScript augmentation hooks.
 
 ## 4. Considered Options
 * **Option A — JS Style Object Context on Both Web & Native:** Violates Web zero-runtime CSS (`NFR-001`).
 * **Option B — CSS Parser Polyfill on Native:** Violates Native `StyleSheet` constraint (`CON-006`).
-* **Option C — Refined Separated Platform Delivery Backed by Canonical `@evra-ui/theme` (`PROPOSED` Revision):**
-  1. **Web Subtree & Root Rendering (`@evra-ui/react`, zero DOM wrapper bloat & zero `asChild` dependency):**
-     * *Root Document Mode (`target="document"` or `applyToDocumentRoot`):* Writes `data-evra-theme` and delta `--evra-*` vars onto `document.documentElement` (`<html>`) directly (`0` DOM wrapper elements added).
-     * *Consumer-Host Binding (`renderContainer` / `getThemeProps()` — Preferred for Subtree Scopes):* Exposes `{ "data-evra-theme": resolved.mode, style: deltaCssVars }` props so consumers spread theme scope directly onto their existing semantic `<section>`, `<main>`, or layout container (`0` extra DOM nodes, zero `display: contents` side effects, zero `asChild` merge hacks).
-     * *Transparent Subtree Wrapper Fallback (Default when no `getThemeProps()` consumer host is used):* Renders `<div data-evra-theme={resolved.mode} style={{ ...deltaCssVars, display: "contents" }}>` only for pure React Context + descendant CSS var inheritance — explicitly documenting `display: contents` limits (cannot carry container background/padding/border itself; consumer sets background via child surface component or uses `getThemeProps()` on a real box).
-     * *Portal Propagation:* Portal hosts (`Dialog`, `Popover`, `Tooltip`, `Toast`) read nearest `ThemeContext` and mirror `data-evra-theme` + active delta `--evra-*` onto the body-mounted Portal container.
-  2. **Web SSR & Pre-Hydration Initialization (`PLR-006`, Zero Hydration Mismatch):**
-     * *Static Known Mode (`mode="light" | "dark"`):* Server emits exact `data-evra-theme` + delta `--evra-*` inline vars directly in SSR HTML (`0` flash, `0` mismatch).
-     * *OS-Adaptive Root Mode (`mode="system"`):* `@evra-ui/react` provides an optional deterministic inline script string **`getThemeInitScript({ storageKey?, defaultMode? })`** placed in Next.js `<head>` (`beforeInteractive`) that synchronously resolves OS `window.matchMedia("(prefers-color-scheme: dark)")` (and optional app-owned preference key) onto `<html>` `data-evra-theme` **before first paint**. Because `<html>` carries consumer `suppressHydrationWarning` while `ThemeProvider` reads initial mounted state via `useSyncExternalStore` / post-mount `useEffect` (returning consistent server/first-client JS state until post-hydration sync while CSS `--evra-*` vars have already styled the DOM accurately via `data-evra-theme`!), **neither SSR FOUC nor React tree hydration errors occur**. *(Nested `mode="system"` subtrees inherit resolved root mode cleanly via CSS + effect without rendering mismatched markup.)*
-  3. **Native Canonical Structural Theme Cache (`@evra-ui/theme` + `@evra-ui/native`):**
-     * *Deterministic Key (`themeCacheKey`):* `createTheme()` computes a canonical structural hash (`themeCacheKey`) by traversing normalized `ThemeSchema` paths in **sorted key order** (formatting numeric/string/rgba scalars deterministically — independent of JavaScript property insertion order or object reference!).
-     * *Context Stability:* Native `ThemeProvider` memoizes the resolved theme by `[parentThemeCacheKey, overridesCacheKey]` so parent re-renders passing equivalent inline `theme={{ ... }}` objects keep the exact same Context reference and cache key.
-     * *Two-Level Cache & Eviction Safety:* Static layout rules compile once at module load (`StyleSheet.create`). Component theme sheets resolve from a **pinned non-evicting base map** (holding built-in `defaultLightTheme` and `defaultDarkTheme` so light/dark flips are always `O(1)` warm hits) PLUS a **bounded per-component LRU `Map<string, StyleSheetStyles>`** (e.g., max `16` custom theme entries per component) keyed strictly by `${themeCacheKey}:${variant}:${size}:${disabled}:${pressed}` (**exact invalidation**: any single token change produces a new `themeCacheKey`, guaranteeing `0` stale hits; dev-mode `Object.freeze` guards against accidental cache mutation).
+* **Option C — Precision Separated Platform Delivery Backed by Canonical `@evra-ui/theme` (`PROPOSED` v1.3.0 Revision):**
+  1. **Web Subtree & Root Delivery (`@evra-ui/react` — Strict Precedence & Inert Fallback Invariant, `P251-COR-003`):**
+     * *Priority 1 — Global Document Root (`target="document"`):* Writes `data-evra-theme` and active delta `--evra-*` vars onto `document.documentElement` (`<html>`) (`0` wrapper DOM nodes).
+     * *Priority 2 — Subtree Host Prop Binding (`getThemeProps()`):* Preferred subtree API returning `{ "data-evra-theme": resolved.mode, style: deltaCssVars }` for consumer spread onto concrete `<section>`, `<main>`, or layout box containers (`0` extra DOM nodes, preserves full CSS layout box & ARIA semantics without `CBR-011` `asChild`).
+     * *Constrained Fallback — Strictly Inert `display: contents` (`ThemeProvider` without `getThemeProps()`):* Emits `<div data-evra-theme={resolved.mode} style={{ ...deltaCssVars, display: "contents" }}>` **ONLY** as a CSS-inheritance/Context fallback. TypeScript public prop contracts (`ThemeProviderProps`) MUST forbid `role`, `aria-*`, `tabIndex`, `id`, `onClick`, or layout/background `className` props on this fallback wrapper (`display: contents` suppresses principal CSS box generation — backgrounds/borders/padding/scroll do not render — and MDN documents accessibility-tree stripping hazards across browser versions if semantics attach to box-less elements). Consumers needing container boxes, backgrounds, overflow, or landmark semantics MUST use `target="document"`, `getThemeProps()`, or an inner surface component. Validated in `DVG-008` multi-engine Playwright AX-tree checks.
+     * *Portal Propagation:* Portal hosts (`Dialog`, `Popover`, `Tooltip`, `Toast`) read nearest `ThemeContext` and mirror `data-evra-theme` + active delta `--evra-*` onto their body-mounted portal container.
+  2. **Web SSR & Pre-Hydration Two-Phase Synchronization Contract (`PLR-006`, `P251-COR-004`):**
+     * *Phase 1 — Pre-Hydration DOM Attribute Initialization (`getThemeInitScript({ storageKey?, defaultMode? })`):* Optional synchronous script helper returning deterministic JavaScript intended strictly for consumer-rendered `<head>` placement (`app/layout.tsx` `<head>` or `pages/_document.tsx` `<Head>` before first paint), paired with consumer `<html suppressHydrationWarning>` and strict CSP `<script nonce={nonce}>`. EVRA components never invoke `dangerouslySetInnerHTML` (`NFR-013`). Inputs passed to `getThemeInitScript()` MUST enforce strict validation (`defaultMode` allowlisted `"light" | "dark"`, `storageKey` regex/string-embedded strictly via `JSON.stringify` — zero raw template interpolation). Storage persistence (`localStorage`/cookies) stays application-owned (`EVRA-DOC-009`).
+     * *Phase 2 — Deterministic React Context Sync (`useSyncExternalStore` / Post-Mount Effect):* Static `mode="light" | "dark"` serializes identically in SSR and hydration. For `mode="system"`, `ThemeProvider` initializes React Context `resolvedMode` **deterministically to `defaultMode` during SSR and the initial client hydration pass** (zero module-scope or render-time reads of `window`, `document`, or `matchMedia` per `PLR-004`) and synchronizes cleanly to the pre-hydrated DOM state + `window.matchMedia("(prefers-color-scheme: dark)")` subscription immediately post-mount via `useSyncExternalStore` / `useEffect`. *(Note: Components toggling purely via CSS `--evra-*` / `[data-evra-theme="dark"]` selectors avoid visual shift pre-paint, whereas JS render branches reading `useTheme().resolvedMode` update on post-mount sync; zero pre-hydration FOUC and zero `#418`/`#425` hydration errors remain target behavior requiring Phase 05–06 Playwright `SMK-07`/`SMK-08` verification, never pre-claimed as proven.)*
+     * *Nested `mode="system"` Disambiguation:* An explicit child `<ThemeProvider mode="system">` resolves its light/dark polarity from the **OS `prefers-color-scheme` media query** (independent of an ancestor `<ThemeProvider mode="dark">`), whereas omitting `mode` inherits the nearest ancestor theme cleanly.
+  3. **Native Bijective Canonical Serialization & Two-Level `StyleSheet` Cache (`@evra-ui/theme` + `@evra-ui/native`, `P251-COR-005`):**
+     * *Exact Canonical Structural Serialization (`themeCacheKey` — Zero Hash-Collision Fallacy):* Instead of relying on a fixed-width non-cryptographic hash while falsely claiming zero collisions, `createTheme()` computes a **bijective deterministic canonical structural string** `themeCacheKey` across normalized `ThemeSchema` data:
+       - **Objects:** Keys sorted lexicographically (`localeCompare` forbidden — code-unit `<` / `sort()` only); entries with `undefined` values omitted deterministically.
+       - **Arrays:** Order preserved verbatim (`[a, b]` != `[b, a]`, e.g., `fontFamily` fallback stacks or native shadow lists); sparse holes rejected.
+       - **Numbers:** Normalized (`-0` coerced to `0`, canonical decimal representation); `NaN`, `Infinity`, and `-Infinity` rejected loudly (`TypeError`).
+       - **Strings / Booleans / `null`:** Strings escaped and length/delimiter-framed (`JSON.stringify`), `true`/`false`/`null` encoded canonically without ambiguity (`"null"` != `null`).
+       - **Unsupported Non-Serializable Inputs:** Functions, `Symbol`, `BigInt`, DOM/RN host refs, `Map`/`Set` instances, or circular object graphs **MUST throw synchronously (`TypeError`) inside `createTheme()`** in strict/dev validation so uncacheable themes fail fast rather than corrupting keys.
+     * *Context Stability & Exact LRU Invalidation:* Native `ThemeProvider` memoizes by `[parentThemeCacheKey, overridesCacheKey]`, preserving React Context object identity across parent re-renders passing equivalent inline `theme={{ ... }}` literals. Component sheets combine a **pinned non-evicting base `Map`** (`defaultLightTheme` and `defaultDarkTheme`, never evicted across toggles) with a **bounded per-component LRU `Map<string, StyleSheetStyles>`** (default max `16` custom entries) keyed bijectively by `${themeCacheKey}|${variant}|${size}|${disabled}|${pressed}` (using unambiguous framing so collisions are mathematically impossible — zero stale cache hits; dev `Object.freeze` catches external mutation). Note: Phase 06 profiling (`DVG-007`) must monitor both JS LRU hit rate and cumulative React Native `StyleSheet.create` style-ID growth (`NFR-002` remains `TARGET_PENDING` per `DEC-P1-002`).
 
-## 5. Proposed Decision *(Revised Proposal — Awaiting Maintainer Re-Review)*
-**Proposed Recommendation: Option C — Adopt Root `<html>` + Preferred `getThemeProps()` / Safe `display: contents` Fallback Web delivery, Pre-Hydration `getThemeInitScript()` + Hydration-Safe Sync (`mode="system"`), Portal var mirroring, and Native two-level canonical `themeCacheKey` + pinned-defaults bounded LRU `StyleSheet` caching.**
+## 5. Proposed Decision *(Revised Proposal v1.3.0 — Awaiting Maintainer Re-Review)*
+**Proposed Recommendation: Option C — Adopt Root `target="document"` + Subtree `getThemeProps()` + Inert Constrained `display: contents` Fallback (zero `asChild`), Two-Phase SSR/Client Pre-Hydration Contract (`getThemeInitScript` `JSON.stringify` + CSP `nonce` + deterministic post-mount `useSyncExternalStore` sync), and Native Bijective Canonical Serialization `themeCacheKey` + Pinned Defaults + Bounded Custom LRU `StyleSheet` Cache.**
 
 ## 6. Rationale
-Preferring `<html>` root attachment and `getThemeProps()` container spreading avoids both `<div>` Flex/Grid breakage AND `display: contents` box-less edge cases, separating pre-paint DOM CSS variables (`getThemeInitScript()` + `data-evra-theme`) from React JS render state eliminates `mode="system"` FOUC and hydration mismatches cleanly, and sorted-key canonical `themeCacheKey` + pinned defaults + bounded LRU fixes every inline-object miss and eviction hazard on React Native.
+Restricting `display: contents` to an inert fallback wrapper prevents accessibility-tree and layout-box bugs while preserving `getThemeProps()` / `<html>` as zero-wrapper primaries; separating Phase 1 DOM initialization from Phase 2 SSR-matched client Context hydration avoids hydration mismatches cleanly without unverified claims; and replacing a "collision-free hash" claim with an exact bijective canonical serializer guarantees zero false cache hits.
 
 ## 7. Advantages
-* Eliminates Flex/Grid wrapper distortion without requiring unapproved `CBR-011` (`asChild`) or breaking box styling when `getThemeProps()` is used.
-* Zero pre-hydration FOUC and zero React hydration mismatch for `mode="system"`, while keeping persistence (`localStorage`/`AsyncStorage`) application-owned (`EVRA-DOC-009`).
-* Canonical sorted-key `themeCacheKey` prevents inline object thrashing and stale cache hits on Native (`NFR-002`).
-* Pinned default `light`/`dark` slots + bounded custom LRU guarantee predictable memory and fast mode toggling.
+* Eliminates wrapper layout distortion AND browser `display: contents` ARIA/box traps without needing unapproved `CBR-011` (`asChild`).
+* Explicit two-phase SSR/hydration contract protects strict CSP (`nonce`), blocks `storageKey` injection (`JSON.stringify` + `NFR-013`), and avoids `#418`/`#425` hydration errors while noting runtime proof stays smoke-gated.
+* Exact canonical serialization eliminates hash collisions, handles arrays/scalars/nested extensions (`FR-041` `PROPOSED`), and rejects non-serializable theme inputs loudly.
+* Pinned base themes guarantee `O(1)` non-evicting light/dark toggling on Native.
 
 ## 8. Disadvantages
-* Pre-hydration root `mode="system"` requires Next.js/SSR apps to render `<head>` initialization script + `suppressHydrationWarning` on `<html>` (documented cleanly in setup guides per `DXR-014`).
-* Components with custom `display: contents` fallback wrapper require explicit surface children to render background colors if `getThemeProps()` is omitted.
-* Numeric RN frame/memory thresholds remain `TARGET_PENDING` (`DEC-P1-002`) until Phase 06 profiling (`DVG-007`).
+* Canonical serialized string keys carry slightly larger memory per unique active custom theme key slot than compact 32-bit hashes (mitigated cleanly by bounding custom LRU `Map` slots per component).
+* Consumer Next.js `mode="system"` apps must wire `<head>` `getThemeInitScript()` + `suppressHydrationWarning` + optional CSP `nonce` per docs (`DXR-014`).
+* Numeric Native frame/memory budgets (`NFR-002`) remain `TARGET_PENDING` (`DEC-P1-002`) until Phase 06 profiling (`DVG-007`).
 
 ## 9. Consequences
-* `@evra-ui/theme` owns sorted-key canonical `themeCacheKey` hashing (pure TS, zero UI/DOM/RN).
-* Web `ThemeProvider` exposes `target="document"` / `getThemeProps()` / fallback wrapper + `getThemeInitScript()` helper; Portals mirror active theme attributes/delta vars.
-* Native components separate pinned base sheets from bounded custom LRU sheets (`StyleSheet.create`).
+* `@evra-ui/theme` exports `createTheme()`, canonical bijective `serializeThemeKey()` -> `themeCacheKey`, and `NaN`/function/cycle validation.
+* `@evra-ui/react` implements `target="document"`, `getThemeProps()`, inert fallback `ThemeProviderProps` (omitting DOM/ARIA/box attrs), `getThemeInitScript()`, two-phase `useSyncExternalStore` sync, and Portal variable mirroring.
+* `@evra-ui/native` separates pinned default `StyleSheet` maps from bounded custom LRU maps (`DVG-007`).
 
 ## 10. Alternatives Rejected
 * **Option A (JS style object Context on Web):** Violates `CON-003` & `NFR-001`.
-* **Option B (CSS variable parser on Native):** Violates `CON-006`.
-* **Prior v1.0.0/v1.1.0 drafts (Mandatory block `<div>`, `WeakMap` object identity, unguarded `display: contents` only):** Rejected under `FND-003`, `FND-005`, and Phase 02.3 Maintainer `REVISE` ruling.
+* **Option B (CSS cascade polyfill on Native):** Violates `CON-006`.
+* **Prior v1.0.0–v1.2.0 Drafts (Unguarded `display: contents` allowing wrapper props, unspecified render-time hydration reads, fixed-width hash claiming `"0 collisions"`):** Rejected under `FND-003`/`005`, Maintainer `REVISE` ruling, and `P251-COR-003`–`005`.
 
 ## 11. Related Requirements
 * **Directly Addressed:** `FR-028`, `FR-029`, `FR-030`, `TSR-003`–`TSR-006`, `TSR-009`.
-* **Supporting:** `FR-031`, `FR-032`, `NFR-002` (`TARGET_PENDING`), `NFR-004`, `NFR-006`, `PLR-004`, `PLR-006`, `PLR-008`, `DXR-014`.
+* **Supporting:** `FR-031`, `FR-032`, `NFR-002` (`TARGET_PENDING`), `NFR-004`, `NFR-006`, `NFR-013`, `PLR-004`, `PLR-006`, `PLR-008`, `A11Y-001`, `DXR-014`.
 * **Related:** `FR-041` (`PROPOSED`), `TSR-016` (`PROPOSED`).
 
 ## 12. Related Open Questions
-* `Q-015` (Separated Web & Native theme resolution and caching engine). *(Remains `OPEN` pending Maintainer acceptance of this revised ADR and Phase 06 verification.)*
+* `Q-015` (Separated Web & Native theme resolution and caching engine). *(Remains `OPEN` pending Maintainer acceptance of this revised ADR and Phase 05–06 verification.)*
 
 ## 13. Related Architecture Documents
 * [09-WEB-PLATFORM-ARCHITECTURE.md](../09-WEB-PLATFORM-ARCHITECTURE.md) (`EVRA-DOC-045`)
 * [10-NATIVE-PLATFORM-ARCHITECTURE.md](../10-NATIVE-PLATFORM-ARCHITECTURE.md) (`EVRA-DOC-046`)
 * [13-STYLING-ARCHITECTURE.md](../13-STYLING-ARCHITECTURE.md) (`EVRA-DOC-049`)
 * [15-THEME-ARCHITECTURE.md](../15-THEME-ARCHITECTURE.md) (`EVRA-DOC-051`)
+* [22-ARCHITECTURE-SECURITY-AND-RISK-REVIEW.md](../22-ARCHITECTURE-SECURITY-AND-RISK-REVIEW.md) (`EVRA-DOC-058`)
 
 ## 14. Validation Criteria
-* Pure Node tests assert canonical `themeCacheKey` equality across reordered/equivalent inline overrides, `0` key collisions on token changes, and strict LRU cap eviction without evicting pinned `light`/`dark` defaults.
-* Playwright SSR smoke tests verify `getThemeInitScript()` renders zero dark/light FOUC, zero React hydration console warnings, intact Flex/Grid bounds via `getThemeProps()` / `<html>`, and nested Portal inheritance.
+* Pure Node unit tests assert canonical bijective `themeCacheKey` identity across reordered keys, distinct array orderings, `-0`/`0` & `null`/string encoding, synchronous `TypeError` throws on functions/`Symbol`/`NaN`/cycles, and bounded LRU eviction preserving pinned `light`/`dark` defaults.
+* Multi-engine Playwright (`Chromium`/`Firefox`/`WebKit`) SSR smoke tests (`SMK-07`, `SMK-08`, `DVG-008`) verify `getThemeInitScript()` `JSON.stringify` injection defense, `<script nonce>` CSP compatibility, zero hydration console warnings under `mode="system"`, inert `display: contents` AX-tree parity vs. `getThemeProps()`/`<html>`, and Portal inheritance.
 
 ## 15. Review History
 * `2026-12-16` — `1.0.0` (`PROPOSED`): Initial Phase 02 theme resolution ADR.
 * `2026-12-16` — `1.1.0` (`PROPOSED`): Refined for `FND-003` & `FND-005`.
-* `2026-12-16` — `1.2.0` (`PROPOSED`): **Phase 02.4 Revision (`REVISE` by Maintainer `Ezhil`):** Added `getThemeProps()` preferred host over `display: contents` caveats, exact `getThemeInitScript()` pre-hydration + hydration-safe `mode="system"` contract, sorted-key canonical `themeCacheKey`, pinned defaults + bounded custom LRU + cache invalidation invariants.
+* `2026-12-16` — `1.2.0` (`PROPOSED`): Phase 02.4 revision (`REVISE` by `Ezhil`): added `getThemeProps()`, `getThemeInitScript()`, sorted `themeCacheKey`, pinned defaults.
+* `2026-12-16` — `1.3.0` (`PROPOSED`): **Phase 02.5.2 Revision (`P251-COR-003`, `004`, `005`):** Enforced inert `display: contents` prop bans, explicit two-phase SSR pre-hydration contract (`useSyncExternalStore`, CSP `nonce`, `JSON.stringify`, nested `mode="system"`, non-assertion until browser smoke), and replaced collision-free hash claim with bijective canonical structural serialization grammar + non-serializable value rejection.
 
 ## 16. Supersession Information
-* Internally revises `v1.1.0` theme delivery details. Remains `PROPOSED` awaiting Maintainer re-review.
+* Internally revises `v1.2.0` subtree, hydration, and Native serialization contracts. Remains `PROPOSED` awaiting Maintainer re-review.

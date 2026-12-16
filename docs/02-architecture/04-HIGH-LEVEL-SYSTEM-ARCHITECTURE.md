@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-040` |
 | **Title** | High-Level System Architecture |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -49,10 +49,9 @@ flowchart TB
 
     subgraph RT_SHARED["Shared Runtime & Contract Core (Zero DOM / Zero RN Imports)"]
         SH_ICON["Icons Entry (@evra-ui/icons: platform Web / Native outputs)"]
-        SH_CORE["Shared Core (@evra-ui/core: Contracts, State Models, Pure Algorithms)"]
-        SH_THEME["Shared Theme (@evra-ui/theme: Schema, createTheme, Deep Merge, Validation)"]
-        SH_TOK["Design Tokens (@evra-ui/tokens: Raw, Semantic & Component Token Objects)"]
-        SH_CORE --> SH_THEME
+        SH_CORE["Shared Core (@evra-ui/core: Contracts, State Models, Pure Algorithms — 0 EVRA Deps)"]
+        SH_THEME["Shared Theme (@evra-ui/theme: Schema, createTheme, Deep Merge, Contrast Validation)"]
+        SH_TOK["Design Tokens (@evra-ui/tokens: Raw & Semantic Token Objects)"]
         SH_THEME --> SH_TOK
     end
 
@@ -92,7 +91,7 @@ At application runtime inside a consumer bundle, **Web and Native paths never to
 2. **Web Runtime Path (`@evra-ui/react`, `@evra-ui/headless-web`):**
    * Consumes precompiled CSS Modules with hashed local class names alongside CSS Custom Properties (`--evra-*`) emitted onto the Web `ThemeProvider` root wrapper (with `:root` fallback defaults for `TSR-016` zero-provider rendering).
    * Interactive (`HEADLESS_AND_STYLED` and `STYLED_WITH_BASIC_BEHAVIOR`) modules carry `'use client'` module directives where React state/effects/DOM APIs run, keeping pure tokens/static style contracts safe inside Next.js Server Components (`PLR-005`, `FR-037`).
-3. **Native Runtime Path (`@evra-ui/native`, `@evra-ui/headless-native`):**
+3. **Native Runtime Path (`@evra-ui/native`, `@evra-ui/native/headless` Subpath):**
    * Resolves active semantic theme tokens into memoized `StyleSheet` style objects via React Context (`ThemeProvider`), avoiding per-render style object churn (`NFR-002`, `TSR-009`).
    * Maps interaction and accessibility onto React Native primitives (`Pressable`, `Modal`, `AccessibilityInfo`, `hitSlop`) cleanly compatible with Expo managed workflow and Metro (`PLR-008`–`012`).
 4. **Icons Separation (`@evra-ui/icons`):**

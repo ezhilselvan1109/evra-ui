@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-045` |
 | **Title** | Web Platform Architecture |
-| **Version** | `1.2.0` |
+| **Version** | `1.3.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Web Platform Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -34,9 +34,9 @@ flowchart TB
 
 ## 2. Next.js Compatibility & RSC Client Boundaries (`COR-008`, `PLR-002`, `PLR-005`, `FR-037`)
 
-EVRA UI splits Server Component-safe exports cleanly from interactive client modules (`EVRA-ADR-009` `PROPOSED`, `v1.2.0`) so Server Components never evaluate client hooks or `createContext` *(note: Next.js `14.x`/`15.x` App & Pages Router compatibility remains a **Targeted Candidate**, unverified until Phase 05–06 `apps/nextjs-demo` smoke tests pass per `EVRA-ADR-002`)*:
-1. **Explicit Server-Safe Entry (`@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/react/server`):** Pure token dictionaries, theme utilities (`createTheme`), and stateless `STYLED_ONLY` components (zero `"use client"`, verified via static AST lint prohibiting `useState`/`useContext`/`useEffect`/browser globals) execute cleanly inside Server Component modules.
-2. **Client-Boundary Tier (`"use client"` preserved on compiled interactive bundles):** Web `ThemeProvider` (`React.createContext`), `@evra-ui/headless-web` hooks/primitives, and interactive `STYLED_WITH_BASIC_BEHAVIOR` / `HEADLESS_AND_STYLED` components preserve verbatim `"use client"` banners per entry via Rollup `preserveModules` + directive-preserving build rules (`EVRA-ADR-009` `PROPOSED`). The root barrel `@evra-ui/react` preserves client boundaries on interactive exports while `@evra-ui/react/server` provides explicit Server Component entry isolation.
+EVRA UI splits Server Component-safe exports cleanly from interactive client modules (`EVRA-ADR-009` `PROPOSED`, `v1.3.0`) so Server Components never evaluate client hooks or `createContext` *(note: Next.js `14.x` [`React 18`] vs. `15.x` [`React 18` Pages / `React 19` App] and `Chromium`/`Firefox`/`WebKit` browser engines remain **Targeted Candidate** cells promoted strictly per cell via `SMK-07`/`08` & Playwright Gate 3 per `EVRA-ADR-002` `v1.3.0`; **`Strict-ESM Edge` compatibility remains strictly `UNVERIFIED`** until `SMK-12` passes)*:
+1. **Explicit Server-Safe Entry (`@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/react/server`):** Pure token dictionaries, theme utilities (`createTheme`), and stateless `STYLED_ONLY` components (zero `"use client"`, verified via static AST lint prohibiting `useState`/`useEffect`/`useContext`/`createContext`/browser globals, `FR-037`, `PLR-004`) execute cleanly inside Server Component modules.
+2. **Client-Boundary Tier (`"use client"` preserved on compiled interactive bundles):** Web `ThemeProvider` (`React.createContext`), `@evra-ui/headless-web` hooks/primitives, and `@evra-ui/react` root `"."` / interactive subpaths preserve verbatim `"use client"` banners per module via Rollup `preserveModules: true` (`EVRA-ADR-009` `v1.3.0`). Consumers authoring pure React Server Components import explicitly from `@evra-ui/react/server`.
 3. **Pages Router & Vite/SPA React (`PLR-001`):** `"use client"` is ignored cleanly as a harmless string literal in Vite, Webpack SPA, and Next.js Pages Router SSR.
 
 ---
@@ -45,7 +45,7 @@ EVRA UI splits Server Component-safe exports cleanly from interactive client mod
 
 * **Zero Module-Scope DOM Access (`PLR-004`):** Neither `@evra-ui/react` nor `@evra-ui/headless-web` may evaluate `window`, `document`, `matchMedia`, or `getComputedStyle` during module import or initial render function bodies. DOM queries occur exclusively inside `useEffect` / `useLayoutEffect` (guarded via `typeof document !== "undefined"` SSR checks) or browser event handlers.
 * **Deterministic SSR IDs (`PLR-006`):** Form associations (`aria-labelledby`, `aria-describedby`, `aria-controls`, `for`) use React's built-in `useId()` (guaranteed under our React floor in [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md)), eliminating client/server mismatch warnings.
-* **No SSR Theme Flash & Pre-Hydration Init (`ADR-005` `PROPOSED`, `PLR-006`):** Static `light`/`dark` modes map directly to `:root` / `data-evra-theme` inline `--evra-*` custom properties in initial SSR HTML; OS-adaptive `mode="system"` pairs optional `<head>` pre-hydration `getThemeInitScript()` (`suppressHydrationWarning` on `<html>`) with post-mount React sync so neither visual flash nor hydration mismatch occurs ([15-THEME-ARCHITECTURE.md](./15-THEME-ARCHITECTURE.md)).
+* **No SSR Theme Flash & Pre-Hydration Two-Phase Sync (`ADR-005` `PROPOSED` v1.3.0, `PLR-006`):** Static `light`/`dark` modes map directly to `:root` / `data-evra-theme` inline `--evra-*` custom properties in SSR HTML; OS-adaptive `mode="system"` pairs Phase 1 consumer `<head>` `getThemeInitScript()` (`JSON.stringify` args + `nonce` + `<html suppressHydrationWarning>`, zero EVRA `dangerouslySetInnerHTML`) with Phase 2 SSR-matched initial Context render + post-mount `useSyncExternalStore`/`useEffect` sync (`0` render-time DOM reads; FOUC/hydration claims remain smoke-gated in `SMK-07`/`08`, [15-THEME-ARCHITECTURE.md](./15-THEME-ARCHITECTURE.md)).
 
 ---
 

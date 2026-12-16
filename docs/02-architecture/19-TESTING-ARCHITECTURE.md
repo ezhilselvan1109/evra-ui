@@ -4,14 +4,14 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-055` |
 | **Title** | Testing Architecture |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | QA & Verification Architect |
 | **Reviewer** | Maintainer (Pending Review) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Define EVRA UI's proportional multi-layer testing architecture spanning shared Node unit suites, Web DOM/Playwright/a11y testing, Native RNTL/Expo checks, TypeScript type tests, package export/pack checks, and `TARGET_PENDING` benchmark calibration governance (`DEC-P1-002`). |
-| **Scope** | Verification layers across all workspace packages and CI gates (`Q-006`, `Q-017`, `DEC-P1-002`, `ADR-010`); test tooling selections remain `PROPOSED` for Phase 02/06 execution. |
+| **Scope** | Verification layers across all workspace packages and CI gates (`Q-006`, `Q-017`, `DEC-P1-002`, `ADR-010` `ACCEPTED`); test tooling stack ratified in `EVRA-ADR-010`, while downstream Phase 05–06 harnesses & `DEC-P1-002` thresholds remain pending execution. |
 | **Related Documents** | [08-NON-FUNCTIONAL-REQUIREMENTS.md](../01-requirements/08-NON-FUNCTIONAL-REQUIREMENTS.md), [12-DOCUMENTATION-AND-TESTING-REQUIREMENTS.md](../01-requirements/12-DOCUMENTATION-AND-TESTING-REQUIREMENTS.md), [11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md](./11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md), [16-ACCESSIBILITY-ARCHITECTURE.md](./16-ACCESSIBILITY-ARCHITECTURE.md), [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) |
 | **Related Requirements** | `NFR-001`–`NFR-003`, `NFR-005`, `NFR-012`, `NFR-025`–`NFR-028`, `PLR-001`–`PLR-015`, `DXR-003`–`004`, `DTR-008`–`DTR-014`, `RCR-007`–`009` |
 
@@ -35,14 +35,14 @@ flowchart BT
 
 ---
 
-## 2. Testing Layer Matrix (`DTR-008`–`DTR-014`, `Q-017` `PROPOSED` in `ADR-010`)
+## 2. Testing Layer Matrix (`DTR-008`–`DTR-014`, `Q-017` — `EVRA-ADR-010` `ACCEPTED`)
 
-| Test Type | Target Scope | Candidate Tooling (`PROPOSED` via `ADR-010`) | Key Invariants Verified |
+| Test Type | Target Scope | Selected Tooling (`ADR-010` `ACCEPTED`) | Key Invariants Verified |
 |---|---|---|---|
 | **1. Pure Shared Unit (`DTR-009`, `NFR-027`)** | `tokens`, `theme`, `core` state/math | `Vitest` (Node environment, zero `jsdom`) | StrictMode double-render determinism (`NFR-003`), controlled/uncontrolled mode diagnostics (`CBR-003`), `createTheme` merge, contrast math (`A11Y-009`) |
 | **2. Type-Level (`NFR-025`, `CBR-016`)** | Public `.d.ts` exports & props | `tsc --noEmit` (`strict: true`, `skipLibCheck: false`) + Vitest `expectTypeOf` | Web types reject RN props & vice versa (`FR-006`), generic inference (`CBR-016` `PROPOSED`), JSDoc hover preservation (`DXR-005`) |
 | **3. Web Component & Interaction (`DTR-010`)** | `@evra-ui/headless-web`, `@evra-ui/react` | `Vitest` (`jsdom`) + `@testing-library/react` + `@testing-library/user-event` | Click/keyboard activation, `FocusScope` trap/restore (`FR-035`), `Escape`/outside dismissal (`FR-022`), `ref` forwarding (`CBR-009`), SSR render (`PLR-004`) |
-| **4. Native Component (`DTR-010`, `PLR-010`)** | `@evra-ui/headless-native`, `@evra-ui/native` | `Jest` (`jest-expo` / RN preset) + `@testing-library/react-native` | `Pressable` disabled/loading suppression (`FR-010`), `StyleSheet` caching (`TSR-009`), `allowFontScaling` (`A11Y-018`), `AccessibilityInfo` cleanup (`A11Y-019`) |
+| **4. Native Component (`DTR-010`, `PLR-010`)** | `@evra-ui/native/headless`, `@evra-ui/native` | `Jest` (`jest-expo` / RN preset) + `@testing-library/react-native` | `Pressable` disabled/loading suppression (`FR-010`), `StyleSheet` caching (`TSR-009`), `allowFontScaling` (`A11Y-018`), `AccessibilityInfo` cleanup (`A11Y-019`) |
 | **5. Accessibility (`DTR-011`, `DEC-P1-001`)** | Interactive Web & Native UI | `vitest-axe` (`axe-core`) + Playwright target-size/focus checks + Manual NVDA/VoiceOver/TalkBack checklists | Zero critical/serious `axe` violations, `WCAG 2.2 AA` checks (`2.4.11`/`2.5.8`), RN `accessibilityRole`/`State`/`Label`/`hitSlop` |
 | **6. Visual Regression (`DTR-012` `PROPOSED`)** | Styled variant matrices | `Playwright` component/story screenshots (optional Phase 06 activation) | Distinct light/dark & state diffs (`hover`, `focused`, `pressed`, `disabled`, `loading` — `NFR-022`) |
 | **7. Package Export & Integration (`DTR-013`, `RCR-007`)** | Packed tarballs & apps | `pnpm pack` dry-run + `attw` (`@arethetypeswrong/cli`) + Next.js & Expo CI demo apps | Dual ESM/CJS exports (`Q-013`), Next.js RSC `'use client'` hydration (`PLR-005`–`006`), Expo Metro resolution (`PLR-012`), plain `.js` consumer (`PLR-015`) |

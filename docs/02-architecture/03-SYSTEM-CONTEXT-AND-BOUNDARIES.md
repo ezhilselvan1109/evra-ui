@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-039` |
 | **Title** | System Context and Boundaries |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -95,7 +95,7 @@ Explicitly excluded (`EVRA-DOC-009`, `CBR-007`, `FR-016`, `FR-019`, `FR-021`):
 | **Peer Runtimes (`react`, `react-dom`, `react-native`, `expo` compatibility)** | Supplied once by consuming app (`peerDependencies`) | **Consumer Runtime** | Exact floors proposed in [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) (`Q-001`, `Q-012`); avoids multiple React instances in bundle. |
 | **External Third-Party Runtime Helpers** | Kept minimal/near-zero (`NFR-014`, `Q-009`) | **Consumer Runtime (Strict Gate)** | Only MIT-compatible, vulnerability-free, SSR/RN-safe utilities permitted if justified ([ADR-011](./adr/ADR-011-versioning-compatibility-and-supply-chain-governance.md)); **no** CSS-in-JS runtimes (`NFR-001`) and **no** mandatory native C++/Swift/Kotlin modules (`CON-008`). |
 | **Monorepo & Build Toolchain (`pnpm`, `Turborepo`, TypeScript, Bundler)** | Repository dev/CI pipeline only (`devDependencies`) | **Dev / Build-Time Only** | Never enters consumer bundles (`EVRA-DOC-005` Sec. 5.2; [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md)). |
-| **Testing & Docs Environments (`Vitest`, Testing Library, `axe`, Playwright, Docs/Storybook)** | Internal verification and interactive showcase apps (`apps/*`, `tooling/*`) | **Dev / Verification-Time Only** | Never shipped inside published npm library tarballs (`RCR-007`; [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md)). |
+| **Testing & Docs Environments (`Vitest`, Testing Library, `axe`, Playwright, `apps/docs` — Storybook Excluded)** | Internal verification and interactive showcase apps (`apps/docs`, `apps/nextjs-demo`, `apps/expo-demo`, `tooling/*`) | **Dev / Verification-Time Only** | Never shipped inside published npm library tarballs (`RCR-007`; [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) `ACCEPTED`). |
 
 ---
 

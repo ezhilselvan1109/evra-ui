@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-037` |
 | **Title** | Phase 02 Overview — Architecture & ADR Design |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect & UI Library Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -26,7 +26,7 @@ Phase 02 begins from formally approved baselines verified on branch `dev/create-
 ### Governance Distinction
 Every Phase 02 document separates:
 * **Approved Project Baselines:** Binding architectural choices inherited from Phase 00 and Phase 01.
-* **Proposed Architecture Designs (`IN_REVIEW` / `PROPOSED`):** Technical topologies, package maps, API conventions, and `11` ADRs (`EVRA-ADR-001`–`011`) awaiting explicit maintainer ruling.
+* **Proposed Architecture Designs (`7` `ACCEPTED` / `4` `v1.3.0` `PROPOSED`):** Technical topologies, package maps, API conventions, and `11` ADRs (`EVRA-ADR-001`–`011`) governed through [37-ADR-MAINTAINER-DECISION-REGISTER.md](./37-ADR-MAINTAINER-DECISION-REGISTER.md) (see Phase 02.5.2 reports under `./phase-02-5-2/`).
 * **Deferred Decisions:** Items intentionally scoped to Phases 03–07 (`Q-005`, `Q-008`, `Q-018`, `Q-020`, `Q-021`, `FR-021`).
 
 ---
@@ -40,7 +40,7 @@ Every Phase 02 document separates:
 | `EVRA-DOC-039` | [03-SYSTEM-CONTEXT-AND-BOUNDARIES.md](./03-SYSTEM-CONTEXT-AND-BOUNDARIES.md) | Consumers, runtimes, toolchain & app boundaries (M1) | `IN_REVIEW` |
 | `EVRA-DOC-040` | [04-HIGH-LEVEL-SYSTEM-ARCHITECTURE.md](./04-HIGH-LEVEL-SYSTEM-ARCHITECTURE.md) | Runtime vs. build-time layered architecture (M1) | `IN_REVIEW` |
 | `EVRA-DOC-041` | [05-MONOREPO-AND-TOOLING-ARCHITECTURE.md](./05-MONOREPO-AND-TOOLING-ARCHITECTURE.md) | `pnpm` workspace, `Turborepo` DAG & CI orchestration (M1) | `IN_REVIEW` |
-| `EVRA-DOC-042` | [06-PACKAGE-ARCHITECTURE.md](./06-PACKAGE-ARCHITECTURE.md) | Logical 8-package layout, exports & internal modules (M1) | `IN_REVIEW` |
+| `EVRA-DOC-042` | [06-PACKAGE-ARCHITECTURE.md](./06-PACKAGE-ARCHITECTURE.md) | Consolidated 7-package layout (`@evra-ui/native/headless`), exports & internal modules (M1) | `IN_REVIEW` |
 | `EVRA-DOC-043` | [07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md](./07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md) | Acyclic dependency rules & isolation enforcement (M1) | `IN_REVIEW` |
 | `EVRA-DOC-044` | [08-SHARED-FOUNDATION-ARCHITECTURE.md](./08-SHARED-FOUNDATION-ARCHITECTURE.md) | Platform-independent contracts, state models & utilities (M2) | `IN_REVIEW` |
 | `EVRA-DOC-045` | [09-WEB-PLATFORM-ARCHITECTURE.md](./09-WEB-PLATFORM-ARCHITECTURE.md) | React DOM, Next.js RSC/SSR boundaries & adapters (M2) | `IN_REVIEW` |
@@ -62,7 +62,7 @@ Every Phase 02 document separates:
 | `EVRA-DOC-061` | [25-PHASE-02-COMPLETION-AND-REVIEW-REPORT.md](./25-PHASE-02-COMPLETION-AND-REVIEW-REPORT.md) | Consolidated Phase 02 completion summary & maintainer review gate (M7) | `IN_REVIEW` |
 | `EVRA-DOC-062` | [26-ARCHITECTURE-DECISION-RECORDS.md](./26-ARCHITECTURE-DECISION-RECORDS.md) | Master ADR index (`EVRA-ADR-001`–`011`), evaluations & open question ledger (M6) | `IN_REVIEW` |
 
-Individual ADRs under `./adr/` (`EVRA-ADR-001` through `EVRA-ADR-011`, all `Status: PROPOSED`) are indexed in [26-ARCHITECTURE-DECISION-RECORDS.md](./26-ARCHITECTURE-DECISION-RECORDS.md).
+Individual ADRs under `./adr/` (`EVRA-ADR-001`–`011`: `7` `ACCEPTED`, `4` `PROPOSED` `v1.3.0`) are indexed in [26-ARCHITECTURE-DECISION-RECORDS.md](./26-ARCHITECTURE-DECISION-RECORDS.md) and tracked in [37-ADR-MAINTAINER-DECISION-REGISTER.md](./37-ADR-MAINTAINER-DECISION-REGISTER.md).
 
 ---
 
@@ -74,7 +74,7 @@ Phase 02 addresses all `16` Phase 02-targeted questions (`Q-001`–`Q-004`, `Q-0
 |---|---|---|---|
 | `Q-001` | Minimum React and React Native versions | [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) (`EVRA-ADR-002`) | `PROPOSED` recommendation for Maintainer ratification |
 | `Q-002` | Workspace package scope & naming (`@evra-ui/*`) | [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md) (`EVRA-ADR-001`) | `PROPOSED` recommendation (`@evra-ui/*`, rejecting `@ez-ui/*`) |
-| `Q-003` | Package boundaries & shared/headless/platform split | [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md) & [ADR-003](./adr/ADR-003-selective-hybrid-component-architecture.md) | `PROPOSED` 8-package topology + 3-tier runtime boundary |
+| `Q-003` | Package boundaries & shared/headless/platform split | [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md) & [ADR-003](./adr/ADR-003-selective-hybrid-component-architecture.md) | `ACCEPTED` 7-package `@evra-ui/*` topology (`@evra-ui/native/headless`) + 3-tier boundary (runtime/CI checks Phase 03/05) |
 | `Q-004` | Triage of `SRC-002` web-only proposals | [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md), [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md), [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) | `PROPOSED` point-by-point adoption/adaptation/rejection ledger |
 | `Q-005` | 50 individual category names & descriptions | [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md) | `APPROVED` deferral to Phase 03 `M1` (`EVRA-DOC-013` `BLOCKED`) |
 | `Q-006` | CI/CD & automated validation pipeline | [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) (`EVRA-ADR-010`) | `PROPOSED` architecture defined; CI script impl in Phase 06 |
@@ -87,7 +87,7 @@ Phase 02 addresses all `16` Phase 02-targeted questions (`Q-001`–`Q-004`, `Q-0
 | `Q-013` | ESM vs. CommonJS dual distribution | [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) (`EVRA-ADR-009`) | `PROPOSED` Dual ESM + CJS output (superseding `SRC-002` ESM-only) |
 | `Q-014` | CSS Modules & CSS Variables distribution strategy | [ADR-004](./adr/ADR-004-web-styling-and-css-distribution.md) (`EVRA-ADR-004`) | `PROPOSED` compiled CSS artifacts + explicit subpath CSS imports |
 | `Q-015` | Separated web/native theme resolution & compilation | [ADR-005](./adr/ADR-005-native-styling-and-theme-resolution-engine.md) & [15-THEME-ARCHITECTURE.md](./15-THEME-ARCHITECTURE.md) | `PROPOSED` web `--evra-*` provider vs. RN memoized `StyleSheet` resolver |
-| `Q-016` | Build/transpilation tools inside Turborepo | [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) (`EVRA-ADR-009`) | `PROPOSED` `tsup` / Rollup + `tsc` `.d.ts` pipeline evaluation |
+| `Q-016` | Build/transpilation tools inside Turborepo | [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) (`EVRA-ADR-009`) | `PROPOSED` (`v1.3.0`) Hybrid `Rollup + PostCSS + tsc` pipeline & export conditions |
 | `Q-017` | Testing frameworks & a11y/cross-platform runners | [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) (`EVRA-ADR-010`) | `PROPOSED` Vitest + Testing Library + RN Jest + `axe-core` + Playwright |
 | `Q-018` | `dev/*` -> `main` CI branch protection rules | `docs/06-engineering-process/` / `07-planning/` | `DEFERRED` to Phase 06 / Phase 07 |
 | `Q-019` | `sx` exclusion & `onPress` vs. `onClick` event contract | [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md) (`EVRA-ADR-007`) | `PROPOSED` reject `sx`; platform-idiomatic `onClick`/`onPress` |
