@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-002` |
 | **Title** | Project Vision and Mission |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
@@ -37,7 +37,7 @@ EVRA UI's mission is to provide developers with:
 
 EVRA UI is engineered as a modular, monorepo-managed component ecosystem (`pnpm` + `Turborepo` + `TypeScript`) designed for long-term maintainability, independent testability, and strict separation of concerns:
 
-* **Shared Core, Platform-Faithful Surfaces:** Platform-independent contracts, tokens, theme models, and reusable interaction logic live in a shared foundation, while rendering and styling respect web (`CSS Modules + CSS Variables`) and native (`React Native StyleSheet`) runtime realities.
+* **Shared Core, Platform-Faithful Surfaces:** Platform-independent contracts, tokens, theme schemas, and genuinely platform-independent state logic live in shared foundations, while platform interaction adapters, accessibility wiring, and rendering respect web (`CSS Modules + CSS Variables`) and native (`React Native StyleSheet`) runtime realities.
 * **Specification-First Discipline:** No component is implemented until its anatomy, state model, props API, token bindings, accessibility rules, and test matrix are formally specified.
 * **Reference-Informed Originality:** Architectural patterns are studied thoughtfully from mature ecosystems (Material UI, Radix UI, Base UI, React Aria, React Native Paper, Tamagui) and adapted cleanly to EVRA UI's own architecture without blind copying.
 
@@ -82,7 +82,7 @@ To prevent strategic goals from locking the team into brittle technical assumpti
 ## 7. Cross-Platform Goals
 
 1. **Unified Brand & Design Language:** A single token definition drives web CSS variables and native theme objects so visual identity stays synchronized.
-2. **Shared Behavioral Semantics:** Where interaction logic is platform-agnostic (e.g., state transitions, selection models, validation states), logic and contracts are shared to avoid behavioral drift.
+2. **Shared Behavioral Semantics Where Appropriate:** Where state models and behavioral algorithms are genuinely platform-agnostic (e.g., controlled `value`/`onChange` contracts, open/closed state models), they are shared; DOM keyboard/focus handling and native touch/accessibility wiring remain isolated in platform adapters.
 3. **Zero Cross-Runtime Contamination:** Web consumers never bundle React Native dependencies; native consumers never bundle DOM or CSS-module artifacts.
 4. **Runtime-Appropriate Performance:** Web avoids runtime CSS-in-JS overhead through CSS Modules + CSS Variables; native uses `React Native StyleSheet` for predictable native styling performance.
 
@@ -92,7 +92,7 @@ To prevent strategic goals from locking the team into brittle technical assumpti
 
 | Category | Long-Term Objective / Quality Expectation |
 |---|---|
-| **Ecosystem Completeness** | Cover core foundational primitives, layout, typography, inputs, navigation, feedback, and overlay components defined in Phase 03/04 specifications. |
+| **Ecosystem Completeness** | Cover the planned 50-category ecosystem (pending `UI Component Categories.txt` validation in Phase 03) across Phase 03/04 specifications without forcing unnecessary headless abstractions onto simple visual primitives. |
 | **Modularity & Tree-Shaking** | Maintain clean package boundaries so consumers pay only for the components and platform layer they import. |
 | **Reliability & Verification** | Every implemented component backed by unit tests, interaction/accessibility tests, and FlowPilot verification gates. |
 | **Governance & Maintainability** | Full traceability from source requirements through ADRs, component specs, tasks, implementation, and release audits. |

@@ -4,19 +4,19 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-005` |
 | **Title** | Architecture Baseline |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
-| **Purpose** | Document EVRA UI's approved baseline architectural decisions, conceptual platform separation, shared foundation, dependency direction rules, decision rationales, and reference research strategy. |
-| **Scope** | Conceptual and baseline architecture only. Detailed package names, public APIs, directory layouts, and implementation ADRs are intentionally deferred to Phase 02 (`docs/02-architecture/`). |
-| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md) |
+| **Purpose** | Document EVRA UI's approved baseline architectural decisions, shared vs. platform-specific responsibilities, 3-tier component classification, dependency direction invariants, decision rationales, and reference research strategy. |
+| **Scope** | Conceptual and baseline architecture only. Detailed workspace package names, public export surfaces, source directory layouts, and implementation ADRs are intentionally deferred to Phase 02 (`docs/02-architecture/`). |
+| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md) |
 
 ---
 
 ## 1. Architectural Baseline Summary
 
-The following baseline decisions are **`APPROVED`** from `SRC-001` and govern all downstream engineering phases unless superseded by an approved Architecture Decision Record (`EVRA-ADR-xxx`):
+The following baseline decisions are **`APPROVED`** from `SRC-001` and `SRC-008` and govern all downstream engineering phases unless superseded by an approved Architecture Decision Record (`EVRA-ADR-xxx`):
 
 | Architectural Area | Approved Decision | Classification |
 |---|---|---|
@@ -26,11 +26,11 @@ The following baseline decisions are **`APPROVED`** from `SRC-001` and govern al
 | **Native Stack** | React Native with Expo compatibility | `APPROVED` |
 | **Web Styling** | CSS Modules + CSS Variables | `APPROVED` |
 | **Native Styling** | React Native `StyleSheet` | `APPROVED` |
-| **Component Architecture** | Hybrid: Headless + Styled layers | `APPROVED` |
+| **Component Architecture** | Hybrid: Headless + Styled (selective per-component classification) | `APPROVED` |
 | **Design Architecture** | Shared design tokens and theme contracts | `APPROVED` |
-| **Cross-Platform Rule** | Share contracts, tokens, theme models, reusable logic; separate web and native component implementations where platform behavior requires it | `APPROVED` |
+| **Cross-Platform Rule** | Share contracts, tokens, theme schemas, and genuinely platform-independent state/logic; keep platform-specific interaction adapters, accessibility wiring, and component rendering separate per runtime | `APPROVED` |
 
-> **Scope Guardrail:** Detailed workspace package names (such as specific `@evra-ui/*` scopes), bundler choices, export maps, and source-code directory trees have **not** been finalized in Phase 00 and remain **`DEFERRED`** to Phase 02 ADRs.
+> **Scope Guardrail:** Detailed workspace package names, public export maps, build tool details, and source-code directory structures have **not** been finalized in Phase 00 and remain **`DEFERRED`** to Phase 02 ADRs.
 
 ---
 
@@ -38,13 +38,13 @@ The following baseline decisions are **`APPROVED`** from `SRC-001` and govern al
 
 ### 2.1 System Context Diagram
 
-Shows how EVRA UI fits between design/engineering inputs and consuming web and native applications:
+Shows how EVRA UI fits between specifications/maintainers and consuming web and native applications:
 
 ```mermaid
 flowchart TB
     AUTH["Design System Maintainers and Contributors"]
     SPEC["EVRA UI Specifications and Governance Docs"]
-    EVRA["EVRA UI Ecosystem (Shared Foundation + Web + Native Layers)"]
+    EVRA["EVRA UI Ecosystem (Shared Foundations + Platform Implementations)"]
 
     WEBAPP["React and Next.js Consumer Applications"]
     NATAPP["React Native and Expo Consumer Applications"]
@@ -63,182 +63,241 @@ flowchart TB
 
 ### 2.2 High-Level Component Ecosystem Diagram
 
-Illustrates the conceptual layered architecture connecting design tokens, themes, headless behavior, and platform-styled components:
+Illustrates how shared foundations and genuinely platform-independent behavioral capabilities feed into platform-specific adapters and components (classified individually as `STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, or `HEADLESS_AND_STYLED`):
 
 ```mermaid
 flowchart TB
-    TOKENS["Design Tokens (Color, Typography, Spacing, Radius, Elevation, Motion)"]
-    THEME["Theme Contracts and Theme Provider Model"]
-    CONTRACTS["Platform-Independent Component Contracts and Types"]
-    HEADLESS["Headless Behavior Layer (State, Interaction, A11y State Models)"]
+    FOUND["Shared Foundations (Contracts, Public Types, Design Tokens, Theme Schemas, Pure Utilities)"]
+    BEHAVIOR["Shared Behavioral Capabilities (Platform-Independent State Models and Algorithms)"]
 
-    WEBSTYLED["Web Styled Components (React + CSS Modules + CSS Variables)"]
-    NATSTYLED["Native Styled Components (React Native + StyleSheet)"]
+    subgraph WEB["Web Platform Layer"]
+        W_ADAPT["Web Interaction and A11y Adapters (DOM Focus, Keyboard, Pointer, WAI-ARIA)"]
+        W_STYLE["Web Styling (CSS Modules and CSS Variables)"]
+        W_COMP["Web Components (Styled-Only, Basic Behavior, or Headless + Styled)"]
+        W_ADAPT --> W_COMP
+        W_STYLE --> W_COMP
+    end
 
-    TOKENS --> THEME
-    CONTRACTS --> HEADLESS
-    THEME --> WEBSTYLED
-    THEME --> NATSTYLED
-    HEADLESS --> WEBSTYLED
-    HEADLESS --> NATSTYLED
+    subgraph NATIVE["Native Platform Layer"]
+        N_ADAPT["Native Interaction and A11y Adapters (Touch, Press, Native Focus, RN A11y Props)"]
+        N_STYLE["Native Styling (React Native StyleSheet and Theme Resolver)"]
+        N_COMP["Native Components (Styled-Only, Basic Behavior, or Headless + Styled)"]
+        N_ADAPT --> N_COMP
+        N_STYLE --> N_COMP
+    end
+
+    FOUND --> BEHAVIOR
+    FOUND --> W_STYLE
+    FOUND --> N_STYLE
+    FOUND --> W_COMP
+    FOUND --> N_COMP
+    BEHAVIOR --> W_ADAPT
+    BEHAVIOR --> N_ADAPT
 ```
 
 ### 2.3 Platform Separation Diagram
 
-Demonstrates strict isolation between web runtime artifacts and native runtime artifacts:
+Demonstrates strict isolation between web runtime artifacts and native runtime artifacts while separating shared state models from platform-specific interaction behavior:
 
 ```mermaid
 flowchart LR
-    SHARED["Shared Platform-Independent Foundation"]
+    SHARED["Shared Foundation and Platform-Independent State Models"]
 
-    subgraph WEB["Web Runtime Boundary"]
-        W_ADAPT["Web Platform Adapters (DOM, Keyboard, WAI-ARIA)"]
+    subgraph WEB["Web Runtime Boundary (React and Next.js)"]
+        W_ADAPT["Web Interaction Adapters (DOM Focus, Keyboard Events, Pointer, WAI-ARIA)"]
         W_CSS["CSS Modules and CSS Variables"]
-        W_COMP["React and Next.js Components"]
+        W_COMP["Web Components (Semantic HTML + Next.js Compatibility)"]
         W_ADAPT --> W_COMP
         W_CSS --> W_COMP
     end
 
-    subgraph NATIVE["Native Runtime Boundary"]
-        N_ADAPT["Native Platform Adapters (Pressable, Accessibility Props)"]
+    subgraph NATIVE["Native Runtime Boundary (React Native and Expo)"]
+        N_ADAPT["Native Interaction Adapters (Touch/Press, Native Focus, RN A11y Props)"]
         N_SS["React Native StyleSheet and Theme Object Resolver"]
-        N_COMP["React Native and Expo Components"]
+        N_COMP["Native Components (RN Primitives + Expo Compatibility)"]
         N_ADAPT --> N_COMP
         N_SS --> N_COMP
     end
 
     SHARED --> W_ADAPT
+    SHARED --> W_COMP
     SHARED --> N_ADAPT
+    SHARED --> N_COMP
 ```
 
 ### 2.4 Shared Foundation Diagram
 
-Shows the responsibilities housed inside the platform-independent foundation layer:
+Shows strictly what belongs inside the platform-independent foundation layer (and confirms that DOM/native interaction mechanics do **not** live here):
 
 ```mermaid
 flowchart TB
-    subgraph FOUNDATION["Shared Foundation (Pure TypeScript, Zero Platform Imports)"]
+    subgraph FOUNDATION["Shared Foundation (Pure TypeScript, Zero Web/Native Imports)"]
+        F_TYPES["TypeScript Contracts and Public Type Definitions"]
         F_TOKENS["Canonical Design Token Definitions"]
-        F_THEME["Theme Schema, Contracts, and Resolution Utilities"]
-        F_TYPES["Component Contracts and Public Type Definitions"]
-        F_STATE["Controlled / Uncontrolled and Interaction State Logic"]
-        F_UTILS["Pure Utilities (Clamping, Merging, ID/State Helpers)"]
+        F_THEME["Theme Schemas and Contracts"]
+        F_STATE["Platform-Independent State Models (e.g., Controlled value/onChange, Open/Closed)"]
+        F_ALGO["Genuinely Platform-Independent Behavioral Algorithms and Pure Utilities"]
     end
 
     F_TOKENS --> F_THEME
     F_TYPES --> F_STATE
-    F_UTILS --> F_STATE
+    F_ALGO --> F_STATE
 ```
 
 ### 2.5 Dependency Direction Principles
 
-Enforces unidirectional, acyclic dependencies across the monorepo:
+Enforces unidirectional, acyclic dependencies across EVRA UI layers:
 
 ```mermaid
 flowchart BT
-    TOKENS["1. Design Tokens and Pure Contracts"]
-    THEME["2. Theme Models and Shared Utilities"]
-    HEADLESS["3. Headless Behavior Primitives"]
-    ADAPTERS["4. Platform Styled Components (Web OR Native)"]
-    APPS["5. Consumer Applications (Next.js / React / Expo / RN)"]
+    L1["1. Shared Foundations (Contracts, Types, Design Tokens, Theme Schemas, Pure Utilities)"]
+    L2["2. Shared Behavioral Capabilities (Platform-Independent State Models and Algorithms)"]
+    L3["3. Platform-Specific Adapters and Components (Web OR Native, Isolated)"]
+    L4["4. Consumer Applications (React / Next.js / React Native / Expo)"]
 
-    APPS --> ADAPTERS
-    APPS -. "Optional direct headless use" .-> HEADLESS
-    ADAPTERS --> HEADLESS
-    ADAPTERS --> THEME
-    HEADLESS --> TOKENS
-    THEME --> TOKENS
+    L4 --> L3
+    L4 -. "Optional direct use of shared contracts/state" .-> L2
+    L3 --> L2
+    L3 --> L1
+    L2 --> L1
 ```
 
-**Dependency Invariant:** Lower layers never import from higher layers, and the Web and Native layers never import from each other.
+**Mandatory Dependency Rules:**
+1. Shared packages/layers never import web-only modules (`react-dom`, browser DOM globals, CSS files).
+2. Shared packages/layers never import native-only modules (`react-native`, Expo native modules).
+3. Web packages/layers never depend on native rendering packages.
+4. Native packages/layers never depend on DOM APIs or CSS Modules.
+5. Platform-specific adapters depend on shared contracts and shared behavioral capabilities where appropriate, without pushing platform-specific interaction behavior back into the shared layer.
+6. Circular dependencies across packages or layers are strictly prohibited.
 
 ---
 
-## 3. Baseline Technical Architecture Details
+## 3. Shared Foundations vs. Platform-Specific Responsibilities
 
-### 3.1 TypeScript Architecture
-* **Language Baseline (`APPROVED`):** All library source code is authored in strict TypeScript to provide static correctness across component contracts, token schemas, and state machines.
-* **Dual Consumer Support (`APPROVED`):** Compiled distribution artifacts must serve both TypeScript consumers (preserving full `.d.ts` declarations and clean generic ergonomics) and JavaScript consumers (clean transpiled JS without runtime TypeScript dependencies).
-* **Contract-First Types:** Shared prop contracts, variant unions, and theme interfaces reside in the shared foundation so web and native surfaces stay API-aligned.
+### 3.1 Critical Separation Rule: Shared State Models vs. Platform Interaction Behavior
 
-### 3.2 Monorepo, pnpm Workspaces, and Turborepo
-* **Monorepo Architecture (`APPROVED`):** Houses shared tokens, theme contracts, headless logic, web packages, native packages, documentation, and verification tooling in one synchronized repository.
-* **pnpm Workspace Strategy (`APPROVED`):** `pnpm` provides strict dependency isolation (preventing phantom dependencies), fast content-addressable installs, and explicit workspace protocol linking between internal packages.
-* **Turborepo Responsibility (`APPROVED`):** `Turborepo` orchestrates topological task pipelines (`build`, `typecheck`, `lint`, `test`, `docs:validate`), caching outputs deterministically across workspace packages.
+EVRA UI does **not** treat all interaction behavior as platform-independent. Instead, behavioral responsibilities are explicitly split across five distinct layers:
 
-### 3.3 Web Architecture (React + Next.js Compatibility)
-* **React Web Architecture (`APPROVED`):** Targets semantic HTML elements, WAI-ARIA roles/attributes, keyboard navigation, and pointer/focus ergonomics appropriate for browser runtimes.
-* **Next.js Compatibility (`APPROVED`):** Components must remain compatible with Next.js SSR and App Router architectures. Specifically, interactive client-only hooks/event handlers will require explicit client boundary handling (`'use client'` or documented client-component usage—exact boundary design `PROPOSED` for a Phase 02 ADR) while pure tokens, types, and non-interactive utilities remain server-safe.
+| Responsibility Layer | Belongs In | Concrete Examples |
+|---|---|---|
+| **Shared Component Contracts** | Shared Foundation | Common prop interfaces such as `value`, `defaultValue`, `onChange`, `open`, `defaultOpen`, `onOpenChange`, `disabled`, variant/size token unions |
+| **Shared State Models** | Shared Foundation | Controlled vs. uncontrolled state synchronization, open/closed transitions, single/multi-selection state reducers |
+| **Shared Behavioral Algorithms** | Shared Behavioral Capabilities | Pure range clamping, step rounding, option filtering/indexing, collection state helpers (when free of DOM/RN dependencies) |
+| **Platform Interaction Adapters** | Web Layer **OR** Native Layer | **Web:** DOM focus management, `keydown`/`keyup` keyboard handlers, hover/pointer tracking, portal/dismissal DOM listeners.<br>**Native:** Touch/press lifecycle (`Pressable`), gesture responder wiring, native focus behavior where supported, native platform event handlers |
+| **Platform Rendering & Accessibility** | Web Layer **OR** Native Layer | **Web:** Semantic HTML elements (`<button>`, `<dialog>`), WAI-ARIA attributes (`aria-expanded`, `role`), `CSS Modules + CSS Variables`.<br>**Native:** React Native primitives (`View`, `Text`, `Pressable`), `accessibilityRole`/`accessibilityState`/`accessibilityLabel`, `React Native StyleSheet` |
 
-### 3.4 Native Architecture (React Native + Expo Compatibility)
-* **React Native Architecture (`APPROVED`):** Targets native primitives (`View`, `Text`, `Pressable`, `ScrollView`, etc.) and React Native accessibility semantics (`accessibilityRole`, `accessibilityState`, `accessibilityLabel`).
-* **Expo Compatibility (`APPROVED`):** Core components aim to operate cleanly inside Expo-managed workflows without requiring mandatory custom native binary modules unless explicitly isolated and justified in a future ADR (`PROPOSED`).
+### 3.2 Shared Foundation Responsibilities
+Shared layers may contain only:
+* TypeScript contracts and public type definitions.
+* Design token definitions.
+* Theme schemas and theme contracts.
+* Platform-independent state models (for example, controlled/uncontrolled `value`/`onChange` or `open`/`closed` models).
+* Pure utility functions.
+* Shared behavioral logic **only where it is genuinely platform-independent**.
 
-### 3.5 Styling Architecture (CSS Modules + CSS Variables vs. RN StyleSheet)
-* **Web Styling (`APPROVED`):** Uses **CSS Modules** for locally scoped, zero-runtime-overhead component styles combined with **CSS Variables** (`--evra-*` custom properties) driven by EVRA UI design tokens for dynamic theming (light/dark/custom overrides) without runtime CSS-in-JS style injection.
-* **Native Styling (`APPROVED`):** Uses **React Native `StyleSheet`** paired with resolved JavaScript theme objects derived from the shared token contract via the native `ThemeProvider`.
-* **No Shared Style Runtime Mandate:** EVRA UI intentionally avoids forcing a single cross-platform CSS-in-JS compiler across web and native, preferring native platform styling idioms fed by one token truth.
+### 3.3 Web Platform Responsibilities
+Web layers own:
+* React DOM rendering and semantic HTML output.
+* WAI-ARIA attributes and roles.
+* DOM focus management (focus rings, focus trapping, focus restoration).
+* Keyboard event handling and browser pointer interactions.
+* CSS Modules and CSS Variables (`--evra-*` custom properties).
+* Next.js server/client compatibility (including explicit client-boundary design deferred to a Phase 02 ADR).
 
-### 3.6 Hybrid Headless + Styled Component Architecture
-* **Headless Layer (`APPROVED`):** Encapsulates state transitions, controlled/uncontrolled synchronization, interaction states (`disabled`, `selected`, `open`, `invalid`), and accessibility state derivation without visual opinions.
-* **Styled Layer (`APPROVED`):** Composes the headless layer with EVRA UI design tokens, design variants, layout structure, and platform styling (`CSS Modules` on web, `StyleSheet` on native).
-* **Benefits:** Product teams get batteries-included styled components out of the box, while teams with bespoke brand UIs can consume headless hooks/primitives directly without duplicating behavior or accessibility logic.
-
-### 3.7 Shared Foundation, Tokens, Theme & Component Ownership
-* **Design Token Responsibilities:** Tokens act as the single canonical representation of visual values (raw scales + semantic aliases) compiled or mapped into web CSS variables and native theme dictionaries.
-* **Theme Architecture (Conceptual):** A unified theme contract defines semantic slots (surface, text, border, accent, typography, spacing, radii). A platform-appropriate `ThemeProvider` supplies active theme values to styled components and supports nested or mode-based overrides.
-* **Component Ownership & Package Boundaries:** Each package owns a single coherent architectural layer (tokens, theme contracts, headless logic, web UI, native UI). Exact workspace package names and export granularity will be locked in Phase 02 ADRs before Phase 05 scaffolding begins.
+### 3.4 Native Platform Responsibilities
+Native layers own:
+* React Native rendering (`View`, `Text`, `Pressable`, etc.).
+* Native accessibility properties (`accessible`, `accessibilityRole`, `accessibilityState`, `accessibilityLabel`, `accessibilityHint`).
+* Native focus behavior where supported by the target platform.
+* Touch and press interactions and native platform event handling.
+* React Native `StyleSheet` and resolved JS theme objects.
+* Expo compatibility (managed-workflow-safe primitives unless isolated in a future ADR).
 
 ---
 
-## 4. Deep Decision Rationale (Baseline Decisions)
+## 4. Hybrid Component Architecture & Component Classification
 
-Per EVRA UI engineering documentation standards, major architectural decisions require explicit rationale covering context, alternatives, trade-offs, and consequences.
+### 4.1 Selective Hybrid Model (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`)
 
-### 4.1 Hybrid Headless + Styled Architecture (`APPROVED`)
-1. **Decision:** Build EVRA UI as a two-tier hybrid architecture: headless behavioral primitives/hooks beneath token-driven styled components.
-2. **Why Necessary:** Modern product teams need fast out-of-the-box components for standard screens alongside escape hatches for bespoke brand UIs without losing accessibility.
-3. **Problem Solved:** Avoids both the rigidity of purely styled libraries (hard to restyle deeply) and the boilerplate burden of purely headless libraries (every team rebuilds styling from scratch).
-4. **Alternatives Considered:** (a) Styled-only monolithic components; (b) Headless-only primitives with no visual defaults.
-5. **Why Alternatives Were Not Selected:** Styled-only limits deep customization and encourages fork-and-copy anti-patterns; headless-only slows initial adoption for teams wanting an immediate cohesive design system.
-6. **Advantages:** Clear separation of behavior and presentation; behavioral/a11y logic is testable independently of CSS/`StyleSheet`; higher reuse across web and native.
-7. **Disadvantages:** Doubles API surface documentation (both headless and styled contracts must be maintained) and requires discipline to keep styling concerns out of headless hooks.
-8. **Future Consequences:** Phase 04 component specs must explicitly separate behavioral contracts from visual variant specs.
-9. **Affected Areas:** Shared foundation, web components, native components, testing strategy, component documentation.
+EVRA UI's **Hybrid: Headless + Styled** architecture (`APPROVED`) **does not require every component to expose or implement a separate headless primitive**. Forcing headless hooks onto purely visual elements creates unnecessary abstraction, API bloat, and maintenance overhead.
 
-### 4.2 Platform-Separated Styling (`CSS Modules + CSS Variables` on Web / `StyleSheet` on Native) (`APPROVED`)
-1. **Decision:** Use native platform styling (`CSS Modules + CSS Variables` for web; `React Native StyleSheet` for native) fed by shared design tokens, rather than a unified runtime CSS-in-JS or compiler-coupled abstraction.
-2. **Why Necessary:** Web browsers and React Native have fundamentally different layout, cascade, selector, SSR, and styling performance models.
-3. **Problem Solved:** Prevents SSR hydration mismatches, runtime JS style-injection overhead on web, and unnatural CSS abstractions on mobile.
-4. **Alternatives Considered:** (a) Runtime CSS-in-JS (Emotion/Styled-Components); (b) Unified cross-platform compiler/universal primitive engine (e.g., Tamagui-style compiler); (c) Utility-first Tailwind-only coupling.
-5. **Why Alternatives Were Not Selected:** Runtime CSS-in-JS creates friction with React Server Components/Next.js and adds runtime cost; compiler-heavy universal styling introduces significant build complexity and locks consumers into a specific compiler; Tailwind-only forces consumer build setup assumptions.
-6. **Advantages:** Zero-runtime styling overhead on web, clean Next.js SSR compatibility, standard React Native performance, and zero bundler lock-in beyond standard CSS Modules.
-7. **Disadvantages:** Visual styles must be authored separately for web and native, requiring disciplined token parity tests to prevent visual drift.
-8. **Future Consequences:** Phase 02 must define token-to-CSS-variable and token-to-RN-object generation/mapping contracts; Phase 05 must verify CSS bundling for JS/TS consumers.
-9. **Affected Areas:** Design tokens, theme system, web components, native components, build pipeline.
+Instead, every component is classified individually during **Phase 04 component specification** into one of three tiers:
 
-### 4.3 `pnpm` + `Turborepo` TypeScript Monorepo (`APPROVED`)
-1. **Decision:** Structure EVRA UI as a `pnpm` workspace monorepo orchestrated by `Turborepo` in strict TypeScript.
-2. **Why Necessary:** Multi-package libraries (tokens, themes, headless, web, native, docs) require synchronized versioning, strict dependency boundaries, and fast incremental builds.
-3. **Problem Solved:** Prevents circular dependencies, phantom `node_modules` resolution bugs, and slow full-repo rebuilds.
-4. **Alternatives Considered:** (a) Single-package repository; (b) Polyrepo (separate repos per platform); (c) npm/yarn workspaces without Turborepo.
-5. **Why Alternatives Were Not Selected:** A single package risks leaking React Native imports into web bundles (and vice versa); polyrepos make cross-platform contract refactoring slow and error-prone; `pnpm` prevents phantom dependencies better than flat node_modules layouts.
-6. **Advantages:** Atomic cross-package commits, strict dependency enforcement, remote/local build caching, clean tree-shaking across package boundaries.
-7. **Disadvantages:** Slightly higher initial tooling setup in Phase 05 and requires clear release/versioning coordination.
-8. **Future Consequences:** Phase 02 will establish package boundary rules and release versioning policies (`EVRA-ADR-xxx`).
+| Classification | Definition | When to Use | Examples (Illustrative Only — Not Final Catalogue) |
+|---|---|---|---|
+| **`STYLED_ONLY`** | Components that primarily provide visual presentation and layout; no independent headless primitive is necessary. | Static typography, dividers, layout stacks, containers, visual badges/surfaces driven purely by design tokens and variants. | Structural layout boxes, dividers, typographic text, static badges |
+| **`STYLED_WITH_BASIC_BEHAVIOR`** | Components with simple interaction or trivial state that does not justify a standalone headless public API. | Simple press/click triggers, basic links, simple visual toggles or indicators where platform primitive props + light state suffice. | Simple buttons, icon triggers, basic cards with press state |
+| **`HEADLESS_AND_STYLED`** | Components with meaningful interaction, state management, keyboard/focus coordination, accessibility requirements, or multi-part composition. | Complex interactive widgets and overlays where consumers benefit from reusing headless state/contracts or composing custom styled shells. | Dialogs, menus, selects, tabs, accordions, comboboxes |
+
+**Governance Rule:** Component classification is decided case by case in `docs/04-component-specifications/` (`EVRA-COMP-xxx`) rather than forced uniformly across the planned 50-category ecosystem.
+
+---
+
+## 5. Baseline Technical Stack Details
+
+### 5.1 TypeScript Architecture & Dual Consumer Support (`APPROVED`)
+* Library source code is authored in strict TypeScript to validate contracts, token schemas, and state models statically.
+* Distribution outputs must support both TypeScript consumers (`.d.ts` declarations) and plain JavaScript consumers (compiled JS outputs). Exact ESM/CJS module strategy is `DEFERRED` to Phase 02 ADRs.
+
+### 5.2 Monorepo, pnpm Workspaces, and Turborepo (`APPROVED`)
+* **Monorepo:** Houses shared foundation, platform layers, documentation, and verification tooling in one synchronized repository.
+* **pnpm Workspaces:** Enforces strict dependency isolation (preventing phantom dependencies) and clean workspace linking.
+* **Turborepo:** Orchestrates topological task graphs (`build`, `typecheck`, `lint`, `test`, `docs:validate`) with deterministic caching.
+* Exact workspace package naming, package boundaries, and public export strategies remain `DEFERRED` to Phase 02 ADRs.
+
+### 5.3 Styling, Tokens & Theme Contracts (`APPROVED`)
+* **Design Tokens:** Platform-agnostic visual definitions (color, typography, spacing, radius, elevation, motion) mapped into web CSS Variables and native JS theme dictionaries.
+* **Theme Architecture (Conceptual):** Shared theme schemas define semantic roles; a platform-appropriate `ThemeProvider` delivers resolved theme values to styled components and supports light/dark or custom theme overrides. Exact theme resolution implementation is `DEFERRED` to Phase 02 ADRs.
+* **Platform Styling Separation:** Web uses **CSS Modules + CSS Variables** (zero runtime CSS-in-JS); native uses **React Native `StyleSheet`**.
+
+---
+
+## 6. Deep Decision Rationale (Baseline Decisions)
+
+### 6.1 Selective Hybrid Headless + Styled Architecture (`APPROVED`)
+1. **Decision:** Adopt a hybrid Headless + Styled architecture with per-component classification (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`).
+2. **Why Necessary:** Teams need immediate styled components for productivity and headless extensibility for complex interactive widgets, without over-engineering simple visual primitives.
+3. **Problem Solved:** Balances customization power against API simplicity and maintenance cost across a large multi-category library.
+4. **Alternatives Considered:** (a) Mandatory headless primitives for every component; (b) Styled-only monolithic components; (c) Headless-only library.
+5. **Why Alternatives Were Not Selected:** Mandatory headless wrappers around static boxes/text add pointless indirection; styled-only blocks custom brand shells; headless-only leaves teams without turnkey UI.
+6. **Advantages:** Pragmatic abstraction depth, testable stateful logic where warranted, zero forced boilerplate on simple components.
+7. **Disadvantages:** Phase 04 spec authors must explicitly justify each component's classification tier.
+8. **Future Consequences:** Phase 04 templates must include a mandatory `Architectural Classification` field.
+9. **Affected Areas:** Component specifications, headless API surface, web/native components, testing scope.
+
+### 6.2 Platform-Separated Interaction Adapters & Styling (`APPROVED`)
+1. **Decision:** Keep DOM/keyboard/focus/WAI-ARIA/CSS Modules in the web layer and touch/press/native accessibility/`StyleSheet` in the native layer, sharing only contracts, tokens, theme schemas, and genuinely platform-independent state/logic.
+2. **Why Necessary:** Browser DOM interaction mechanics and React Native interaction/rendering primitives differ fundamentally.
+3. **Problem Solved:** Prevents leaky abstractions, SSR hydration bugs, broken native accessibility, and cross-runtime bundler contamination.
+4. **Alternatives Considered:** (a) Universal DOM-emulating interaction abstractions in shared code; (b) Runtime CSS-in-JS or compiler-coupled cross-platform primitives.
+5. **Why Alternatives Were Not Selected:** Universal DOM emulation creates awkward ergonomics on mobile and extra runtime cost on web; runtime CSS-in-JS conflicts with React Server Components/Next.js goals.
+6. **Advantages:** Zero-runtime CSS overhead on web, authentic Next.js and Expo ergonomics, clean tree-shaking, pure-TS testability for shared state models.
+7. **Disadvantages:** Platform adapters and styles must be authored and tested per platform.
+8. **Future Consequences:** Phase 02 ADRs must codify shared-vs-adapter boundaries and cross-platform lint/import rules.
+9. **Affected Areas:** Shared foundation, web components, native components, testing, build boundaries.
+
+### 6.3 `pnpm` + `Turborepo` TypeScript Monorepo (`APPROVED`)
+1. **Decision:** Organize EVRA UI as a `pnpm` workspace monorepo orchestrated by `Turborepo` in TypeScript.
+2. **Why Necessary:** Enforces dependency direction between shared foundations and separated web/native packages while supporting incremental builds.
+3. **Problem Solved:** Eliminates phantom dependencies, circular imports, and platform leakage across a multi-package ecosystem.
+4. **Alternatives Considered:** (a) Single-package repo; (b) Polyrepo; (c) npm/yarn without Turborepo.
+5. **Why Alternatives Were Not Selected:** Single-package risks cross-platform bundle leaks; polyrepo slows cross-cutting contract changes; `pnpm` enforces stricter dependency boundaries than flat workspace layouts.
+6. **Advantages:** Atomic multi-package changes, strict dependency graph, cached task execution.
+7. **Disadvantages:** Requires careful Phase 02 package-boundary and release tooling design.
+8. **Future Consequences:** Package names, export maps, and build pipeline details will be formalized in Phase 02 ADRs.
 9. **Affected Areas:** Build infrastructure, package boundaries, CI/CD, contributor workflow.
 
 ---
 
-## 5. Architectural Reference Research Strategy (`PROPOSED`)
+## 7. Architectural Reference Research Strategy (`PROPOSED`)
 
-EVRA UI studies six established open-source UI ecosystems as architectural references—**never copying implementations blindly** and **never claiming EVRA UI implements any feature merely because a reference supports it**. All candidate patterns remain **`PROPOSED`** until evaluated and ratified via Phase 02 ADRs:
+EVRA UI studies six open-source UI ecosystems as architectural references—**never copying implementations blindly** and **never claiming EVRA UI implements any feature merely because a reference supports it**. All candidate patterns remain **`PROPOSED`** until evaluated via Phase 02 ADRs:
 
-| Reference Project | Repository | Primary Research Focus | Relevance & Proposed Evaluation Scope for EVRA UI | Target Status |
+| Reference Project | Repository | Primary Research Focus | Proposed Evaluation Scope for EVRA UI | Target Status |
 |---|---|---|---|---|
-| **Material UI (MUI)** | `https://github.com/mui/material-ui` | Component APIs, theme structures, variant ergonomics | Study semantic theme tokens, slot customization patterns, and clear developer-facing prop ergonomics | `PROPOSED` (Phase 02 ADR) |
-| **Radix UI Primitives** | `https://github.com/radix-ui/primitives` | Headless behavior, compound components, focus/overlay management | Study `Root`/`Trigger`/`Content` compound composition, `asChild`/polymorphism trade-offs, and keyboard dismissal | `PROPOSED` (Phase 02 ADR) |
-| **Base UI** | `https://github.com/mui/base-ui` | Primitive composition, unstyled hooks/render-prop customization | Study separation of headless state hooks from styled shells and CSS-variable-friendly state attributes (`data-*`) | `PROPOSED` (Phase 02 ADR) |
-| **React Aria** | `https://github.com/adobe/react-spectrum` | Accessibility architecture, cross-input interaction hooks | Study rigorous ARIA state modeling, press/focus/hover normalization, and platform-agnostic behavior hooks | `PROPOSED` (Phase 02 ADR) |
-| **React Native Paper** | `https://github.com/callstack/react-native-paper` | Native components, RN theming, Expo compatibility | Study `StyleSheet`-driven theme resolution, native touch feedback, and Expo-safe component packaging | `PROPOSED` (Phase 02 ADR) |
-| **Tamagui** | `https://github.com/tamagui/tamagui` | Cross-platform architecture and token sharing | Study shared token contracts and cross-platform API parity while intentionally avoiding Tamagui's compiler complexity per our CSS Modules / RN `StyleSheet` baseline | `PROPOSED` (Phase 02 ADR) |
+| **Material UI (MUI)** | `https://github.com/mui/material-ui` | Component APIs, theme structures, variant ergonomics | Evaluate semantic theme tokens, slot patterns, and prop ergonomics | `PROPOSED` (Phase 02 ADR) |
+| **Radix UI Primitives** | `https://github.com/radix-ui/primitives` | Headless behavior, compound components, focus/overlay management | Evaluate `Root`/`Trigger`/`Content` composition and overlay dismissal patterns | `PROPOSED` (Phase 02 ADR) |
+| **Base UI** | `https://github.com/mui/base-ui` | Primitive composition, unstyled hooks/render-prop customization | Evaluate headless hook separation and CSS-variable-friendly `data-*` state hooks | `PROPOSED` (Phase 02 ADR) |
+| **React Aria** | `https://github.com/adobe/react-spectrum` | Accessibility architecture, interaction state modeling | Evaluate ARIA state modeling and clean separation of shared state from DOM/RN press & focus adapters | `PROPOSED` (Phase 02 ADR) |
+| **React Native Paper** | `https://github.com/callstack/react-native-paper` | Native components, RN theming, Expo compatibility | Evaluate `StyleSheet`-driven theme resolution and Expo-safe native packaging | `PROPOSED` (Phase 02 ADR) |
+| **Tamagui** | `https://github.com/tamagui/tamagui` | Cross-platform token sharing | Evaluate shared token parity concepts while intentionally avoiding compiler coupling per EVRA UI's baseline | `PROPOSED` (Phase 02 ADR) |

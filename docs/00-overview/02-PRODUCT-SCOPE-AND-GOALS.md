@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-003` |
 | **Title** | Product Scope and Goals |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
@@ -24,17 +24,17 @@ All items listed under **In Scope** represent **planned** deliverables across EV
 
 | Scope Area | Planned Capability Description | Target Phase(s) |
 |---|---|---|
-| **Component Ecosystem** | Structured, categorized library of reusable UI components built from formal specifications (exact catalogue pending `SRC-003` / Phase 03) | Phase 03–06 |
+| **Component Ecosystem** | Planned 50-category reusable UI component library built from formal specifications (**50-category taxonomy unvalidated**; blocked on `UI Component Categories.txt` / Phase 03) | Phase 03–06 |
 | **Design Tokens** | Platform-agnostic token definitions (color, typography, spacing, radius, elevation, motion) mapped to web CSS variables and native theme objects | Phase 02, 05+ |
 | **Theme System** | Shared theme contracts, theme resolution utilities, and `ThemeProvider` abstractions supporting light/dark and custom theme overrides | Phase 02, 05+ |
-| **Headless Behavior** | Platform-independent state logic, interaction hooks, controlled/uncontrolled models, and accessibility state machines decoupled from styling | Phase 02, 04–06 |
-| **Styled Components** | Opinionated, token-driven styled components built atop EVRA UI contracts and headless primitives | Phase 04–06 |
+| **Headless Behavior** | Platform-independent state models and platform-scoped interaction adapters applied selectively to `HEADLESS_AND_STYLED` components (not forced onto `STYLED_ONLY` or `STYLED_WITH_BASIC_BEHAVIOR` components) | Phase 02, 04–06 |
+| **Styled Components** | Token-driven styled components across `STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, and `HEADLESS_AND_STYLED` tiers | Phase 04–06 |
 | **Web Platform** | React web components compatible with standard React SPAs and Next.js applications using `CSS Modules + CSS Variables` | Phase 02, 04–06 |
 | **Native Platform** | React Native components compatible with bare React Native and Expo applications using `React Native StyleSheet` | Phase 02, 04–06 |
-| **Accessibility** | Built-in keyboard navigation, focus management, ARIA roles/attributes (web), and native accessibility props/roles (mobile) | Phase 01, 04–06 |
-| **Component Documentation** | Specification-first component docs covering APIs, variants, states, accessibility, platform notes, and usage guidance | Phase 00–06 |
+| **Accessibility** | Built-in keyboard navigation, DOM focus management, WAI-ARIA roles/attributes (web), and native accessibility props/roles (mobile) | Phase 01, 04–06 |
+| **Component Documentation** | Specification-first component docs covering classifications, APIs, variants, states, accessibility, platform notes, and usage guidance | Phase 00–06 |
 | **Testing Infrastructure** | Automated unit, component interaction, accessibility, type-checking, and cross-platform verification suites | Phase 02, 06+ |
-| **Build and Distribution** | Monorepo build orchestration (`pnpm` + `Turborepo`) producing ESM/CJS/type outputs consumable by TypeScript and JavaScript apps | Phase 02, 05–07 |
+| **Build and Distribution** | Monorepo build orchestration (`pnpm` + `Turborepo`) producing JS and TypeScript declaration outputs (exact ESM/CJS strategy deferred to Phase 02) | Phase 02, 05–07 |
 | **Developer Tooling** | Linting, formatting, documentation validation, and FlowPilot-aligned sequential task/verification tooling within `evra-ui` | Phase 00, 05–07 |
 
 ---
@@ -67,4 +67,4 @@ The following items are **explicitly excluded** from the EVRA UI component libra
 | `GOAL-006` | **Framework Compatibility** | Verified integration smoke tests pass on target React, Next.js, React Native, and Expo consumer setups. | Phase 06–07 |
 | `GOAL-007` | **Independent Verification Discipline** | Zero tasks marked complete without executed verification commands and recorded evidence per FlowPilot governance. | All phases |
 
-*Note: Exact numeric thresholds (such as bundle size budgets, test coverage percentages, and minimum framework versions) will be finalized in Phase 01 (`docs/01-requirements/`) and Phase 02 (`docs/02-architecture/`) once missing source inputs (`SRC-002`, `SRC-003`) are resolved.*
+*Note: Exact numeric thresholds (such as bundle size budgets, test coverage percentages, and minimum framework versions) remain deferred to Phase 01 (`docs/01-requirements/`) and Phase 02 (`docs/02-architecture/`), and the 50-category taxonomy cannot be finalized or validated until `UI Component Categories.txt` (`SRC-003`) is supplied or formally replaced.*

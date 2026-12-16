@@ -1,0 +1,110 @@
+# Phase 00 Review Report (Phase 00.1 Audit & Reconciliation)
+
+| Field | Value |
+|---|---|
+| **Document ID** | `EVRA-DOC-011` |
+| **Title** | Phase 00 Review Report (Phase 00.1 Audit & Reconciliation) |
+| **Version** | `1.0.0` |
+| **Status** | `IN_REVIEW` |
+| **Created Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-16` |
+| **Purpose** | Record the independent Phase 00.1 architectural, governance, source-reconciliation, and taxonomy audit performed on `dev/create-document`, including issues identified, corrections applied, validation evidence, remaining risks, and maintainer approval recommendation. |
+| **Scope** | Complete Phase 00 documentation suite (`EVRA-DOC-001` through `EVRA-DOC-010`) committed at `890f8a3` and revised in Phase 00.1. |
+| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md) |
+
+---
+
+## 1. Review Context & Repository Details
+
+| Audit Attribute | Observed Value |
+|---|---|
+| **Repository** | `https://github.com/ezhilselvan1109/evra-ui` (`d:\learning\evra-ui`) |
+| **Target Branch** | `dev/create-document` (tracking `origin/dev/create-document`) |
+| **Base Commit Reviewed** | `890f8a34a4d498679fbed531db620552699ab1d0` (`docs: add project overview and foundational documentation for Phase 00`) |
+| **Initial Repo Commit** | `9561d3958d9ae6c082da9bf1f5c05ca89d891f22` (`Initial commit` — `LICENSE`, `README.md`) |
+| **Reserved Phase 01–08 Directories** | Empty; no Phase 01+ documentation exists |
+| **Preserved Root Files** | `README.md` (`9` bytes) and `LICENSE` (`1092` bytes) remain unmodified since `9561d39` |
+| **Changes Since Previous Report** | `EVRA-DOC-001` through `EVRA-DOC-010` were committed and pushed as `890f8a3`; no other commits or external file additions occurred |
+
+---
+
+## 2. Source Documents Inspected & Availability Findings
+
+| Source ID | Source Name | Availability | Inspection Outcome | Notes |
+|---|---|---|---|---|
+| `SRC-001` | `MASTER PROMPT 00 — EVRA UI` | `AVAILABLE` | `INSPECTED` | Full contents read and cross-checked |
+| `SRC-002` | `Creating a UI Library.txt` | `UNAVAILABLE` | Not inspected | Searched `d:\learning\evra-ui`, `D:\learning`, `D:\learning\flowpilot`, `Desktop`, `Documents`, `Downloads`, and conversation attachments; absent from environment |
+| `SRC-003` | `UI Component Categories.txt` | `UNAVAILABLE` | Not inspected | Absent across all searched locations and attachments; may exist with owner but inaccessible to coding agent |
+| `SRC-004` | `README.md` | `AVAILABLE` | `INSPECTED` | `# evra-ui`; preserved untouched |
+| `SRC-005` | `LICENSE` | `AVAILABLE` | `INSPECTED` | MIT License (2026 Ezhil Selvan P); preserved untouched |
+| `SRC-006` | Reference OSS Ecosystems (MUI, Radix, Base UI, React Aria, RN Paper, Tamagui) | `AVAILABLE` (Public URLs) | `PARTIALLY_INSPECTED` | Research scope/roles reviewed; deep technical comparison `DEFERRED` to Phase 02 ADRs |
+| `SRC-007` | FlowPilot Workspace Task Schema (`D:\learning\flowpilot`) | `AVAILABLE` (External) | `INSPECTED` | Read-only schema verification; FlowPilot repo untouched |
+| `SRC-008` | `MASTER PROMPT 00.1` | `AVAILABLE` | `INSPECTED` | Governs this review and reconciliation pass |
+
+---
+
+## 3. Issues Identified During Phase 00 Review
+
+| Finding ID | Severity | Affected Documents | Issue Identified |
+|---|---|---|---|
+| `F-001` | **High** (Architectural) | `00-PROJECT-OVERVIEW.md`, `01-PROJECT-VISION-AND-MISSION.md`, `04-ARCHITECTURE-BASELINE.md`, `06-GLOSSARY.md`, `08-PROJECT-BOUNDARIES.md` | Initial `v1.0.0` prose and diagrams grouped keyboard/pointer interaction and ARIA semantics under shared headless primitives, blurring platform-independent state models (`value`/`onChange`, `open`/`closed`) with web DOM focus/keyboard/ARIA and native touch/accessibility adapters. |
+| `F-002` | **High** (Architectural) | `00-PROJECT-OVERVIEW.md`, `02-PRODUCT-SCOPE-AND-GOALS.md`, `04-ARCHITECTURE-BASELINE.md`, `06-GLOSSARY.md`, `08-PROJECT-BOUNDARIES.md` | Hybrid Headless + Styled architecture was presented as a uniform two-tier stack for every component, without recognizing `STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, and `HEADLESS_AND_STYLED` per-component classification. |
+| `F-003` | **Medium** (Taxonomy & Sources) | `00-PROJECT-OVERVIEW.md`, `01-PROJECT-VISION-AND-MISSION.md`, `02-PRODUCT-SCOPE-AND-GOALS.md`, `03-SOURCE-INPUT-REGISTER.md`, `05-ASSUMPTIONS-AND-CONSTRAINTS.md`, `PHASE-00-COMPLETION-REPORT.md` | The planned **50-category component ecosystem** and its unvalidated status (due to `UI Component Categories.txt` being `UNAVAILABLE`) were not explicitly documented, and source inspection taxonomy did not yet use the explicit `AVAILABLE`/`INSPECTED`/`PARTIALLY_INSPECTED`/`UNAVAILABLE`/`DEFERRED`/`SUPERSEDED` statuses or distinguish owner-held vs. agent-accessible files. |
+| `F-004` | **Medium** (Assumptions & Open Questions) | `05-ASSUMPTIONS-AND-CONSTRAINTS.md` | Open-question register lacked required fields (`Reason Unresolved`, `Impact`, `Required Decision Authority`, `Blocks Next Phase?`), omitted explicit deferred entries for Node.js version, ESM/CJS distribution, CSS distribution, theme resolution implementation, build tooling, and testing frameworks, and `ASM-005` prematurely assumed `"ESM-first"` packaging. |
+| `F-005` | **Low** (Stale Commit Context & Governance Detail) | `07-DOCUMENTATION-GOVERNANCE.md`, `PHASE-00-COMPLETION-REPORT.md` | `PHASE-00-COMPLETION-REPORT.md` still described `9561d39` and uncommitted files instead of committed SHA `890f8a3`; `07-DOCUMENTATION-GOVERNANCE.md` needed explicit per-stage traceability subsections, phase completion criteria, and independent verification rules. |
+
+---
+
+## 4. Corrections Applied & Architectural Improvements
+
+1. **Refined Shared vs. Platform Interaction Architecture (`EVRA-DOC-001`, `002`, `005`, `007`, `009` -> `v1.1.0`):**
+   * Explicitly separated shared foundations (TypeScript contracts, public types, design tokens, theme schemas, pure utilities, and genuinely platform-independent state models/algorithms) from web-specific adapters (DOM focus, keyboard, pointer, WAI-ARIA, CSS Modules, CSS Variables, Next.js boundaries) and native-specific adapters (touch/press, native accessibility props, native focus, RN `StyleSheet`, Expo compatibility).
+   * Redrew Mermaid ecosystem, platform-separation, shared-foundation, and dependency-direction diagrams in `EVRA-DOC-005` (and overview diagrams in `EVRA-DOC-001` and `EVRA-DOC-009`) to match `Shared foundations -> shared behavioral capabilities -> platform-specific adapters and components -> consumer applications` and explicitly prohibit reverse, circular, or cross-platform imports.
+2. **Added 3-Tier Component Classification (`EVRA-DOC-001`, `003`, `005`, `007`, `009` -> `v1.1.0`):**
+   * Documented `STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, and `HEADLESS_AND_STYLED` as per-component Phase 04 classification choices so simple visual primitives avoid forced headless boilerplate.
+3. **Reconciled Source Register & 50-Category Taxonomy Status (`EVRA-DOC-003`, `004`, `010` -> `v1.1.0`):**
+   * Added explicit source availability/inspection statuses (`SRC-001`..`SRC-008`), recorded `SRC-002` and `SRC-003` as `UNAVAILABLE` to the coding agent (requesting them through the project workflow), and explicitly recorded the planned 50-category taxonomy as **unvalidated** without inventing categories.
+4. **Upgraded Deferred Questions & Governance (`EVRA-DOC-006`, `008` -> `v1.1.0`):**
+   * Expanded `05-ASSUMPTIONS-AND-CONSTRAINTS.md` to 18 structured open questions (`Q-001`–`Q-018`) covering all 14 deferred technical choices plus source blockers, removed premature `"ESM-first"` wording from `ASM-005`, and strengthened `07-DOCUMENTATION-GOVERNANCE.md` with explicit traceability, phase-completion, and independent-verification rules.
+5. **Reconciled Completion Report (`EVRA-DOC-010` -> `v1.1.0`) & Added Review Report (`EVRA-DOC-011` -> `v1.0.0`):**
+   * Updated commit state to `890f8a3`, aligned source/taxonomy disclosures identically across `EVRA-DOC-004` and `EVRA-DOC-010`, and registered `EVRA-DOC-011` across `00-PROJECT-OVERVIEW.md` and `07-DOCUMENTATION-GOVERNANCE.md`.
+
+---
+
+## 5. Taxonomy Validation Outcome
+
+* **Outcome:** **`UNRESOLVED / NOT VALIDATED`**
+* **Details:** EVRA UI plans a 50-category component ecosystem, but `UI Component Categories.txt` (`SRC-003`) is `UNAVAILABLE` to the coding agent. Category names, numbering, ordering, overlaps, and completeness across 50 categories could not be verified and were **not** invented or prematurely registered. Resolving `SRC-003` remains a mandatory prerequisite before Phase 03 (`docs/03-component-catalogue/`) can be finalized.
+
+---
+
+## 6. Validation Commands & Results
+
+Independent validation executed after the final edit across all `11` documents in `docs/00-overview/`:
+
+* **Git & Root Preservation Check:**
+  * `git rev-parse --abbrev-ref HEAD` -> `dev/create-document` (`PASS`)
+  * `git rev-parse HEAD` -> `890f8a34a4d498679fbed531db620552699ab1d0` (`PASS`)
+  * `git diff --exit-code 9561d39 -- LICENSE README.md` -> exit code `0`, empty diff (`PASS`)
+* **Automated Python Suite Check:**
+  * Verified `11` expected files (`EVRA-DOC-001` through `EVRA-DOC-011`), `11` unique Document IDs, all 9 mandatory metadata fields, valid semantic versions (`1.1.0` for `001`–`010`, `1.0.0` for `011`), and `Status: IN_REVIEW` across all `11` files (`PASS`).
+  * Verified `0` broken relative Markdown links across the entire suite (`PASS`).
+  * Verified all `9` Mermaid diagrams (`1` in `EVRA-DOC-001`, `5` in `EVRA-DOC-005`, `2` in `EVRA-DOC-008`, `1` in `EVRA-DOC-009`) have balanced fences, valid headers, and zero HTML tags (`PASS`).
+  * Verified `8` reserved directories (`docs/01-requirements/` through `docs/08-audit/`) remain empty (`PASS`).
+  * Verified `0` forbidden implementation/config files (`package.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.json`, `.ts`, `.tsx`, `.js`, `.jsx`, `.css`, scripts) exist (`PASS`).
+* *(Exact final relative-link count from the post-edit validation run is reported in the final review response; no checks are claimed without post-edit execution.)*
+
+---
+
+## 7. Remaining Risks
+
+1. **Missing Source Files (`SRC-002`, `SRC-003`):** Until `Creating a UI Library.txt` and `UI Component Categories.txt` are provided or waived by the maintainer, hidden architectural constraints or category expectations could require minor revisions to Phase 00 before Phase 01/03.
+2. **Deferred Compatibility Matrix (`Q-001`, `Q-011`, `Q-012`):** Minimum Node, React, React Native, Next.js, and Expo versions remain open and must be settled early in Phase 01/02.
+3. **Uncommitted Working Tree Changes:** Per Section 12 restriction ("Do not commit or push changes without explicit authorization"), all Phase 00.1 modifications remain uncommitted in the working tree on `dev/create-document`.
+
+---
+
+## 8. Approval Recommendation
+
+* **Recommended Phase 00 Status:** **`READY_FOR_REVIEW`**
+* **Recommendation:** The revised Phase 00 documentation suite (`EVRA-DOC-001` through `EVRA-DOC-011`) is internally consistent, architecturally sound, free of implementation leakage, and transparent about unavailable inputs. Submit to the maintainer for **`MANUAL` approval** (and authorization to commit/push on `dev/create-document` plus provision or waiver of `SRC-002`/`SRC-003`) prior to starting Phase 01.

@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-001` |
 | **Title** | EVRA UI — Project Overview |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Serve as the primary entry point explaining what EVRA UI is, why it exists, its architectural baseline, scope, governance, and multi-phase roadmap. |
 | **Scope** | High-level project overview for maintainers, contributors, architects, and AI engineering workflows across all EVRA UI phases. |
-| **Related Documents** | [01-PROJECT-VISION-AND-MISSION.md](./01-PROJECT-VISION-AND-MISSION.md), [02-PRODUCT-SCOPE-AND-GOALS.md](./02-PRODUCT-SCOPE-AND-GOALS.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md) |
+| **Related Documents** | [01-PROJECT-VISION-AND-MISSION.md](./01-PROJECT-VISION-AND-MISSION.md), [02-PRODUCT-SCOPE-AND-GOALS.md](./02-PRODUCT-SCOPE-AND-GOALS.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md) |
 
 ---
 
@@ -90,34 +90,38 @@ The following baseline decisions are `APPROVED` (`SRC-001`, Section 3); detailed
 ```mermaid
 flowchart TB
     subgraph SHARED["Shared Foundation (Platform-Independent)"]
-        TOKENS["Design Tokens"]
-        THEME["Theme Contracts"]
-        HEADLESS["Headless Primitives and Contracts"]
+        TOKENS["Design Tokens and Theme Schemas"]
+        STATE["Contracts and Independent State Models"]
     end
 
     subgraph WEB["Web Platform Layer"]
+        W_ADAPT["Web Interaction and A11y Adapters"]
         WEBCSS["CSS Modules and CSS Variables"]
         WEBCOMP["React and Next.js Components"]
+        W_ADAPT --> WEBCOMP
         WEBCSS --> WEBCOMP
     end
 
     subgraph NATIVE["Native Platform Layer"]
+        N_ADAPT["Native Interaction and A11y Adapters"]
         NATSS["React Native StyleSheet and Theme Resolver"]
         NATCOMP["React Native and Expo Components"]
+        N_ADAPT --> NATCOMP
         NATSS --> NATCOMP
     end
 
-    TOKENS --> THEME
-    THEME --> WEBCOMP
-    THEME --> NATCOMP
-    HEADLESS --> WEBCOMP
-    HEADLESS --> NATCOMP
+    TOKENS --> WEBCOMP
+    TOKENS --> NATCOMP
+    STATE --> W_ADAPT
+    STATE --> N_ADAPT
+    STATE --> WEBCOMP
+    STATE --> NATCOMP
 ```
 
 ### 7.1 Design System, Headless/Styled & Cross-Platform Strategy
 * **Design System Responsibilities:** Own canonical design tokens, theme schemas, semantic interaction states, and visual variant contracts—never consumer application business logic (see [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md)).
-* **Headless + Styled Strategy:** Headless layers isolate state management, keyboard/pointer interaction, and accessibility semantics; styled layers bind headless behavior to design tokens and platform styles.
-* **Cross-Platform Strategy:** Share platform-independent contracts, tokens, theme models, and pure logic; keep DOM/CSS Modules and React Native `StyleSheet`/native primitives cleanly separated across platform package boundaries (authoritative details in [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md)).
+* **Selective Hybrid Headless + Styled Strategy:** EVRA UI supports three component classifications decided per component in Phase 04 (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, and `HEADLESS_AND_STYLED`), avoiding forced headless abstractions on simple visual primitives.
+* **Cross-Platform Strategy:** Share platform-independent contracts, tokens, theme schemas, and pure state/behavioral logic; keep DOM focus/keyboard/WAI-ARIA/CSS Modules on web and touch/press/native accessibility/`StyleSheet` on native strictly separated across platform layers (authoritative details in [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md)).
 
 ---
 
@@ -147,7 +151,7 @@ The repository `docs/` hierarchy maps directly to EVRA UI's sequential developme
 | **Phase 00** | `docs/00-overview/` | Project foundation, source audit, governance, architecture baseline | `IN_REVIEW` (Pending maintainer approval) |
 | **Phase 01** | `docs/01-requirements/` | Functional/non-functional requirements (`EVRA-REQ-xxx`), target versions, a11y criteria | Reserved (Not started) |
 | **Phase 02** | `docs/02-architecture/` | ADRs (`EVRA-ADR-xxx`), monorepo package map, build/styling/SSR/native technical design | Reserved (Not started) |
-| **Phase 03** | `docs/03-component-catalogue/` | Component categories, priority tiers, registry (`UI Component Categories.txt` / taxonomy) | Reserved (Not started) |
+| **Phase 03** | `docs/03-component-catalogue/` | Planned 50-category component ecosystem, priority tiers, registry (pending `UI Component Categories.txt` / taxonomy validation) | Reserved (Not started) |
 | **Phase 04** | `docs/04-component-specifications/` | Formal component specs (`EVRA-COMP-xxx`): APIs, states, tokens, a11y, platform diffs | Reserved (Not started) |
 | **Phase 05** | `docs/05-foundation/` | Monorepo scaffolding specs, token/theme foundation, tooling setup | Reserved (Not started) |
 | **Phase 06** | `docs/06-engineering-process/` | Coding standards, component implementation workflow, testing & CI/CD gates | Reserved (Not started) |
@@ -180,3 +184,4 @@ EVRA UI succeeds when:
 | `EVRA-DOC-008` | [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md) | Document IDs, SemVer, statuses, metadata schema, traceability rules |
 | `EVRA-DOC-009` | [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md) | Domain ownership matrix and library vs. consumer app boundaries |
 | `EVRA-DOC-010` | [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md) | Phase 00 audit summary, validation evidence, and review readiness |
+| `EVRA-DOC-011` | [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md) | Phase 00.1 independent review, source reconciliation, and corrections report |
