@@ -4,8 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-015` |
 | **Title** | Stakeholder and User Analysis |
-| **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.0.1` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-16` |
+| **Approved By** | `Ezhil` |
 | **Owner** | Requirements Engineering Lead |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |

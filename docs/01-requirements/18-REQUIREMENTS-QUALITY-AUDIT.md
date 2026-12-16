@@ -4,8 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-031` |
 | **Title** | Requirements Quality Audit Report (Phase 01.1) |
-| **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.0.1` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-16` |
+| **Approved By** | `Ezhil` |
 | **Owner** | Principal Requirements Engineer & Technical Documentation Auditor |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
