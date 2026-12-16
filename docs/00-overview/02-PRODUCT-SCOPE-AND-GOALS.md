@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-003` |
 | **Title** | Product Scope and Goals |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Define what capabilities are in scope and out of scope for EVRA UI, and establish measurable project goals and phase-level success criteria. |
 | **Scope** | Product-level capability boundaries and success criteria for the EVRA UI ecosystem; detailed architectural boundaries are in [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md). |
-| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [01-PROJECT-VISION-AND-MISSION.md](./01-PROJECT-VISION-AND-MISSION.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md) |
+| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [01-PROJECT-VISION-AND-MISSION.md](./01-PROJECT-VISION-AND-MISSION.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md), [50-CATEGORY-TAXONOMY-VALIDATION.md](./50-CATEGORY-TAXONOMY-VALIDATION.md) |
 
 ---
 
@@ -24,7 +24,7 @@ All items listed under **In Scope** represent **planned** deliverables across EV
 
 | Scope Area | Planned Capability Description | Target Phase(s) |
 |---|---|---|
-| **Component Ecosystem** | Planned 50-category reusable UI component library built from formal specifications (**50-category taxonomy unvalidated**; blocked on `UI Component Categories.txt` / Phase 03) | Phase 03–06 |
+| **Component Ecosystem** | Planned 50-category reusable UI component library across 8 domains built from formal specifications (`SRC-003` inspected: 8 domains verified; 50 numbered category names `NOT_SPECIFIED_IN_SOURCE` — see [50-CATEGORY-TAXONOMY-VALIDATION.md](./50-CATEGORY-TAXONOMY-VALIDATION.md)) | Phase 03–06 |
 | **Design Tokens** | Platform-agnostic token definitions (color, typography, spacing, radius, elevation, motion) mapped to web CSS variables and native theme objects | Phase 02, 05+ |
 | **Theme System** | Shared theme contracts, theme resolution utilities, and `ThemeProvider` abstractions supporting light/dark and custom theme overrides | Phase 02, 05+ |
 | **Headless Behavior** | Platform-independent state models and platform-scoped interaction adapters applied selectively to `HEADLESS_AND_STYLED` components (not forced onto `STYLED_ONLY` or `STYLED_WITH_BASIC_BEHAVIOR` components) | Phase 02, 04–06 |
@@ -67,4 +67,4 @@ The following items are **explicitly excluded** from the EVRA UI component libra
 | `GOAL-006` | **Framework Compatibility** | Verified integration smoke tests pass on target React, Next.js, React Native, and Expo consumer setups. | Phase 06–07 |
 | `GOAL-007` | **Independent Verification Discipline** | Zero tasks marked complete without executed verification commands and recorded evidence per FlowPilot governance. | All phases |
 
-*Note: Exact numeric thresholds (such as bundle size budgets, test coverage percentages, and minimum framework versions) remain deferred to Phase 01 (`docs/01-requirements/`) and Phase 02 (`docs/02-architecture/`), and the 50-category taxonomy cannot be finalized or validated until `UI Component Categories.txt` (`SRC-003`) is supplied or formally replaced.*
+*Note: Exact numeric thresholds (such as bundle size budgets, test coverage percentages, and minimum framework versions) remain deferred to Phase 01 (`docs/01-requirements/`) and Phase 02 (`docs/02-architecture/`). Both `SRC-002` and `SRC-003` have now been inspected; because `SRC-003` defines the 8 domains (`01–50`) without enumerating the 50 individual category names (`NOT_SPECIFIED_IN_SOURCE`), finalizing the 50-category catalogue awaits upstream `turn0file2` recovery or Phase 03 M1 authoring.*

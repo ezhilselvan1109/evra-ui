@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-008` |
 | **Title** | Documentation Governance |
-| **Version** | `1.2.0` |
+| **Version** | `1.3.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Establish mandatory identification, metadata, versioning, traceability, authoring, verification, and lifecycle approval rules for all EVRA UI documentation. |
 | **Scope** | All specification, architecture, process, planning, component, and audit documents under `docs/` and repository-level governance documentation. |
-| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md), [PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md](./PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md) |
+| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md), [PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md](./PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md), [50-CATEGORY-TAXONOMY-VALIDATION.md](./50-CATEGORY-TAXONOMY-VALIDATION.md) |
 
 ---
 
@@ -35,7 +35,7 @@ Every controlled document in EVRA UI must have a globally unique, immutable iden
 Rules:
 1. Identifiers are never reused, even if a document is `DEPRECATED` or `SUPERSEDED`.
 2. Numeric suffixes use zero-padded three-digit sequences (`001`–`999`), expanding to four digits if exceeded.
-3. Phase 00 documents occupy `EVRA-DOC-001` through `EVRA-DOC-012` (`EVRA-DOC-013` reserved for `50-CATEGORY-TAXONOMY-VALIDATION.md` once `SRC-003` is agent-accessible):
+3. Phase 00 documents occupy `EVRA-DOC-001` through `EVRA-DOC-013` (superseding the unnumbered `docs/architecture/`, `docs/specifications/`, `docs/component-catalogue/` folder suggestion in `SRC-003` lines 817–820):
    * `EVRA-DOC-001`: [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md)
    * `EVRA-DOC-002`: [01-PROJECT-VISION-AND-MISSION.md](./01-PROJECT-VISION-AND-MISSION.md)
    * `EVRA-DOC-003`: [02-PRODUCT-SCOPE-AND-GOALS.md](./02-PRODUCT-SCOPE-AND-GOALS.md)
@@ -48,6 +48,7 @@ Rules:
    * `EVRA-DOC-010`: [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md)
    * `EVRA-DOC-011`: [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md)
    * `EVRA-DOC-012`: [PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md](./PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md)
+   * `EVRA-DOC-013`: [50-CATEGORY-TAXONOMY-VALIDATION.md](./50-CATEGORY-TAXONOMY-VALIDATION.md)
 
 ---
 

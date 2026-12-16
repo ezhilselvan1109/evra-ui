@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-012` |
 | **Title** | Phase 00.2 Source Reconciliation Report |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
-| **Purpose** | Reconcile repository state (`dc00c26`), independent project vs. agent source availability for `SRC-002` and `SRC-003`, historical architectural proposals against the approved EVRA UI baseline, and 50-category taxonomy validation readiness. |
-| **Scope** | Phase 00.2 source reconciliation and taxonomy validation audit on branch `dev/create-document`. |
-| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md) |
+| **Purpose** | Reconcile repository state (`dc00c26` / `18999fc`), independent project vs. agent source availability for `SRC-002` and `SRC-003`, historical architectural proposals against the approved EVRA UI baseline, and 50-category taxonomy validation readiness. |
+| **Scope** | Phase 00.2 source reconciliation and Phase 00.6 follow-up linkage on branch `dev/create-document`. |
+| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md), [50-CATEGORY-TAXONOMY-VALIDATION.md](./50-CATEGORY-TAXONOMY-VALIDATION.md) |
 
 ---
 
@@ -132,4 +132,10 @@ Per `SRC-009` Section 6, `UI Component Categories.txt` (`SRC-003`) is expected t
 
 * **Validation Summary:** Executed after final edits; repository integrity, metadata completeness, SemVer increments, `IN_REVIEW` status, relative Markdown link resolution (`0` broken links), Mermaid hygiene (`9` diagrams), reserved `docs/01..08/` emptiness (`8` dirs), and zero forbidden implementation files all passed (exact counts reported in the Phase 00.2 execution summary).
 * **Taxonomy Validation Result:** **`BLOCKED`** (`SRC-003` unavailable to agent).
-* **Final Execution Status:** **`BLOCKED`** on full `SRC-002`/`SRC-003` inspection and 50-category taxonomy validation; all accessible Phase 00 documentation updates (`EVRA-DOC-001`–`012`) remain **`IN_REVIEW`** pending manual maintainer review, file transfer (or waiver), and git commit/push authorization.
+* **Final Execution Status:** **`BLOCKED`** on full `SRC-002`/`SRC-003` inspection and 50-category taxonomy validation at Phase 00.2; all accessible Phase 00 documentation updates (`EVRA-DOC-001`–`012`) remain **`IN_REVIEW`**.
+
+---
+
+## 11. Phase 00.6 Follow-Up Reconciliation Note
+
+On `2026-12-16` (`HEAD: 18999fcf15c13541fe0f47f8746ced09d7d84205`), `Creating a UI Library.txt` (`SRC-002`, `17,133` bytes, `625` lines) and `UI Component Categories.txt` (`SRC-003`, `24,237` bytes, `877` lines) became available in `D:\learning\evra-ui\` and were inspected completely. `CONF-001` (agent availability blocker) is now **resolved**, full line-level reconciliation (`REC-001`–`REC-014`) is recorded in [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), and the 50-category audit is published in [50-CATEGORY-TAXONOMY-VALIDATION.md](./50-CATEGORY-TAXONOMY-VALIDATION.md) (`EVRA-DOC-013`, confirming 8 domains while revealing `0` of `50` numbered categories are enumerated inside `SRC-003` itself).

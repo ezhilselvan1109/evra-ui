@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-011` |
 | **Title** | Phase 00 Review Report (Phase 00.1 Audit & Reconciliation) |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
-| **Purpose** | Record the independent Phase 00.1 review and Phase 00.2 reconciliation addendum performed on `dev/create-document`, including issues identified, corrections applied, validation evidence, remaining risks, and maintainer approval status. |
-| **Scope** | Complete Phase 00 documentation suite (`EVRA-DOC-001` through `EVRA-DOC-012`) on `dev/create-document`. |
-| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md](./PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md) |
+| **Purpose** | Record the independent Phase 00.1 review, Phase 00.2 reconciliation addendum, and Phase 00.6 attached-source intake & taxonomy audit performed on `dev/create-document`. |
+| **Scope** | Complete Phase 00 documentation suite (`EVRA-DOC-001` through `EVRA-DOC-013`) on `dev/create-document`. |
+| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md](./PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md), [50-CATEGORY-TAXONOMY-VALIDATION.md](./50-CATEGORY-TAXONOMY-VALIDATION.md) |
 
 ---
 
@@ -118,3 +118,15 @@ Following `SRC-009` (`MASTER PROMPT 00.2`), a follow-up audit verified:
 2. **Independent Source Availability:** `SRC-002` and `SRC-003` are `PROJECT_AVAILABILITY: AVAILABLE` (owner/project materials attested by `SRC-009`) and `AGENT_AVAILABILITY: UNAVAILABLE` (`NOT_INSPECTED` after full filesystem/git/attachment checks). Neither file is claimed un-supplied by the owner; transfer into the agent's workspace is formally requested.
 3. **Reconciliation Document & Taxonomy Omission:** Created [PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md](./PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md) (`EVRA-DOC-012`) capturing the `@ez-ui/*` supersession/deferral, Vite/Rollup/ESM/CJS/Metro/CSS/npm deferrals, theme/architecture alignment, and 8 domain ranges (`01–50`). Intentionally withheld `50-CATEGORY-TAXONOMY-VALIDATION.md` (`EVRA-DOC-013`) because `SRC-003` is `UNAVAILABLE` to the agent.
 4. **Targeted Updates Only:** Updated `EVRA-DOC-001` (`1.2.0`), `004` (`1.2.0`), `006` (`1.2.0`), `007` (`1.2.0`), `008` (`1.2.0`), `010` (`1.2.0`), and `011` (`1.1.0`); left `EVRA-DOC-002`, `003`, `005`, `009` unchanged (`1.1.0`) to avoid unnecessary version increments.
+
+---
+
+## 10. Phase 00.6 Attached Source Intake & Taxonomy Audit Addendum
+
+Following `SRC-010` (`MASTER PROMPT 00.5` & `00.6`), both original source files were supplied in `D:\learning\evra-ui\` and inspected completely (`18999fcf15c13541fe0f47f8746ced09d7d84205`):
+1. **Source Intake Complete:** Read `Creating a UI Library.txt` (`SRC-002`, `17,133` bytes, `625` lines) and `UI Component Categories.txt` (`SRC-003`, `24,237` bytes, `877` lines) line by line; `CONF-001` resolved.
+2. **New Source Findings Identified:**
+   * `SRC-003` does **not** enumerate categories `01`–`50` (`NOT_SPECIFIED_IN_SOURCE`); it defines 8 domain ranges (`01–50`), cites an unattached `<FileCite ref_id="turn0file2"/>` (`L24`), and schedules `"Define all 50 component categories"` as Milestone `M1` (`L755`, `L838`) -> logged as `CONF-004` and documented in [50-CATEGORY-TAXONOMY-VALIDATION.md](./50-CATEGORY-TAXONOMY-VALIDATION.md) (`EVRA-DOC-013`).
+   * `SRC-002` is a web-only tutorial (`@ez-ui/*`, `sx` prop, Vite/Rollup, ESM-first v1) -> conflicts/deferrals logged (`CONF-005`, `Q-019`).
+   * `SRC-003` contains internal inconsistencies (`ComponentLayer` `"headless"` `L273` vs. `Sec. 8` `"Styled with optional behavior"` `L652`; `IconButton` dep mismatch `L337` vs. `L567`; `Dialog` placing DOM focus/keyboard in `Headless Primitive` `L666–670`; `onPress` universal callback `L517`; `ProductCard` domain example `L576`).
+3. **Suite Status:** All `13` Phase 00 documents (`EVRA-DOC-001`–`013`) are reconciled (`Status: IN_REVIEW`), validated, and `READY_FOR_REVIEW`, while taxonomy validation (`EVRA-DOC-013`) remains explicitly **`BLOCKED`** on `turn0file2` / M1 decision (`Q-005`).

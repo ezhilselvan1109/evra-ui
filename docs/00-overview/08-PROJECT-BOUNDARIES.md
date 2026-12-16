@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-009` |
 | **Title** | Project Boundaries |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
@@ -84,7 +84,7 @@ flowchart LR
 
 ## 4. Boundary Enforcement Rules for Future Phases
 
-1. **No Business-Specific Components:** Components coupled to a single domain (e.g., proprietary finance ledgers or company-specific workflows) must never enter EVRA UI core packages.
+1. **No Business-Specific Components:** Components coupled to a single domain (e.g., proprietary finance ledgers, company-specific workflows, or illustrative domain widgets such as `ProductCard` referenced in `SRC-003` line 576) must never enter EVRA UI core packages (see `Q-021`).
 2. **No Silent Cross-Platform Imports:** Build and lint rules (designed in Phase 02/06) must reject imports of web-only modules into shared or native layers, and native-only modules into shared or web layers.
 3. **No Premature Public Exports:** Only symbols explicitly defined in Phase 04 component specifications and Phase 05 foundation specs may become part of EVRA UI's Public API.
 4. **Workspace Isolation from FlowPilot:** EVRA UI artifacts remain strictly inside `evra-ui`; FlowPilot's Java/Maven project (`D:\learning\flowpilot`) remains completely untouched.

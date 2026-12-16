@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-005` |
 | **Title** | Architecture Baseline |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
-| **Purpose** | Document EVRA UI's approved baseline architectural decisions, shared vs. platform-specific responsibilities, 3-tier component classification, dependency direction invariants, decision rationales, and reference research strategy. |
+| **Purpose** | Document EVRA UI's approved baseline architectural decisions, shared vs. platform-specific responsibilities, 3-tier component classification, dependency direction invariants, decision rationales, source reconciliation summary, and reference research strategy. |
 | **Scope** | Conceptual and baseline architecture only. Detailed workspace package names, public export surfaces, source directory layouts, and implementation ADRs are intentionally deferred to Phase 02 (`docs/02-architecture/`). |
-| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md) |
+| **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md), [50-CATEGORY-TAXONOMY-VALIDATION.md](./50-CATEGORY-TAXONOMY-VALIDATION.md) |
 
 ---
 
@@ -301,3 +301,16 @@ EVRA UI studies six open-source UI ecosystems as architectural references—**ne
 | **React Aria** | `https://github.com/adobe/react-spectrum` | Accessibility architecture, interaction state modeling | Evaluate ARIA state modeling and clean separation of shared state from DOM/RN press & focus adapters | `PROPOSED` (Phase 02 ADR) |
 | **React Native Paper** | `https://github.com/callstack/react-native-paper` | Native components, RN theming, Expo compatibility | Evaluate `StyleSheet`-driven theme resolution and Expo-safe native packaging | `PROPOSED` (Phase 02 ADR) |
 | **Tamagui** | `https://github.com/tamagui/tamagui` | Cross-platform token sharing | Evaluate shared token parity concepts while intentionally avoiding compiler coupling per EVRA UI's baseline | `PROPOSED` (Phase 02 ADR) |
+
+---
+
+## 8. Reconciliation Summary Against Inspected Sources (`SRC-002` & `SRC-003`)
+
+Full inspection of `Creating a UI Library.txt` (`SRC-002`, `625` lines) and `UI Component Categories.txt` (`SRC-003`, `877` lines) confirms alignment with EVRA UI's core dependency invariants while keeping historical implementation details strictly `DEFERRED` or rejected where they conflict with approved governance (full line-level table in [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md)):
+
+* **Aligned Principles:** Theme and core contracts must not depend on components; no circular dependencies (`SRC-002` L199–205, L523–532; `SRC-003` L580–588); selective 3-tier component classification (`SRC-003` Sec. 8).
+* **Architecture Guardrails Preserved:**
+  * `SRC-002` assumes a web-only React library (`@ez-ui/*`, `DOM helpers`, optional `sx` prop); EVRA UI rejects web-only narrowing, rejects automatic `@ez-ui/*` adoption, and does not approve a runtime `sx` prop (`Q-002`, `Q-019`).
+  * `SRC-003` Section 8's illustrative `Dialog` tree (`L666–670`) groups `Focus management` and `Keyboard handling` inside `Headless Primitive`; EVRA UI keeps DOM focus and keyboard adapters strictly inside the Web Platform Layer (`Section 3.1`), sharing only platform-independent state models.
+  * `SRC-003` Section 4A's `"styled" | "headless" | "both"` registry enum is reconciled against the approved 3-tier classification (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`) via `Q-020`.
+* **Strictly Deferred to Phase 02–04 ADRs:** Both `SRC-002`'s 4-package layout (`@ez-ui/react`, `theme`, `styles`, `icons`) and `SRC-003`'s 13-package layout (`core`, `types`, `tokens`, `theme`, `theme-web`, `theme-native`, etc.), `Vite`/`Rollup` bundling, `ESM`-first v1 distribution, `onPress` universal callback (`SRC-003` L517), and `createTheme()` runtime details remain **`DEFERRED`** (`Q-002`, `Q-003`, `Q-010`, `Q-013`–`Q-017`, `Q-021`).
