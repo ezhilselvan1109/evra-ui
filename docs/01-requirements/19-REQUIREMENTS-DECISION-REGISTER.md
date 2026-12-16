@@ -4,14 +4,14 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-032` |
 | **Title** | Requirements Decision Register (Phase 01 / 01.1) |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Maintainer Governance & Senior Software Architect |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Record decisions surfaced during Phase 01 / 01.1 requirements engineering that genuinely require maintainer authorization without duplicating Phase 00 open questions `Q-001`–`Q-021`. |
-| **Scope** | Phase 01-originated maintainer decisions (`DEC-P1-001`–`DEC-P1-004`), cross-referenced in [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md); references Phase 00 `Q-001`–`Q-021` tracked in [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md) (`EVRA-DOC-006`). |
-| **Related Documents** | [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md), [08-NON-FUNCTIONAL-REQUIREMENTS.md](./08-NON-FUNCTIONAL-REQUIREMENTS.md), [10-ACCESSIBILITY-REQUIREMENTS.md](./10-ACCESSIBILITY-REQUIREMENTS.md), [15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md](./15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md), [17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md](./17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md), [18-REQUIREMENTS-QUALITY-AUDIT.md](./18-REQUIREMENTS-QUALITY-AUDIT.md), [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md) |
+| **Scope** | Phase 01-originated maintainer decisions (`DEC-P1-001`–`DEC-P1-004`), cross-referenced in [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md) and reconciled in [21-PHASE-01-3-RECONCILIATION-REPORT.md](./21-PHASE-01-3-RECONCILIATION-REPORT.md); references Phase 00 `Q-001`–`Q-021` tracked in [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md) (`EVRA-DOC-006`). |
+| **Related Documents** | [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md), [08-NON-FUNCTIONAL-REQUIREMENTS.md](./08-NON-FUNCTIONAL-REQUIREMENTS.md), [10-ACCESSIBILITY-REQUIREMENTS.md](./10-ACCESSIBILITY-REQUIREMENTS.md), [15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md](./15-REQUIREMENTS-ACCEPTANCE-CRITERIA.md), [17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md](./17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md), [18-REQUIREMENTS-QUALITY-AUDIT.md](./18-REQUIREMENTS-QUALITY-AUDIT.md), [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md), [21-PHASE-01-3-RECONCILIATION-REPORT.md](./21-PHASE-01-3-RECONCILIATION-REPORT.md) |
 
 ---
 
@@ -64,15 +64,15 @@ This register **does not duplicate** `Q-001`–`Q-021` (`EVRA-DOC-006` Sec. 5), 
 | **Required Approval** | Maintainer + Requirements Engineering Lead (`MANUAL`) |
 | **Status** | `PROPOSED` |
 
-### `DEC-P1-004` — Phase 01 Baseline Approval & Transition to Phase 02 (`docs/02-architecture/`)
+### `DEC-P1-004` — Phase 01 Baseline Approval (`EVRA-DOC-014`–`033`) & Transition to Phase 02 (`docs/02-architecture/`)
 | Field | Value |
 |---|---|
 | **Decision ID** | `DEC-P1-004` |
-| **Question** | Based on Phase 01.1 audit completion (`EVRA-DOC-031`) and validation pass (`EVRA-DOC-029`), should the maintainer authorize promoting `EVRA-DOC-014`–`032` from `IN_REVIEW` to `APPROVED` (and selected requirements from `UNDER_REVIEW` to `APPROVED`), authorizing Git commit/push on `dev/create-document` and opening Phase 02 (`docs/02-architecture/`)? |
-| **Context** | Per `EVRA-DOC-008` Sec. 5 & 8.4, AI agents cannot self-approve documents or begin Phase 02 without explicit `MANUAL` maintainer authorization (`AC-011`). Authoritative sign-off matrix is prepared in [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md) (`EVRA-DOC-033`). |
-| **Options** | **Option A:** Approve `EVRA-DOC-014`–`032` (and `DEC-P1-001`–`003`), authorize commit/push on `dev/create-document`, and unlock Phase 02 Architecture ADRs (`Q-001`–`Q-003`, `Q-007`, `Q-009`–`Q-017`, `Q-019`).<br>**Option B:** Request further revisions on `docs/01-requirements/` before Phase 02 begins. |
+| **Question** | Based on Phase 01.1 quality audit (`EVRA-DOC-031`), Phase 01.2 maintainer review (`EVRA-DOC-033`), Phase 01.3 reconciliation (`EVRA-DOC-034`), and validation (`EVRA-DOC-029`), should the maintainer authorize promoting `EVRA-DOC-014` through `EVRA-DOC-033` (and companion reconciliation record `EVRA-DOC-034`) from `IN_REVIEW` to `APPROVED` (and selected requirements from `UNDER_REVIEW` to `APPROVED`), authorizing Git commit/push on `dev/create-document` and opening Phase 02 (`docs/02-architecture/`)? |
+| **Context** | Per `EVRA-DOC-008` Sec. 5 & 8.4, AI agents cannot self-approve documents or begin Phase 02 without explicit `MANUAL` maintainer authorization (`AC-011`). All actions remain `PENDING` maintainer approval. Authoritative sign-off matrix is in [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md) (`EVRA-DOC-033`). |
+| **Options** | **Option A:** Approve `EVRA-DOC-014` through `EVRA-DOC-033` (plus `EVRA-DOC-034`, and `DEC-P1-001`–`003`), authorize commit/push on `dev/create-document`, and unlock Phase 02 Architecture ADRs (`Q-001`–`Q-003`, `Q-007`, `Q-009`–`Q-017`, `Q-019`).<br>**Option B:** Request further revisions on `docs/01-requirements/` before Phase 02 begins. |
 | **Impact** | Gates Phase 02 Architecture & ADR execution while keeping `Q-005` 50-category enumeration deferred to Phase 03 `M1`. |
-| **Recommendation** | **Option A** upon maintainer review of `17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md` and `18-REQUIREMENTS-QUALITY-AUDIT.md`. |
-| **Dependencies** | `AC-001`–`AC-012`, `EVRA-DOC-029`, `EVRA-DOC-030`, `EVRA-DOC-031` |
+| **Recommendation** | **Option A (Pending Maintainer Ruling)** upon maintainer review of [17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md](./17-PHASE-01-COMPLETION-AND-REVIEW-REPORT.md), [18-REQUIREMENTS-QUALITY-AUDIT.md](./18-REQUIREMENTS-QUALITY-AUDIT.md), [20-MAINTAINER-DECISION-BRIEF.md](./20-MAINTAINER-DECISION-BRIEF.md), and [21-PHASE-01-3-RECONCILIATION-REPORT.md](./21-PHASE-01-3-RECONCILIATION-REPORT.md). |
+| **Dependencies** | `DEC-P1-001`–`DEC-P1-003`, `AC-001`–`AC-012`, `EVRA-DOC-029`, `EVRA-DOC-030`, `EVRA-DOC-031`, `EVRA-DOC-033`, `EVRA-DOC-034` |
 | **Required Approval** | **Maintainer (`MANUAL` only)** |
-| **Status** | `PROPOSED` |
+| **Status** | `PENDING` *(Proposed / awaiting maintainer ruling)* |
