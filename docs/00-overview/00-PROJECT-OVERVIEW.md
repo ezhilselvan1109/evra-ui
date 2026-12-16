@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-001` |
 | **Title** | EVRA UI — Project Overview |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
 | **Purpose** | Serve as the primary entry point explaining what EVRA UI is, why it exists, its architectural baseline, scope, governance, and multi-phase roadmap. |
 | **Scope** | High-level project overview for maintainers, contributors, architects, and AI engineering workflows across all EVRA UI phases. |
-| **Related Documents** | [01-PROJECT-VISION-AND-MISSION.md](./01-PROJECT-VISION-AND-MISSION.md), [02-PRODUCT-SCOPE-AND-GOALS.md](./02-PRODUCT-SCOPE-AND-GOALS.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md) |
+| **Related Documents** | [01-PROJECT-VISION-AND-MISSION.md](./01-PROJECT-VISION-AND-MISSION.md), [02-PRODUCT-SCOPE-AND-GOALS.md](./02-PRODUCT-SCOPE-AND-GOALS.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [06-GLOSSARY.md](./06-GLOSSARY.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md), [PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md](./PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md) |
 
 ---
 
@@ -151,7 +151,7 @@ The repository `docs/` hierarchy maps directly to EVRA UI's sequential developme
 | **Phase 00** | `docs/00-overview/` | Project foundation, source audit, governance, architecture baseline | `IN_REVIEW` (Pending maintainer approval) |
 | **Phase 01** | `docs/01-requirements/` | Functional/non-functional requirements (`EVRA-REQ-xxx`), target versions, a11y criteria | Reserved (Not started) |
 | **Phase 02** | `docs/02-architecture/` | ADRs (`EVRA-ADR-xxx`), monorepo package map, build/styling/SSR/native technical design | Reserved (Not started) |
-| **Phase 03** | `docs/03-component-catalogue/` | Planned 50-category component ecosystem, priority tiers, registry (pending `UI Component Categories.txt` / taxonomy validation) | Reserved (Not started) |
+| **Phase 03** | `docs/03-component-catalogue/` | Planned 50-category component ecosystem across 8 domains (01–50), priority tiers, registry (blocked on `UI Component Categories.txt` agent transfer & taxonomy validation) | Reserved (Not started) |
 | **Phase 04** | `docs/04-component-specifications/` | Formal component specs (`EVRA-COMP-xxx`): APIs, states, tokens, a11y, platform diffs | Reserved (Not started) |
 | **Phase 05** | `docs/05-foundation/` | Monorepo scaffolding specs, token/theme foundation, tooling setup | Reserved (Not started) |
 | **Phase 06** | `docs/06-engineering-process/` | Coding standards, component implementation workflow, testing & CI/CD gates | Reserved (Not started) |
@@ -185,3 +185,4 @@ EVRA UI succeeds when:
 | `EVRA-DOC-009` | [08-PROJECT-BOUNDARIES.md](./08-PROJECT-BOUNDARIES.md) | Domain ownership matrix and library vs. consumer app boundaries |
 | `EVRA-DOC-010` | [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md) | Phase 00 audit summary, validation evidence, and review readiness |
 | `EVRA-DOC-011` | [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md) | Phase 00.1 independent review, source reconciliation, and corrections report |
+| `EVRA-DOC-012` | [PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md](./PHASE-00.2-SOURCE-RECONCILIATION-REPORT.md) | Phase 00.2 source availability reconciliation, historical proposal tracking, and taxonomy validation status |

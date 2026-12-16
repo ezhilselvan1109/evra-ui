@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-007` |
 | **Title** | EVRA UI Glossary |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
@@ -69,7 +69,10 @@ Cross-platform UI ecosystems span web DOM semantics, React Native rendering, des
 | Term | Definition |
 |---|---|
 | **Accessibility** | The engineering discipline of ensuring every EVRA UI component is perceivable, operable, understandable, and robust across assistive technologies (keyboard navigation, screen readers, focus management, ARIA on web, native accessibility roles/labels on mobile). |
-| **Component Registry** | A structured catalog/metadata index of EVRA UI components recording their IDs, categories (planned 50-category ecosystem pending `SRC-003`), classification, platform support, specification status, and readiness across phases. |
+| **Component Registry** | A structured catalog/metadata index of EVRA UI components recording their IDs, categories (planned 50-category ecosystem across 8 domains pending `SRC-003` validation), classification, platform support, specification status, and readiness across phases. |
+| **Taxonomy Domain** | One of the high-level functional groupings organizing component categories (reference ranges: Foundation `01–06`, Forms `07–14`, Navigation `15–17`, Data display `18–23`, Feedback `24–29`, Advanced layout `30–35`, Specialized `36–43`, Infrastructure `44–50`, subject to `SRC-003` validation). |
+| **Project Availability** | Whether a source artifact exists in project materials accessible to the overall workflow (including maintainer/attachment repositories), tracked independently of coding-agent filesystem access. |
+| **Agent Availability** | Whether the coding agent can genuinely read a source artifact within its execution environment before claiming inspection or extracting normative details. |
 | **Component Specification** | A formal Phase 04 engineering document (`EVRA-COMP-xxx`) defining a component's classification, anatomy, props API, state model, tokens, accessibility rules, platform differences, and test requirements prior to code implementation. |
 | **Architecture Decision Record (ADR)** | A versioned document (`EVRA-ADR-xxx`) capturing a significant architectural choice, its context, evaluated alternatives, rationale, trade-offs, and consequences. |
 | **Monorepo** | A single version-controlled repository managed with `pnpm` workspaces and `Turborepo` that houses EVRA UI's shared foundation, platform packages, tooling, and documentation. |
