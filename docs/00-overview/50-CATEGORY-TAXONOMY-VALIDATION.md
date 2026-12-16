@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-013` |
 | **Title** | EVRA UI 50-Category Taxonomy Validation |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Phase** | `00` |
 | **Created Date** | `2026-12-16` |
@@ -19,8 +19,8 @@
 
 * **Authoring Role:** Senior Software Architect & Technical Documentation Auditor
 * **Authoritative Baseline:** EVRA UI Phase 00 Approved Architecture (`EVRA-DOC-005`) and Documentation Governance (`EVRA-DOC-008`)
-* **Validation Status:** **`BLOCKED`** *(8-domain structure extracted and verified against `SRC-003`; numbered 50-category catalogue `01`–`50` is `NOT_SPECIFIED_IN_SOURCE` inside `SRC-003` itself)*
-* **Repository Context:** `dev/create-document` (`18999fcf15c13541fe0f47f8746ced09d7d84205`)
+* **Validation Status:** **`BLOCKED`** *(8 domain ranges verified; 50 category-number slots reserved; 0 individually enumerated categories in `SRC-003`; proposed deferral of 50-category authoring to Phase 03 Milestone `M1` tracked as `PROPOSED` decision `Q-005` — NOT yet approved and taxonomy NOT marked validated)*
+* **Repository Context:** `dev/create-document` (`98416e97eae01b02fd989114875a57ca4c04e01a`)
 
 ---
 
@@ -32,8 +32,8 @@ This document audits `UI Component Categories.txt` (`SRC-003`) to determine whet
 
 ## 3. Source References
 
-* **Primary Source (`SRC-003`):** [UI Component Categories.txt](../../UI%20Component%20Categories.txt) (`# EVRA UI — Foundation Engineering Blueprint`)
-* **Secondary Architecture Source (`SRC-002`):** [Creating a UI Library.txt](../../Creating%20a%20UI%20Library.txt) (`# Step 1: System design for your React UI library`)
+* **Primary Source (`SRC-003`):** [UI Component Categories.txt](../resource/UI%20Component%20Categories.txt) (`# EVRA UI — Foundation Engineering Blueprint`)
+* **Secondary Architecture Source (`SRC-002`):** [Creating a UI Library.txt](../resource/Creating%20a%20UI%20Library.txt) (`# Step 1: System design for your React UI library`)
 * **Unresolved Upstream Citation Found Inside `SRC-003`:** `<FileCite ref_id="turn0file2"/>` (`SRC-003` line 24), described as *"The existing architecture documents"* establishing the cross-platform rule and presumably accompanying or preceding the 50-category planning baseline (`SRC-003` line 87: *"We will retain the 50-category catalogue as the planning baseline"*).
 
 ---
@@ -42,7 +42,7 @@ This document audits `UI Component Categories.txt` (`SRC-003`) to determine whet
 
 | Attribute | Observed Evidence |
 |---|---|
-| **Exact File Path** | `D:\learning\evra-ui\UI Component Categories.txt` |
+| **Exact File Path** | `D:\learning\evra-ui\docs\resource\UI Component Categories.txt` (committed at `98416e9`) |
 | **Availability** | `AVAILABLE` (transferred into repo root by maintainer via conversation attachment) |
 | **Inspection Status** | `INSPECTED` (complete line-by-line read of lines `1`–`800` and `801`–`877`) |
 | **File Size** | `24,237` bytes |
@@ -268,7 +268,7 @@ The following recommendations are **proposed** for Phase 01–04 governance and 
 
 ## 17. Unresolved Questions
 
-* **`Q-005` (Updated):** Does an external 50-category list (`turn0file2`) exist to populate slots `01`–`50`, or should the maintainer approve authoring the 50 numbered categories as the first deliverable of Phase 03 (`docs/03-component-catalogue/`)?
+* **`Q-005` (`PROPOSED` Maintainer Decision):** Defer the authoring of all 50 individual component category names/descriptions to Phase 03 (`docs/03-component-catalogue/`) Milestone `M1` while preserving the 8 verified domain ranges (`01–06`, `07–14`, `15–17`, `18–23`, `24–29`, `30–35`, `36–43`, `44–50`) as the Phase 00 structural baseline (full decision proposal in [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md#6-maintainer-decision-proposal--q-005)). Status remains `PROPOSED` until explicit maintainer approval.
 * **`Q-019` (`onPress` vs. `onClick`):** Should cross-platform interactive components expose `onPress` on web alongside `onClick`, or use platform-idiomatic handlers (`onClick` on web, `onPress` on native)?
 * **`Q-020` (`ComponentLayer` vs. 3-Tier Classification):** Confirm aligning future registry schemas to `STYLED_ONLY` / `STYLED_WITH_BASIC_BEHAVIOR` / `HEADLESS_AND_STYLED`.
 * **`Q-021` (`ProductCard` & Complex Deferred Components):** Confirm `ProductCard` belongs only in demo apps and clarify Phase 03 inclusion/deferral for `DataTable`, `ChartTooltip`, `EventCalendar`, `FileUpload`, and `Dropzone`.
@@ -294,11 +294,11 @@ The following recommendations are **proposed** for Phase 01–04 governance and 
 | **50 Numbered Categories Extracted** | **`FAIL / BLOCKED`** | `0` of `50` numbered categories are enumerated in `SRC-003`; `"Define all 50 component categories"` is listed as future M1 task (`line 755`, `line 838`) |
 | **Category Numbering & Duplicate Check (`01`–`50`)** | **`BLOCKED`** | Cannot validate numbering or duplicates when numbered categories `01`–`50` are `NOT_SPECIFIED_IN_SOURCE` |
 | **Zero Invented Categories / Members** | `PASS` | All 50 numbered slots marked `NOT_SPECIFIED_IN_SOURCE`; only verbatim examples from `SRC-003` extracted |
-| **Overall Taxonomy Validation Status** | **`BLOCKED`** | Unresolved until `turn0file2` is provided or Phase 03 M1 authoring is explicitly authorized |
+| **Overall Taxonomy Validation Status** | **`BLOCKED`** | **Taxonomy is NOT validated.** 8 domain ranges are verified and 50 slots (`01`–`50`) are reserved, with `0` enumerated categories in `SRC-003`. Enumeration deferral to Phase 03 `M1` is tracked as `PROPOSED` (`Q-005`); remaining limitations (`01–50` numbering, duplicate names, cross-domain overlaps) remain unverified until `M1` or `turn0file2` |
 
 ---
 
 ## 20. Review and Approval Requirements
 
-1. Maintain `Status: IN_REVIEW` (`EVRA-DOC-013` is **not** self-approved).
-2. Maintainer decision required on `Q-005`: either supply the upstream 50-category list referenced by `SRC-003` (`turn0file2`) for validation in Phase 00, **or** explicitly approve keeping the 8-domain structure (`01–50`) as the Phase 00 baseline and deferring the 50-category enumeration to Phase 03 (`docs/03-component-catalogue/`) Milestone M1.
+1. Maintain `Status: IN_REVIEW` (`EVRA-DOC-013` is **not** self-approved, and the 50-category taxonomy is **not** marked validated).
+2. Maintainer decision required on `Q-005` (`PROPOSED` in [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md)): approve deferring the 50-category enumeration to Phase 03 Milestone `M1` (preserving the 8 verified domain ranges `01–50`) **or** supply the upstream 50-category list (`turn0file2`) before Phase 00 approval.

@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-001` |
 | **Title** | EVRA UI — Project Overview |
-| **Version** | `1.3.0` |
+| **Version** | `1.4.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
@@ -151,7 +151,7 @@ The repository `docs/` hierarchy maps directly to EVRA UI's sequential developme
 | **Phase 00** | `docs/00-overview/` | Project foundation, source audit, governance, architecture baseline | `IN_REVIEW` (Pending maintainer approval) |
 | **Phase 01** | `docs/01-requirements/` | Functional/non-functional requirements (`EVRA-REQ-xxx`), target versions, a11y criteria | Reserved (Not started) |
 | **Phase 02** | `docs/02-architecture/` | ADRs (`EVRA-ADR-xxx`), monorepo package map, build/styling/SSR/native technical design | Reserved (Not started) |
-| **Phase 03** | `docs/03-component-catalogue/` | Planned 50-category component ecosystem across 8 domains (01–50), priority tiers, registry (`SRC-003` inspected: 8 domains verified; 50-category enumeration `BLOCKED` / `NOT_SPECIFIED_IN_SOURCE` in `EVRA-DOC-013`) | Reserved (Not started) |
+| **Phase 03** | `docs/03-component-catalogue/` | Planned 50-category component ecosystem across 8 domains (01–50), priority tiers, registry (`SRC-003` inspected: 8 domains verified; 50-category enumeration `NOT_SPECIFIED_IN_SOURCE` in `EVRA-DOC-013`, proposed deferral to Phase 03 `M1` under `Q-005`) | Reserved (Not started) |
 | **Phase 04** | `docs/04-component-specifications/` | Formal component specs (`EVRA-COMP-xxx`): APIs, states, tokens, a11y, platform diffs | Reserved (Not started) |
 | **Phase 05** | `docs/05-foundation/` | Monorepo scaffolding specs, token/theme foundation, tooling setup | Reserved (Not started) |
 | **Phase 06** | `docs/06-engineering-process/` | Coding standards, component implementation workflow, testing & CI/CD gates | Reserved (Not started) |

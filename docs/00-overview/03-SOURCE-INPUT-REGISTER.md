@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-004` |
 | **Title** | Source Input Register |
-| **Version** | `1.3.0` |
+| **Version** | `1.4.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-16` |
@@ -25,20 +25,20 @@
 
 ## 2. Source Input Inventory
 
-Verified on branch `dev/create-document` at commit `18999fcf15c13541fe0f47f8746ced09d7d84205` (`18999fc`):
+Verified on branch `dev/create-document` at commit `98416e97eae01b02fd989114875a57ca4c04e01a` (`98416e9`):
 
 | Source ID | File / Input Name | Location / Size / Lines | Project Availability | Agent Availability | Inspection Status | Authority | Key Findings | Related Documents |
 |---|---|---|---|---|---|---|---|---|
 | `SRC-001` | `MASTER PROMPT 00 — EVRA UI` | Session instruction | `AVAILABLE` | `AVAILABLE` | `INSPECTED` | `APPROVED` | Confirmed project identity, baseline technology decisions, cross-platform separation, Phase 00 doc layout, governance, strict no-code rule | `EVRA-DOC-001`, `EVRA-DOC-005`, `EVRA-DOC-008` |
-| `SRC-002` | `Creating a UI Library.txt` | `D:\learning\evra-ui\Creating a UI Library.txt` (`17,133` bytes, `625` lines) | `AVAILABLE` | **`AVAILABLE`** | **`INSPECTED`** | Reference / Proposals | Web-only React UI library design guide (`@ez-ui/*` 4-package layout, Vite/Rollup, ESM-first v1, CSS Modules + CSS Variables, `createTheme`, `sx` prop, Vitest/Storybook/Playwright). Reconciled against EVRA cross-platform baseline in Section 4 | `EVRA-DOC-004`, `005`, `006`, `010`, `011`, `012` |
-| `SRC-003` | `UI Component Categories.txt` | `D:\learning\evra-ui\UI Component Categories.txt` (`24,237` bytes, `877` lines) | `AVAILABLE` | **`AVAILABLE`** | **`INSPECTED`** | Reference / Blueprint | `# EVRA UI — Foundation Engineering Blueprint`: confirms 8 domain ranges (`01–50`), component spec template, TypeScript registry, shared/web/native contract split, 3-tier classification, 10 milestones (`M1`–`M10`), 13-pkg layout; **does NOT enumerate the 50 numbered categories** (`NOT_SPECIFIED_IN_SOURCE`, cites missing `<FileCite ref_id="turn0file2"/>`) | `EVRA-DOC-001`, `003`, `004`, `005`, `006`, `009`, `010`, `011`, `012`, `013` |
+| `SRC-002` | `Creating a UI Library.txt` | `D:\learning\evra-ui\docs\resource\Creating a UI Library.txt` (`17,133` bytes, `625` lines, committed at `98416e9`) | `AVAILABLE` | **`AVAILABLE`** | **`INSPECTED`** | Reference / Proposals | Web-only React UI library design guide (`@ez-ui/*` 4-package layout, Vite/Rollup, ESM-first v1, CSS Modules + CSS Variables, `createTheme`, `sx` prop, Vitest/Storybook/Playwright). Reconciled against EVRA cross-platform baseline in Section 4 | `EVRA-DOC-004`, `005`, `006`, `010`, `011`, `012` |
+| `SRC-003` | `UI Component Categories.txt` | `D:\learning\evra-ui\docs\resource\UI Component Categories.txt` (`24,237` bytes, `877` lines, committed at `98416e9`) | `AVAILABLE` | **`AVAILABLE`** | **`INSPECTED`** | Reference / Blueprint | `# EVRA UI — Foundation Engineering Blueprint`: confirms 8 domain ranges (`01–50`), component spec template, TypeScript registry, shared/web/native contract split, 3-tier classification, 10 milestones (`M1`–`M10`), 13-pkg layout; **does NOT enumerate the 50 numbered categories** (`NOT_SPECIFIED_IN_SOURCE`, cites missing `<FileCite ref_id="turn0file2"/>`) | `EVRA-DOC-001`, `003`, `004`, `005`, `006`, `009`, `010`, `011`, `012`, `013` |
 | `SRC-004` | `README.md` | `D:\learning\evra-ui\README.md` (`9` bytes, `9561d39`) | `AVAILABLE` | `AVAILABLE` | `INSPECTED` | Reference | `# evra-ui`; preserved unchanged | `EVRA-DOC-001`, `010`, `011` |
 | `SRC-005` | `LICENSE` | `D:\learning\evra-ui\LICENSE` (`1,092` bytes, `9561d39`) | `AVAILABLE` | `AVAILABLE` | `INSPECTED` | `APPROVED` | MIT License (`Copyright (c) 2026 Ezhil Selvan P`); preserved unchanged | `EVRA-DOC-001`, `006`, `011` |
 | `SRC-006` | Reference OSS Ecosystems (MUI, Radix UI, Base UI, React Aria, RN Paper, Tamagui) | Public GitHub URLs (`SRC-001` Sec. 8) | `AVAILABLE` | `PARTIALLY_AVAILABLE` (Scope/URLs only) | `PARTIALLY_INSPECTED` (`DEFERRED`) | `PROPOSED` / Reference | Defines OSS architectural study areas; ADR evaluations deferred to Phase 02 | `EVRA-DOC-005` |
 | `SRC-007` | FlowPilot Workspace Task Schema | `D:\learning\flowpilot\tasks\phase-00\TASK-001.md`, `.flowpilot\project.yaml` | `AVAILABLE` | `AVAILABLE` | `INSPECTED` | Reference | Sequential execution, YAML task schema, verification gates; external repo untouched | `EVRA-DOC-008`, `009` |
 | `SRC-008` | `MASTER PROMPT 00.1` | Session instruction (`dc00c26`) | `AVAILABLE` | `AVAILABLE` | `INSPECTED` | `APPROVED` | Shared-contract vs. platform-interaction separation, 3-tier component classification, 7-column open questions, `EVRA-DOC-011` | `EVRA-DOC-001`–`011` |
 | `SRC-009` | `MASTER PROMPT 00.2` | Session instruction (`18999fc`) | `AVAILABLE` | `AVAILABLE` | `INSPECTED` | `APPROVED` | Dual availability tracking, reconciliation rules, `EVRA-DOC-012` | `EVRA-DOC-001`, `004`, `006`–`008`, `010`–`012` |
-| `SRC-010` | `MASTER PROMPT 00.5` & `00.6` (with attached `SRC-002` & `SRC-003`) | Session instruction + attached repo root files | `AVAILABLE` | `AVAILABLE` | `INSPECTED` | `APPROVED` | Mandates complete inspection of attached `SRC-002` & `SRC-003`, creation of `EVRA-DOC-013`, and Phase 00 review preparation | `EVRA-DOC-001`, `003`–`006`, `008`–`013` |
+| `SRC-010` | `MASTER PROMPT 00.5`–`00.7` (with `SRC-002` & `SRC-003` in `docs/resource/`) | Session instructions + `docs/resource/` (`98416e9`) | `AVAILABLE` | `AVAILABLE` | `INSPECTED` | `APPROVED` | Mandates complete inspection of `SRC-002` & `SRC-003`, `EVRA-DOC-013`, `Q-005` proposed deferral record, and consolidated Phase 00 review | `EVRA-DOC-001`, `003`–`006`, `008`–`013` |
 
 ---
 
@@ -77,5 +77,5 @@ Verified on branch `dev/create-document` at commit `18999fcf15c13541fe0f47f8746c
 | `CONF-001` | `SRC-001`/`008`/`009` vs. `SRC-002`/`003` | `SRC-002` and `SRC-003` were previously `UNAVAILABLE` to the coding agent. | **`RESOLVED`** (Phase 00.6) | Both files attached in repo root and completely inspected (`625` & `877` lines). |
 | `CONF-002` | Phase 00 `v1.0.0` vs. `SRC-008` Sec. 7 | Initial drafts blurred platform interaction adapters into shared layers and omitted 3-tier classification. | `RESOLVED` (in `v1.1.0`) | Corrected across `EVRA-DOC-001`–`009`. |
 | `CONF-003` | `SRC-002` (`@ez-ui/*`) vs. `EVRA UI` | `SRC-002` uses `@ez-ui/react`, `@ez-ui/theme`, `--ez-*` prefixes. | `SUPERSEDED` / `DEFERRED` | Rejected for automatic adoption; official package naming deferred to Phase 02 ADR (`Q-002`). |
-| `CONF-004` | `SRC-003` (`UI Component Categories.txt`) vs. 50-category validation goal | `SRC-003` confirms the 8-domain ranges (`01–50`) and cites `<FileCite ref_id="turn0file2"/>`, but does **not** enumerate the 50 numbered categories (listing `"Define all 50 component categories"` as M1). | **`UNRESOLVED` (`BLOCKED`)** | Documented transparently in `EVRA-DOC-013`; requires maintainer decision (`Q-005`). |
+| `CONF-004` | `SRC-003` (`UI Component Categories.txt`) vs. 50-category validation goal | `SRC-003` confirms the 8-domain ranges (`01–50`) and cites `<FileCite ref_id="turn0file2"/>`, but does **not** enumerate the 50 numbered categories (listing `"Define all 50 component categories"` as M1). | **`UNRESOLVED` (`PROPOSED` deferral `Q-005`)** | Documented transparently in `EVRA-DOC-013`; `Q-005` proposes deferring 50-category authoring to Phase 03 Milestone `M1` (`PROPOSED` pending maintainer approval). |
 | `CONF-005` | `SRC-002` (web-only React, `sx`, Vite/ESM-first) vs. `EVRA UI` baseline (`SRC-001`/`003`) | `SRC-002` is a web-only React tutorial omitting React Native/Expo, proposing optional `sx` prop, and suggesting ESM-first v1 with Vite/Rollup. | `RESOLVED` (`SRC-001`/`003` baseline governs) / `DEFERRED` | Cross-platform baseline governs; bundler, ESM/CJS, and `sx` prop remain deferred/unapproved (`Q-013`, `Q-016`, `Q-019`). |
