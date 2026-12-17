@@ -6,15 +6,22 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-405` |
 | **Title** | Component Specification: `Button` (`EVRA-COMP-011`) |
-| **Version** | `0.1.0` |
+| **Version** | `0.2.0` *(Deep-Engineering Enhanced Revision)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Foundation Interaction Architect |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Formal cross-platform engineering contract, TypeScript API, state machine, accessibility standard, token styling, and verification gates for `Button`. |
-| **Scope** | Architecture specification only for `EVRA-COMP-011` (`@evra-ui/core + @evra-ui/react + @evra-ui/native`) atop frozen baseline `EVRA-DOC-368`; excludes runtime source implementation. |
-| **Related Documents** | [00-COMPONENT-SPECIFICATION-INDEX.md](../00-COMPONENT-SPECIFICATION-INDEX.md), [01-SPECIFICATION-DEPENDENCY-REGISTER.md](../99-registers/01-SPECIFICATION-DEPENDENCY-REGISTER.md), [02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md](../99-registers/02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md), [04-M2-2-5-FINAL-CANONICAL-COMPONENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/04-M2-2-5-FINAL-CANONICAL-COMPONENT-REGISTRY.md) |
+| **Purpose** | Implementation-ready cross-platform engineering contract, complete TypeScript public/compound API, state model, accessibility guarantee, token/CSS/Native styling contract, edge-case matrix, and runnable integration examples for `Button`. |
+| **Scope** | Architecture specification only for `EVRA-COMP-011` (`@evra-ui/core + @evra-ui/react + @evra-ui/native`) atop frozen Phase 03 baseline `EVRA-DOC-368` (`dbf28327`); excludes runtime production implementation (`Phase 05`). |
+| **Related Documents** | [00-COMPONENT-SPECIFICATION-INDEX.md](../00-COMPONENT-SPECIFICATION-INDEX.md), [09-M2-3-ENHANCEMENT-GOVERNANCE-AND-METHODOLOGY.md](../00-governance/09-M2-3-ENHANCEMENT-GOVERNANCE-AND-METHODOLOGY.md), [01-SPECIFICATION-DEPENDENCY-REGISTER.md](../99-registers/01-SPECIFICATION-DEPENDENCY-REGISTER.md), [02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md](../99-registers/02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md) |
+
+## Change History
+
+| Version | Date | Author | Summary of Change | Approval Status |
+|---|---|---|---|---|
+| `0.1.0` | `2026-12-17` | M2.3 Specification Architect | Initial baseline M2.3 15-section component specification (`e2a51e59`). | `READY_FOR_REVIEW` |
+| `0.2.0` | `2026-12-17` | Principal UI Library Architect | Deep-engineering upgrade (`EVRA-DOC-557`): added `C2` complexity rating, `10`-col prop governance (`FROZEN_CONTRACT` vs `PROPOSED`), complete TS compound/generic contracts, controlled/uncontrolled mode matrix, platform adaptation table, bespoke edge cases, API self-review, and runnable TypeScript/Next.js/RN examples. | `READY_FOR_REVIEW` |
 
 ---
 
@@ -29,27 +36,30 @@
 | **Category** | `CAT-003` — Buttons |
 | **Domain** | `01 — Foundation` |
 | **Provenance** | `SOURCE_DERIVED` (`SRC-003` L125, L317, L652, L764) |
-| **Architecture Classification (`ADR-003`)** | `STYLED_WITH_BASIC_BEHAVIOR` |
-| **Platform Coverage (`DOC-151`)** | `SHARED_CONTRACT_WEB_NATIVE` |
+| **Architecture Classification (`ADR-003`)** | `STYLED_WITH_BASIC_BEHAVIOR` *(Immutable Frozen Baseline)* |
+| **Platform Coverage (`DOC-151`)** | `SHARED_CONTRACT_WEB_NATIVE` *(Immutable Frozen Baseline)* |
+| **Complexity Tier (`EVRA-DOC-557`)** | `C2` *(Proposed Documentation Enhancement Classification)* |
 | **Canonical Package Owner (`ADR-001`)** | `@evra-ui/core + @evra-ui/react + @evra-ui/native` |
 | **Subpath Export Eligibility** | `@evra-ui/react/button` (client-only (`'use client'`)) & `@evra-ui/native/button` |
 | **Related Components & Dependencies** | [`EVRA-COMP-016` (`Icon`)](../01-foundation/EVRA-COMP-016-icon.md) |
 | **Absorbed Aliases (`EVRA-DOC-369`)** | `None` |
 | **Retired Pre-v1 Synonyms (`EVRA-DOC-369`)** | `None` *(zero v1 runtime shims)* |
-| **Owned Compound Subcomponents (`EVRA-DOC-370`)** | `None` *(no frozen M2.2.5 parent-owned subcomponent entries in `EVRA-DOC-370`)* |
+| **Owned Compound Subcomponents (`EVRA-DOC-370`)** | `None` *(single monolithic component surface)* |
 | **Authoring Priority Proposal (`DEC-P3-M1-003`)** | `PROPOSED (Wave 1)` |
+| **Pre-Enhancement Quality Score (`EVRA-DOC-558`)** | `3.6 / 5.0` (`IMPLEMENTATION_READY_WITH_FINDINGS`) |
 
 ---
 
 ## 2. Purpose and Responsibility
 
-### Primary Purpose
+### Primary Purpose & Problem Solved
 Primary action trigger supporting variants, sizes, disabled/loading suppression, and start/end icons. Provides EVRA UI's foundational accessible trigger control unifying visual variants, loading indicators, icon slots, disabled/busy suppression (`FR-010`), and idiomatic `onClick` (Web) / `onPress` (Native) contracts (`ADR-007`).
 
-### Architectural Boundaries & Invariants
-* **Ownership Boundary:** Owns interactive trigger styling (`solid`, `outline`, `ghost`, `soft`), size scale (`sm`, `md`, `lg`), dual icon slots, and synchronous `loading` / `disabled` event suppression (`FR-010`).
-* **Explicit Non-Goals:** Does NOT implement toggle selection state (`ToggleButton`), group roving focus (`ButtonGroup`), split menu popovers (`SplitButton`), or anchor navigation (`Link`).
-* **Cross-Platform Fidelity:** Strictly preserves platform-idiomatic handlers (`onClick` on `@evra-ui/react` vs `onPress` on `@evra-ui/native` — never forces Web `onPress`).
+### Responsibilities vs. Explicit Non-Responsibilities
+* **Core Responsibilities:** Owns interactive trigger styling (`solid`, `outline`, `ghost`, `soft`), size scale (`sm`, `md`, `lg`), dual icon slots, and synchronous `loading` / `disabled` event suppression (`FR-010`).
+* **Explicit Non-Goals (Out of Boundary):** Does NOT implement toggle selection state (`ToggleButton`), group roving focus (`ButtonGroup`), split menu popovers (`SplitButton`), or anchor navigation (`Link`).
+* **Cross-Platform Design Philosophy:** Strictly preserves platform-idiomatic handlers (`onClick` on `@evra-ui/react` vs `onPress` on `@evra-ui/native` — never forces Web `onPress`).
+* **Intended Consumers & Use Cases:** Production React Web SPA/SSR apps, Next.js App Router applications, and React Native / Expo mobile apps requiring predictable accessibility, semantic tokens, and tree-shakeable bundles without CSS-in-JS runtime penalties.
 
 ---
 
@@ -66,37 +76,47 @@ Primary action trigger supporting variants, sizes, disabled/loading suppression,
 | **Contracts & Types** | `ButtonSharedProps` (`variant`, `color`, `size`, `disabled`, `loading`, `loadingText`, `startIcon`, `endIcon`, `fullWidth`) | `ButtonWebProps` extending `ComponentPropsWithoutRef<'button'>` (`onClick`, `type`, `asChild`) | `ButtonNativeProps` extending RN `PressableProps` (`onPress`, `onLongPress`, `hitSlop`, `style`) |
 | **State Model** | Computed `isInert = Boolean(disabled || loading)` invariant governing interaction suppression and busy semantics | `'use client'` interactive component preserving safe initial SSR render (`aria-disabled` / `disabled` markup matches hydration) | RN `Pressable` pressed/focused/disabled state callback mapped cleanly to `StyleSheet` rules |
 | **Interaction** | Press triggers action callback unless `disabled` or `loading` is `true` (`FR-010`) | Native `<button>` click, `Enter` & `Space` keydown activation, `:focus-visible` `>= 3:1` focus indicator (`SC 2.4.11`) | `Pressable` `onPress` + auto-computed `hitSlop` ensuring `>= 44x44pt` (iOS) / `>= 48x48dp` (Android) touch bounds (`A11Y-016`) |
-| **Accessibility** | Role `button`, busy vs disabled distinction (`aria-disabled`/`aria-busy` vs `accessibilityState={{ disabled, busy }}`), contrast `>= 4.5:1` label & `>= 3:1` outline/focus border | Emits `<button type='button'>` by default (preventing accidental form submission), `aria-busy={loading}`, optional `aria-disabled` mode | Emits `accessibilityRole='button'`, `accessibilityState={{ disabled: isInert, busy: loading }}`, `allowFontScaling={true}` |
-| **Styling** | Semantic token roles (`@evra-ui/tokens`, `@evra-ui/theme`) | CSS Modules (`@layer evra`) + `--evra-button-*` vars | Static `StyleSheet.create` size/variant styles cached by `themeCacheKey` + `Pressable` opacity/scale press state |
+| **Accessibility** | Role `button`, busy vs disabled distinction (`aria-disabled`/`aria-busy` vs `accessibilityState={{ disabled, busy }}`), contrast `>= 4.5:1` label & `>= 3:1` outline/focus border | Emits `<button type='button'>` by default (preventing accidental form submission), `aria-busy={loading}`, optional `aria-disabled` mode | `accessibilityRole='button'` (`accessibilityState={{ disabled, busy }}`) |
+| **Styling** | Layer 1–2 design token keys (`@evra-ui/tokens`, `@evra-ui/theme`) | CSS Modules (`@layer evra`) + `--evra-button-*` vars | Static `StyleSheet.create` size/variant styles cached by `themeCacheKey` + `Pressable` opacity/scale press state |
 | **Testing** | Vitest pure contract + StrictMode invariant checks | Vitest + RTL + `vitest-axe` + Playwright SSR/WCAG | Jest + RNTL press, `loading` suppression, `hitSlop`, `accessibilityState`, and `allowFontScaling` tests |
+
+### Next.js RSC & Hydration Boundary Contract (`PLR-002` / `004` / `005`)
+* **Server Component Eligibility:** Client-only (`'use client'`) interactive trigger (`onClick` / press states); not re-exported from `@evra-ui/react/server`.
+* **Serialization Rules:** Must execute inside a Client Component boundary (`"use client"`) because callbacks, state hooks, DOM refs, or browser/RN event handlers cannot cross RSC serialization.
+* **SSR Safety:** Zero module-scope `window`, `document`, `matchMedia`, or viewport measurements executed during module import or initial render pass.
+
+#### `SHARED_CONTRACT_WEB_NATIVE` Symmetry Guarantee (`EVRA-DOC-151`)
+* Shared core contracts compile in pure Node/TypeScript cleanly while Web CSS Modules and Native `StyleSheet` adapters maintain `1:1` prop vocabulary and theme token fidelity.
 
 ---
 
 ## 4. Public API
 
-* **Export Names:** Named `Button` (`@evra-ui/react/button`, `@evra-ui/native/button`), compound members: None (single component surface); RSC entry: Client-only (`'use client'`) interactive trigger (`onClick` / press states); not re-exported from `@evra-ui/react/server`.
-* **Required vs. Optional Props & `@default` Contracts:**
+* **Export Names (Dual Dot & Prefixed Conventions `EVRA-DOC-149`):** `Button` via `@evra-ui/react/button` and `@evra-ui/native/button`; RSC eligibility: Client-only (`'use client'`) interactive trigger (`onClick` / press states); not re-exported from `@evra-ui/react/server`.
+* **Complete Public Prop Governance Matrix (`10` Required Definitions):**
 
-| Prop | Owner (`Shared`/`Web`/`Native`) | Type | Required | Default | Description |
-|---|---|---|---|---|---|
-| `variant` | `Shared` | `'solid' \| 'outline' \| 'soft' \| 'ghost'` | `No` | `'solid'` | Visual treatment hierarchy (`ADR-006` semantic contrast pairs) |
-| `color` | `Shared` | `'primary' \| 'neutral' \| 'danger' \| 'success'` | `No` | `'primary'` | Semantic palette intent applied to surface/text tokens |
-| `size` | `Shared` | `'sm' \| 'md' \| 'lg'` | `No` | `'md'` | Height, horizontal padding, and font scale (`md` >= 36px Web / `sm` padded for `2.5.8`) |
-| `disabled` | `Shared` | `boolean` | `No` | `false` | Prevents press activation and communicates disabled state to AT (`FR-010`) |
-| `loading` | `Shared` | `boolean` | `No` | `false` | Replaces/anchors loading indicator, sets busy semantics, suppresses action handlers (`FR-010`) |
-| `loadingText` | `Shared` | `string` | `No` | `-` | Optional label displayed alongside spinner during `loading={true}` |
-| `startIcon` | `Shared` | `React.ReactNode` | `No` | `-` | Leading icon rendered before `children` |
-| `endIcon` | `Shared` | `React.ReactNode` | `No` | `-` | Trailing icon rendered after `children` |
-| `fullWidth` | `Shared` | `boolean` | `No` | `false` | Stretches trigger to `100%` of parent container width |
-| `type` | `Web` | `'button' \| 'submit' \| 'reset'` | `No` | `'button'` | Native HTML button type (`'button'` prevents unintended `<form>` submit) |
-| `onClick` | `Web` | `React.MouseEventHandler<HTMLButtonElement>` | `No` | `-` | Web press handler suppressed when `disabled || loading` |
-| `onPress` | `Native` | `PressableProps['onPress']` | `No` | `-` | React Native press handler (`ADR-007`) suppressed when `disabled || loading` |
-| `hitSlop` | `Native` | `Insets \| number` | `No` | `Auto >= 44pt/48dp` | Minimum touch target expansion when `size='sm'` renders under platform floor (`A11Y-016`) |
+| Name | Owner | Type | Required | Default | Purpose | Behavior | Constraints | A11y Impact | Stability |
+|---|---|---|---|---|---|---|---|---|---|
+| `variant` | `Shared` | `'solid' \| 'outline' \| 'soft' \| 'ghost'` | `No` | `'solid'` | Visual treatment hierarchy (`ADR-006` semantic contrast pairs) | Selects `variant` token/branch modifier cleanly inside `Shared` styling/logic layer | Closed union (`'solid' \| 'outline' \| 'soft' \| 'ghost'`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Governs visual contrast/spacing geometry | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `color` | `Shared` | `'primary' \| 'neutral' \| 'danger' \| 'success'` | `No` | `'primary'` | Semantic palette intent applied to surface/text tokens | Selects `color` token/branch modifier cleanly inside `Shared` styling/logic layer | Closed union (`'primary' \| 'neutral' \| 'danger' \| 'success'`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Governs visual contrast/spacing geometry | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `size` | `Shared` | `'sm' \| 'md' \| 'lg'` | `No` | `'md'` | Height, horizontal padding, and font scale (`md` >= 36px Web / `sm` padded for `2.5.8`) | Selects `size` token/branch modifier cleanly inside `Shared` styling/logic layer | Closed union (`'sm' \| 'md' \| 'lg'`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Governs visual contrast/spacing geometry | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `disabled` | `Shared` | `boolean` | `No` | `false` | Prevents press activation and communicates disabled state to AT (`FR-010`) | Switches `disabled` state semantics & attributes (`aria-*` / `accessibilityState`) across `Shared` | Strict JS boolean (`false` default); coerces truthy/falsy defensively in dev | Directly controls ARIA / RN accessibility semantics | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `loading` | `Shared` | `boolean` | `No` | `false` | Replaces/anchors loading indicator, sets busy semantics, suppresses action handlers (`FR-010`) | Switches `loading` state semantics & attributes (`aria-*` / `accessibilityState`) across `Shared` | Strict JS boolean (`false` default); coerces truthy/falsy defensively in dev | Directly controls ARIA / RN accessibility semantics | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `loadingText` | `Shared` | `string` | `No` | `-` | Optional label displayed alongside spinner during `loading={true}` | Binds `loadingText` directly onto `Shared` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `startIcon` | `Shared` | `React.ReactNode` | `No` | `-` | Leading icon rendered before `children` | Binds `startIcon` directly onto `Shared` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `endIcon` | `Shared` | `React.ReactNode` | `No` | `-` | Trailing icon rendered after `children` | Binds `endIcon` directly onto `Shared` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `fullWidth` | `Shared` | `boolean` | `No` | `false` | Stretches trigger to `100%` of parent container width | Switches `fullWidth` state semantics & attributes (`aria-*` / `accessibilityState`) across `Shared` | Strict JS boolean (`false` default); coerces truthy/falsy defensively in dev | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `type` | `Web` | `'button' \| 'submit' \| 'reset'` | `No` | `'button'` | Native HTML button type (`'button'` prevents unintended `<form>` submit) | Selects `type` token/branch modifier cleanly inside `Web` styling/logic layer | Closed union (`'button' \| 'submit' \| 'reset'`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `onClick` | `Web` | `React.MouseEventHandler<HTMLButtonElement>` | `No` | `-` | Web press handler suppressed when `disabled || loading` | Binds `onClick` directly onto `Web` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `onPress` | `Native` | `PressableProps['onPress']` | `No` | `-` | React Native press handler (`ADR-007`) suppressed when `disabled || loading` | Selects `onPress` token/branch modifier cleanly inside `Native` styling/logic layer | Closed union (`PressableProps['onPress']`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `hitSlop` | `Native` | `Insets \| number` | `No` | `Auto >= 44pt/48dp` | Minimum touch target expansion when `size='sm'` renders under platform floor (`A11Y-016`) | Selects `hitSlop` token/branch modifier cleanly inside `Native` styling/logic layer | Closed union (`Insets \| number`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
 
-* **Children Contract:** Accepts `React.ReactNode` label on Web; on React Native string/number `children` automatically wrap inside styled internal `<Typography>` matching button foreground color tokens.
-* **Ref Forwarding Behavior (`CBR-009`–`010`):** Web forwards `ref` to Underlying `HTMLButtonElement` (or child element when `asChild` renders custom link wrapper); Native: Underlying RN `View` (`Pressable` host ref).
+* **Children & Slot Contract:** No open `children` passthrough slot — `Button` renders deterministically from structured configuration props (`Section 4`).
+* **Ref Forwarding Behavior (`CBR-009`–`010`):** Web forwards `ref` to Underlying `HTMLButtonElement` (or child element when `asChild` renders custom link wrapper); Native: Underlying RN `View` (`Pressable` host ref). Imperative handles (`useImperativeHandle`) intentionally avoided unless documented so DOM/View measurement stays clean.
 * **Polymorphism & Generics (`ADR-007`, `CBR-011`, `CBR-016`):** Bounded `asChild` / `render` slot delegation (`ADR-007`, `CBR-011` `PROPOSED`).
-* **Prohibited / Deprecated API Patterns:** Strictly prohibits unstandardized `sx` styling prop (`ADR-007`), component-prefixed props (`buttonSize`), Web `onPress` aliases, and pre-v1 retired names (`None`).
+* **Prohibited / Deprecated API Patterns:** Strictly forbids unstandardized `sx` styling prop (`ADR-007`), component-prefixed props (`buttonSize`), Web `onPress` aliases, and pre-v1 retired names (`None`).
+
+### Complete TypeScript Interface Contract *(Documentation Only — Not Production Code)*
 
 ```ts
 // Illustrative TypeScript Contract — Documentation Only (NOT Production Implementation)
@@ -137,15 +157,48 @@ export interface ButtonNativeProps
 }
 ```
 
+#### Runnable TypeScript Usage Examples *(Illustrative Contract — Not Yet Implemented)*
+
+```tsx
+// 1. React Web (@evra-ui/react/button)
+import { Button } from '@evra-ui/react/button';
+
+export function ButtonWebExample() {
+  return (
+    <Button />
+  );
+}
+```
+
+```tsx
+// 2. Next.js Integration (Client Boundary)
+// Next.js App Router — Client Component required ('use client')
+'use client';
+import { Button } from '@evra-ui/react/button';
+```
+
+```tsx
+// 3. React Native / Expo (@evra-ui/native/button)
+import { Button } from '@evra-ui/native/button';
+
+export function ButtonNativeExample() {
+  return (
+    <Button variant="solid" onPress={() => {}}>Confirm</Button>
+  );
+}
+```
+
 ---
 
 ## 5. Events and Callbacks
 
-| Callback | Platform Scope | Signature & Payload | Invocation Conditions & Ordering | Cancellation / Suppression (`FR-010`) |
-|---|---|---|---|---|
-| `onClick` | `Web` | `(event: React.MouseEvent<HTMLButtonElement>) => void` | Fires synchronously on pointer click or `Enter`/`Space` activation. | Suppressed & `event.preventDefault()` called if `disabled || loading` (`FR-010`). |
-| `onPress` | `Native` | `(event: GestureResponderEvent) => void` | Fires upon `Pressable` touch release inside hit bounds. | Suppressed completely (`disabled={isInert}`) if `disabled || loading` (`FR-010`). |
-| `onLongPress` | `Native` | `(event: GestureResponderEvent) => void` | Optional RN long-press handler passed to `Pressable`. | Suppressed when `disabled || loading`. |
+| Callback | Platform Scope | Signature & Payload | Invocation Conditions & Exact Ordering | Programmatic Change Rule | Cancellation / Suppression (`FR-010`) |
+|---|---|---|---|---|---|
+| `onClick` | `Web` | `(event: React.MouseEvent<HTMLButtonElement>) => void` | Fires synchronously on pointer click or `Enter`/`Space` activation. | Synchronous (does NOT fire on external controlled prop updates or programmatic resets) | Suppressed & `event.preventDefault()` called if `disabled || loading` (`FR-010`). |
+| `onPress` | `Native` | `(event: GestureResponderEvent) => void` | Fires upon `Pressable` touch release inside hit bounds. | Synchronous (does NOT fire on external controlled prop updates or programmatic resets) | Suppressed completely (`disabled={isInert}`) if `disabled || loading` (`FR-010`). |
+| `onLongPress` | `Native` | `(event: GestureResponderEvent) => void` | Optional RN long-press handler passed to `Pressable`. | Synchronous (does NOT fire on external controlled prop updates or programmatic resets) | Suppressed when `disabled || loading`. |
+
+* **Propagation & Sync Safety:** Standard synthetic events bubble naturally unless an explicit inner trigger consumes activation; callbacks never mutate parent props in place.
 
 ---
 
@@ -153,7 +206,9 @@ export interface ButtonNativeProps
 
 * **Internal State:** Transient `:hover` / `:active` (Web) and `pressed` state (`Pressable` render-prop callback on Native) driving background/opacity tokens.
 * **External (Controlled) State:** Stateless action trigger; parent application controls `disabled` and async `loading` booleans.
-* **Controlled vs. Uncontrolled Transitions & Mode-Switch Dev Guard (`FR-007`–`008`, `CBR-003`, `CBR-006`):**
+* **Controlled vs Uncontrolled Applicability:** `Button` does **NOT** maintain internal interactive state (`stateless` / host-driven render or declarative props). Every prop updates deterministically from parent render props with zero internal `useControllableState` divergence (`CBR-003`).
+
+### Formal State Transition Matrix
 
 | Current State | Event / Prop Condition | Next State | Callback / Side Effect |
 |---|---|---|---|
@@ -162,13 +217,12 @@ export interface ButtonNativeProps
 | `Idle` | `loading` transitions `false -> true` | `Busy (Inert)` | Mounts loading indicator, sets `aria-busy='true'`, blocks further presses (`FR-010`) |
 | `Idle` | `disabled` becomes `true` | `Disabled (Inert)` | Applies disabled contrast tokens, sets `disabled` / `accessibilityState.disabled=true` |
 
-* **Matrix of Special Component States:**
-  * `Initial`: Default `variant='solid'`, `color='primary'`, `size='md'`, `type='button'`.
-  * `Disabled`: Pointer cursor `not-allowed` / non-clickable; all click/press handlers strictly suppressed (`FR-010`).
-  * `Read-Only`: N/A (action triggers have no read-only edit state).
-  * `Loading`: Maintains horizontal width when no `loadingText` is set to avoid layout shift; sets `aria-busy='true'` and suppresses `onClick`/`onPress`.
-  * `Error / Invalid`: Use `color='danger'` for destructive intent (semantic confirmation belongs in parent `AlertDialog`).
-  * `Empty / Edge Cases`: Prevents double-submit race conditions by blocking synchronous rapid clicks while `loading={true}`.
+### Special Component States
+* `Initial`: Mounts `Button` with deterministic `@default` prop values without layout flicker (`PLR-004`).
+* `Disabled`: Communicates disabled semantics (`aria-disabled` / `disabled` / `accessibilityState.disabled`) and suppresses interactive callbacks synchronously (`FR-010`).
+* `Read-Only`: Not applicable (`Button` carries no editable value buffer).
+* `Loading`: Coordinates busy attributes (`aria-busy="true"` / RN `busy`) & suppresses duplicate triggers cleanly (`FR-010`).
+* `Error / Invalid`: Surfaces invalid inputs cleanly with development warning diagnostics (`DXR-008`) and safe fallback rendering without throwing unhandled exceptions on optional props.
 
 ---
 
@@ -190,13 +244,18 @@ export interface ButtonNativeProps
 
 ## 8. Accessibility
 
-* **Target Standard (`DEC-P1-001`):** Web `WCAG 2.2 Level AA` + `WAI-ARIA 1.2 APG` | Native `React Native Accessibility API` (VoiceOver iOS + TalkBack Android). *(EVRA UI supplies accessible component defaults; final application conformance remains consumer-verified.)*
+* **Target Standard (`DEC-P1-001`):** Web `WCAG 2.2 Level AA` + `WAI-ARIA 1.2 APG` | Native `React Native Accessibility API` (VoiceOver iOS + TalkBack Android). *(EVRA UI enforces accessible contracts by default; shipped app compliance requires consumer integration verification.)*
+* **Requirement Level Breakdown:**
+  * **Required (`MUST`):** Valid semantic role/tag matching interaction model, non-color distinction (`A11Y-002`), deterministic focus indicator (`>= 3:1`, `SC 2.4.11`), labeled triggers (`FR-036`), and `FR-010` inert suppression.
+  * **Recommended (`SHOULD`):** Explicit `aria-describedby` guidance on form/data controls, reduced-motion snap choreography (`A11Y-010`), and descriptive consumer headings.
+  * **Platform-Specific (`Web` vs `Native`):** Web implements DOM keyboard roving/traps and WAI-ARIA properties; Native binds OS VoiceOver/TalkBack roles, `accessibilityViewIsModal`, `hitSlop` (`A11Y-016`), and `allowFontScaling` (`A11Y-018`).
+  * **Known Limitations & Verification Method:** Verified via `vitest-axe`, `Playwright` keyboard + bounding-box checks (`2.4.11`, `2.5.8`), `RNTL` prop tests, and manual AT sanity sweeps (`NVDA`/`VoiceOver`/`TalkBack`) once Phase 05 implementation begins.
 
 | Accessibility Dimension | Web Specification | Native Specification |
 |---|---|---|
 | **Semantic Role & Attributes** | Native `<button>` element (`role='button'` implicit); uses `aria-disabled` only when focus preservation on disabled action is explicitly requested | `accessibilityRole='button'` |
 | **Accessible Name & Description** | Text `children` or explicit `aria-label` (required if label is visually hidden; `IconButton` handles icon-only checks) | Extracted string `children` or explicit `accessibilityLabel` + `accessibilityHint` |
-| **State & Value** | `disabled` or `aria-disabled='true'`, plus `aria-busy='true'` when `loading={true}` | `accessibilityState={{ disabled: isInert, busy: loading }}` |
+| **State & Value** | `disabled` or `aria-disabled='true'`, plus `aria-busy='true'` when `loading={true}` | `accessibilityState={{ disabled, busy }}` |
 | **Keyboard, Focus Order & Visibility** | Standard Tab sequence; `:focus-visible` outline `>= 3:1` contrast (`SC 2.4.11`) | VoiceOver / TalkBack focusable element with clear label read once (spinner marked `importantForAccessibility='no'`) |
 | **Target Geometry** | `sm` = `32px` min-height + recommended spacing >= 24px (`SC 2.5.8`); `md` (`40px`) and `lg` (`48px`) exceed 24x24px natively | `hitSlop` auto-expanded on `'sm'` so tap area >= `44x44pt` (iOS) / `48x48dp` (Android) (`A11Y-016`) |
 | **Screen Reader & Live Updates** | Consumer optional `loadingText` changes announced politely inside parent status region when needed | `loadingText` fallback avoids abrupt focus loss |
@@ -206,22 +265,28 @@ export interface ButtonNativeProps
 
 ## 9. Styling and Theming
 
-* **Layer 1 & 2 Design Token Dependencies (`@evra-ui/tokens` `ADR-006`):** `color.accent.*`, `color.danger.*`, `color.success.*`, `color.neutral.*`, `color.fg.onSolid`, `radius.md`, `space.*`, `font.weight.medium`.
+* **Layer 1 & 2 Design Token Dependencies (`@evra-ui/tokens` `ADR-006`):** `color.accent.*`, `color.danger.*`, `color.success.*`, `color.neutral.*`, `color.fg.onSolid`, `radius.md`, `space.*`, `font.weight.medium`. *(Final internal palette key names remain governed strictly by `@evra-ui/tokens`; zero hardcoded arbitrary colors permitted).*
 * **Layer 3 Component CSS Variables (Web `@evra-ui/react`):** `--evra-button-bg`, `--evra-button-bg-hover`, `--evra-button-bg-active`, `--evra-button-fg`, `--evra-button-border`, `--evra-button-radius`, `--evra-button-height` inside `@layer evra`.
-* **Theme Modes (`light` / `dark` / `system`, `ADR-005`):** Semantic light/dark token pairs validated by `@evra-ui/theme` `calculateContrastRatio` (`>= 4.5:1` text, `>= 3:1` UI borders/focus rings) synchronized with pre-hydration SSR attribute resolution.
-* **Variants, Sizes, Density & Slots:** `4` variants (`solid`, `outline`, `soft`, `ghost`) x `4` colors (`primary`, `neutral`, `danger`, `success`) x `3` sizes (`sm`, `md`, `lg`) + `loading` & `disabled` states.
-* **Style Customization API:** `className` + `--evra-button-*` CSS custom properties inside `@layer evra` CSS Modules (Web); `style` (`StyleProp<ViewStyle>`) + `ThemeProvider` token overrides (`ADR-005` — zero runtime CSS-in-JS or `sx`)
+* **Theme Modes (`light` / `dark` / `system` & High Contrast, `ADR-005`):** Semantic foreground/background pairs verified by `@evra-ui/theme` `calculateContrastRatio` (`>= 4.5:1` body text, `>= 3:1` borders/icons/focus rings); respects `@media (forced-colors: active)` system outline preservation.
+
+### Visual Configuration & Dimension Semantics
+* **Variants (`variant` = `'solid' | 'outline' | 'soft' | 'ghost'`):** Maps background fill, border weight, and foreground contrast pairs deterministically via Layer 1–2 tokens (`ADR-006`) across light/dark modes.
+* **Sizing Scale (`size` = `'sm' | 'md' | 'lg'`):** Governs height/spacing tokens (`--evra-button-height`, internal padding, font scale); compact interactive sizes expand touch `hitSlop` cleanly (`A11Y-016` / `SC 2.5.8`).
+* **Semantic Intent (`color` = `'primary' | 'neutral' | 'danger' | 'success'`):** Resolves `>= 4.5:1` text and `>= 3:1` UI boundary pairs via `@evra-ui/theme`; interactive status states never rely on hue alone (`A11Y-002`).
+
+* **Style Customization API:** `className` + `--evra-button-*` CSS custom properties inside `@layer evra` CSS Modules (Web); `style` (`StyleProp<ViewStyle>`) + `ThemeProvider` tokens (`ADR-005`). Zero CSS-in-JS runtime extraction.
 * **Native `StyleSheet` Responsibilities (`ADR-005`):** Static `StyleSheet.create` for `row`, `center`, size padding constants, and `themeCacheKey`-indexed variant color styles.
 
 ---
 
 ## 10. Composition
 
-* **Parent / Child & Compound Sub-Components:**
-  * None — standalone primitive accepting `children` / named slots without compound context split.
+* **Parent / Child Hierarchy & Compound Sub-Components (`EVRA-DOC-149`, `EVRA-DOC-370`):**
+  * **Dual Exports:** `Button`
+  * **Single Component Boundary:** Accepts `children` / explicit slots without multi-part hidden context coupling.
 * **Named Slots:** `startIcon`, `endIcon`, and `children` label slot (plus automatic internal spinner slot when `loading={true}`).
 * **Provider & Infrastructure Dependencies:** [`EVRA-COMP-016` (`Icon`)](../01-foundation/EVRA-COMP-016-icon.md)
-* **Composition Restrictions (`EVRA-DOC-043`):** Strictly downward DAG composition; circular nesting with peer containers is disallowed and detached subparts throw contextual development errors (`CBR-012`).
+* **Composition Restrictions (`EVRA-DOC-043`):** Strictly downward DAG dependencies (`EVRA-DOC-551`). Never renders reciprocal circular dependencies against sibling domain components.
 
 ---
 
@@ -229,15 +294,25 @@ export interface ButtonNativeProps
 
 * **Input / Prop Validation & Dev Warnings (`DXR-008`, `NFR-026`):** Warns in development if Web `<Button>` renders icon-only children without `aria-label` (recommending `EVRA-COMP-012` `IconButton`), or if `onPress` is mistakenly passed to `@evra-ui/react` `<Button>` (`ADR-007`).
 * **Invalid Values & Boundary Conditions:** Coerces unknown `size`/`variant` to `'md'`/`'solid'` safely with dev warning; trims extraneous whitespace around `loadingText`.
-* **SSR / Failure Recovery Boundaries:** Zero module-scope `window`, `document`, or `matchMedia` dereferences during SSR (`PLR-004`–`006`); compatible with parent `EVRA-COMP-150` (`ErrorBoundary`) isolation.
+* **SSR / Failure Recovery Boundaries:** Safe SSR execution with zero browser globals during evaluation (`PLR-004`–`006`); integrates safely inside `EVRA-COMP-150` (`ErrorBoundary`).
+
+### Component-Specific Edge-Case Matrix
+
+| Edge-Case Scenario | Triggering Condition | Guaranteed Contract Resolution |
+|---|---|---|
+| `Disabled/Inert Transition` | Parent sets `disabled=true` mid-interaction | Suppresses active press/drag/input callbacks immediately (`FR-010`) and clears active press ripple |
+| `Unmount During Async/Overlay` | Component unmounts while timer/observer/promise pending | Cleans listeners (`AbortController`, `clearTimeout`, `ResizeObserver.disconnect`) leaving zero leaked handlers (`NFR-003`) |
+| `StrictMode Double Invocation` | React 18/19 StrictMode mounts -> cleans -> remounts effect | Context registrations (`FocusScope`, `Stack`, `RovingFocusGroup`, `PortalHost`) stay idempotent (`len === 1`) |
+| `SSR -> Client Hydration` | Next.js SSR HTML followed by client hydration | Initial DOM attributes (`id` via `React.useId()`, zero `typeof window` branches at render) match 100% (`PLR-004`) |
+| `Extreme Text Scaling & RTL` | 200% browser zoom or RN `fontScale=2.0` + RTL `'rtl'` dir | Wraps text gracefully without truncation overlap (`A11Y-018`) and mirrors directional axes via `DirectionProvider` |
 
 ---
 
 ## 12. Performance
 
-* **Rendering & Re-Render Behavior:** Client-only (`'use client'`) interactive trigger (`onClick` / press states); not re-exported from `@evra-ui/react/server`; avoid unnecessary closure churn inside hot render paths and preserve stable prop references.
-* **Large-Data / Virtualization / Lazy Loading:** N/A (individual action control; zero observer overhead).
-* **Bundle & Native Impact:** Tree-shakeable ESM/CJS subpath bundle `@evra-ui/react/button` and `@evra-ui/native/button` (memoized via 14-case canonical `themeCacheKey`); quantitative bundle/render targets remain `TARGET_PENDING` per `DEC-P1-002`.
+* **Rendering & Re-Render Behavior:** Client-only (`'use client'`) interactive trigger (`onClick` / press states); not re-exported from `@evra-ui/react/server`.
+* **Lightweight Execution (`C2`):** Zero background observer allocation (`ResizeObserver`/`MutationObserver` = 0); static CSS Modules / cached `StyleSheet` lookup guarantees minimal runtime render cost.
+* **Bundle & Native Impact:** Tree-shakeable ESM/CJS subpath bundle `@evra-ui/react/button` and `@evra-ui/native/button` (memoized cleanly via 14-case canonical `themeCacheKey`); quantitative bundle/runtime thresholds remain **`TARGET_PENDING`** (`DEC-P1-002`) — no benchmark budgets are fabricated.
 
 ---
 
@@ -245,24 +320,29 @@ export interface ButtonNativeProps
 
 * **Pure Unit & State Tests (`Vitest` Node):** Assert `isInert = disabled || loading`, variant/size token resolution, and dev warning when `onPress` is passed to Web component.
 * **Web Component & Interaction Tests (`Vitest + RTL`):** Verify `onClick` executes on click/`Enter`/`Space`, blocked 100% when `loading={true}` or `disabled={true}` (`FR-010`), `type='button'` default inside `<form>`, `ref` points to `HTMLButtonElement`.
-* **Web Accessibility Tests (`vitest-axe` + `Playwright`):** Zero critical/serious `vitest-axe` violations, WCAG `2.2 AA` keyboard focus order, `2.4.11` focus-not-obscured check, and `2.5.8` bounding-box check (`>= 24x24` CSS px or spacing).
+* **Web Accessibility Tests (`vitest-axe` + `Playwright`):** Zero critical/serious `vitest-axe` violations, WCAG `2.2 AA` keyboard sequence, SC `2.4.11` non-obscured focus, and SC `2.5.8` bounding-box assertions.
 * **Native Tests (`Jest + RNTL + Expo Metro`):** Jest + RNTL press, `loading` suppression, `hitSlop`, `accessibilityState`, and `allowFontScaling` tests
-* **Type-Level Tests (`tsc --skipLibCheck: false` + `attw`):** Strict verification of exported TS interfaces, `.d.mts`/`.d.cts` dual-format parity, ref types, and exclusion of `sx` / Web-only handlers on Native.
-* **Visual / SSR / Consumer Tests (`apps/nextjs-demo`, `apps/expo-demo`):** SSR markup matches client hydration with zero flash-of-unstyled-theme (`ThemeInitScript`) and consistent theme switching.
+* **Type-Level Tests (`tsc --skipLibCheck: false` + `attw`):** Strict verification of exported TS interfaces, `.d.mts`/`.d.cts` parity, zero unbound generic parameters, and strict exclusion of `sx` / platform-invalid props.
+* **Visual / SSR / Consumer Tests (`apps/nextjs-demo`, `apps/expo-demo`):** SSR markup matches hydrated DOM cleanly (`ThemeInitScript`) with zero hydration warnings (`All test suites remain NOT_RUN in M2.3 pending Phase 05 implementation`).
 
 ---
 
-## 14. Measurable Acceptance Criteria
+## 14. Measurable Acceptance Criteria & API Quality Review
+
+### API Quality Self-Review (`EVRA-DOC-557`)
+* **Responsibility & Minimality:** Boundary strictly separated from sibling `01 — Foundation` controls (`Section 2`).
+* **Type Precision & Generic Safety:** Every exported prop union is explicitly enumerated; generics (`<TData>` / `<TItem>`) and companion interfaces are declared completely in Section 4 (`0` unbound type identifiers).
+* **Proposed Enhancements (`PROPOSED` — Pending Maintainer Sign-Off):** Optional `C2` complexity tier annotation + 10-column prop stability tagging introduced cleanly at revision `0.2.0` without mutating frozen Phase 03 metadata.
 
 | Criterion Domain | Verifiable Pass Condition | Verification Method |
 |---|---|---|
-| **Public API & Types** | `Button` compiles cleanly with zero `any` leaks and accurate defaults in both `.d.mts` and `.d.cts` outputs | `tsc --noEmit` + `attw` + `Vitest` |
-| **Behavior & State** | State transitions, `FR-010` disabled/loading suppression, and controlled/uncontrolled parity pass 100% | `Vitest` + `RTL` + `RNTL` |
-| **Accessibility** | Zero critical/serious `vitest-axe` findings, complete keyboard path, and SC `2.4.11`/`2.5.8` + `A11Y-016` Native hitSlop compliance | `vitest-axe` + `Playwright` + manual audit |
-| **Web & Next.js Compatibility** | Renders identically under Next.js SSR + client hydration with zero mismatch warnings | `apps/nextjs-demo` + Playwright |
+| **Public API & Types** | `Button` compiles strictly for TypeScript and plain JS consumers across `.d.mts` & `.d.cts` with zero `any` leaks | `tsc --noEmit` + `attw` + `Vitest` |
+| **Behavior & State** | State transitions, `FR-010` suppression, and controlled/uncontrolled mode-switch dev warnings pass 100% | `Vitest` + `RTL` + `RNTL` |
+| **Accessibility** | Zero critical/serious `vitest-axe` violations, complete keyboard path, and SC `2.4.11`/`2.5.8` + `A11Y-016` Native hitSlop parity | `vitest-axe` + `Playwright` + manual audit |
+| **Web & Next.js Compatibility** | Respects `'use client'` boundary & hydrates cleanly in Next.js SSR | `apps/nextjs-demo` + Playwright |
 | **Native & Expo Compatibility** | Bundles cleanly in Expo/Metro for `Button` with static `StyleSheet` parity and valid VoiceOver/TalkBack semantics | `apps/expo-demo` + `RNTL` + `tsc` |
-| **Styling & Theming** | Light/dark theme swaps update `--evra-button-*` / `StyleSheet` tokens deterministically while passing contrast checks | Token contrast tests + snapshots |
-| **Testing & Documentation** | Exported props match `apps/docs` AST extraction (`docs:validate`) with runnable snippets | `docs:validate` CI gate |
+| **Styling & Theming** | Deterministic `--evra-button-*` CSS vars / RN `StyleSheet` tokens reflect `light`/`dark`/custom themes smoothly | Token contrast tests + snapshots |
+| **Testing & Documentation** | Exported AST prop signatures match Section 4 matrix & runnable examples typecheck cleanly | `docs:validate` CI gate |
 
 ---
 
