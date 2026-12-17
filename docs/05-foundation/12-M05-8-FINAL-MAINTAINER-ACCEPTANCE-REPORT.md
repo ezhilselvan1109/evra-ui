@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-621` |
 | **Title** | Phase 05 — `M05.8` Final Maintainer Acceptance Report |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
@@ -18,7 +18,7 @@
 
 | Version | Date | Author | Summary of Change | Approval Status |
 |---|---|---|---|---|
-| `1.0.0` | `2026-12-17` | Principal Design Systems Architect & Documentation Governance Lead | Authored M05.8 independent acceptance review, proposed promotion schedule, and Maintainer decision capture form. | `IN_REVIEW` |
+| `1.0.0` | `2026-12-17` | Principal Design Systems Architect & Documentation Governance Lead | Authored M05.8 independent acceptance review, proposed promotion schedule, and Maintainer decision capture form. | `IN_REVIEW` |\n| `1.1.0` | `2026-12-17` | Project Maintainer | Recorded `ACCEPT_M05_8_CLOSURE` under `DEC-P5-M058-001`; see [EVRA-DOC-625](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md). | `IN_REVIEW` pending document metadata promotion |
 
 ---
 
@@ -61,18 +61,18 @@ Per EVRA UI documentation governance, an automated engineering or QA agent **nev
 ## 3. Formal Maintainer Acceptance Decision Block
 
 > [!IMPORTANT]
-> **Pending Manual Maintainer Ruling (`Ezhil`)** — Do **not** assume approval until the Maintainer explicitly selects a ruling and records the decision date.
+> **Maintainer ruling recorded** — The Maintainer supplied `ACCEPT_M05_8_CLOSURE` on `2026-12-17`. The formal decision is recorded in [EVRA-DOC-625](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md).
 
 ### `DEC-P5-M058-001` — Final Acceptance of Phase 05 (`M05.6`–`M05.8` & Closure Package)
 
 - **Maintainer Identity:** `Ezhil`
-- **Decision Date:** `[YYYY-MM-DD — PENDING MAINTAINER]`
+- **Decision Date:** `2026-12-17`
 - **Permitted Rulings:** `ACCEPT_M05_8_CLOSURE` | `ACCEPT_WITH_CONDITIONS` | `RETURN_FOR_REWORK`
-- **Recorded Ruling:** `[PENDING_MAINTAINER_DECISION]`
-- **Document Promotion Authorization (`EVRA-DOC-588`–`595`, `598`–`624` -> `APPROVED`):** `[PENDING_MAINTAINER_AUTHORIZATION]`
+- **Recorded Ruling:** **`ACCEPT_M05_8_CLOSURE`**
+- **Document Promotion Instruction:** Accepted document promotion schedule is recorded in [EVRA-DOC-625](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md). Actual metadata promotion is a separate auditable commit; current statuses remain unchanged until that operation.
 
 ### `DEC-P5-M059-001` — Future Runtime Implementation Gate (`dev/implementation` / `M05.9`)
 
 - **Current State:** **`NOT AUTHORIZED`** *(Documentation Phase 05 closure is strictly separate from starting runtime TypeScript/package implementation on `dev/implementation`.)*
-- **Maintainer Authorization Status:** `[HOLD_M05_9_UNTIL_EXPLICIT_AUTHORIZATION]`
+- **Maintainer Authorization Status:** **`NOT AUTHORIZED — NO CHANGE`**
 - **Required Pre-Execution Controls When Authorized:** Satisfy [`EVRA-DOC-623`](./14-RUNTIME-VERIFICATION-GATE-REGISTER.md) (`M057-RUN-01`–`04`) and close or mitigate [`EVRA-DOC-624`](./15-PHASE-05-FINAL-RISK-REGISTER.md) (`RISK-P5-001`–`005`).
