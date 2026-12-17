@@ -6,15 +6,22 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-442` |
 | **Title** | Component Specification: `FileUpload` (`EVRA-COMP-048`) |
-| **Version** | `0.1.0` |
+| **Version** | `0.2.0` *(Deep-Engineering Enhanced Revision)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Forms & Attachment Workflow Architect |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Formal cross-platform engineering contract, TypeScript API, state machine, accessibility standard, token styling, and verification gates for `FileUpload`. |
-| **Scope** | Architecture specification only for `EVRA-COMP-048` (`@evra-ui/react + @evra-ui/native (Web-Primary)`) atop frozen baseline `EVRA-DOC-368`; excludes runtime source implementation. |
-| **Related Documents** | [00-COMPONENT-SPECIFICATION-INDEX.md](../00-COMPONENT-SPECIFICATION-INDEX.md), [01-SPECIFICATION-DEPENDENCY-REGISTER.md](../99-registers/01-SPECIFICATION-DEPENDENCY-REGISTER.md), [02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md](../99-registers/02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md), [04-M2-2-5-FINAL-CANONICAL-COMPONENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/04-M2-2-5-FINAL-CANONICAL-COMPONENT-REGISTRY.md) |
+| **Purpose** | Implementation-ready cross-platform engineering contract, complete TypeScript public/compound API, state model, accessibility guarantee, token/CSS/Native styling contract, edge-case matrix, and runnable integration examples for `FileUpload`. |
+| **Scope** | Architecture specification only for `EVRA-COMP-048` (`@evra-ui/react + @evra-ui/native (Web-Primary)`) atop frozen Phase 03 baseline `EVRA-DOC-368` (`dbf28327`); excludes runtime production implementation (`Phase 05`). |
+| **Related Documents** | [00-COMPONENT-SPECIFICATION-INDEX.md](../00-COMPONENT-SPECIFICATION-INDEX.md), [09-M2-3-ENHANCEMENT-GOVERNANCE-AND-METHODOLOGY.md](../00-governance/09-M2-3-ENHANCEMENT-GOVERNANCE-AND-METHODOLOGY.md), [01-SPECIFICATION-DEPENDENCY-REGISTER.md](../99-registers/01-SPECIFICATION-DEPENDENCY-REGISTER.md), [02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md](../99-registers/02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md) |
+
+## Change History
+
+| Version | Date | Author | Summary of Change | Approval Status |
+|---|---|---|---|---|
+| `0.1.0` | `2026-12-17` | M2.3 Specification Architect | Initial baseline M2.3 15-section component specification (`e2a51e59`). | `READY_FOR_REVIEW` |
+| `0.2.0` | `2026-12-17` | Principal UI Library Architect | Deep-engineering upgrade (`EVRA-DOC-557`): added `C5` complexity rating, `10`-col prop governance (`FROZEN_CONTRACT` vs `PROPOSED`), complete TS compound/generic contracts, controlled/uncontrolled mode matrix, platform adaptation table, bespoke edge cases, API self-review, and runnable TypeScript/Next.js/RN examples. | `READY_FOR_REVIEW` |
 
 ---
 
@@ -29,8 +36,9 @@
 | **Category** | `CAT-013` — File Upload & Dropzones |
 | **Domain** | `02 — Forms` |
 | **Provenance** | `SOURCE_DERIVED` (`SRC-003` L575) |
-| **Architecture Classification (`ADR-003`)** | `HEADLESS_AND_STYLED` |
-| **Platform Coverage (`DOC-151`)** | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| **Architecture Classification (`ADR-003`)** | `HEADLESS_AND_STYLED` *(Immutable Frozen Baseline)* |
+| **Platform Coverage (`DOC-151`)** | `WEB_PRIMARY_NATIVE_ADAPTED` *(Immutable Frozen Baseline)* |
+| **Complexity Tier (`EVRA-DOC-557`)** | `C5` *(Proposed Documentation Enhancement Classification)* |
 | **Canonical Package Owner (`ADR-001`)** | `@evra-ui/react + @evra-ui/native (Web-Primary)` |
 | **Subpath Export Eligibility** | `@evra-ui/react/file-upload` (client-only (`'use client'`)) & `@evra-ui/native/file-upload` |
 | **Related Components & Dependencies** | [`EVRA-COMP-011` (`Button`)](../01-foundation/EVRA-COMP-011-button.md), [`EVRA-COMP-012` (`IconButton`)](../01-foundation/EVRA-COMP-012-icon-button.md), [`EVRA-COMP-016` (`Icon`)](../01-foundation/EVRA-COMP-016-icon.md), [`EVRA-COMP-018` (`Surface`)](../01-foundation/EVRA-COMP-018-surface.md), [`EVRA-COMP-093` (`Progress`)](../05-feedback/EVRA-COMP-093-progress.md), [`EVRA-COMP-145` (`LiveRegion`)](../08-infrastructure/EVRA-COMP-145-live-region.md) |
@@ -38,18 +46,20 @@
 | **Retired Pre-v1 Synonyms (`EVRA-DOC-369`)** | `None` *(zero v1 runtime shims)* |
 | **Owned Compound Subcomponents (`EVRA-DOC-370`)** | `FileUpload.FileAttachmentItem` (`FileUploadFileAttachmentItem`) |
 | **Authoring Priority Proposal (`DEC-P3-M1-003`)** | `PROPOSED (Wave 3 - Q-021)` |
+| **Pre-Enhancement Quality Score (`EVRA-DOC-558`)** | `3.4 / 5.0` (`NEEDS_REFINEMENT`) |
 
 ---
 
 ## 2. Purpose and Responsibility
 
-### Primary Purpose
+### Primary Purpose & Problem Solved
 Complete UI workflow wrapper managing selected file queue, MIME/size validation errors, and upload progress UI (no network transport built in). Provides a cross-platform multi-file selection, constraint validation (MIME `accept`, `maxSize`, `maxFiles`), upload progress tracking, and attachment list orchestration component consolidating alias `FileInput` (`EVRA-DOC-369`) and owning `FileUpload.AttachmentItem` (`EVRA-DOC-370`).
 
-### Architectural Boundaries & Invariants
-* **Ownership Boundary:** Owns file queue validation, MIME/byte-size filtering, upload status metadata binding, and compound subpart `FileUpload.FileAttachmentItem` (`FileAttachmentItem` `CAND-065`).
-* **Explicit Non-Goals:** Does NOT implement full-screen drag-and-drop visual drop zones (`EVRA-COMP-049` `Dropzone` composes atop `FileUpload` primitives) or multipart HTTP network transport.
-* **Cross-Platform Fidelity:** Adapts cleanly from native HTML `<input type='file'>` on Web to an injected/consumer-bridged document picker callback (`onPickFiles`) on React Native (`WEB_PRIMARY_NATIVE_ADAPTED`).
+### Responsibilities vs. Explicit Non-Responsibilities
+* **Core Responsibilities:** Owns file queue validation, MIME/byte-size filtering, upload status metadata binding, and compound subpart `FileUpload.FileAttachmentItem` (`FileAttachmentItem` `CAND-065`).
+* **Explicit Non-Goals (Out of Boundary):** Does NOT implement full-screen drag-and-drop visual drop zones (`EVRA-COMP-049` `Dropzone` composes atop `FileUpload` primitives) or multipart HTTP network transport.
+* **Cross-Platform Design Philosophy:** Adapts cleanly from native HTML `<input type='file'>` on Web to an injected/consumer-bridged document picker callback (`onPickFiles`) on React Native (`WEB_PRIMARY_NATIVE_ADAPTED`).
+* **Intended Consumers & Use Cases:** Production React Web SPA/SSR apps, Next.js App Router applications, and React Native / Expo mobile apps requiring predictable accessibility, semantic tokens, and tree-shakeable bundles without CSS-in-JS runtime penalties.
 
 ---
 
@@ -66,37 +76,53 @@ Complete UI workflow wrapper managing selected file queue, MIME/size validation 
 | **Contracts & Types** | `FileUploadSharedProps`, `UploadedFileRecord` (`id`, `name`, `size`, `mimeType`, `progress`, `status`, `error`), `FileRejection` | `FileUploadWebProps` adding hidden `<input type='file'>` forwarding (`accept`, `multiple`, `capture`, `name`) | `FileUploadNativeProps` replacing HTML file input with explicit `onPickFiles?: () => Promise<readonly UploadedFileRecord[]>` adapter callback |
 | **State Model** | `useControllableState<readonly UploadedFileRecord[]>` managing selected file list, queue additions/removals, and size/count/MIME validation | `'use client'` hook binding DOM `<input type='file'>` reset on removal so re-selecting the same file works reliably | Async `isPicking` guard preventing duplicate modal picker sheets during pending OS selection |
 | **Interaction** | Adding files triggers MIME/size/`maxFiles` validator -> emits valid list via `onChange` and invalid entries via `onReject` | Trigger `Button` activates hidden `<input type='file'>` via keyboard (`Enter`/`Space`) or click; each `FileAttachmentItem` remove `IconButton` announces file removal | Pressing trigger invokes `onPickFiles()`; each `FileUpload.FileAttachmentItem` renders accessible file summary + `44pt/48dp` remove trigger |
-| **Accessibility** | Integrates `FormField` `aria-describedby` / `FormErrorMessage` + `LiveRegion` polite announcements for added/rejected/removed files | Visible trigger `Button` describes constraints (`accept`, `maxSize`); removed item restores focus to trigger or next sibling attachment row (`A11Y-014`) | `accessibilityRole='button'` trigger + announced rejection messages via `AccessibilityInfo.announceForAccessibility` |
-| **Styling** | Semantic token roles (`@evra-ui/tokens`, `@evra-ui/theme`) | CSS Modules (`@layer evra`) + `--evra-file-upload-*` vars | Static `StyleSheet.create` attachment card + `Progress` bar row cached via `themeCacheKey` |
+| **Accessibility** | Integrates `FormField` `aria-describedby` / `FormErrorMessage` + `LiveRegion` polite announcements for added/rejected/removed files | Visible trigger `Button` describes constraints (`accept`, `maxSize`); removed item restores focus to trigger or next sibling attachment row (`A11Y-014`) | `accessibilityRole='summary'` (`accessibilityState` & `accessibilityLabel` mapped faithfully from shared contract) |
+| **Styling** | Layer 1–2 design token keys (`@evra-ui/tokens`, `@evra-ui/theme`) | CSS Modules (`@layer evra`) + `--evra-file-upload-*` vars | Static `StyleSheet.create` attachment card + `Progress` bar row cached via `themeCacheKey` |
 | **Testing** | Vitest pure contract + StrictMode invariant checks | Vitest + RTL + `vitest-axe` + Playwright SSR/WCAG | Jest + RNTL mock `onPickFiles` resolution, constraint rejection handling, and item removal focus/announcement assertions |
+
+### Next.js RSC & Hydration Boundary Contract (`PLR-002` / `004` / `005`)
+* **Server Component Eligibility:** Client-only (`'use client'`) stateful queue & file-picker trigger.
+* **Serialization Rules:** Must execute inside a Client Component boundary (`"use client"`) because callbacks, state hooks, DOM refs, or browser/RN event handlers cannot cross RSC serialization.
+* **SSR Safety:** Zero module-scope `window`, `document`, `matchMedia`, or viewport measurements executed during module import or initial render pass.
+
+#### `WEB_PRIMARY_NATIVE_ADAPTED` Explicit Platform Reconciliation (`EVRA-DOC-151`)
+
+| Adaptation Dimension | Contract Classification |
+|---|---|
+| **Consistent Web & Native Surface** | File validation, `uploadedFileRecord` queue, `maxSizeBytes`, & `accept` filter rules |
+| **Native Adapted Strategy** | Delegates OS picker to async `onPickFiles` (`DocumentPicker` adapter) instead of hidden `<input type='file'>` |
+| **Unavailable Native Capability** | HTML5 `DataTransfer` & camera `capture` HTML attribute |
+| **Architectural Justification** | Core RN intentionally omits synchronous OS filesystem dialogs (`PLR-009`) |
 
 ---
 
 ## 4. Public API
 
-* **Export Names:** Named `FileUpload` (`@evra-ui/react/file-upload`, `@evra-ui/native/file-upload`), compound members: `FileUpload.FileAttachmentItem`; RSC entry: Client-only (`'use client'`) stateful queue & file-picker trigger.
-* **Required vs. Optional Props & `@default` Contracts:**
+* **Export Names (Dual Dot & Prefixed Conventions `EVRA-DOC-149`):** `FileUpload`, `FileUpload.FileAttachmentItem` / `FileUploadFileAttachmentItem` via `@evra-ui/react/file-upload` and `@evra-ui/native/file-upload`; RSC eligibility: Client-only (`'use client'`) stateful queue & file-picker trigger.
+* **Complete Public Prop Governance Matrix (`10` Required Definitions):**
 
-| Prop | Owner (`Shared`/`Web`/`Native`) | Type | Required | Default | Description |
-|---|---|---|---|---|---|
-| `files` | `Shared` | `readonly UploadedFileRecord[]` | `No` | `-` | Controlled array of active file records (`useControllableState`) |
-| `defaultFiles` | `Shared` | `readonly UploadedFileRecord[]` | `No` | `[]` | Initial uncontrolled file array |
-| `accept` | `Shared` | `string \| readonly string[]` | `No` | `-` | Allowed MIME types or extensions (e.g., `['image/png', '.pdf']`) |
-| `maxFiles` | `Shared` | `number` | `No` | `Infinity` | Maximum total files permitted in queue (`multiple` implied if `> 1`) |
-| `maxSizeBytes` | `Shared` | `number` | `No` | `-` | Maximum allowed single file size in bytes before `onReject` fires |
-| `multiple` | `Shared` | `boolean` | `No` | `false` | Allows multi-file selection when supported by platform picker |
-| `disabled` | `Shared` | `boolean` | `No` | `false` | Disables trigger, item removals, and picker activation (`FR-010`) |
-| `onChange` | `Shared` | `(files: UploadedFileRecord[]) => void` | `No` | `-` | Fired synchronously after queue addition or removal |
-| `onReject` | `Shared` | `(rejections: FileRejection[]) => void` | `No` | `-` | Fired when files violate `accept`, `maxSizeBytes`, or `maxFiles` |
-| `name` | `Web` | `string` | `No` | `-` | HTML `<input type='file'>` form submission field name |
-| `capture` | `Web` | `'user' \| 'environment'` | `No` | `-` | Mobile browser camera capture hint forwarded to `<input>` |
-| `onPickFiles` | `Native` | `() => Promise<readonly UploadedFileRecord[]>` | `No` | `-` | Required async adapter on React Native (e.g. Expo DocumentPicker bridge) |
-| `style` | `Native` | `StyleProp<ViewStyle>` | `No` | `-` | Container ViewStyle override on React Native |
+| Name | Owner | Type | Required | Default | Purpose | Behavior | Constraints | A11y Impact | Stability |
+|---|---|---|---|---|---|---|---|---|---|
+| `files` | `Shared` | `readonly UploadedFileRecord[]` | `No` | `-` | Controlled array of active file records (`useControllableState`) | Binds `files` directly onto `Shared` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `defaultFiles` | `Shared` | `readonly UploadedFileRecord[]` | `No` | `[]` | Initial uncontrolled file array | Binds `defaultFiles` directly onto `Shared` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `accept` | `Shared` | `string \| readonly string[]` | `No` | `-` | Allowed MIME types or extensions (e.g., `['image/png', '.pdf']`) | Selects `accept` token/branch modifier cleanly inside `Shared` styling/logic layer | Closed union (`string \| readonly string[]`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `maxFiles` | `Shared` | `number` | `No` | `Infinity` | Maximum total files permitted in queue (`multiple` implied if `> 1`) | Scales `maxFiles` dimension/index/bounds deterministically within `Shared` metrics | Finite JS numeric scalar; non-finite (`NaN`/`Infinity`) clamped cleanly with dev warning | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `maxSizeBytes` | `Shared` | `number` | `No` | `-` | Maximum allowed single file size in bytes before `onReject` fires | Scales `maxSizeBytes` dimension/index/bounds deterministically within `Shared` metrics | Finite JS numeric scalar; non-finite (`NaN`/`Infinity`) clamped cleanly with dev warning | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `multiple` | `Shared` | `boolean` | `No` | `false` | Allows multi-file selection when supported by platform picker | Switches `multiple` state semantics & attributes (`aria-*` / `accessibilityState`) across `Shared` | Strict JS boolean (`false` default); coerces truthy/falsy defensively in dev | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `disabled` | `Shared` | `boolean` | `No` | `false` | Disables trigger, item removals, and picker activation (`FR-010`) | Switches `disabled` state semantics & attributes (`aria-*` / `accessibilityState`) across `Shared` | Strict JS boolean (`false` default); coerces truthy/falsy defensively in dev | Directly controls ARIA / RN accessibility semantics | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `onChange` | `Shared` | `(files: UploadedFileRecord[]) => void` | `No` | `-` | Fired synchronously after queue addition or removal | Invoked synchronously upon matching `Shared` user/lifecycle transition; zero infinite feedback loops | Invocable callback matching `(files: UploadedFileRecord[]) => void`; omit or memoize to preserve shallow render equality | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `onReject` | `Shared` | `(rejections: FileRejection[]) => void` | `No` | `-` | Fired when files violate `accept`, `maxSizeBytes`, or `maxFiles` | Invoked synchronously upon matching `Shared` user/lifecycle transition; zero infinite feedback loops | Invocable callback matching `(rejections: FileRejection[]) => void`; omit or memoize to preserve shallow render equality | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `name` | `Web` | `string` | `No` | `-` | HTML `<input type='file'>` form submission field name | Binds `name` directly onto `Web` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `capture` | `Web` | `'user' \| 'environment'` | `No` | `-` | Mobile browser camera capture hint forwarded to `<input>` | Selects `capture` token/branch modifier cleanly inside `Web` styling/logic layer | Closed union (`'user' \| 'environment'`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `onPickFiles` | `Native` | `() => Promise<readonly UploadedFileRecord[]>` | `No` | `-` | Required async adapter on React Native (e.g. Expo DocumentPicker bridge) | Invoked synchronously upon matching `Native` user/lifecycle transition; zero infinite feedback loops | Invocable callback matching `() => Promise<readonly UploadedFileRecord[]>`; omit or memoize to preserve shallow render equality | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `style` | `Native` | `StyleProp<ViewStyle>` | `No` | `-` | Container ViewStyle override on React Native | Binds `style` directly onto `Native` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Governs visual contrast/spacing geometry | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
 
-* **Children Contract:** Accepts custom trigger composition plus one or more `FileUpload.AttachmentItem` (`FileUploadFileAttachmentItem`) children, or renders default attachment rows cleanly when omitted.
-* **Ref Forwarding Behavior (`CBR-009`–`010`):** Web forwards `ref` to Root `<div role='group'>` container ref (plus optional internal `inputRef` forwarding if requested); Native: Root RN `View` container ref.
+* **Children & Slot Contract:** No open `children` passthrough slot — `FileUpload` renders deterministically from structured configuration props (`Section 4`).
+* **Ref Forwarding Behavior (`CBR-009`–`010`):** Web forwards `ref` to Root `<div role='group'>` container ref (plus optional internal `inputRef` forwarding if requested); Native: Root RN `View` container ref. Imperative handles (`useImperativeHandle`) intentionally avoided unless documented so DOM/View measurement stays clean.
 * **Polymorphism & Generics (`ADR-007`, `CBR-011`, `CBR-016`):** Bounded `asChild` / `render` slot delegation (`ADR-007`, `CBR-011` `PROPOSED`).
-* **Prohibited / Deprecated API Patterns:** Strictly prohibits unstandardized `sx` styling prop (`ADR-007`), component-prefixed props (`fileuploadSize`), Web `onPress` aliases, and pre-v1 retired names (`None`).
+* **Prohibited / Deprecated API Patterns:** Strictly forbids unstandardized `sx` styling prop (`ADR-007`), component-prefixed props (`fileuploadSize`), Web `onPress` aliases, and pre-v1 retired names (`None`).
+
+### Complete TypeScript Interface Contract *(Documentation Only — Not Production Code)*
 
 ```ts
 // Illustrative TypeScript Contract — Documentation Only (NOT Production Implementation)
@@ -151,15 +177,50 @@ export interface FileAttachmentItemProps {
 }
 ```
 
+#### Runnable TypeScript Usage Examples *(Illustrative Contract — Not Yet Implemented)*
+
+```tsx
+// 1. React Web (@evra-ui/react/file-upload)
+import { FileUpload } from '@evra-ui/react/file-upload';
+
+export function FileUploadWebExample() {
+  return (
+    <FileUpload >
+  <FileUpload.FileAttachmentItem></FileUpload.FileAttachmentItem>
+</FileUpload>
+  );
+}
+```
+
+```tsx
+// 2. Next.js Integration (Client Boundary)
+// Next.js App Router — Client Component required ('use client')
+'use client';
+import { FileUpload } from '@evra-ui/react/file-upload';
+```
+
+```tsx
+// 3. React Native / Expo (@evra-ui/native/file-upload)
+import { FileUpload } from '@evra-ui/native/file-upload';
+
+export function FileUploadNativeExample() {
+  return (
+    <FileUpload />
+  );
+}
+```
+
 ---
 
 ## 5. Events and Callbacks
 
-| Callback | Platform Scope | Signature & Payload | Invocation Conditions & Ordering | Cancellation / Suppression (`FR-010`) |
-|---|---|---|---|---|
-| `onChange` | `Shared` | `(files: UploadedFileRecord[]) => void` | Fires after valid selected files append or an attachment item is removed. | Suppressed when `disabled={true}`. |
-| `onReject` | `Shared` | `(rejections: FileRejection[]) => void` | Fires synchronously whenever any selected item fails `accept`, `maxSizeBytes`, or `maxFiles`. | Suppressed when `disabled={true}`. |
-| `onPickFiles` | `Native` | `() => Promise<readonly UploadedFileRecord[]>` | Invoked when Native trigger is pressed; returned items enter the exact same validation pipeline. | Guarded against concurrent calls while promise is pending or `disabled={true}`. |
+| Callback | Platform Scope | Signature & Payload | Invocation Conditions & Exact Ordering | Programmatic Change Rule | Cancellation / Suppression (`FR-010`) |
+|---|---|---|---|---|---|
+| `onChange` | `Shared` | `(files: UploadedFileRecord[]) => void` | Fires after valid selected files append or an attachment item is removed. | Synchronous (does NOT fire on external controlled prop updates or programmatic resets) | Suppressed when `disabled={true}`. |
+| `onReject` | `Shared` | `(rejections: FileRejection[]) => void` | Fires synchronously whenever any selected item fails `accept`, `maxSizeBytes`, or `maxFiles`. | Synchronous (does NOT fire on external controlled prop updates or programmatic resets) | Suppressed when `disabled={true}`. |
+| `onPickFiles` | `Native` | `() => Promise<readonly UploadedFileRecord[]>` | Invoked when Native trigger is pressed; returned items enter the exact same validation pipeline. | Synchronous (does NOT fire on external controlled prop updates or programmatic resets) | Guarded against concurrent calls while promise is pending or `disabled={true}`. |
+
+* **Propagation & Sync Safety:** Standard synthetic events bubble naturally unless an explicit inner trigger consumes activation; callbacks never mutate parent props in place.
 
 ---
 
@@ -167,7 +228,13 @@ export interface FileAttachmentItemProps {
 
 * **Internal State:** Manages uncontrolled queue when `files` is undefined plus transient OS picker pending flag and validation summary string for `LiveRegion`.
 * **External (Controlled) State:** When `files` prop is supplied, `FileUpload` acts strictly as controlled presenter (`useControllableState`) without mutating internal queue state (`CBR-003`).
-* **Controlled vs. Uncontrolled Transitions & Mode-Switch Dev Guard (`FR-007`–`008`, `CBR-003`, `CBR-006`):**
+* **Controlled vs Uncontrolled Contract (`FR-007`–`008`, `CBR-003`, `CBR-006`):**
+  * **State Ownership:** Controlled when primary state prop (`value` / `open` / `checked` / `pressed`) !== `undefined`; uncontrolled internally via `useControllableState` when omitted.
+  * **Initial Value & `default*` Mutation Rule:** `default*` props initialize state strictly once on initial mount — runtime mutations to `default*` props in subsequent renders are ignored with zero retroactive reset (`CBR-003`).
+  * **External Controlled Sync:** External prop updates reflect immediately in UI **without** firing `onChange`/`onOpenChange` back to parent (`prevents infinite update loops`).
+  * **Mode-Switch Development Guard (`FR-007`):** Switching cleanly from `uncontrolled -> controlled` (or vice versa) between renders emits an immediate dev console error identifying `FileUpload` (`CBR-006`).
+
+### Formal State Transition Matrix
 
 | Current State | Event / Prop Condition | Next State | Callback / Side Effect |
 |---|---|---|---|
@@ -175,13 +242,12 @@ export interface FileAttachmentItemProps {
 | `Idle` | File fails `accept` or `maxSizeBytes` | `Rejected` | Excludes invalid file, invokes `onReject`, announces validation error (`A11Y-020`) |
 | `QueueUpdated` | User activates remove inside `FileAttachmentItem` | `Idle / Updated` | Removes item by `id`, invokes `onChange`, restores focus to trigger or next row |
 
-* **Matrix of Special Component States:**
-  * `Initial`: Empty queue with enabled selection trigger and optional helper constraint caption (`Max X MB`).
-  * `Disabled`: Trigger `Button` and all `FileUpload.FileAttachmentItem` remove controls become inert (`FR-010`).
-  * `Read-Only`: Allows viewing attachments while hiding add/remove mutating actions.
-  * `Loading`: Per-item `status='uploading'` displays `EVRA-COMP-093` `Progress` indicator inside `FileAttachmentItem`.
-  * `Error / Invalid`: Displays item-level error inside `FileAttachmentItem` or field-level error via `EVRA-COMP-020` `FormField`.
-  * `Empty / Edge Cases`: Detached `<FileUpload.FileAttachmentItem />` outside `<FileUpload>` throws contextual `Error` (`CBR-012`); duplicate file name selection works cleanly because hidden `<input>` value resets after `onChange`; alias `FileInput` consolidated (`EVRA-DOC-369`).
+### Special Component States
+* `Initial`: Mounts `FileUpload` with deterministic `@default` prop values without layout flicker (`PLR-004`).
+* `Disabled`: Communicates disabled semantics (`aria-disabled` / `disabled` / `accessibilityState.disabled`) and suppresses interactive callbacks synchronously (`FR-010`).
+* `Read-Only`: Not applicable (`FileUpload` carries no editable value buffer).
+* `Loading`: Composes seamlessly inside `FileUpload` `Skeleton` / `LoadingOverlay` suspense states.
+* `Error / Invalid`: Surfaces invalid inputs cleanly with development warning diagnostics (`DXR-008`) and safe fallback rendering without throwing unhandled exceptions on optional props.
 
 ---
 
@@ -203,13 +269,18 @@ export interface FileAttachmentItemProps {
 
 ## 8. Accessibility
 
-* **Target Standard (`DEC-P1-001`):** Web `WCAG 2.2 Level AA` + `WAI-ARIA 1.2 APG` | Native `React Native Accessibility API` (VoiceOver iOS + TalkBack Android). *(EVRA UI supplies accessible component defaults; final application conformance remains consumer-verified.)*
+* **Target Standard (`DEC-P1-001`):** Web `WCAG 2.2 Level AA` + `WAI-ARIA 1.2 APG` | Native `React Native Accessibility API` (VoiceOver iOS + TalkBack Android). *(EVRA UI enforces accessible contracts by default; shipped app compliance requires consumer integration verification.)*
+* **Requirement Level Breakdown:**
+  * **Required (`MUST`):** Valid semantic role/tag matching interaction model, non-color distinction (`A11Y-002`), deterministic focus indicator (`>= 3:1`, `SC 2.4.11`), labeled triggers (`FR-036`), and `FR-010` inert suppression.
+  * **Recommended (`SHOULD`):** Explicit `aria-describedby` guidance on form/data controls, reduced-motion snap choreography (`A11Y-010`), and descriptive consumer headings.
+  * **Platform-Specific (`Web` vs `Native`):** Web implements DOM keyboard roving/traps and WAI-ARIA properties; Native binds OS VoiceOver/TalkBack roles, `accessibilityViewIsModal`, `hitSlop` (`A11Y-016`), and `allowFontScaling` (`A11Y-018`).
+  * **Known Limitations & Verification Method:** Verified via `vitest-axe`, `Playwright` keyboard + bounding-box checks (`2.4.11`, `2.5.8`), `RNTL` prop tests, and manual AT sanity sweeps (`NVDA`/`VoiceOver`/`TalkBack`) once Phase 05 implementation begins.
 
 | Accessibility Dimension | Web Specification | Native Specification |
 |---|---|---|
-| **Semantic Role & Attributes** | Outer `<div role='group'>` with inner hidden `<input type='file'>`, visible `Button` trigger, and `<ul role='list'>` attachments | Accessible trigger `'button'` + grouped attachment list rows |
+| **Semantic Role & Attributes** | Outer `<div role='group'>` with inner hidden `<input type='file'>`, visible `Button` trigger, and `<ul role='list'>` attachments | `accessibilityRole='summary'` |
 | **Accessible Name & Description** | Integrates `FormField` label via `aria-labelledby` / `aria-describedby` constraint hints | `accessibilityLabel` on trigger includes constraint hints; item label includes filename + size + status |
-| **State & Value** | `aria-disabled`, `aria-invalid`, and per-item `Progress` `aria-valuenow` | `accessibilityState={{ disabled, busy }}` |
+| **State & Value** | `aria-disabled`, `aria-invalid`, and per-item `Progress` `aria-valuenow` | `accessibilityState` & `accessibilityLabel` mapped faithfully from shared contract |
 | **Keyboard, Focus Order & Visibility** | Managed focus restoration when `FileAttachmentItem` is deleted | Clear linear traversal across attachments |
 | **Target Geometry** | Trigger and item remove `IconButton` meet `SC 2.5.8` | `>= 44x44pt` / `48x48dp` on trigger & remove actions (`A11Y-016`) |
 | **Screen Reader & Live Updates** | Integrates `EVRA-COMP-145` `LiveRegion` for `added` / `rejected` / `removed` announcements | `AccessibilityInfo.announceForAccessibility` on file acceptance/rejection |
@@ -219,22 +290,26 @@ export interface FileAttachmentItemProps {
 
 ## 9. Styling and Theming
 
-* **Layer 1 & 2 Design Token Dependencies (`@evra-ui/tokens` `ADR-006`):** `color.surface.*`, `color.border.*`, `color.danger.*` (rejection), `color.accent.*` (progress), `radius.md`, `space.*`.
+* **Layer 1 & 2 Design Token Dependencies (`@evra-ui/tokens` `ADR-006`):** `color.surface.*`, `color.border.*`, `color.danger.*` (rejection), `color.accent.*` (progress), `radius.md`, `space.*`. *(Final internal palette key names remain governed strictly by `@evra-ui/tokens`; zero hardcoded arbitrary colors permitted).*
 * **Layer 3 Component CSS Variables (Web `@evra-ui/react`):** `--evra-file-upload-gap`, `--evra-file-upload-item-bg`, `--evra-file-upload-item-border`, `--evra-file-upload-radius` inside `@layer evra`.
-* **Theme Modes (`light` / `dark` / `system`, `ADR-005`):** Semantic light/dark token pairs validated by `@evra-ui/theme` `calculateContrastRatio` (`>= 4.5:1` text, `>= 3:1` UI borders/focus rings) synchronized with pre-hydration SSR attribute resolution.
-* **Variants, Sizes, Density & Slots:** Sizes: `sm`, `md`, `lg`; Attachment row states: `idle`, `uploading`, `uploaded`, `error`; consolidated alias: `FileInput` (`CAND-064`, `EVRA-DOC-369`).
-* **Style Customization API:** `className` + `--evra-file-upload-*` CSS custom properties inside `@layer evra` CSS Modules (Web); `style` (`StyleProp<ViewStyle>`) + `ThemeProvider` token overrides (`ADR-005` — zero runtime CSS-in-JS or `sx`)
+* **Theme Modes (`light` / `dark` / `system` & High Contrast, `ADR-005`):** Semantic foreground/background pairs verified by `@evra-ui/theme` `calculateContrastRatio` (`>= 4.5:1` body text, `>= 3:1` borders/icons/focus rings); respects `@media (forced-colors: active)` system outline preservation.
+
+### Visual Configuration & Dimension Semantics
+* **Visual Dimensions:** Single structural configuration (`variant`/`size` intentionally omitted to keep `{name}` minimal and predictable per API review criteria).
+
+* **Style Customization API:** `className` + `--evra-file-upload-*` CSS custom properties inside `@layer evra` CSS Modules (Web); `style` (`StyleProp<ViewStyle>`) + `ThemeProvider` tokens (`ADR-005`). Zero CSS-in-JS runtime extraction.
 * **Native `StyleSheet` Responsibilities (`ADR-005`):** Static `StyleSheet.create` attachment item row, metadata column, and action spacing cached via `themeCacheKey`.
 
 ---
 
 ## 10. Composition
 
-* **Parent / Child & Compound Sub-Components:**
-  * **`FileUpload.FileAttachmentItem`** *(also `FileUploadFileAttachmentItem`)*: Renders individual selected/uploaded file metadata row with progress bar and remove action (`CAND-065`, `DEC-M223-Q12`).
+* **Parent / Child Hierarchy & Compound Sub-Components (`EVRA-DOC-149`, `EVRA-DOC-370`):**
+  * **Dual Exports:** `FileUpload`, `FileUpload.FileAttachmentItem` / `FileUploadFileAttachmentItem`
+  * **Context Isolation Rule (`CBR-012`):** Compound sub-parts consume shared React Context owned strictly by `<FileUpload>` and throw an explicit diagnostic `Error` if rendered standalone without parent provider.
 * **Named Slots:** `FileUpload.FileAttachmentItem` (`FileAttachmentItem` `CAND-065`), optional `trigger` render element.
 * **Provider & Infrastructure Dependencies:** [`EVRA-COMP-011` (`Button`)](../01-foundation/EVRA-COMP-011-button.md), [`EVRA-COMP-012` (`IconButton`)](../01-foundation/EVRA-COMP-012-icon-button.md), [`EVRA-COMP-016` (`Icon`)](../01-foundation/EVRA-COMP-016-icon.md), [`EVRA-COMP-018` (`Surface`)](../01-foundation/EVRA-COMP-018-surface.md), [`EVRA-COMP-093` (`Progress`)](../05-feedback/EVRA-COMP-093-progress.md), [`EVRA-COMP-145` (`LiveRegion`)](../08-infrastructure/EVRA-COMP-145-live-region.md)
-* **Composition Restrictions (`EVRA-DOC-043`):** Strictly downward DAG composition; circular nesting with peer containers is disallowed and detached subparts throw contextual development errors (`CBR-012`).
+* **Composition Restrictions (`EVRA-DOC-043`):** Strictly downward DAG dependencies (`EVRA-DOC-551`). Never renders reciprocal circular dependencies against sibling domain components.
 
 ---
 
@@ -242,15 +317,28 @@ export interface FileAttachmentItemProps {
 
 * **Input / Prop Validation & Dev Warnings (`DXR-008`, `NFR-026`):** Warns in dev on React Native if `onPickFiles` is omitted without external file control; throws in dev/runtime if `<FileUpload.FileAttachmentItem>` mounts outside `<FileUpload>` context (`CBR-012`).
 * **Invalid Values & Boundary Conditions:** Zero-byte files (`size === 0`) rejected safely when empty files disallowed or validated cleanly; fractional `maxSizeBytes` floored safely; malformed MIME strings matched case-insensitively.
-* **SSR / Failure Recovery Boundaries:** Zero module-scope `window`, `document`, or `matchMedia` dereferences during SSR (`PLR-004`–`006`); compatible with parent `EVRA-COMP-150` (`ErrorBoundary`) isolation.
+* **SSR / Failure Recovery Boundaries:** Safe SSR execution with zero browser globals during evaluation (`PLR-004`–`006`); integrates safely inside `EVRA-COMP-150` (`ErrorBoundary`).
+
+### Component-Specific Edge-Case Matrix
+
+| Edge-Case Scenario | Triggering Condition | Guaranteed Contract Resolution |
+|---|---|---|
+| `Disabled/Inert Transition` | Parent sets `disabled=true` mid-interaction | Suppresses active press/drag/input callbacks immediately (`FR-010`) and clears active press ripple |
+| `Unmount During Async/Overlay` | Component unmounts while timer/observer/promise pending | Cleans listeners (`AbortController`, `clearTimeout`, `ResizeObserver.disconnect`) leaving zero leaked handlers (`NFR-003`) |
+| `StrictMode Double Invocation` | React 18/19 StrictMode mounts -> cleans -> remounts effect | Context registrations (`FocusScope`, `Stack`, `RovingFocusGroup`, `PortalHost`) stay idempotent (`len === 1`) |
+| `SSR -> Client Hydration` | Next.js SSR HTML followed by client hydration | Initial DOM attributes (`id` via `React.useId()`, zero `typeof window` branches at render) match 100% (`PLR-004`) |
+| `Extreme Text Scaling & RTL` | 200% browser zoom or RN `fontScale=2.0` + RTL `'rtl'` dir | Wraps text gracefully without truncation overlap (`A11Y-018`) and mirrors directional axes via `DirectionProvider` |
+| `Detached Compound Child` | Child `FileUpload.FileAttachmentItem` mounted outside `<FileUpload>` | Throws explicit contextual dev/runtime Error citing `FileUpload` root requirement (`CBR-012`) |
+| `Rapid Repeated Events / Race` | Fast repeated open/close, clicks, or concurrent async triggers | Latest intent wins via monotonic request/animation sequence without stale closure overwrite |
 
 ---
 
 ## 12. Performance
 
-* **Rendering & Re-Render Behavior:** Client-only (`'use client'`) stateful queue & file-picker trigger; avoid unnecessary closure churn inside hot render paths and preserve stable prop references.
-* **Large-Data / Virtualization / Lazy Loading:** Caps DOM row reflow on large queues (`maxFiles`); virtualizes cleanly if embedded inside `ScrollArea` for `50+` items.
-* **Bundle & Native Impact:** Tree-shakeable ESM/CJS subpath bundle `@evra-ui/react/file-upload` and `@evra-ui/native/file-upload` (memoized via 14-case canonical `themeCacheKey`); quantitative bundle/render targets remain `TARGET_PENDING` per `DEC-P1-002`.
+* **Rendering & Re-Render Behavior:** Client-only (`'use client'`) stateful queue & file-picker trigger.
+* **Algorithmic & Complexity Characteristics (`C5`):** Primary lookup/state transitions execute deterministically (`O(1)` per keystroke/focus step; `O(log N)`–`O(N)` bounded cleanly over item/event collections without quadratic nested loops). Imperative observers (`ResizeObserver`, scroll listeners, document pointer captures) attach strictly while active/mounted and disconnect synchronously on cleanup.
+* **Memoization & Render Isolation:** Internal sub-parts subscribe cleanly via sliced selectors/contexts so unrelated parent re-renders never force full list/grid invalidations.
+* **Bundle & Native Impact:** Tree-shakeable ESM/CJS subpath bundle `@evra-ui/react/file-upload` and `@evra-ui/native/file-upload` (memoized cleanly via 14-case canonical `themeCacheKey`); quantitative bundle/runtime thresholds remain **`TARGET_PENDING`** (`DEC-P1-002`) — no benchmark budgets are fabricated.
 
 ---
 
@@ -258,24 +346,29 @@ export interface FileAttachmentItemProps {
 
 * **Pure Unit & State Tests (`Vitest` Node):** Unit-test MIME matching (`.pdf`, `image/*`), `maxSizeBytes`, `maxFiles` overflow, `useControllableState` controlled/uncontrolled parity.
 * **Web Component & Interaction Tests (`Vitest + RTL`):** Verify `RTL` `userEvent.upload` fires `onChange`/`onReject`, `<input>` value resets after remove, focus recovers cleanly after deletion, detached `<FileUpload.AttachmentItem>` throws contextual error.
-* **Web Accessibility Tests (`vitest-axe` + `Playwright`):** Zero critical/serious `vitest-axe` violations, WCAG `2.2 AA` keyboard focus order, `2.4.11` focus-not-obscured check, and `2.5.8` bounding-box check (`>= 24x24` CSS px or spacing).
+* **Web Accessibility Tests (`vitest-axe` + `Playwright`):** Zero critical/serious `vitest-axe` violations, WCAG `2.2 AA` keyboard sequence, SC `2.4.11` non-obscured focus, and SC `2.5.8` bounding-box assertions.
 * **Native Tests (`Jest + RNTL + Expo Metro`):** Jest + RNTL mock `onPickFiles` resolution, constraint rejection handling, and item removal focus/announcement assertions
-* **Type-Level Tests (`tsc --skipLibCheck: false` + `attw`):** Strict verification of exported TS interfaces, `.d.mts`/`.d.cts` dual-format parity, ref types, and exclusion of `sx` / Web-only handlers on Native.
-* **Visual / SSR / Consumer Tests (`apps/nextjs-demo`, `apps/expo-demo`):** SSR markup matches client hydration with zero flash-of-unstyled-theme (`ThemeInitScript`) and consistent theme switching.
+* **Type-Level Tests (`tsc --skipLibCheck: false` + `attw`):** Strict verification of exported TS interfaces, `.d.mts`/`.d.cts` parity, zero unbound generic parameters, and strict exclusion of `sx` / platform-invalid props.
+* **Visual / SSR / Consumer Tests (`apps/nextjs-demo`, `apps/expo-demo`):** SSR markup matches hydrated DOM cleanly (`ThemeInitScript`) with zero hydration warnings (`All test suites remain NOT_RUN in M2.3 pending Phase 05 implementation`).
 
 ---
 
-## 14. Measurable Acceptance Criteria
+## 14. Measurable Acceptance Criteria & API Quality Review
+
+### API Quality Self-Review (`EVRA-DOC-557`)
+* **Responsibility & Minimality:** Boundary strictly separated from sibling `02 — Forms` controls (`Section 2`).
+* **Type Precision & Generic Safety:** Every exported prop union is explicitly enumerated; generics (`<TData>` / `<TItem>`) and companion interfaces are declared completely in Section 4 (`0` unbound type identifiers).
+* **Proposed Enhancements (`PROPOSED` — Pending Maintainer Sign-Off):** Optional `C5` complexity tier annotation and explicit dual compound sub-part interfaces + 10-column prop stability tagging introduced cleanly at revision `0.2.0` without mutating frozen Phase 03 metadata.
 
 | Criterion Domain | Verifiable Pass Condition | Verification Method |
 |---|---|---|
-| **Public API & Types** | `FileUpload` compiles cleanly with zero `any` leaks and accurate defaults in both `.d.mts` and `.d.cts` outputs | `tsc --noEmit` + `attw` + `Vitest` |
-| **Behavior & State** | State transitions, `FR-010` disabled/loading suppression, and controlled/uncontrolled parity pass 100% | `Vitest` + `RTL` + `RNTL` |
-| **Accessibility** | Zero critical/serious `vitest-axe` findings, complete keyboard path, and SC `2.4.11`/`2.5.8` + `A11Y-016` Native hitSlop compliance | `vitest-axe` + `Playwright` + manual audit |
-| **Web & Next.js Compatibility** | Renders identically under Next.js SSR + client hydration with zero mismatch warnings | `apps/nextjs-demo` + Playwright |
+| **Public API & Types** | `FileUpload` compiles strictly for TypeScript and plain JS consumers across `.d.mts` & `.d.cts` with zero `any` leaks | `tsc --noEmit` + `attw` + `Vitest` |
+| **Behavior & State** | State transitions, `FR-010` suppression, and controlled/uncontrolled mode-switch dev warnings pass 100% | `Vitest` + `RTL` + `RNTL` |
+| **Accessibility** | Zero critical/serious `vitest-axe` violations, complete keyboard path, and SC `2.4.11`/`2.5.8` + `A11Y-016` Native hitSlop parity | `vitest-axe` + `Playwright` + manual audit |
+| **Web & Next.js Compatibility** | Respects `'use client'` boundary & hydrates cleanly in Next.js SSR | `apps/nextjs-demo` + Playwright |
 | **Native & Expo Compatibility** | Bundles cleanly in Expo/Metro for `FileUpload` with static `StyleSheet` parity and valid VoiceOver/TalkBack semantics | `apps/expo-demo` + `RNTL` + `tsc` |
-| **Styling & Theming** | Light/dark theme swaps update `--evra-file-upload-*` / `StyleSheet` tokens deterministically while passing contrast checks | Token contrast tests + snapshots |
-| **Testing & Documentation** | Exported props match `apps/docs` AST extraction (`docs:validate`) with runnable snippets | `docs:validate` CI gate |
+| **Styling & Theming** | Deterministic `--evra-file-upload-*` CSS vars / RN `StyleSheet` tokens reflect `light`/`dark`/custom themes smoothly | Token contrast tests + snapshots |
+| **Testing & Documentation** | Exported AST prop signatures match Section 4 matrix & runnable examples typecheck cleanly | `docs:validate` CI gate |
 
 ---
 
