@@ -4,15 +4,17 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-182` |
 | **Title** | Phase 03 M2.2.1 — Component Scope, Provenance & Finding Rules |
-| **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Version** | `1.1.0` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-010` `ACCEPT_WITH_CONDITIONS` -> Conditions Verified Closed `M2.2.1.2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Governance Auditor |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.1 Review) |
-| **Purpose** | Define authoritative `Scope Status` definitions, component provenance rules preserving M1 history (`6`/`2`/`42`), permanent exclusions (`ProductCard`), heavy-widget priority decoupling (`Q-021`), and the M2.2 review-finding schema. |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
+| **Purpose** | Define authoritative `Scope Status` definitions, component provenance rules preserving M1 history (`6`/`2`/`42`), formal inventory-to-specification provenance crosswalk (`EVRA-DOC-148`), permanent exclusions (`ProductCard`), heavy-widget priority decoupling (`Q-021`), and the M2.2 review-finding schema. |
 | **Scope** | Applies across all candidate evaluations, ownership reviews, domain inventories, and validation reports during `M2.2.2`–`M2.2.7`. |
-| **Related Documents** | [02-CANONICAL-COMPONENT-IDENTIFICATION-METHODOLOGY.md](./02-CANONICAL-COMPONENT-IDENTIFICATION-METHODOLOGY.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](./03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [04-M1-2-Q021-RESOLUTION.md](../../../phase-m1-2-ratification/04-M1-2-Q021-RESOLUTION.md), [08-PROJECT-BOUNDARIES.md](../../../../00-overview/08-PROJECT-BOUNDARIES.md) |
+| **Related Documents** | [02-CANONICAL-COMPONENT-IDENTIFICATION-METHODOLOGY.md](./02-CANONICAL-COMPONENT-IDENTIFICATION-METHODOLOGY.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](./03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [04-M1-2-Q021-RESOLUTION.md](../../../phase-m1-2-ratification/04-M1-2-Q021-RESOLUTION.md), [08-PROJECT-BOUNDARIES.md](../../../../00-overview/08-PROJECT-BOUNDARIES.md), [07-M2-2-1-2-PROVENANCE-CROSSWALK.md](./ratification/07-M2-2-1-2-PROVENANCE-CROSSWALK.md) |
 
 ---
 
@@ -45,6 +47,20 @@ Every component entry receives strictly one provenance tag backed by cited evide
 | **`SOURCE_ADAPTED`** | Normalized/disambiguated from an ambiguous `SRC-003` label (e.g., `L571` `Navigation` -> `CalendarHeaderControls`, `L110` `DOM Utilities` -> `Portal`) | **Never** rewrite history to conceal source adaptation |
 | **`PROPOSED`** | Justified from approved M1 category definitions, Phase 01 requirements (`EVRA-DOC-027`), or Phase 02 architecture (`EVRA-ADR-001`–`011`) | Must cite concrete Phase 01/02/M1 evidence, not bare invention |
 | **`UNRESOLVED`** | Provenance claim lacks verified source/architecture trace | Must escalate via `Scope Status: NEEDS_DECISION` |
+
+### 2.3 Formal Inventory-to-Specification Provenance Crosswalk (`M2211-FND-004`, `EVRA-DOC-148` `v1.1.0`)
+
+Verified exact provenance enumeration in `EVRA-DOC-148` (`v1.1.0` `L70`): `SOURCE_DERIVED` \| `SOURCE_ADAPTED` \| `NEW_CANONICAL` *(with citation)*.
+
+* **Non-Inheritance Rule:** Approved M1 category provenance (`6` / `2` / `42`) is **never** automatically inherited by individual candidate components. Every component's provenance must be independently justified from source symbols, architecture contracts, or requirements.
+* **Crosswalk Rules:**
+
+| M2.2 Inventory Provenance | Mapped M2.1 Specification Provenance (`EVRA-DOC-148` `L70`) | Binding Transition & Evidence Conditions |
+|---|---|---|
+| **`PROPOSED`** | **`NEW_CANONICAL`** *(where accepted as `IN_SCOPE`)* | Applies once the proposed candidate passes `M2.2.3` boundary review and Maintainer acceptance into `M2.3`+ specifications; must preserve M2.2 rationale citation |
+| **`UNRESOLVED`** | **No automatic mapping** | Retains `Scope Status: NEEDS_DECISION`; strictly barred from `M2.2.4` ID allocation and `M2.3`+ specs until inspected evidence and Maintainer decision resolve provenance |
+| **`SOURCE_DERIVED`** | **`SOURCE_DERIVED`** | Maps solely where the individual component symbol is directly supported by inspected `SRC-002` / `SRC-003` source evidence (`EVRA-DOC-130`) |
+| **`SOURCE_ADAPTED`** | **`SOURCE_ADAPTED`** | Maps directly to `EVRA-DOC-148`'s verified `SOURCE_ADAPTED` value where disambiguated from an inspected source concept (preserving original source line citations) |
 
 ---
 

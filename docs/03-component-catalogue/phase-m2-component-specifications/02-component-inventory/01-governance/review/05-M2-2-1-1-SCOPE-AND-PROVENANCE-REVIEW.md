@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-190` |
 | **Title** | Phase 03 M2.2.1.1 — Scope & Provenance Rules Review (Dimension D) |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — Historical M2.2.1.1 Review Record Ratified `M2.2.1.2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Independent Technical & Governance Reviewer |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Review & Decision) |
+| **Reviewer** | Maintainer (`Ezhil` — Formally Reviewed & Ratified `2026-12-17`) |
 | **Purpose** | Independently verify Dimension D (Scope Statuses, Provenance Preservation, Exclusions & Review Finding Rules) on `EVRA-DOC-182` (`04-SCOPE-AND-PROVENANCE-RULES.md`, `L1`–`73`). |
 | **Scope** | Validate the 5 scope statuses, M1 `6`/`2`/`42` preservation, component provenance vocabulary, evidence guards, `ProductCard` exclusion, `Q-021` priority decoupling, cross-document provenance parity with `EVRA-DOC-148`/`149`, and Section 11 finding schema. |
 | **Related Documents** | [04-SCOPE-AND-PROVENANCE-RULES.md](../04-SCOPE-AND-PROVENANCE-RULES.md), [02-COMPONENT-SPECIFICATION-TEMPLATE.md](../../../01-governance/02-COMPONENT-SPECIFICATION-TEMPLATE.md), [03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md](../../../01-governance/03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md), [04-M1-2-Q021-RESOLUTION.md](../../../../phase-m1-2-ratification/04-M1-2-Q021-RESOLUTION.md) |

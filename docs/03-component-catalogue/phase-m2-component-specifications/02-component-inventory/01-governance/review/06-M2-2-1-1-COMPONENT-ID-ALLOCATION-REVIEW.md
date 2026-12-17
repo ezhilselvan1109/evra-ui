@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-191` |
 | **Title** | Phase 03 M2.2.1.1 — Component ID Allocation Standard Review (Dimension E) |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — Historical M2.2.1.1 Review Record Ratified `M2.2.1.2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Independent Technical & Governance Reviewer |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Review & Decision) |
+| **Reviewer** | Maintainer (`Ezhil` — Formally Reviewed & Ratified `2026-12-17`) |
 | **Purpose** | Independently verify Dimension E (Component ID Allocation Standard) on `EVRA-DOC-183` (`05-COMPONENT-ID-ALLOCATION-STANDARD.md`, `L1`–`61`). |
 | **Scope** | Validate `EVRA-COMP-NNN` formatting, namespace isolation, `M2.2.4` allocation timing, eligibility, stable identity, non-reuse, rename/split/merge rules, reservation policy, duplicate prevention, and registry consistency. |
 | **Related Documents** | [05-COMPONENT-ID-ALLOCATION-STANDARD.md](../05-COMPONENT-ID-ALLOCATION-STANDARD.md), [03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md](../../../01-governance/03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md), [04-M2-1-2-COMPONENT-SPEC-LIFECYCLE-AND-VERSIONING-ADDENDUM.md](../../../01-governance/ratification/04-M2-1-2-COMPONENT-SPEC-LIFECYCLE-AND-VERSIONING-ADDENDUM.md) |

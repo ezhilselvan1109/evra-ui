@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-180` |
 | **Title** | Phase 03 M2.2.1 — Canonical Component Identification Methodology |
 | **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-008` `ACCEPT`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Component System Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.1 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Define the deterministic 7-step evidence-driven methodology, entity classification distinctions, boundary test questions, and conflict resolution protocol used to derive canonical EVRA UI components from `CAT-001`–`CAT-050`. |
 | **Scope** | Governing methodology for `M2.2.2`–`M2.2.7`; creates no actual component candidates or `EVRA-COMP-NNN` allocations during `M2.2.1`. |
 | **Related Documents** | [01-M2-2-INVENTORY-GOVERNANCE-OVERVIEW.md](./01-M2-2-INVENTORY-GOVERNANCE-OVERVIEW.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](./03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [04-SCOPE-AND-PROVENANCE-RULES.md](./04-SCOPE-AND-PROVENANCE-RULES.md), [05-COMPONENT-ID-ALLOCATION-STANDARD.md](./05-COMPONENT-ID-ALLOCATION-STANDARD.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md) |
