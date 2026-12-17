@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-043` |
 | **Title** | Package Dependency and Boundary Rules |
-| **Version** | `1.3.0` |
+| **Version** | `1.4.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -24,7 +24,7 @@ flowchart BT
     TOK["Layer 0a: @evra-ui/tokens (Zero Deps)"]
     COR["Layer 0b: @evra-ui/core (Zero EVRA Deps — Pure TS + Hooks/State)"]
     THM["Layer 1: @evra-ui/theme (Schema + Contrast Math)"]
-    ICN["Layer 1b: @evra-ui/icons (Platform-Split Entries)"]
+    ICN["Layer 1b: @evra-ui/icons (Single Manifest / Entry-Split)"]
 
     HW["Layer 2W: @evra-ui/headless-web (DOM + ARIA + Keyboard/Focus)"]
     HN["Layer 2N: @evra-ui/native/headless (Zero-Style RN Headless Subpath / 8-pkg alt)"]
@@ -75,7 +75,7 @@ flowchart BT
 | `@evra-ui/native/headless` | **FORBIDDEN** | **FORBIDDEN** | **ALLOWED** | **FORBIDDEN** | — | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **PEER** |
 | `@evra-ui/react` | **ALLOWED** | **ALLOWED** | **ALLOWED** | **ALLOWED** | **FORBIDDEN** | — | **FORBIDDEN** | Optional Peer | **PEER** | **FORBIDDEN** |
 | `@evra-ui/native` | **ALLOWED** | **ALLOWED** | **ALLOWED** | **FORBIDDEN** | Subpath | **FORBIDDEN** | — | Optional Peer | **FORBIDDEN** | **PEER** |
-| `@evra-ui/icons` | **FORBIDDEN** (runtime) | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | — | Web Entry (`optional`) | Native Entry (`react-native-svg` optional peer) |
+| `@evra-ui/icons` | **FORBIDDEN** (runtime) | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | **FORBIDDEN** | — | Web Entry (`optional`) | Native Entry (`react-native-svg >=15.0.0` optional peer; zero hard `react-native` peer) |
 
 ### 2.2 Complete Package Edge-by-Edge Dependency Register
 
@@ -94,8 +94,8 @@ flowchart BT
 | `@evra-ui/native` | `@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/core` | `dependencies` | Native token lookups, `ThemeProvider`, contracts, and `@evra-ui/native/headless` state bindings | `NATIVE_ONLY` | Public |
 | `@evra-ui/native` | `react`, `react-native` | `peerDependencies` | Avoids duplicate RN/React runtime copies across Metro/Expo apps | `NATIVE_ONLY` | Public |
 | `@evra-ui/native` | `@evra-ui/icons` | `peerDependencies` (`optional`) | Optional icon composition on Native without bundling full icon set eagerly | `NATIVE_ONLY` | Public |
-| `@evra-ui/icons` | `react` | `peerDependencies` | SVG JSX rendering on Web and Native | `PLATFORM_ADAPTED` | Public |
-| `@evra-ui/icons` | `react-native-svg` | `peerDependencies` (`optional` via `peerDependenciesMeta`) | Required only when consuming the `@evra-ui/icons/native` / `"react-native"` entry (`CBR-013`) | `NATIVE_ONLY` | Public |
+| `@evra-ui/icons` | `react` (`^18.2.0 \|\| ^19.0.0`) | `peerDependencies` | SVG JSX rendering on Web and Native across one unified package manifest | `PLATFORM_ADAPTED` | Public |
+| `@evra-ui/icons` | `react-native-svg` (`>=15.0.0`) | `peerDependencies` (`optional` via `peerDependenciesMeta`) | Optional native vector renderer isolated to `@evra-ui/icons/native` and `"react-native"` export condition (`CBR-013`, `ADR-002` `v1.4.0`) | `NATIVE_ONLY` | Public |
 | All public packages | `@evra-ui/testing`, `typescript`, Rollup/PostCSS tooling | `devDependencies` | Workspace-private build, lint, contrast checks, and test harnesses | `SHARED` | Internal |
 
 ---
@@ -111,7 +111,7 @@ Within `@evra-ui/react` and `@evra-ui/native`, component-to-component imports mu
 
 ## 4. Public vs. Internal Import Encapsulation (`FR-005`, `DXR-002`, `NFR-030`)
 
-* **Package `exports`, Matched Declarations & Metro Legacy Fallback Enforcement (`COR-002`, `ADR-009` `PROPOSED` v1.3.0):** Every package declares an explicit `"exports"` field mapping only public entry points (`"."`, `"./server"` on `@evra-ui/react`, `"./<comp>"`, `"./headless"` on `@evra-ui/native`, `"./styles.css"`, `"./<comp>.css"`, `"./tokens.css"`, `"./reset.css"`, omitting `"./src/*"` and `"./internal/*"`), supplying **matched per-condition `"types"`** inside `"react-native"` (native/icons), `"import"`, `"require"`, and `"default"` (verified via `@arethetypeswrong/cli` and `skipLibCheck: false`), **plus** top-level legacy fields targeting compiled `dist/` outputs (`"react-native"` and `"main"` pointing to compiled RN CJS on `@evra-ui/native`/`icons` because Metro default `resolverMainFields: ['react-native', 'browser', 'main']` ignores `"module"`). `"sideEffects": ["./dist/**/*.css"]` preserves stylesheet tree-shaking (`FR-005`, `DXR-002`). Strict-ESM Edge compatibility remains explicitly **`UNVERIFIED`**, and runtime compatibility awaits `SMK-01`–`SMK-12` smoke verification (`ADR-002` `v1.3.0`).
+* **Package `exports`, Canonical Declarations & Metro Legacy Fallback Enforcement (`COR-002`, `ADR-009` `PROPOSED` `v1.4.0`):** Every package declares an explicit `"exports"` field mapping only public entry points (`"."`, `"./server"` on `@evra-ui/react`, `"./<comp>"`, `"./headless"` on `@evra-ui/native`, `"./native"` on `@evra-ui/icons`, `"./styles.css"`, `"./<comp>.css"`, `"./tokens.css"`, `"./reset.css"`, omitting `"./src/*"` and `"./internal/*"`), supplying **canonical `.d.ts`-backed per-condition `"types"`** inside `"react-native"` (native/icons), `"browser"` (icons), `"import"`, `"require"`, and `"default"` (verified via `@arethetypeswrong/cli` and `skipLibCheck: false`), **plus** top-level legacy fields targeting compiled `dist/` outputs (`"react-native"`, `"browser"`, `"main"`, and `"module"` pointing cleanly per package; `@evra-ui/icons` orders `"react-native"` -> `"browser"` -> `"import"` -> `"require"` -> `"default"`). `"sideEffects": ["./dist/**/*.css"]` preserves stylesheet tree-shaking (`FR-005`, `DXR-002`). Strict-ESM Edge compatibility remains explicitly **`UNVERIFIED`**, and runtime compatibility awaits `SMK-01`–`SMK-12` smoke verification (`ADR-002` `v1.4.0`).
 * **Cross-Package Internal Access Prohibited:** `@evra-ui/react` may import only public entry points of `@evra-ui/core` and `@evra-ui/headless-web` — never relative `../../core/src/...` paths (`NFR-030`).
 
 ---

@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-046` |
 | **Title** | Native Platform Architecture |
-| **Version** | `1.3.0` |
+| **Version** | `1.4.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Native Platform Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -32,9 +32,9 @@ flowchart TB
 
 ---
 
-## 2. Targeted React Native & Expo Design Boundaries (`COR-002`, `ADR-002`/`009` `PROPOSED` v1.3.0)
+## 2. Targeted React Native & Expo Design Boundaries (`COR-002`, `ADR-002`/`009` `PROPOSED` `v1.4.0`)
 
-*(Note: Native targets `react: ^18.2.0` + bounded `react-native: >=0.74.0 <0.78.0`, distinguishing **bare/raw React Native CLI (`0.74`–`0.77`)** from **Expo SDK `51` (`RN 0.74`) & `52` (`RN 0.76`)**. `RN 0.78+`/`Expo 53+` (`React 19`) remain `Unverified`, and **`0` combinations are Officially Supported (`Verified = NONE`)** until per-cell `apps/expo-demo` & bare-RN Metro smoke builds pass per `EVRA-ADR-002` `v1.3.0`. Mixed Web `React 19` + Native `React 18` monorepos use `pnpm` `shamefully-hoist=false` isolation.)*
+*(Note: Native `@evra-ui/native` targets `react: ^18.2.0` + bounded `react-native: >=0.74.0 <0.78.0`, distinguishing **bare/raw React Native CLI (`0.74`–`0.77`)** from **Expo SDK `51` (`RN 0.74`) & `52` (`RN 0.76`)**, while unified `@evra-ui/icons` declares `react: "^18.2.0 || ^19.0.0"` + optional `react-native-svg >=15.0.0` via `peerDependenciesMeta` [`0` hard `react-native` peer]. `RN 0.78+`/`Expo 53+` [`React 19`] remain `Unverified`, and **`0` combinations are Officially Supported (`Verified = NONE`)** until per-cell `apps/expo-demo` & bare-RN Metro smoke builds pass per `EVRA-ADR-002` `v1.4.0`. Mixed Web `React 19` + Native `React 18` monorepos use `pnpm` `shamefully-hoist=false` isolation.)*
 
 1. **Standard Host Primitives Only:** Native components compose standard React Native primitives (`View`, `Text`, `Pressable`, `TextInput`, `ScrollView`, `Modal`, `AccessibilityInfo`) rather than web DOM wrappers (`<div>`, `<button>`) or proprietary native bridges (`PLR-008`).
 2. **Targeted Expo Managed Workflow Alignment (`CON-008`, `FR-038`):** Zero custom Swift, Kotlin, Objective-C, or C++ native modules are planned for core EVRA UI components (`PLR-009`). Optional vector rendering in `@evra-ui/icons` isolates `react-native-svg` (declared optional peer via `peerDependenciesMeta`, consumer-supplied rather than bundled) behind `@evra-ui/icons/native`.
@@ -52,10 +52,10 @@ flowchart TB
 
 ---
 
-## 4. Bijective Canonical Structural `StyleSheet` & Cache Strategy (`COR-005`, `NFR-002`, `TSR-009`, `ADR-005` `PROPOSED` v1.3.0)
+## 4. 14-Case Bijective Canonical Structural `StyleSheet` & Cache Strategy (`COR-005`, `NFR-002`, `TSR-009`, `ADR-005` `PROPOSED` `v1.4.0`)
 
 * Static non-themed structural rules compile once via `StyleSheet.create(...)` at module scope.
-* Theme-derived styles resolve inside `@evra-ui/native` using **bijective canonical sorted-key serialization** (`themeCacheKey` computed in `@evra-ui/theme` — preserving array order, normalizing `-0`/`0`, rejecting functions/`Symbol`/`NaN`/circular refs, guaranteeing collision-free exact keys rather than non-cryptographic hashes) across a two-level cache: (a) a **pinned non-evicting base map** for default `light`/`dark` themes, and (b) a **bounded per-component LRU `Map<string, StyleSheetStyles>`** (default cap `16`) keyed unambiguously by `${themeCacheKey}|${variant}|${size}|${disabled}|${pressed}` with dev `Object.freeze` checks. `NFR-002` frame & RN style-ID profiling remains `TARGET_PENDING` (`DEC-P1-002`, `DVG-007`).
+* Theme-derived styles resolve inside `@evra-ui/native` using **14-case bijective canonical sorted-key serialization** (`serializeThemeKey()` computed in `@evra-ui/theme` — preserving array order, normalizing `-0`/`0`, distinguishing containers unambiguously, throwing `TypeError` on functions/`Symbol`/`bigint`/`NaN`/`Infinity`/cycles) across a two-level cache: (a) a **pinned non-evicting base map** for default `light`/`dark` themes, and (b) a **bounded per-component LRU `Map<string, StyleSheetStyles>`** (default cap `16`) keyed unambiguously by `JSON.stringify([themeCacheKey, variant, size, !!disabled, !!pressed])` (with retained semantic equality if any hashed index is added) plus dev `Object.freeze` checks. `NFR-002` frame & RN style-ID profiling remains `TARGET_PENDING` (`DEC-P1-002`, `DVG-007`).
 
 ---
 

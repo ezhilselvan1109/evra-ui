@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-048` |
 | **Title** | Component Contract and Composition Architecture |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | UI Library API Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -36,7 +36,7 @@
 
 ## 3. Composition Patterns (`FR-002` `PROPOSED`, `CBR-008` `PROPOSED`, `CBR-012`)
 
-EVRA UI distinguishes **two explicit composition strategies** (`PROPOSED` via [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md), evaluating MUI/Radix/Base UI patterns under `Q-007` while keeping `FR-002` and `CBR-008` flagged `PROPOSED`):
+EVRA UI distinguishes **two explicit composition strategies** (`DESIGN_ACCEPTED_PENDING_EXECUTION` via [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md), `ACCEPTED` by `Ezhil` on `2026-12-16`, evaluating MUI/Radix/Base UI patterns under `Q-007` while keeping `FR-002` and `CBR-008` `PROPOSED` under the Phase 01 baseline):
 1. **Named Slot Props (`STYLED_ONLY` / `STYLED_WITH_BASIC_BEHAVIOR`):** Simple controls accept `children` plus targeted secondary slots (`startIcon`, `endIcon`, `label`, `helperText`) where full subtree splitting is unnecessary.
 2. **Compound Sub-Components (`HEADLESS_AND_STYLED`):** Multi-part interactive widgets expose both named parent-prefixed exports (`Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`, `DialogActions`) and optional namespace grouping (`Dialog.Content`) sharing an implicit React Context (`FR-002` `PROPOSED`), failing fast with contextual diagnostic errors if sub-parts render outside their parent (`CBR-012`).
 
@@ -46,7 +46,7 @@ EVRA UI distinguishes **two explicit composition strategies** (`PROPOSED` via [A
 
 ### 4.1 Event Standardization vs. Platform Idioms (`CBR-005`, `Q-019`)
 * **Semantic State Callbacks (`SHARED`):** `onChange`, `onValueChange`, `onOpenChange`, `onCheckedChange`, `onSelect` follow uniform platform-agnostic signatures (`(value) => void`).
-* **Activation Callbacks (`Q-019`, `PROPOSED` in `ADR-007`):** Resolves the source discrepancy between `SRC-003` (`L517` universal `onPress`) and standard React Web ergonomics by proposing **platform-idiomatic activation props**: `onClick` on `@evra-ui/react` (`ButtonHTMLAttributes<HTMLButtonElement>`) and `onPress` on `@evra-ui/native` (`PressableProps`), documented clearly in Phase 04 `Web vs. Native Differences` tables (`CBR-015`). This avoids unnatural `onPress` adapters on native HTML buttons/links while keeping `Q-019` explicitly open for maintainer confirmation.
+* **Activation Callbacks (`Q-019`, `ADR-007` `ACCEPTED`):** Resolves the source discrepancy between `SRC-003` (`L517` universal `onPress`) and standard React Web ergonomics by adopting **platform-idiomatic activation props**: `onClick` on `@evra-ui/react` (`ButtonHTMLAttributes<HTMLButtonElement>`) and `onPress` on `@evra-ui/native` (`PressableProps`), documented clearly in Phase 04 `Web vs. Native Differences` tables (`CBR-015`). This avoids unnatural `onPress` adapters on native HTML buttons/links while keeping `Q-019` at `DESIGN_ACCEPTED_PENDING_EXECUTION` until Phase 04 `CBR-015` documentation tables are created.
 
 ### 4.2 Ref Forwarding (`CBR-009`, `CBR-010`)
 * Web components wrapping primary host tags forward `ref` to the underlying semantic `HTMLElement` (supporting React 18 `React.forwardRef` compatibility and clean React 19 `ref`-prop readiness per [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md)).

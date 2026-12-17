@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-037` |
 | **Title** | Phase 02 Overview — Architecture & ADR Design |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect & UI Library Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -26,7 +26,7 @@ Phase 02 begins from formally approved baselines verified on branch `dev/create-
 ### Governance Distinction
 Every Phase 02 document separates:
 * **Approved Project Baselines:** Binding architectural choices inherited from Phase 00 and Phase 01.
-* **Proposed Architecture Designs (`7` `ACCEPTED` / `4` `v1.3.0` `PROPOSED`):** Technical topologies, package maps, API conventions, and `11` ADRs (`EVRA-ADR-001`–`011`) governed through [37-ADR-MAINTAINER-DECISION-REGISTER.md](./37-ADR-MAINTAINER-DECISION-REGISTER.md) (see Phase 02.5.2 reports under `./phase-02-5-2/`).
+* **Proposed Architecture Designs (`7` `ACCEPTED` / `4` `v1.4.0` `PROPOSED`):** Technical topologies, package maps, API conventions, and `11` ADRs (`EVRA-ADR-001`–`011`) governed through [37-ADR-MAINTAINER-DECISION-REGISTER.md](./37-ADR-MAINTAINER-DECISION-REGISTER.md) (see Phase 02.5.4 reports under `./phase-02-5-4/`).
 * **Deferred Decisions:** Items intentionally scoped to Phases 03–07 (`Q-005`, `Q-008`, `Q-018`, `Q-020`, `Q-021`, `FR-021`).
 
 ---
@@ -62,34 +62,34 @@ Every Phase 02 document separates:
 | `EVRA-DOC-061` | [25-PHASE-02-COMPLETION-AND-REVIEW-REPORT.md](./25-PHASE-02-COMPLETION-AND-REVIEW-REPORT.md) | Consolidated Phase 02 completion summary & maintainer review gate (M7) | `IN_REVIEW` |
 | `EVRA-DOC-062` | [26-ARCHITECTURE-DECISION-RECORDS.md](./26-ARCHITECTURE-DECISION-RECORDS.md) | Master ADR index (`EVRA-ADR-001`–`011`), evaluations & open question ledger (M6) | `IN_REVIEW` |
 
-Individual ADRs under `./adr/` (`EVRA-ADR-001`–`011`: `7` `ACCEPTED`, `4` `PROPOSED` `v1.3.0`) are indexed in [26-ARCHITECTURE-DECISION-RECORDS.md](./26-ARCHITECTURE-DECISION-RECORDS.md) and tracked in [37-ADR-MAINTAINER-DECISION-REGISTER.md](./37-ADR-MAINTAINER-DECISION-REGISTER.md).
+Individual ADRs under `./adr/` (`EVRA-ADR-001`–`011`: `7` `ACCEPTED`, `4` `PROPOSED` `v1.4.0`) are indexed in [26-ARCHITECTURE-DECISION-RECORDS.md](./26-ARCHITECTURE-DECISION-RECORDS.md) and tracked in [37-ADR-MAINTAINER-DECISION-REGISTER.md](./37-ADR-MAINTAINER-DECISION-REGISTER.md).
 
 ---
 
 ## 3. Phase 00 Open Questions (`Q-001`–`Q-021`) Disposition Summary
 
-Phase 02 addresses all `16` Phase 02-targeted questions (`Q-001`–`Q-004`, `Q-006`–`Q-007`, `Q-009`–`Q-017`, `Q-019`) via formal **proposed** ADRs without modifying approved `EVRA-DOC-006` or self-approving maintainer choices:
+Phase 02 addresses all `16` Phase 02-targeted questions (`Q-001`–`Q-004`, `Q-006`–`Q-007`, `Q-009`–`Q-017`, `Q-019`) via formal ADRs (`7` `ACCEPTED`, `4` `PROPOSED` `v1.4.0`) without modifying approved `EVRA-DOC-006` or self-approving pending maintainer choices:
 
 | Question ID | Architectural Concern | Authoritative ADR / Phase 02 Target | Phase 02 Disposition |
 |---|---|---|---|
-| `Q-001` | Minimum React and React Native versions | [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) (`EVRA-ADR-002`) | `PROPOSED` recommendation for Maintainer ratification |
-| `Q-002` | Workspace package scope & naming (`@evra-ui/*`) | [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md) (`EVRA-ADR-001`) | `PROPOSED` recommendation (`@evra-ui/*`, rejecting `@ez-ui/*`) |
-| `Q-003` | Package boundaries & shared/headless/platform split | [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md) & [ADR-003](./adr/ADR-003-selective-hybrid-component-architecture.md) | `ACCEPTED` 7-package `@evra-ui/*` topology (`@evra-ui/native/headless`) + 3-tier boundary (runtime/CI checks Phase 03/05) |
-| `Q-004` | Triage of `SRC-002` web-only proposals | [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md), [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md), [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) | `PROPOSED` point-by-point adoption/adaptation/rejection ledger |
+| `Q-001` | Minimum React and React Native versions | [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) (`EVRA-ADR-002`) | `PROPOSED` (`v1.4.0`) recommendation pending Maintainer acceptance & CI smoke (`VERIFIED = NONE`) |
+| `Q-002` | Workspace package scope & naming (`@evra-ui/*`) | [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md) (`EVRA-ADR-001`) | `ACCEPTED` (`@evra-ui/*`, rejecting `@ez-ui/*`; `DESIGN_ACCEPTED_PENDING_EXECUTION`) |
+| `Q-003` | Package boundaries & shared/headless/platform split | [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md) & [ADR-003](./adr/ADR-003-selective-hybrid-component-architecture.md) | `ACCEPTED` 7-package `@evra-ui/*` topology (`@evra-ui/native/headless`) + 3-tier boundary (`DESIGN_ACCEPTED_PENDING_EXECUTION`) |
+| `Q-004` | Triage of `SRC-002` web-only proposals | [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md), [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md), [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) | Mixed: naming/API triage `ACCEPTED` (`ADR-001`/`007`); packaging/exports remain `PROPOSED` (`ADR-009` `v1.4.0`) |
 | `Q-005` | 50 individual category names & descriptions | [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md) | `APPROVED` deferral to Phase 03 `M1` (`EVRA-DOC-013` `BLOCKED`) |
-| `Q-006` | CI/CD & automated validation pipeline | [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) (`EVRA-ADR-010`) | `PROPOSED` architecture defined; CI script impl in Phase 06 |
-| `Q-007` | Adoption of OSS patterns (MUI/Radix/Base/Aria/RN Paper/Tamagui) | [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md) (`EVRA-ADR-007`) | `PROPOSED` pattern evaluation (slots, compound APIs, polymorphism) |
+| `Q-006` | CI/CD & automated validation pipeline | [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) (`EVRA-ADR-010`) | `DESIGN_ACCEPTED_PENDING_EXECUTION` (`ADR-010` `ACCEPTED`; CI workflows built in Phase 06) |
+| `Q-007` | Adoption of OSS patterns (MUI/Radix/Base/Aria/RN Paper/Tamagui) | [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md) (`EVRA-ADR-007`) | `DESIGN_ACCEPTED_PENDING_EXECUTION` (`ADR-007` `ACCEPTED`; Phase 04 `CBR-011`/`015` docs pending) |
 | `Q-008` | Local `.flowpilot/` workflow manifests | `docs/07-planning/` (deferred) | `DEFERRED` to Phase 06 / Phase 07 |
-| `Q-009` | Third-party dependency & MIT license policy | [ADR-011](./adr/ADR-011-versioning-compatibility-and-supply-chain-governance.md) (`EVRA-ADR-011`) | `PROPOSED` permissive license & minimal runtime dep policy |
-| `Q-010` | Public export strategy (root barrel + subpath exports) | [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) (`EVRA-ADR-009`) | `PROPOSED` subpath exports + strict encapsulation |
-| `Q-011` | Minimum supported Node.js LTS floor | [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) (`EVRA-ADR-002`) | `PROPOSED` Node.js LTS candidate floor |
-| `Q-012` | Next.js (App/Pages Router) & Expo SDK compatibility | [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) & [09-WEB-PLATFORM-ARCHITECTURE.md](./09-WEB-PLATFORM-ARCHITECTURE.md) | `PROPOSED` compatibility policy + RSC boundary model |
-| `Q-013` | ESM vs. CommonJS dual distribution | [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) (`EVRA-ADR-009`) | `PROPOSED` Dual ESM + CJS output (superseding `SRC-002` ESM-only) |
-| `Q-014` | CSS Modules & CSS Variables distribution strategy | [ADR-004](./adr/ADR-004-web-styling-and-css-distribution.md) (`EVRA-ADR-004`) | `PROPOSED` compiled CSS artifacts + explicit subpath CSS imports |
-| `Q-015` | Separated web/native theme resolution & compilation | [ADR-005](./adr/ADR-005-native-styling-and-theme-resolution-engine.md) & [15-THEME-ARCHITECTURE.md](./15-THEME-ARCHITECTURE.md) | `PROPOSED` web `--evra-*` provider vs. RN memoized `StyleSheet` resolver |
-| `Q-016` | Build/transpilation tools inside Turborepo | [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) (`EVRA-ADR-009`) | `PROPOSED` (`v1.3.0`) Hybrid `Rollup + PostCSS + tsc` pipeline & export conditions |
-| `Q-017` | Testing frameworks & a11y/cross-platform runners | [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) (`EVRA-ADR-010`) | `PROPOSED` Vitest + Testing Library + RN Jest + `axe-core` + Playwright |
+| `Q-009` | Third-party dependency & MIT license policy | [ADR-011](./adr/ADR-011-versioning-compatibility-and-supply-chain-governance.md) (`EVRA-ADR-011`) | `PROPOSED` (`v1.4.0`) permissive SPDX, 4-tier notices & audit policy |
+| `Q-010` | Public export strategy (root barrel + subpath exports) | [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) (`EVRA-ADR-009`) | `PROPOSED` (`v1.4.0`) subpath exports + strict encapsulation + `@evra-ui/icons` `./native` |
+| `Q-011` | Minimum supported Node.js LTS floor | [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) (`EVRA-ADR-002`) | `PROPOSED` (`v1.4.0`) Node.js LTS candidate floor (`>=20.11.0`, smoke-gated) |
+| `Q-012` | Next.js (App/Pages Router) & Expo SDK compatibility | [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) & [09-WEB-PLATFORM-ARCHITECTURE.md](./09-WEB-PLATFORM-ARCHITECTURE.md) | `PROPOSED` (`v1.4.0`) split compatibility policy + RSC boundary model |
+| `Q-013` | ESM vs. CommonJS dual distribution | [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) (`EVRA-ADR-009`) | `PROPOSED` (`v1.4.0`) per-package ESM/CJS + external `_internal/context.cjs` (`Strict-ESM Edge: UNVERIFIED`) |
+| `Q-014` | CSS Modules & CSS Variables distribution strategy | [ADR-004](./adr/ADR-004-web-styling-and-css-distribution.md) (`EVRA-ADR-004`) | `DESIGN_ACCEPTED_PENDING_EXECUTION` (`ADR-004` `ACCEPTED`; `SMK-05`/`07` CSS build verification pending) |
+| `Q-015` | Separated web/native theme resolution & compilation | [ADR-005](./adr/ADR-005-native-styling-and-theme-resolution-engine.md) & [15-THEME-ARCHITECTURE.md](./15-THEME-ARCHITECTURE.md) | `PROPOSED` (`v1.4.0`) 7-layer Web SSR ownership + bijective RN `StyleSheet` cache |
+| `Q-016` | Build/transpilation tools inside Turborepo | [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) (`EVRA-ADR-009`) | `PROPOSED` (`v1.4.0`) Hybrid `Rollup + PostCSS + tsc` pipeline & export conditions |
+| `Q-017` | Testing frameworks & a11y/cross-platform runners | [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) (`EVRA-ADR-010`) | `DESIGN_ACCEPTED_PENDING_EXECUTION` (`ADR-010` `ACCEPTED`; runners & benchmarks executed in Phase 05–06) |
 | `Q-018` | `dev/*` -> `main` CI branch protection rules | `docs/06-engineering-process/` / `07-planning/` | `DEFERRED` to Phase 06 / Phase 07 |
-| `Q-019` | `sx` exclusion & `onPress` vs. `onClick` event contract | [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md) (`EVRA-ADR-007`) | `PROPOSED` reject `sx`; platform-idiomatic `onClick`/`onPress` |
+| `Q-019` | `sx` exclusion & `onPress` vs. `onClick` event contract | [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md) (`EVRA-ADR-007`) | `DESIGN_ACCEPTED_PENDING_EXECUTION` (`ADR-007` `ACCEPTED`; pending Phase 04 `CBR-015` difference tables) |
 | `Q-020` | `ComponentLayer` slug vs. 3-tier classification alignment | [ADR-003](./adr/ADR-003-selective-hybrid-component-architecture.md) & [11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md](./11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md) | `DEFERRED` to Phase 03/05 registry with Phase 02 normalization advice |
 | `Q-021` | Exclusion of `ProductCard`; scope of complex widgets | [03-SYSTEM-CONTEXT-AND-BOUNDARIES.md](./03-SYSTEM-CONTEXT-AND-BOUNDARIES.md) & [EVRA-DOC-018 FR-021](../01-requirements/05-FUNCTIONAL-REQUIREMENTS.md) | `DEFERRED` to Phase 03 (`FR-021` `DEFERRED`, domain widgets excluded) |

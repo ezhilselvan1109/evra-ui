@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-041` |
 | **Title** | Monorepo and Tooling Architecture |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Monorepo & Build Architect |
 | **Reviewer** | Maintainer (Pending Review) |
@@ -20,7 +20,7 @@
 ## 1. Approved Foundation vs. Proposed Monorepo Design
 
 * **Approved Baseline (`EVRA-DOC-005`, `CON-002`):** Repository uses **monorepo architecture**, **`pnpm` workspaces**, and **`Turborepo`** orchestration authored in strict **TypeScript**.
-* **Adopted & Proposed Extensions (`EVRA-ADR-001` & `010` `ACCEPTED`; `EVRA-ADR-002` `PROPOSED` `v1.3.0`):** Exact `@evra-ui/*` workspace scoping (`Q-002`), consolidated 7-package + `@evra-ui/native/headless` subpath + private tooling layout (`Q-003`), Node.js LTS candidate floor (`Q-011`), and CI verification runner stack (`Q-006`, `Q-017`).
+* **Adopted & Proposed Extensions (`EVRA-ADR-001` & `010` `ACCEPTED`; `EVRA-ADR-002` `PROPOSED` `v1.4.0`):** Exact `@evra-ui/*` workspace scoping (`Q-002`), consolidated 7-package + `@evra-ui/native/headless` subpath + private tooling layout (`Q-003`), Node.js LTS candidate floor (`Q-011`), and CI verification runner stack (`Q-006`, `Q-017`).
 
 ---
 
