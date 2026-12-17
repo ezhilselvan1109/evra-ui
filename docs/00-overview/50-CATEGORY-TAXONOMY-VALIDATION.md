@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-013` |
 | **Title** | EVRA UI 50-Category Taxonomy Validation |
-| **Version** | `1.2.0` |
-| **Status** | `APPROVED` |
-| **Approved Date** | `2026-12-16` |
-| **Approved By** | Maintainer (`MANUAL` approval) |
-| **Phase** | `00` |
+| **Version** | `1.3.0` |
+| **Status** | `IN_REVIEW` *(Phase 00.8 `APPROVED` baseline preserved; Phase 03 M1 taxonomy addendum pending Maintainer M1 approval)* |
+| **Approved Date** | `2026-12-16` *(Phase 00.8)* |
+| **Approved By** | Maintainer (`MANUAL` approval — Phase 00.8; M1 addendum pending) |
+| **Phase** | `00` *(Reconciled in Phase 03 M1 — `2026-12-17`)* |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Extract, audit, and validate EVRA UI's planned 50-category component taxonomy directly from `UI Component Categories.txt` (`SRC-003`), separating verified source facts from missing upstream specifications and proposed corrections. |
 | **Scope** | Phase 00 source-evidence taxonomy validation for `SRC-003`; does not create a runtime component registry or invent missing categories. |
 | **Related Documents** | [00-PROJECT-OVERVIEW.md](./00-PROJECT-OVERVIEW.md), [02-PRODUCT-SCOPE-AND-GOALS.md](./02-PRODUCT-SCOPE-AND-GOALS.md), [03-SOURCE-INPUT-REGISTER.md](./03-SOURCE-INPUT-REGISTER.md), [04-ARCHITECTURE-BASELINE.md](./04-ARCHITECTURE-BASELINE.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md), [07-DOCUMENTATION-GOVERNANCE.md](./07-DOCUMENTATION-GOVERNANCE.md), [PHASE-00-COMPLETION-REPORT.md](./PHASE-00-COMPLETION-REPORT.md), [PHASE-00-REVIEW-REPORT.md](./PHASE-00-REVIEW-REPORT.md) |
@@ -21,8 +21,8 @@
 
 * **Authoring Role:** Senior Software Architect & Technical Documentation Auditor
 * **Authoritative Baseline:** EVRA UI Phase 00 Approved Architecture (`EVRA-DOC-005`) and Documentation Governance (`EVRA-DOC-008`)
-* **Document Status:** `APPROVED` (`2026-12-16`, Phase 00.8 maintainer sign-off)
-* **Taxonomy Validation Status:** **`BLOCKED`** / **Not Validated** *(8 domain ranges verified; 50 category-number slots reserved; 0 individually enumerated categories in `SRC-003`; category enumeration deferred to Phase 03 Milestone `M1` under `APPROVED` decision `Q-005`; numbering, overlap, duplication, and category-level validation remain pending)*
+* **Document Status:** `IN_REVIEW` (`2026-12-17` M1 Reconciliation Addendum; Phase 00.8 historical `APPROVED` baseline `2026-12-16` preserved)
+* **Taxonomy Validation Status:** **`IN_REVIEW` — 50 Categories Authored & Technically Validated in Phase 03 M1 (`READY_FOR_MAINTAINER_REVIEW`)** *(Phase 00 historical status was `BLOCKED` / Not Validated because `0` numbered categories appeared in `SRC-003`; Phase 03 Milestone `M1` subsequently authored and validated all `50` categories [`CAT-001`–`CAT-050`] across the 8 domains in [02-50-CATEGORY-MASTER-CATALOGUE.md](../03-component-catalogue/02-50-CATEGORY-MASTER-CATALOGUE.md) and `EVRA-DOC-120`–`132`, awaiting formal Maintainer M1 approval)*
 * **Repository Context:** `dev/create-document` (`71b634dc7e16d8a353fa11004270dbd14d3e518b`)
 
 ---
@@ -303,5 +303,25 @@ The following recommendations are **proposed** for Phase 01–04 governance and 
 
 ## 20. Review and Approval Requirements
 
-1. **Document Governance Status:** `APPROVED` (`2026-12-16`, Phase 00.8).
-2. **Taxonomy Validation Status:** Remains explicitly **`BLOCKED`** / **Not Validated** — `Q-005` (`APPROVED` Option A, `2026-12-16`) defers authoring and validating all 50 individual category names and descriptions to `Phase 03 -> Milestone M1 -> docs/03-component-catalogue/`, preserving the 8 verified domain ranges (`01–50`). Phase 04 component specifications remain gated until Phase 03 `M1` completes category-level validation.
+1. **Document Governance Status:** `APPROVED` (`2026-12-16`, Phase 00.8 historical source audit); Phase 03 `M1` Addendum (`v1.3.0`, `2026-12-17`) is **`IN_REVIEW`** awaiting Maintainer M1 ratification.
+2. **Taxonomy Validation Status:** Historical Phase 00 status (`BLOCKED` due to missing slots `01–50` in `SRC-003`) has been fulfilled by Phase 03 Milestone `M1` (`docs/03-component-catalogue/`, `EVRA-DOC-120`–`132`), transitioning taxonomy status to **`IN_REVIEW` (`READY_FOR_MAINTAINER_REVIEW`)**. Transition to final `VALIDATED / APPROVED` occurs upon explicit Maintainer M1 sign-off.
+
+---
+
+## 21. Phase 03 Milestone M1 Resolution & Authoritative 50-Category Inventory (`2026-12-17`)
+
+Per `Q-005` (`APPROVED` Option A, `2026-12-16`), Phase 03 Milestone `M1` authored and validated the complete 50-category taxonomy (`CAT-001` through `CAT-050`) across the unchanged 8 domains (`EVRA-DOC-120` through `EVRA-DOC-132`) while preserving all Phase 00 `SRC-003` audit findings in Sections 4–19:
+
+| Domain | Reserved Range | M1 Category IDs | Count | Provenance Split | Authoritative M1 Reference |
+|---|---|---|---:|---|---|
+| Foundation | `01–06` | `CAT-001`–`CAT-006` | `6` | `1` `SOURCE_DERIVED` (`Buttons`), `5` `PROPOSED` | [03-FOUNDATION-CATEGORIES.md](../03-component-catalogue/03-FOUNDATION-CATEGORIES.md) (`EVRA-DOC-122`) |
+| Forms | `07–14` | `CAT-007`–`CAT-014` | `8` | `1` `PROPOSED (Source-Adapted)` (`Selection Controls`), `7` `PROPOSED` | [04-FORM-CATEGORIES.md](../03-component-catalogue/04-FORM-CATEGORIES.md) (`EVRA-DOC-123`) |
+| Navigation | `15–17` | `CAT-015`–`CAT-017` | `3` | `3` `PROPOSED` | [05-NAVIGATION-CATEGORIES.md](../03-component-catalogue/05-NAVIGATION-CATEGORIES.md) (`EVRA-DOC-124`) |
+| Data Display | `18–23` | `CAT-018`–`CAT-023` | `6` | `2` `SOURCE_DERIVED` (`Data Tables`, `Data Visualization`), `4` `PROPOSED` | [06-DATA-DISPLAY-CATEGORIES.md](../03-component-catalogue/06-DATA-DISPLAY-CATEGORIES.md) (`EVRA-DOC-125`) |
+| Feedback | `24–29` | `CAT-024`–`CAT-029` | `6` | `6` `PROPOSED` | [07-FEEDBACK-CATEGORIES.md](../03-component-catalogue/07-FEEDBACK-CATEGORIES.md) (`EVRA-DOC-126`) |
+| Advanced Layout | `30–35` | `CAT-030`–`CAT-035` | `6` | `6` `PROPOSED` | [08-ADVANCED-LAYOUT-CATEGORIES.md](../03-component-catalogue/08-ADVANCED-LAYOUT-CATEGORIES.md) (`EVRA-DOC-127`) |
+| Specialized | `36–43` | `CAT-036`–`CAT-043` | `8` | `2` `SOURCE_DERIVED` (`Date and Time`, `Scheduling`), `6` `PROPOSED` | [09-SPECIALIZED-CATEGORIES.md](../03-component-catalogue/09-SPECIALIZED-CATEGORIES.md) (`EVRA-DOC-128`) |
+| Infrastructure | `44–50` | `CAT-044`–`CAT-050` | `7` | `1` `SOURCE_DERIVED` (`Providers`), `1` `PROPOSED (Source-Adapted)` (`Portals & Overlay Layers`), `5` `PROPOSED` | [10-INFRASTRUCTURE-CATEGORIES.md](../03-component-catalogue/10-INFRASTRUCTURE-CATEGORIES.md) (`EVRA-DOC-129`) |
+| **Total** | **`01–50`** | **`CAT-001`–`CAT-050`** | **`50`** | **`6` `SOURCE_DERIVED`, `2` `PROPOSED (Source-Adapted)`, `42` `PROPOSED`** | [02-50-CATEGORY-MASTER-CATALOGUE.md](../03-component-catalogue/02-50-CATEGORY-MASTER-CATALOGUE.md) (`EVRA-DOC-121`) |
+
+* **Overview & Audit Package:** [01-M1-COMPONENT-TAXONOMY-OVERVIEW.md](../03-component-catalogue/01-M1-COMPONENT-TAXONOMY-OVERVIEW.md) (`EVRA-DOC-120`), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../03-component-catalogue/11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md) (`EVRA-DOC-130`), [12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md](../03-component-catalogue/12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md) (`EVRA-DOC-131`), [13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md](../03-component-catalogue/13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md) (`EVRA-DOC-132`).
