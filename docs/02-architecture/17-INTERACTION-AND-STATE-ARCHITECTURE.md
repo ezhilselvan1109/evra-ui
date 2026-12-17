@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-053` |
 | **Title** | Interaction and State Architecture |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | UI Interaction & State Architect |
 | **Reviewer** | Maintainer (Pending Review) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define EVRA UI's interaction and state architecture across shared pure state models, Web keyboard/pointer/focus/portal/dismissal mechanics, Native touch/press/modal mechanics, controlled/uncontrolled ownership, and async interaction suppression. |
 | **Scope** | State models in `@evra-ui/core` and platform interaction adapters in `@evra-ui/headless-web` and `@evra-ui/native/headless` *(Recommended 7-pkg subpath; or `@evra-ui/headless-native` in 8-pkg alt)* without heavy external state libraries. |
 | **Related Documents** | [08-SHARED-FOUNDATION-ARCHITECTURE.md](./08-SHARED-FOUNDATION-ARCHITECTURE.md), [09-WEB-PLATFORM-ARCHITECTURE.md](./09-WEB-PLATFORM-ARCHITECTURE.md), [10-NATIVE-PLATFORM-ARCHITECTURE.md](./10-NATIVE-PLATFORM-ARCHITECTURE.md), [11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md](./11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md), [16-ACCESSIBILITY-ARCHITECTURE.md](./16-ACCESSIBILITY-ARCHITECTURE.md) |
@@ -49,7 +49,7 @@ flowchart TB
 | Mechanism | Shared Core (`@evra-ui/core`) | Web Adapter (`@evra-ui/headless-web`) | Native Adapter (`@evra-ui/native/headless` / `headless-native`) |
 |---|---|---|---|
 | **Disabled / Loading Guard (`FR-010`)** | `isInteractive = !disabled && !loading` flag | Sets HTML `disabled` / `aria-disabled="true"` / `aria-busy="true"` & suppresses `onClick`/keyboard activation | Passes `disabled` / `accessibilityState={{ disabled, busy }}` to `Pressable` & suppresses `onPress` |
-| **Activation Events (`FR-011`–`012`, `Q-019`)** | Shared boolean/value transition helper | Native `<button>` `Enter`/`Space` + pointer `:hover`/`:active` (`onClick` proposed in `ADR-007`) | `Pressable` `onPressIn`/`onPressOut`/`onPress` + `hitSlop` target expansion |
+| **Activation Events (`FR-011`–`012`, `Q-019`)** | Shared boolean/value transition helper | Native `<button>` `Enter`/`Space` + pointer `:hover`/`:active` (`onClick` `ACCEPTED` in `ADR-007`) | `Pressable` `onPressIn`/`onPressOut`/`onPress` + `hitSlop` target expansion |
 | **Navigation Traversal (`FR-018`)** | Pure active-index wrap/step/typeahead calculator (`computeNextIndex`) | `keydown` (`ArrowUp`/`Down`/`Left`/`Right`, `Home`/`End`) updating roving `tabIndex` | Native accessibility focus traversal / pressable item selection |
 | **Overlay Dismissal (`FR-022`)** | Controlled/uncontrolled `open` / `defaultOpen` / `onOpenChange` hook | `Escape` key listener on topmost layer + outside `pointerdown` dismissal manager (`DismissableLayer`) | Backdrop `Pressable` tap + Android `Modal` `onRequestClose` hardware back handler |
 | **Focus & Layering (`FR-023`, `FR-035`)** | None (DOM focus is strictly Web) | `Portal` (`zIndex` tokens + inherits active theme mode/vars) + `FocusScope` (initial focus, modal `Tab` trap, restore to trigger ref on unmount) | RN `Modal` layering + `accessibilityViewIsModal` (`A11Y-017` remains `PROPOSED` — see `16-ACCESSIBILITY-ARCHITECTURE.md`) |

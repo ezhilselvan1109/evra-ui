@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-041` |
 | **Title** | Monorepo and Tooling Architecture |
-| **Version** | `1.2.0` |
+| **Version** | `1.3.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Monorepo & Build Architect |
 | **Reviewer** | Maintainer (Pending Review) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define the EVRA UI monorepo directory layout, `pnpm` workspace configuration, `Turborepo` task orchestration graph, dependency governance, local contributor workflows, and CI execution boundaries. |
 | **Scope** | Repository topology, workspace tooling, and incremental build/test orchestration (`Q-002`, `Q-003`, `Q-006`, `Q-011`, `Q-016`); excludes creating actual `package.json`, `pnpm-workspace.yaml`, or `turbo.json` files during Phase 02. |
 | **Related Documents** | [04-ARCHITECTURE-BASELINE.md](../00-overview/04-ARCHITECTURE-BASELINE.md), [04-HIGH-LEVEL-SYSTEM-ARCHITECTURE.md](./04-HIGH-LEVEL-SYSTEM-ARCHITECTURE.md), [06-PACKAGE-ARCHITECTURE.md](./06-PACKAGE-ARCHITECTURE.md), [07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md](./07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md), [ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md) |
@@ -20,7 +20,7 @@
 ## 1. Approved Foundation vs. Proposed Monorepo Design
 
 * **Approved Baseline (`EVRA-DOC-005`, `CON-002`):** Repository uses **monorepo architecture**, **`pnpm` workspaces**, and **`Turborepo`** orchestration authored in strict **TypeScript**.
-* **Adopted & Proposed Extensions (`EVRA-ADR-001` & `010` `ACCEPTED`; `EVRA-ADR-002` `PROPOSED` `v1.4.0`):** Exact `@evra-ui/*` workspace scoping (`Q-002`), consolidated 7-package + `@evra-ui/native/headless` subpath + private tooling layout (`Q-003`), Node.js LTS candidate floor (`Q-011`), and CI verification runner stack (`Q-006`, `Q-017`).
+* **Adopted & Proposed Extensions (`EVRA-ADR-001` & `010` `ACCEPTED`; `EVRA-ADR-002` `PROPOSED` `v1.4.1`):** Exact `@evra-ui/*` workspace scoping (`Q-002`), consolidated 7-package + `@evra-ui/native/headless` subpath + private tooling layout (`Q-003`), Node.js LTS candidate floor (`Q-011`), and CI verification runner stack (`Q-006`, `Q-017`).
 
 ---
 

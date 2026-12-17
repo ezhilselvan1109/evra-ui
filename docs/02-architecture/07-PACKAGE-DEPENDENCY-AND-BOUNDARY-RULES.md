@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-043` |
 | **Title** | Package Dependency and Boundary Rules |
-| **Version** | `1.4.0` |
+| **Version** | `1.5.0` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect |
 | **Reviewer** | Maintainer (Pending Review) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define the exact allowed and forbidden dependency graph across EVRA UI packages and internal layers, platform isolation guarantees, public vs. internal import boundaries, and automated enforcement mechanisms. |
 | **Scope** | Static dependency topology across all proposed packages (`@evra-ui/*`), internal component layering, and consumer import contracts. |
 | **Related Documents** | [04-ARCHITECTURE-BASELINE.md](../00-overview/04-ARCHITECTURE-BASELINE.md), [08-PROJECT-BOUNDARIES.md](../00-overview/08-PROJECT-BOUNDARIES.md), [05-MONOREPO-AND-TOOLING-ARCHITECTURE.md](./05-MONOREPO-AND-TOOLING-ARCHITECTURE.md), [06-PACKAGE-ARCHITECTURE.md](./06-PACKAGE-ARCHITECTURE.md), [24-ARCHITECTURE-VALIDATION-AND-ACCEPTANCE.md](./24-ARCHITECTURE-VALIDATION-AND-ACCEPTANCE.md) |
@@ -95,7 +95,7 @@ flowchart BT
 | `@evra-ui/native` | `react`, `react-native` | `peerDependencies` | Avoids duplicate RN/React runtime copies across Metro/Expo apps | `NATIVE_ONLY` | Public |
 | `@evra-ui/native` | `@evra-ui/icons` | `peerDependencies` (`optional`) | Optional icon composition on Native without bundling full icon set eagerly | `NATIVE_ONLY` | Public |
 | `@evra-ui/icons` | `react` (`^18.2.0 \|\| ^19.0.0`) | `peerDependencies` | SVG JSX rendering on Web and Native across one unified package manifest | `PLATFORM_ADAPTED` | Public |
-| `@evra-ui/icons` | `react-native-svg` (`>=15.0.0`) | `peerDependencies` (`optional` via `peerDependenciesMeta`) | Optional native vector renderer isolated to `@evra-ui/icons/native` and `"react-native"` export condition (`CBR-013`, `ADR-002` `v1.4.0`) | `NATIVE_ONLY` | Public |
+| `@evra-ui/icons` | `react-native-svg` (`>=15.0.0`) | `peerDependencies` (`optional` via `peerDependenciesMeta`) | Optional native vector renderer isolated to `@evra-ui/icons/native` and `"react-native"` export condition (`CBR-013`, `ADR-002` `v1.4.1`) | `NATIVE_ONLY` | Public |
 | All public packages | `@evra-ui/testing`, `typescript`, Rollup/PostCSS tooling | `devDependencies` | Workspace-private build, lint, contrast checks, and test harnesses | `SHARED` | Internal |
 
 ---
@@ -111,7 +111,7 @@ Within `@evra-ui/react` and `@evra-ui/native`, component-to-component imports mu
 
 ## 4. Public vs. Internal Import Encapsulation (`FR-005`, `DXR-002`, `NFR-030`)
 
-* **Package `exports`, Canonical Declarations & Metro Legacy Fallback Enforcement (`COR-002`, `ADR-009` `PROPOSED` `v1.4.0`):** Every package declares an explicit `"exports"` field mapping only public entry points (`"."`, `"./server"` on `@evra-ui/react`, `"./<comp>"`, `"./headless"` on `@evra-ui/native`, `"./native"` on `@evra-ui/icons`, `"./styles.css"`, `"./<comp>.css"`, `"./tokens.css"`, `"./reset.css"`, omitting `"./src/*"` and `"./internal/*"`), supplying **canonical `.d.ts`-backed per-condition `"types"`** inside `"react-native"` (native/icons), `"browser"` (icons), `"import"`, `"require"`, and `"default"` (verified via `@arethetypeswrong/cli` and `skipLibCheck: false`), **plus** top-level legacy fields targeting compiled `dist/` outputs (`"react-native"`, `"browser"`, `"main"`, and `"module"` pointing cleanly per package; `@evra-ui/icons` orders `"react-native"` -> `"browser"` -> `"import"` -> `"require"` -> `"default"`). `"sideEffects": ["./dist/**/*.css"]` preserves stylesheet tree-shaking (`FR-005`, `DXR-002`). Strict-ESM Edge compatibility remains explicitly **`UNVERIFIED`**, and runtime compatibility awaits `SMK-01`–`SMK-12` smoke verification (`ADR-002` `v1.4.0`).
+* **Package `exports`, Format-Native Declarations & Metro Legacy Fallback Enforcement (`COR-002`, `ADR-009` `PROPOSED` `v1.5.0`):** Every package declares an explicit `"exports"` field mapping only public entry points (`"."`, `"./server"` on `@evra-ui/react`, `"./<comp>"`, `"./headless"` on `@evra-ui/native`, `"./native"` on `@evra-ui/icons`, `"./styles.css"`, `"./<comp>.css"`, `"./tokens.css"`, `"./reset.css"`, omitting `"./src/*"` and `"./internal/*"`), supplying **format-native `.d.mts` / `.d.cts` `"types"` referencing non-exported shared `./dist/types/_shared/<pkg>.types.d.cts` contracts** (`0` cross-format `.js` re-exports triggering `TS1479`) inside `"browser"` (icons), `"react-native"` (native/icons), `"import"`, `"require"`, and `"default"` (verified via `@arethetypeswrong/cli` and `skipLibCheck: false` — `TEST_PENDING`), **plus** top-level legacy fields targeting compiled `dist/` outputs (`"react-native"`, `"browser"`, `"main"`, and `"module"` pointing cleanly per package; `@evra-ui/icons` orders `"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"`, with legacy Metro `packageExports: false` Web apps requiring Web `resolverMainFields` or `*.web.*`, and `0` runtime Foundation dependency). `"sideEffects": ["./dist/**/*.css"]` preserves stylesheet tree-shaking (`FR-005`, `DXR-002`). Strict-ESM Edge compatibility remains explicitly **`UNVERIFIED`**, and runtime compatibility awaits `SMK-01`–`SMK-12` smoke verification (`ADR-002` `v1.4.1`).
 * **Cross-Package Internal Access Prohibited:** `@evra-ui/react` may import only public entry points of `@evra-ui/core` and `@evra-ui/headless-web` — never relative `../../core/src/...` paths (`NFR-030`).
 
 ---

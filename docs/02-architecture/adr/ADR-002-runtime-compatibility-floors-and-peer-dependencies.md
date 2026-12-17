@@ -4,9 +4,9 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-002` |
 | **Title** | Platform-Split Runtime Compatibility Tiers (`Verified` vs. `Targeted` vs. `Unverified`), Unified `@evra-ui/icons` Peer Contract & Per-Cell CI Promotion |
-| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Updated v1.4.0 in Phase 02.5.4 awaiting re-review)* |
-| **Date** | `2026-12-16` |
-| **Version** | `1.4.0` *(Phase 02.5.4 Revision — Resolves `P253-FND-001` & Technical Precision Alignment)* |
+| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Coordinated v1.4.1 Update in Phase 02.5.6 awaiting maintainer decision)* |
+| **Date** | `2026-12-17` |
+| **Version** | `1.4.1` *(Phase 02.5.6 Coordinated Clarification — Synchronizes `@evra-ui/icons` `"browser"` -> `"react-native"` Export Precedence with `EVRA-ADR-009` `v1.5.0`)* |
 
 ---
 
@@ -24,8 +24,8 @@ How should EVRA UI model compatibility tiers across Web, Native, and the shared 
 * Enforce React `>=18.0` built-in `useId()` (`PLR-006`), Node.js LTS tooling (`PLR-018`), and strict TypeScript (`NFR-025`).
 
 ## 4. Considered Options
-* **Option A — Granular Bounded Compatibility Tiers + Unified `@evra-ui/icons` Single-Manifest Contract (`PROPOSED` v1.4.0 Revision):**
-  1. **`Officially Supported (VERIFIED in CI)`:** **`NONE` (`0` compatibility cells at Phase 02.5.4).** All candidate pairs below remain **`TARGETED` (`UNVERIFIED` / `TEST_PENDING`)** until packed `.tgz` per-cell CI smoke passes.
+* **Option A — Granular Bounded Compatibility Tiers + Unified `@evra-ui/icons` Single-Manifest Contract (`PROPOSED` v1.4.1 Revision):**
+  1. **`Officially Supported (VERIFIED in CI)`:** **`NONE` (`0` compatibility cells at Phase 02.5.6).** All candidate pairs below remain **`TARGETED` (`UNVERIFIED` / `TEST_PENDING`)** until packed `.tgz` per-cell CI smoke passes.
   2. **`Targeted Candidate Cells (DESIGN_PROPOSED / TEST_PENDING Until Per-Cell CI Passes)`:**
      * **Build / CLI Tooling (`engines.node` & `TypeScript`):** Node.js `>=20.11.0` LTS (`Node 20 LTS` / `22 LTS`); TypeScript `5.x` (`skipLibCheck: false` across `moduleResolution: "nodenext"` and `"bundler"`, `NFR-025`).
      * **Shared Core (`@evra-ui/core`):** `peerDependencies: { "react": "^18.2.0 || ^19.0.0" }` (hooks/state types only; zero `react-dom` / `react-native`). Mixed Web (`React 19`) + Native (`React 18`) `pnpm` monorepos use `shamefully-hoist=false` per-workspace isolation so peers resolve cleanly per app without root React collision.
@@ -38,7 +38,7 @@ How should EVRA UI model compatibility tiers across Web, Native, and the shared 
        - *Split Native Candidate Cells (`docs.expo.dev` & `reactnative.dev`, `2026-12-16`):* **Expo SDK `51` (`RN 0.74`, `React 18.2/18.3`)**, **Expo SDK `52` (`RN 0.76`, `React 18.3`, New Architecture default on new projects)**, and **Bare / Raw React Native CLI (`RN 0.74.x–0.77.x`, `React ^18.2.0`)**, targeting Metro `unstable_enablePackageExports: false` (`resolverMainFields: ['react-native', 'browser', 'main']`) and `true` (`EVRA-ADR-009`).
      * **Single-Manifest Cross-Platform Icons Contract (`@evra-ui/icons` — Fixes `P253-FND-001`):**
        - *Unified Manifest Metadata:* `@evra-ui/icons` declares ONE `peerDependencies` map: `"react": "^18.2.0 || ^19.0.0"` and `"react-native-svg": ">=15.0.0"`, paired with **`"peerDependenciesMeta": { "react-native-svg": { "optional": true } }`** and **zero** mandatory `react-dom` or `react-native` peer requirements in root metadata (preventing false Web/Native peer blockers on a single package manifest).
-       - *Dual Subpath + Conditional Entry Strategy (`EVRA-ADR-009`):* Root `"."` uses ordered conditions (`"react-native"` -> `"browser"`/`"import"` -> `"require"`) plus explicit subpath **`@evra-ui/icons/native`** (and top-level `"react-native"` fallback -> compiled RN SVG JS; `"main"`/`"module"` -> Web DOM `<svg>` JS) with matched per-entry `.d.mts`/`.d.cts`/`.d.ts` declarations (`aria-hidden` DOM SVG props on Web vs. `accessibilityLabel`/`react-native-svg` props on Native).
+       - *Dual Subpath + Conditional Entry Strategy (`EVRA-ADR-009` `v1.5.0`):* Root `"."` uses Web-first ordered conditions (**`"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"`**) plus explicit subpath **`@evra-ui/icons/native`** (and top-level `"react-native"` fallback -> compiled RN SVG JS; `"browser"`, `"module"`, `"main"` -> Web DOM `<svg>` JS) with per-format `.d.mts`/`.d.cts` declarations referencing neutral shared type contracts (`aria-hidden` DOM SVG props on Web vs. `accessibilityLabel`/`react-native-svg` props on Native). Ordering `"browser"` ahead of `"react-native"` guarantees Web Metro / Expo Web bundles asserting `'browser'` alongside global `'react-native'` never accidentally load `react-native-svg`, while iOS/Android native Metro bundles (which omit `'browser'`) still resolve `"react-native"` cleanly. Under `unstable_enablePackageExports: false`, legacy Web Metro builds require platform-aware `resolverMainFields` (`['browser', 'module', 'main']`), gated by `SMK-10`/`SMK-11` (`TEST_PENDING`).
        - *Runtime & Package-Manager Nuance (Zero Overclaiming):* Setting `react-native-svg` `optional: true` instructs `pnpm`/`npm` not to require it in Web-only installs; **however**, package metadata never automatically hides an optional peer if a consumer's workspace catalog/monorepo already hoists or installs `react-native-svg` elsewhere. Runtime isolation instead relies on zero static `react-native`/`react-native-svg` imports inside Web DOM `<svg>` entry chunks (tree-shakeable ESM) and zero DOM/`.css` imports inside `@evra-ui/icons/native` (verified by `SMK-01`–`11`). Web supports targeted `React ^18.2.0 || ^19.0.0` (`react-dom` optional by host app), whereas the `@evra-ui/icons/native` cell specifically targets **`React ^18.2.0` + `RN >=0.74.0 <0.78.0`** (monorepo workspaces keep Web R19 and Native R18 separated via `pnpm` `shamefully-hoist=false`).
   3. **`UNVERIFIED vs. EXPLICITLY_EXCLUDED:`**
      * *`UNVERIFIED` (Outside Compatibility Support Matrix):* **`Strict-ESM Edge Runtimes` (`Decision B`, `SMK-12`)**, **Expo SDK `53+` / `RN 0.78+`–`0.79+` (`React 19` & `unstable_enablePackageExports: true` default)**, **Next.js `16+`**, **React Router v7 / Remix / Vite `6+`**, and **Yarn PnP**.
@@ -46,8 +46,8 @@ How should EVRA UI model compatibility tiers across Web, Native, and the shared 
 * **Option B — Declare Targeted Versions Supported Immediately Based on Upstream Docs:** Rejected (`RCR-008` violation & Maintainer `REVISE` ruling).
 * **Option C — Conflicting Web vs. Native `react` Peer Strings on Single `@evra-ui/icons` Manifest (`v1.3.0`):** Rejected (`P253-FND-001`) — invalid single-`package.json` metadata.
 
-## 5. Proposed Decision *(Revised Proposal v1.4.0 — Awaiting Maintainer Re-Review)*
-**Proposed Recommendation: Option A — Keep `Officially Supported (VERIFIED)` = `NONE`, adopt bounded platform-split Targeted Candidate cells (`Web: React ^18.2.0 || ^19.0.0, Next.js 14/15, Chromium/Firefox/WebKit`; `Native: react ^18.2.0 + react-native >=0.74.0 <0.78.0 across bare RN 0.74–0.77 and Expo 51/52`; unified `@evra-ui/icons` manifest with `"react": "^18.2.0 || ^19.0.0"` + optional `"react-native-svg"` + entry-level cell targeting; `Node >=20.11.0`, `TS 5.x`), keep Strict-ESM Edge & `RN 0.78+` `UNVERIFIED`, and enforce strict Per-Cell 4-Gate CI Promotion.**
+## 5. Proposed Decision *(Coordinated Proposal v1.4.1 — Awaiting Maintainer Decision)*
+**Proposed Recommendation: Option A — Keep `Officially Supported (VERIFIED)` = `NONE`, adopt bounded platform-split Targeted Candidate cells (`Web: React ^18.2.0 || ^19.0.0, Next.js 14/15, Chromium/Firefox/WebKit`; `Native: react ^18.2.0 + react-native >=0.74.0 <0.78.0 across bare RN 0.74–0.77 and Expo 51/52`; unified `@evra-ui/icons` manifest with `"react": "^18.2.0 || ^19.0.0"` + optional `"react-native-svg >=15.0.0"`, Web-first `"browser"` -> `"react-native"` root `"."` exports + explicit `./native`; `Node >=20.11.0`, `TS 5.x`), keep Strict-ESM Edge & `RN 0.78+` `UNVERIFIED`, and enforce strict Per-Cell 4-Gate CI Promotion.**
 
 ### Per-Cell 4-Gate Promotion Rule (`TEST_PENDING` — Zero Extrapolation)
 A compatibility cell (`Package Version + Framework + React Version + Bundler/Runtime + Browser Engine`) promotes from `TARGETED` / `UNVERIFIED` to **`VERIFIED`** **only when all 4 gates pass for that exact cell**:
@@ -57,7 +57,7 @@ A compatibility cell (`Package Version + Framework + React Version + Bundler/Run
 4. **Cell-Specific Provenance Record:** Exact tuple (`framework`, `react`, `engine/bundler`, `CI run URL/ID`, `commit SHA`) logged in repository `RCR-008` matrix & release `CHANGELOG`.
 
 ## 6. Rationale
-Unifying `@evra-ui/icons` on a single `peerDependencies` contract (`react: "^18.2.0 || ^19.0.0"`, `react-native-svg` optional) eliminates manifest contradiction while isolated runtime entries (`"."` Web `<svg>` vs. `"./native"` / `"react-native"` RN SVG) preserve Web vs. Native separation cleanly; bounding `@evra-ui/native` `<0.78.0` and gating every cell via `SMK-01`–`11` prevents unverified compatibility claims.
+Unifying `@evra-ui/icons` on a single `peerDependencies` contract (`react: "^18.2.0 || ^19.0.0"`, `react-native-svg >=15.0.0` optional) eliminates manifest contradiction while Web-first `"browser"` -> `"react-native"` condition precedence and explicit `./native` preserve Web vs. Native separation cleanly; bounding `@evra-ui/native` `<0.78.0` and gating every cell via `SMK-01`–`11` prevents unverified compatibility claims.
 
 ## 7. Advantages
 * Eliminates `P253-FND-001` manifest contradiction in `@evra-ui/icons` while honoring single-package 7-package topology (`EVRA-ADR-001` `ACCEPTED`).
@@ -82,7 +82,7 @@ Unifying `@evra-ui/icons` on a single `peerDependencies` contract (`react: "^18.
 * **Related:** `PLR-012`, `PLR-015`, `NFR-025`, `RCR-003`.
 
 ## 12. Related Open Questions
-* `Q-001`, `Q-011`, `Q-012` *(Remain `OPEN` pending Maintainer acceptance of `ADR-002` `v1.4.0` and Phase 05–07 per-cell CI smoke proof for `RCR-008`.)*
+* `Q-001`, `Q-011`, `Q-012` *(Remain `OPEN` pending Maintainer acceptance of `ADR-002` `v1.4.1` and Phase 05–07 per-cell CI smoke proof for `RCR-008`.)*
 
 ## 13. Related Architecture Documents
 * [06-PACKAGE-ARCHITECTURE.md](../06-PACKAGE-ARCHITECTURE.md) (`EVRA-DOC-042`)
@@ -100,7 +100,8 @@ Unifying `@evra-ui/icons` on a single `peerDependencies` contract (`react: "^18.
 * `2026-12-16` — `1.1.0` (`PROPOSED`): Split Web vs. Native `peerDependencies` (`FND-002`).
 * `2026-12-16` — `1.2.0` (`PROPOSED`): Phase 02.4 revision (`REVISE` by `Ezhil`): Verified (`NONE`) vs. Targeted vs. Unverified, 4-gate promotion.
 * `2026-12-16` — `1.3.0` (`PROPOSED`): Phase 02.5.2 revision (`P251-COR-001`, `002`): bounded RN `<0.78.0`, split Next 14/15, multi-engine Playwright, per-cell promotion.
-* `2026-12-16` — `1.4.0` (`PROPOSED`): **Phase 02.5.4 Revision (`P253-FND-001`):** Unified `@evra-ui/icons` single-manifest `peerDependencies.react: "^18.2.0 || ^19.0.0"` + optional `react-native-svg`, distinguished metadata vs. hoisting vs. entry-level runtime imports (`"."` vs. `"./native"` / `"react-native"`), and tagged unexecuted checks explicitly `TEST_PENDING`/`UNVERIFIED`.
+* `2026-12-16` — `1.4.0` (`PROPOSED`): Phase 02.5.4 Revision (`P253-FND-001`): Unified `@evra-ui/icons` single-manifest `peerDependencies.react: "^18.2.0 || ^19.0.0"` + optional `react-native-svg`, distinguished metadata vs. hoisting vs. entry-level runtime imports (`"."` vs. `"./native"` / `"react-native"`), and tagged unexecuted checks explicitly `TEST_PENDING`/`UNVERIFIED`.
+* `2026-12-17` — `1.4.1` (`PROPOSED`): **Phase 02.5.6 Coordinated Clarification (`P255-FND-006`):** Reordered `@evra-ui/icons` root `"."` exports to `"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"` matching `EVRA-ADR-009` `v1.5.0` so Metro Web asserting `'browser'` alongside `'react-native'` never loads `react-native-svg`, while noting `NodeNext` neutral shared declaration backing (`SMK-02`/`03` `TEST_PENDING`). Remains `PROPOSED` awaiting explicit maintainer decision.
 
 ## 16. Supersession Information
-* Internally revises `v1.3.0` `@evra-ui/icons` peer manifest contradiction. Remains `PROPOSED` awaiting Maintainer re-review.
+* Internally updates `v1.4.0` via coordinated condition-order clarification (`v1.4.1`). Remains `PROPOSED` awaiting Maintainer decision (`ACCEPT` / `REVISE` / `REJECT`).

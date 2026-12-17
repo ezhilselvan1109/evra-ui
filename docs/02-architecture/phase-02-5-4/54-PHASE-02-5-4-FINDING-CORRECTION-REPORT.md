@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-090` |
 | **Title** | Phase 02.5.4 Finding Correction Report (`P253-FND-001`–`011`) |
-| **Version** | `1.0.0` |
+| **Version** | `1.0.1` |
 | **Status** | `IN_REVIEW` |
 | **Owner** | Principal Software Architect & Technical Reconciliation Lead |
 | **Reviewer** | Maintainer (`Ezhil` — Pending Re-Review) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Provide full finding-by-finding traceability from the Phase 02.5.3 external technical review (`P253-FND-001`–`011` plus observational `P253-FND-012`) to the exact documentation repairs, ADR `v1.4.0` revisions, and preserved governance boundaries in EVRA UI. |
 | **Scope** | Covers all primary (`P253-FND-001`–`006`) and companion (`P253-FND-007`–`011`) Phase 02.5.3 technical findings; distinguishes `RESOLVED (Docs Phase 02.5.4)` from downstream runtime/CI verification (`TEST_PENDING` / `UNVERIFIED`). |
 | **Related Documents** | [53-PHASE-02-5-4-OVERVIEW.md](./53-PHASE-02-5-4-OVERVIEW.md), [55-PHASE-02-5-4-CHANGESETS-AND-RELEASE-MATRIX.md](./55-PHASE-02-5-4-CHANGESETS-AND-RELEASE-MATRIX.md), [56-PHASE-02-5-4-PACKAGE-AND-COMPATIBILITY-RECONCILIATION.md](./56-PHASE-02-5-4-PACKAGE-AND-COMPATIBILITY-RECONCILIATION.md), [57-PHASE-02-5-4-CROSS-DOCUMENT-CONSISTENCY-REPORT.md](./57-PHASE-02-5-4-CROSS-DOCUMENT-CONSISTENCY-REPORT.md), [37-ADR-MAINTAINER-DECISION-REGISTER.md](../37-ADR-MAINTAINER-DECISION-REGISTER.md) |
@@ -19,7 +19,7 @@
 
 ## 1. Executive Closure Summary
 
-All `6` primary findings (`P253-FND-001`–`006`) and all `5` companion findings (`P253-FND-007`–`011`) identified during the independent Phase 02.5.3 technical review have been corrected across `EVRA-ADR-002`, `005`, `009`, `011` (`v1.4.0`, `Status: PROPOSED`) and `16` reconciled Phase 02 architecture documents (`01-`, `05-`, `06-`, `07-`, `09-`, `10-`, `12-`, `13-`, `15-`, `18-`, `21-`–`26-`, `30-`, `37-`), while documenting `P253-FND-012` (external CI/smoke test deferral vs. doc-phase scope) honestly as **`TEST_PENDING` / Phase 05–07 Gate**.
+All `6` primary findings (`P253-FND-001`–`006`) and all `5` companion findings (`P253-FND-007`–`011`) identified during the independent Phase 02.5.3 technical review were initially addressed in Phase 02.5.4 across `EVRA-ADR-002`, `005`, `009`, `011` (`v1.4.0`, `Status: PROPOSED`) and `18` reconciled Phase 02 companion files landed in `ea9b2c7` (`16` preliminary draft list initially cited in draft text before final inclusion of `18` companion docs in `ea9b2c7`, clarified per `P255-FND-008`), while documenting `P253-FND-012` honestly as **`TEST_PENDING` / Phase 05–07 Gate**. *(Note: Remaining technical defects identified in Phase 02.5.5 are corrected in [EVRA-DOC-098](../phase-02-5-6/62-PHASE-02-5-6-FINDINGS-CORRECTION-REPORT.md).)*
 
 ---
 
@@ -52,3 +52,4 @@ All `6` primary findings (`P253-FND-001`–`006`) and all `5` companion findings
 | Revision | Date | Author | Reviewer | Notes |
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-16` | Architect (`Phase 02.5.4`) | `Ezhil` (`Pending`) | Closed `P253-FND-001`–`011` cleanly across ADRs and companion docs while preserving `TEST_PENDING` / `UNVERIFIED` runtime bounds. |
+| `1.0.1` | `2026-12-17` | Architect (`Phase 02.5.6`) | `Ezhil` (`Pending`) | Clarified `16` preliminary vs. `18` companion docs committed in `ea9b2c7` and linked Phase 02.5.6 superseding corrections (`P255-FND-008`). |
