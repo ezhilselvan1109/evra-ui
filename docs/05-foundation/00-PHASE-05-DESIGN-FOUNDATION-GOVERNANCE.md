@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-587` |
 | **Title** | Phase 05 — Design Foundation Governance |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
@@ -18,6 +18,7 @@
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial Phase 05 governance package (`eef0165`) covering M05.1–M05.8 bounds and `EVRA-DOC-587`–`593`. | `IN_REVIEW` |
 | `1.1.0` | `2026-12-17` | Principal Design Systems Architect | Reconciled deliverable register to incorporate Tailwind CSS v4.x 13-family multi-hue color system (`EVRA-DOC-588` `v1.1.0`, `591` `v1.1.0`, `592` `v1.1.0`, `593` `v1.1.0`) and supporting deliverables `EVRA-DOC-594`–`596` while preserving `EVRA-DOC-589` & `590` intact. | `IN_REVIEW` |
+| `1.2.0` | `2026-12-17` | Senior Documentation Governance Engineer | Added Section `9` dated `M05.8` closure reconciliation addendum recording `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`), full `EVRA-DOC-587`–`626` deliverable statuses, reconciled checklist, `NOT_TESTED` runtime gates, and `M05.9` `NOT AUTHORIZED` boundary while preserving Sections `1`–`8` historical baseline intact. | `APPROVED` |
 
 ## 1. Maintainer Authorization and Decision
 
@@ -106,3 +107,47 @@ No `package.json`, TypeScript source, CSS/SCSS, token JSON source, build configu
 - [ ] Independent QA accepted.
 - [ ] M05.8 formal Maintainer approval recorded.
 - [ ] Separate M05.9 implementation authorization received.
+
+---
+
+## 9. `M05.8` Closure Reconciliation Addendum (`2026-12-17`, `DEC-P5-M058-001`)
+
+> [!NOTE]
+> Preserves Sections `5`, `6`, and `8` above as the chronological `9beb869` / `EVRA-DOC-597` governance snapshot while reconciling milestone completion, deliverable statuses, and approval references against Maintainer ruling [`DEC-P5-M058-001`](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md) (`ACCEPT_M05_8_CLOSURE`, `2026-12-17`).
+
+### 9.1 Reconciled Milestone & Gate Disposition (`M05.1`–`M05.9`)
+
+| Milestone | Final Phase 05 Documentation State | Runtime / Implementation Boundary |
+|---|---|---|
+| `M05.1`–`M05.5` | **Complete & Approved** (`EVRA-DOC-587`–`597`, `APPROVED`) | Design tokens & scales approved at specification level (`EVRA-DOC-597`); runtime scalar lock deferred to `M05.9` (`EVRA-DOC-614`). |
+| `M05.6` | **Complete & Approved** (`EVRA-DOC-598`–`615`, `APPROVED`) | `155 / 155` canonical component mappings approved as documentation (`DEC-P5-M058-001`). |
+| `M05.7` | **Complete & Approved** (`EVRA-DOC-616`–`619`, `APPROVED`) | Documentation QA `11 PASS`, `0 FAIL` (`M057-DEF-001` closed); runtime gates `M057-RUN-01`–`04` remain strictly **`NOT_TESTED`**. |
+| `M05.8` | **Complete & Approved** (`EVRA-DOC-620`–`624`, `APPROVED`; decision record `EVRA-DOC-625`) | Formal closure accepted (`ACCEPT_M05_8_CLOSURE`); risks `RISK-P5-001`–`005` carried open; production readiness **`NOT ESTABLISHED`**. |
+| `M05.9` | **`NOT_STARTED` / `NOT AUTHORIZED`** | No monorepo, dependencies, runtime source, `dev/implementation` branch, or runtime tests authorized (`DEC-P5-M059-001`). |
+
+### 9.2 Complete Phase 05 Deliverable Register (`EVRA-DOC-587`–`626`)
+
+| ID Range / ID | Deliverable Group | Version(s) | Current Lifecycle Status | Governing Authority |
+|---|---|---|---|---|
+| `EVRA-DOC-587` | Phase 05 Design Foundation Governance (this document) | `1.2.0` | `APPROVED` | Maintainer `9beb869` + `DEC-P5-M058-001` |
+| `EVRA-DOC-588`–`595` | Phase 05 Color, Typography/Layout, Elevation/A11y, Layer 3, Theme Pipeline, QA Handover, Swatch & WCAG Matrices | `1.1.2`, `1.0.2`, `1.0.2`, `1.1.2`, `1.1.2`, `1.2.1`, `1.0.1`, `1.0.1` | `APPROVED` | `EVRA-DOC-597` + `DEC-P5-M058-001` (`EVRA-DOC-625`) |
+| `EVRA-DOC-596`–`597` | Proposal & Traceability Register; Maintainer Design Approval Record | `1.0.0`, `1.0.0` | `APPROVED` | Maintainer `9beb869` (`2026-12-17`) |
+| `EVRA-DOC-598`–`615` | `M05.6` `155`-Component Token Mapping Package (`Governance`, `Master`, `Domains 01–08`, `L2`/`L3`/`Theme`/`Platform`/`State`/`A11y`, `Unresolved`, `Completion`) | `1.0.1` each | `APPROVED` | `DEC-P5-M058-001` (`EVRA-DOC-625`) |
+| `EVRA-DOC-616`–`619` | `M05.7` Independent Documentation QA Package (`Strategy`, `Audit`, `Defect/Risk Register`, `Final QA Report`) | `1.0.1` each | `APPROVED` | `DEC-P5-M058-001` (`EVRA-DOC-625`) |
+| `EVRA-DOC-620`–`624` | `M05.8` Handover & Closure Package (`Final Handover`, `Acceptance Report`, `Closure Report`, `Runtime Gates`, `Final Risks`) | `1.0.1`, `1.1.1`, `1.0.1`, `1.0.1`, `1.0.1` | `APPROVED` | `DEC-P5-M058-001` (`EVRA-DOC-625`) |
+| `EVRA-DOC-625` | Phase 05 — Maintainer Final Decision Record (`ACCEPT_M05_8_CLOSURE`) | `1.0.0` | `IN_REVIEW` | Maintainer-authored decision record (`4484350`); excluded from Sec. 4 `588–624` promotion schedule (`EVRA-DOC-587` Sec. 4) |
+| `EVRA-DOC-626` | Phase 05 Final Promotion & Verification Report | `1.0.0` | `IN_REVIEW` | Independent QA & governance verification artifact (`M05.8` promotion closure verification) |
+
+### 9.3 Reconciled `M05.8` Acceptance Checklist (`2026-12-17`)
+
+- [x] Visual direction, primitive palette and Light/Dark semantic mappings approved — `EVRA-DOC-597`.
+- [x] Typography, geometry, elevation and motion design direction approved — `EVRA-DOC-597`.
+- [x] `DES-PROP-001`–`010` ratified — `EVRA-DOC-597`.
+- [x] Icon/avatar/badge/overlay/chart scales ratified — `EVRA-DOC-597`.
+- [x] `TSR-016` and `FR-041` approved — `EVRA-DOC-597`.
+- [x] `A11Y-011`, `A11Y-017` and `A11Y-019` design contracts approved — `EVRA-DOC-597`.
+- [x] Component-level token mapping reviewed & accepted (`EVRA-DOC-598`–`615`) — `DEC-P5-M058-001` (`EVRA-DOC-625`).
+- [x] Independent documentation QA accepted (`EVRA-DOC-616`–`619`, `M057-DEF-001` closed; `M057-RUN-01`–`04` preserved `NOT_TESTED`) — `DEC-P5-M058-001` (`EVRA-DOC-625`).
+- [x] `M05.8` formal Maintainer approval recorded & authorized Phase 05 documents promoted (`EVRA-DOC-588`–`595`, `598`–`624`) — `DEC-P5-M058-001` (`EVRA-DOC-625`).
+- [ ] Separate `M05.9` runtime implementation authorization received (**`NOT AUTHORIZED`**).
+- [ ] Runtime verification gates executed (`M057-RUN-01`–`04`: **`NOT_TESTED`**; production readiness **`NOT ESTABLISHED`**).
