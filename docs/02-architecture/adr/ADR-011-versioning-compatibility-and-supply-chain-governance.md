@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-011` |
 | **Title** | Changesets `updateInternalDependencies: "minor"` Policy (`Fixed` Core, Web `Linked`, Independent `Native`/`Icons`), `4`-Tier Attribution & Hardened Gates |
-| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Updated v1.5.0 in Phase 02.5.6 awaiting maintainer decision)* |
+| **Status** | `ACCEPTED` *(Formal Maintainer Acceptance — `Ezhil`, `2026-12-17`, Phase 02.8; Downstream Changesets Fixture & CI Security Gates Retained)* |
 | **Date** | `2026-12-17` |
 | **Version** | `1.5.0` *(Phase 02.5.6 Revision — Resolves `P255-FND-001` Authoritative Scenario Alignment & `P255-FND-010`)* |
 
@@ -63,8 +63,8 @@ How do `updateInternalDependencies: "minor"`, `fixed`, `linked`, `determineDepen
      * **Gate 2 — Package Integrity:** `--frozen-lockfile`, `.tgz` allowlist (`dist/`, `package.json`, `README.md`, `MIT LICENSE`, conditional `THIRD_PARTY_NOTICES`), `0` `src/`/`__tests__/`, `attw` clean (`SMK-02`), and verified **SHA-512 digest**.
      * **Gate 3 — OIDC Provenance & Signing:** Trusted GitHub Actions release job (`id-token: write` strictly isolated from PR CI workflows) running `npm publish --provenance` tied cleanly to protected release tag & commit SHA across production (`latest`) and prerelease (`--tag next`) publishes (`0` local unsigned publishes).
 
-## 5. Proposed Decision *(Revised Proposal v1.5.0 — Awaiting Maintainer Decision)*
-**Proposed Recommendation: Option C — Adopt `updateInternalDependencies: "minor"` + `0.1.0+` floor + Decision A Changesets grouping (`fixed` Core, Web `linked`, independent `native` & `icons`), enforce one authoritative unified `10`-scenario matrix matching `linked` + `determineDependents` (`EVRA-DOC-091` & `EVRA-DOC-102`) + real `changeset version` fixture tests (`TEST_PENDING`), preserve `0` runtime Foundation deps in `@evra-ui/icons` (`P255-FND-010`), `4`-tier SPDX/`THIRD_PARTY_NOTICES` attribution rules, and Three Hardened Release Gates.**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-17`)*
+**Accepted Decision: Option C — Adopt `updateInternalDependencies: "minor"` + `0.1.0+` floor + Decision A Changesets grouping (`fixed` Core, Web `linked`, independent `native` & `icons`), enforce one authoritative unified `10`-scenario matrix matching `linked` + `determineDependents` (`EVRA-DOC-091` & `EVRA-DOC-102`) + real `changeset version` fixture tests (`TEST_PENDING`, including `Scenario 3` trailing-sibling check `P257-FND-004`), preserve `0` runtime Foundation deps in `@evra-ui/icons` (`P255-FND-010`), `4`-tier SPDX/`THIRD_PARTY_NOTICES` attribution rules, and Three Hardened Release Gates.**
 
 ## 6. Rationale
 Synchronizing `EVRA-ADR-011` and `EVRA-DOC-091` onto one exact `10`-scenario matrix and accurately accounting for `linked` group alignment when an untouched Web sibling enters a broken-dependency release eliminates `P255-FND-001`, while preserving `updateInternalDependencies: "minor"` and `4`-tier supply-chain boundaries.
@@ -91,7 +91,7 @@ Synchronizing `EVRA-ADR-011` and `EVRA-DOC-091` onto one exact `10`-scenario mat
 * **Related (`PROPOSED`):** `RCR-004`, `RCR-010`.
 
 ## 12. Related Open Questions
-* `Q-009` *(Remains `OPEN` pending Maintainer acceptance of `ADR-011` `v1.5.0` and Phase 05–07 CI gate implementation.)*
+* `Q-009` *(Design `ACCEPTED` in `ADR-011` `v1.5.0` on `2026-12-17`; Phase 05–07 Changesets fixture suite & Gate 1–3 CI enforcement remain pending.)*
 
 ## 13. Related Architecture Documents
 * [06-PACKAGE-ARCHITECTURE.md](../06-PACKAGE-ARCHITECTURE.md) (`EVRA-DOC-042`)
@@ -109,7 +109,8 @@ Synchronizing `EVRA-ADR-011` and `EVRA-DOC-091` onto one exact `10`-scenario mat
 * `2026-12-16` — `1.2.0` (`PROPOSED`): Phase 02.4 revision (`REVISE` by `Ezhil`).
 * `2026-12-16` — `1.3.0` (`PROPOSED`): Phase 02.5.2 revision (`Decision A`, `8` scenarios, Gates 1–3).
 * `2026-12-16` — `1.4.0` (`PROPOSED`): Phase 02.5.4 Revision (`P253-FND-004`, `011`): Bound `updateInternalDependencies: "minor"`, expanded to 10 scenarios, added fixture verification plan and external `Apache-2.0` rule.
-* `2026-12-17` — `1.5.0` (`PROPOSED`): **Phase 02.5.6 Revision (`P255-FND-001`, `010`):** Unified `ADR-011` Sec. 4 & `EVRA-DOC-091` on one exact `10`-scenario matrix matching `linked` + `determineDependents` rules (`#4`, `#8`), documented `@evra-ui/icons` `0`-runtime Foundation dependency boundary, and kept fixture tests `TEST_PENDING`.
+* `2026-12-17` — `1.5.0` (`PROPOSED`): Phase 02.5.6 Revision (`P255-FND-001`, `010`): Unified `ADR-011` Sec. 4 & `EVRA-DOC-091` on one exact `10`-scenario matrix matching `linked` + `determineDependents`, documented `@evra-ui/icons` `0`-runtime Foundation dependency boundary, and kept fixture tests `TEST_PENDING`.
+* `2026-12-17` — `1.5.0` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.8 ruling following Phase 02.5.7 review [EVRA-DOC-109](../phase-02-5-7/73-PHASE-02-5-7-ADR-011-MAINTAINER-REVIEW.md)); `0` blocking findings, `P257-FND-004` (`LOW`) + isolated `changeset version` fixture suite & Gate 1–3 negative CI tests retained.
 
 ## 16. Supersession Information
-* Internally revises `v1.4.0` release scenario table consistency and `linked` unification details. Remains `PROPOSED` awaiting Maintainer decision.
+* Internally revises `v1.4.0` release scenario table consistency and `linked` unification details. Status: **`ACCEPTED`** (`2026-12-17` — `Ezhil`).

@@ -4,10 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-042` |
 | **Title** | Package Architecture |
-| **Version** | `1.4.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.5.0` |
+| **Status** | `APPROVED` |
 | **Owner** | Monorepo & API Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Specify the logical package topology, naming evaluation (`@evra-ui/*`), responsibilities, public APIs, internal module organization, dependencies, platform scope, export boundaries, and testing ownership. |
@@ -24,7 +24,7 @@ Reconciling `SRC-002` (4 web-only `@ez-ui/*` packages), `SRC-003` Sec. 11 (13 ca
 * **`SRC-003` 13-Package Model (Consolidated):** Splits `core`, `types`, `theme-web`, `theme-native`, `react-primitives`, `native-primitives`, and `component-registry` into too many micro-packages, multiplying build overhead and circular-type risk (`SRC-003` L830 warns: *"Avoid creating packages merely to increase the package count"*).
 * **Accepted 7-Package Public Architecture (`@evra-ui/*`, `EVRA-ADR-001` `ACCEPTED` by `Ezhil`, `2026-12-16`):** Consolidates zero-style React Native headless primitives under the `@evra-ui/native/headless` subpath (`tokens`, `theme`, `core`, `headless-web`, `react`, `native`, `icons`) while setting `@evra-ui/core` EVRA dependencies to `0`. Separates shared zero-platform foundations (`tokens`, `theme`, `core`), platform-isolated headless adapters (`headless-web`, `@evra-ui/native/headless`), platform styled libraries (`react`, `native`), and standalone icons (`icons`).
 
-*(Package topology and `@evra-ui/*` names are **`ACCEPTED`** via [EVRA-ADR-001](./adr/ADR-001-monorepo-package-naming-and-topology.md); compatibility floors (`ADR-002` `v1.4.1`), per-package ESM/CJS exports (`ADR-009` `v1.5.0`), and Changesets release grouping (`ADR-011` `v1.5.0`) remain `PROPOSED` pending Maintainer re-review.)*
+*(Package topology, `@evra-ui/*` names, compatibility floors [`ADR-002` `v1.4.1`], per-package ESM/CJS exports [`ADR-009` `v1.5.0`], and Changesets release grouping [`ADR-011` `v1.5.0`] are **`ACCEPTED`** [`2026-12-17`]; downstream runtime verification gates remain `TEST_PENDING`.)*
 
 ---
 
@@ -77,19 +77,19 @@ Reconciling `SRC-002` (4 web-only `@ez-ui/*` packages), `SRC-003` Sec. 11 (13 ca
 
 ### 3.6 `@evra-ui/react` (`WEB_ONLY`)
 * **Responsibility:** Consumer-facing styled Web UI components across all 3 hybrid tiers (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`), CSS Modules styling (`*.module.css`), Web `ThemeProvider` (`--evra-*` inline var scoping + `TSR-016` default safety), and precompiled `styles.css` export (`FR-030`–`031`, `FR-037`, `TSR-007`–`008`).
-* **Public API:** Root barrel + hookless `./server` RSC entry (`@evra-ui/react/server`, including static `getRootThemeProps(mode, theme?)`), subpath interactive component exports (`@evra-ui/react/button`), static stylesheets (`@evra-ui/react/styles.css`, `./<comp>.css`, `./reset.css` per `ADR-004` `ACCEPTED`), `ThemeProvider`, and Dual ESM/CJS outputs with dynamic per-chunk Rollup-externalized `_internal/context.cjs` (`makeAbsoluteExternalsRelative: true` under `preserveModules: true`) (`ADR-009` `PROPOSED` `v1.5.0`).
+* **Public API:** Root barrel + hookless `./server` RSC entry (`@evra-ui/react/server`, including static `getRootThemeProps(mode, theme?)`), subpath interactive component exports (`@evra-ui/react/button`), static stylesheets (`@evra-ui/react/styles.css`, `./<comp>.css`, `./reset.css` per `ADR-004` `ACCEPTED`), `ThemeProvider`, and Dual ESM/CJS outputs with dynamic per-chunk Rollup-externalized `_internal/context.cjs` (`makeAbsoluteExternalsRelative: true` under `preserveModules: true`) (`ADR-009` `ACCEPTED` `v1.5.0`; `SMK` verification pending).
 * **Internal Modules:** Domain-grouped `components/<domain>/<component>/` (matching `NFR-010`), `provider/`, `styles/shared-reset.css`.
 * **Testing Responsibility:** RTL rendering, `axe-core` + Playwright visual/WCAG 2.2 AA tests, Next.js RSC/SSR hydration tests, and tree-shaking/CSS bundle checks.
 
 ### 3.7 `@evra-ui/native` (`NATIVE_ONLY`)
-* **Responsibility:** Consumer-facing styled React Native components across all 3 hybrid tiers, isolated `./headless` subpath (`ADR-001` `ACCEPTED`), Native `ThemeProvider`, 14-case canonical `themeCacheKey` (`6`-case strict array rules rejecting sparse holes `!(i in arr)` and dense `undefined` with `TypeError`) + `JSON.stringify` tuple `StyleSheet` resolver (`TSR-009`, `ADR-005` `PROPOSED` `v1.5.0`), and Expo-safe host primitive bindings (`FR-030`, `FR-032`, `FR-038`, `PLR-008`–`013`).
-* **Public API:** `@evra-ui/native` root + `./headless` + subpath exports (CJS-first JS + conditioned `.mjs` with `"main"`/`"module"`/`"types"`/`"react-native"` Metro fallback fields per `ADR-009` `PROPOSED` `v1.5.0`), `ThemeProvider`, and native theme hooks (`NFR-002`).
+* **Responsibility:** Consumer-facing styled React Native components across all 3 hybrid tiers, isolated `./headless` subpath (`ADR-001` `ACCEPTED`), Native `ThemeProvider`, 14-case canonical `themeCacheKey` (`6`-case strict array rules rejecting sparse holes `!(i in arr)` and dense `undefined` with `TypeError`) + `JSON.stringify` tuple `StyleSheet` resolver (`TSR-009`, `ADR-005` `ACCEPTED` `v1.5.0`), and Expo-safe host primitive bindings (`FR-030`, `FR-032`, `FR-038`, `PLR-008`–`013`).
+* **Public API:** `@evra-ui/native` root + `./headless` + subpath exports (CJS-first JS + conditioned `.mjs` with `"main"`/`"module"`/`"types"`/`"react-native"` Metro fallback fields per `ADR-009` `ACCEPTED` `v1.5.0`), `ThemeProvider`, and native theme hooks (`NFR-002`).
 * **Internal Modules:** Domain-grouped `components/<domain>/<component>/`, `provider/`, `stylesheet-cache/`.
 * **Testing Responsibility:** RNTL component/a11y tests, Dynamic Type `allowFontScaling` checks, and Metro/Expo managed bundling verification.
 
 ### 3.8 `@evra-ui/icons` (`PLATFORM_ADAPTED`)
-* **Responsibility:** Tree-shakeable vector icon set installable independently (`NFR-018`) without pulling component packages (`0` runtime dependencies on `@evra-ui/tokens` per `P255-FND-010`), published as **one unified npm package manifest** (`react: "^18.2.0 || ^19.0.0"` + optional `react-native-svg >=15.0.0` via `peerDependenciesMeta`, zero hard `react-native` peer per `ADR-002` `PROPOSED` `v1.4.1`) and versioned independently (`ADR-011` `PROPOSED` `v1.5.0`).
-* **Public API:** Web-first ordered exports `"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"` (legacy Metro Web `packageExports: false` apps configure Web `resolverMainFields` / `*.web.*` / `packageExports: true`), explicit `./native` entry, and format-native `.d.mts`/`.d.cts` + `_shared/*.types.d.cts` types separating Web SVG vs. Native `react-native-svg` props (`ADR-009` `PROPOSED` `v1.5.0`).
+* **Responsibility:** Tree-shakeable vector icon set installable independently (`NFR-018`) without pulling component packages (`0` runtime dependencies on `@evra-ui/tokens` per `P255-FND-010`), published as **one unified npm package manifest** (`react: "^18.2.0 || ^19.0.0"` + optional `react-native-svg >=15.0.0` via `peerDependenciesMeta`, zero hard `react-native` peer per `ADR-002` `ACCEPTED` `v1.4.1`) and versioned independently (`ADR-011` `ACCEPTED` `v1.5.0`).
+* **Public API:** Web-first ordered exports `"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"` (legacy Metro Web `packageExports: false` apps configure Web `resolverMainFields` / `*.web.*` / `packageExports: true`), explicit `./native` entry, and format-native `.d.mts`/`.d.cts` + `_shared/*.types.d.cts` types separating Web SVG vs. Native `react-native-svg` props (`ADR-009` `ACCEPTED` `v1.5.0`).
 * **Testing Responsibility:** Bundle-isolation check (confirming icon import excludes component trees), peer-free Web install check (`npm install @evra-ui/icons` without `react-native-svg`), and accessible icon title/hidden (`aria-hidden` vs. `accessibilityLabel`) props.
 
 ---

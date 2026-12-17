@@ -4,10 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-049` |
 | **Title** | Styling Architecture |
-| **Version** | `1.4.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.5.0` |
+| **Status** | `APPROVED` |
 | **Owner** | Design System & Cross-Platform Styling Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Define how EVRA UI translates shared design intent into Web CSS Modules + `--evra-*` CSS Variables and Native React Native `StyleSheet` rules with zero runtime CSS-in-JS and clean consumer override precedence. |
@@ -47,11 +47,11 @@ flowchart LR
 2. **Prefix, Layer Ownership & Collision Prevention (`TSR-007`, `COR-009`):** Layer 1 and Layer 2 custom properties (`--evra-<category>-<role>`) originate in `@evra-ui/tokens` (`tokens.css`); **Layer 3 component-scoped overrides (`--evra-<comp>-*`)** are authored locally inside `@evra-ui/react` component stylesheets and default to Layer 2 semantic variables. All outputs wrap cleanly inside optional `@layer evra` CSS cascade ordering (`ACCEPTED` in [ADR-004](./adr/ADR-004-web-styling-and-css-distribution.md)) so consumer styles and Tailwind/utility classes override defaults reliably without `!important` (`TSR-011`).
 3. **Variant & State Mapping (`TSR-015`, `NFR-022`):** Component variants (`variant`, `color`, `size`) and interaction flags map cleanly to precompiled CSS Module class compositions (`data-variant`, `data-disabled`, `:hover`, `:focus-visible`, `aria-invalid="true"`) rather than inline runtime CSS rules.
 4. **Global Styles & Reset Policy (`NFR-016` `TARGET_PENDING`):** No hidden global `* { margin: 0 }` reset is injected unconditionally. Component CSS relies on explicit component-root `box-sizing: border-box` and font inheritance (`inherit`), with an optional opt-in `@evra-ui/react/reset.css` entry if consumers request baseline normalization.
-5. **CSS Distribution & Hybrid Rollup/PostCSS Pipeline (`COR-001`, `Q-014` — `ADR-004` `ACCEPTED` / `ADR-009` `PROPOSED` `v1.5.0`):** Compiled via **Rollup + `postcss`** (`postcss-modules` + `lightningcss`), `@evra-ui/react` emits a single deduplicated `dist/styles.css` (comprising `@evra-ui/tokens/tokens.css` + all component CSS Module outputs in deterministic `@layer evra` cascade order) alongside component-level CSS exports (`@evra-ui/react/button.css`) cleanly with zero injected CSS `<style>` loaders (`TSR-008`, `NFR-016` `PROPOSED`/`TARGET_PENDING`). CSS deduplication and import behavior MUST be verified in Phase 05–06 smoke builds (`DVG-005`).
+5. **CSS Distribution & Hybrid Rollup/PostCSS Pipeline (`COR-001`, `Q-014` — `ADR-004` & `ADR-009` `v1.5.0` `ACCEPTED`):** Compiled via **Rollup + `postcss`** (`postcss-modules` + `lightningcss`), `@evra-ui/react` emits a single deduplicated `dist/styles.css` (comprising `@evra-ui/tokens/tokens.css` + all component CSS Module outputs in deterministic `@layer evra` cascade order) alongside component-level CSS exports (`@evra-ui/react/button.css`) cleanly with zero injected CSS `<style>` loaders (`TSR-008`, `NFR-016` `PROPOSED`/`TARGET_PENDING`). CSS deduplication and import behavior MUST be verified in Phase 05–06 smoke builds (`DVG-005`).
 
 ---
 
-## 3. Native Styling Architecture (`React Native StyleSheet`) — `ADR-005` (`PROPOSED` `v1.5.0`)
+## 3. Native Styling Architecture (`React Native StyleSheet`) — `ADR-005` (`ACCEPTED` `v1.5.0`)
 
 1. **Zero CSS Parsing on Native (`TSR-009`, `CON-006`):** Native components never import `.css` files or parse CSS variable strings.
 2. **Two-Level Structural `StyleSheet` Cache (`COR-005`, `NFR-002` `TARGET_PENDING`):**

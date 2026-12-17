@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-055` |
 | **Title** | Testing Architecture |
-| **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.1.1` |
+| **Status** | `APPROVED` |
 | **Owner** | QA & Verification Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define EVRA UI's proportional multi-layer testing architecture spanning shared Node unit suites, Web DOM/Playwright/a11y testing, Native RNTL/Expo checks, TypeScript type tests, package export/pack checks, and `TARGET_PENDING` benchmark calibration governance (`DEC-P1-002`). |
 | **Scope** | Verification layers across all workspace packages and CI gates (`Q-006`, `Q-017`, `DEC-P1-002`, `ADR-010` `ACCEPTED`); test tooling stack ratified in `EVRA-ADR-010`, while downstream Phase 05–06 harnesses & `DEC-P1-002` thresholds remain pending execution. |
 | **Related Documents** | [08-NON-FUNCTIONAL-REQUIREMENTS.md](../01-requirements/08-NON-FUNCTIONAL-REQUIREMENTS.md), [12-DOCUMENTATION-AND-TESTING-REQUIREMENTS.md](../01-requirements/12-DOCUMENTATION-AND-TESTING-REQUIREMENTS.md), [11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md](./11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md), [16-ACCESSIBILITY-ARCHITECTURE.md](./16-ACCESSIBILITY-ARCHITECTURE.md), [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) |

@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-048` |
 | **Title** | Component Contract and Composition Architecture |
-| **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.1.1` |
+| **Status** | `APPROVED` |
 | **Owner** | UI Library API Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define public component API conventions, standardized props and variants, controlled/uncontrolled contracts, compound vs. slot composition, ref forwarding, event contracts (`Q-019`), polymorphism policy (`Q-007`), TypeScript generic inference, and platform prop parity. |
 | **Scope** | Public TypeScript and runtime API conventions across `@evra-ui/core`, `@evra-ui/react`, and `@evra-ui/native`; does **not** define the 50 component categories (`Q-005` Phase 03 M1). |
 | **Related Documents** | [06-COMPONENT-BEHAVIOR-AND-API-REQUIREMENTS.md](../01-requirements/06-COMPONENT-BEHAVIOR-AND-API-REQUIREMENTS.md), [08-SHARED-FOUNDATION-ARCHITECTURE.md](./08-SHARED-FOUNDATION-ARCHITECTURE.md), [11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md](./11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md), [ADR-007](./adr/ADR-007-component-api-composition-events-and-polymorphism.md) |

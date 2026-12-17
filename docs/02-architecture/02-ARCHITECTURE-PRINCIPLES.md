@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-038` |
 | **Title** | Architecture Principles |
-| **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.0.1` |
+| **Status** | `APPROVED` |
 | **Owner** | Principal Software Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define the twelve foundational architectural principles governing every package, module, API contract, styling mechanism, and tooling choice in EVRA UI. |
 | **Scope** | Cross-cutting design invariants for Phases 02–07 across Shared, Web, and Native subsystems. |
 | **Related Documents** | [04-ARCHITECTURE-BASELINE.md](../00-overview/04-ARCHITECTURE-BASELINE.md), [08-PROJECT-BOUNDARIES.md](../00-overview/08-PROJECT-BOUNDARIES.md), [01-PHASE-02-OVERVIEW.md](./01-PHASE-02-OVERVIEW.md), [07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md](./07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md), [11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md](./11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md) |

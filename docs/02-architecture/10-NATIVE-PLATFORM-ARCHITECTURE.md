@@ -4,10 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-046` |
 | **Title** | Native Platform Architecture |
-| **Version** | `1.5.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.6.0` |
+| **Status** | `APPROVED` |
 | **Owner** | Native Platform Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Define EVRA UI's React Native and Expo runtime architecture, host primitives, touch/press interaction adapters, native accessibility integration, `StyleSheet` theme resolution, iOS/Android platform adaptations, and Metro compatibility rules. |
@@ -32,7 +32,7 @@ flowchart TB
 
 ---
 
-## 2. Targeted React Native & Expo Design Boundaries (`COR-002`, `ADR-002` `v1.4.1` / `ADR-009` `v1.5.0` `PROPOSED`)
+## 2. Targeted React Native & Expo Design Boundaries (`COR-002`, `ADR-002` `v1.4.1` & `ADR-009` `v1.5.0` `ACCEPTED`)
 
 *(Note: Native `@evra-ui/native` targets `react: ^18.2.0` + bounded `react-native: >=0.74.0 <0.78.0`, distinguishing **bare/raw React Native CLI (`0.74`–`0.77`)** from **Expo SDK `51` (`RN 0.74`) & `52` (`RN 0.76`)**, while unified `@evra-ui/icons` declares `react: "^18.2.0 || ^19.0.0"` + optional `react-native-svg >=15.0.0` via `peerDependenciesMeta` [`0` hard `react-native` peer]. `RN 0.78+`/`Expo 53+` [`React 19`] remain `Unverified`, and **`0` combinations are Officially Supported (`Verified = NONE`)** until per-cell `apps/expo-demo` & bare-RN Metro smoke builds pass per `EVRA-ADR-002` `v1.4.1`. Mixed Web `React 19` + Native `React 18` monorepos use `pnpm` `shamefully-hoist=false` isolation.)*
 
@@ -52,7 +52,7 @@ flowchart TB
 
 ---
 
-## 4. 14-Case Bijective Canonical Structural `StyleSheet` & Cache Strategy (`COR-005`, `NFR-002`, `TSR-009`, `ADR-005` `PROPOSED` `v1.5.0`)
+## 4. 14-Case Bijective Canonical Structural `StyleSheet` & Cache Strategy (`COR-005`, `NFR-002`, `TSR-009`, `ADR-005` `ACCEPTED` `v1.5.0`)
 
 * Static non-themed structural rules compile once via `StyleSheet.create(...)` at module scope.
 * Theme-derived styles resolve inside `@evra-ui/native` using **14-case bijective canonical sorted-key serialization** (`serializeThemeKey()` computed in `@evra-ui/theme` — preserving array order, normalizing `-0`/`0`, omitting `undefined` object properties ONLY, throwing synchronous **`TypeError`** on BOTH sparse array holes `!(i in arr)` and dense `undefined` elements `[1, undefined, 2]`, plus functions/`Symbol`/`bigint`/`NaN`/`Infinity`/cycles per `6`-case array spec) across a two-level cache: (a) a **pinned non-evicting base map** for default `light`/`dark` themes, and (b) a **bounded per-component LRU `Map<string, StyleSheetStyles>`** (default cap `16`) keyed unambiguously by `JSON.stringify([themeCacheKey, variant, size, !!disabled, !!pressed])` (with retained semantic equality if any hashed index is added) plus dev `Object.freeze` checks. Native `@evra-ui/native` exposes zero Web `display: contents` fallback; `NFR-002` frame & RN style-ID profiling remains `TARGET_PENDING` (`DEC-P1-002`, `DVG-007`).

@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-050` |
 | **Title** | Design-Token Architecture |
-| **Version** | `1.2.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.2.1` |
+| **Status** | `APPROVED` |
 | **Owner** | Design System Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define the three-layer EVRA UI design-token taxonomy, canonical token naming schema, contrast validation rules, TypeScript contract generation, Web CSS custom-property compilation, and Native token mapping without inventing final palette hex values. |
 | **Scope** | Architecture of Layer 1 (Primitive) and Layer 2 (Semantic) tokens in `@evra-ui/tokens`, plus Layer 3 component-token override ownership in `@evra-ui/react` and `@evra-ui/native` (`ADR-006`). |
 | **Related Documents** | [07-THEMING-AND-STYLING-REQUIREMENTS.md](../01-requirements/07-THEMING-AND-STYLING-REQUIREMENTS.md), [13-STYLING-ARCHITECTURE.md](./13-STYLING-ARCHITECTURE.md), [15-THEME-ARCHITECTURE.md](./15-THEME-ARCHITECTURE.md), [16-ACCESSIBILITY-ARCHITECTURE.md](./16-ACCESSIBILITY-ARCHITECTURE.md), [ADR-006](./adr/ADR-006-design-token-architecture-and-layers.md) |

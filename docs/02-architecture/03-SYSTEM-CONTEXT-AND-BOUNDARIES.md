@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-039` |
 | **Title** | System Context and Boundaries |
-| **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.2.0` |
+| **Status** | `APPROVED` |
 | **Owner** | Principal Software Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define the EVRA UI system boundary, consumer and maintainer actors, target runtime environments, external runtime/dev/build dependencies, testing/documentation environments, and platform integration points. |
 | **Scope** | Macro system boundary separating the published EVRA UI ecosystem from consuming applications, host frameworks, OS assistive technologies, and developer toolchains. |
 | **Related Documents** | [08-PROJECT-BOUNDARIES.md](../00-overview/08-PROJECT-BOUNDARIES.md), [04-PRODUCT-REQUIREMENTS-OVERVIEW.md](../01-requirements/04-PRODUCT-REQUIREMENTS-OVERVIEW.md), [09-PLATFORM-AND-COMPATIBILITY-REQUIREMENTS.md](../01-requirements/09-PLATFORM-AND-COMPATIBILITY-REQUIREMENTS.md), [04-HIGH-LEVEL-SYSTEM-ARCHITECTURE.md](./04-HIGH-LEVEL-SYSTEM-ARCHITECTURE.md) |
@@ -92,7 +92,7 @@ Explicitly excluded (`EVRA-DOC-009`, `CBR-007`, `FR-016`, `FR-019`, `FR-021`):
 
 | Dependency Category | Relationship to EVRA UI | Runtime vs. Dev/Build | Governance Constraint |
 |---|---|---|---|
-| **Peer Runtimes (`react`, `react-dom`, `react-native`, `expo` compatibility)** | Supplied once by consuming app (`peerDependencies`) | **Consumer Runtime** | Exact floors proposed in [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) (`Q-001`, `Q-012`); avoids multiple React instances in bundle. |
+| **Peer Runtimes (`react`, `react-dom`, `react-native`, `expo` compatibility)** | Supplied once by consuming app (`peerDependencies`) | **Consumer Runtime** | Exact floors **`ACCEPTED`** in [ADR-002](./adr/ADR-002-runtime-compatibility-floors-and-peer-dependencies.md) (`Q-001`, `Q-012`, `v1.4.1`; `Officially Supported = NONE`, smoke-gated); avoids multiple React instances in bundle. |
 | **External Third-Party Runtime Helpers** | Kept minimal/near-zero (`NFR-014`, `Q-009`) | **Consumer Runtime (Strict Gate)** | Only MIT-compatible, vulnerability-free, SSR/RN-safe utilities permitted if justified ([ADR-011](./adr/ADR-011-versioning-compatibility-and-supply-chain-governance.md)); **no** CSS-in-JS runtimes (`NFR-001`) and **no** mandatory native C++/Swift/Kotlin modules (`CON-008`). |
 | **Monorepo & Build Toolchain (`pnpm`, `Turborepo`, TypeScript, Bundler)** | Repository dev/CI pipeline only (`devDependencies`) | **Dev / Build-Time Only** | Never enters consumer bundles (`EVRA-DOC-005` Sec. 5.2; [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md)). |
 | **Testing & Docs Environments (`Vitest`, Testing Library, `axe`, Playwright, `apps/docs` — Storybook Excluded)** | Internal verification and interactive showcase apps (`apps/docs`, `apps/nextjs-demo`, `apps/expo-demo`, `tooling/*`) | **Dev / Verification-Time Only** | Never shipped inside published npm library tarballs (`RCR-007`; [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) `ACCEPTED`). |

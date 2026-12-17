@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-052` |
 | **Title** | Accessibility Architecture |
-| **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.1.1` |
+| **Status** | `APPROVED` |
 | **Owner** | Accessibility Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define EVRA UI's cross-platform accessibility architecture targeting `WCAG 2.2 Level AA` and WAI-ARIA APG on Web alongside Apple VoiceOver and Android TalkBack accessibility semantics on Native, without claiming legal certification. |
 | **Scope** | Shared contrast token defaults (`A11Y-009`), `@evra-ui/headless-web` & `@evra-ui/react` (`A11Y-001`–`010`, `A11Y-011` `PROPOSED`), `@evra-ui/native/headless` *(or standalone `headless-native`)* & `@evra-ui/native` (`A11Y-012`–`016`, `A11Y-018`, `A11Y-020`; with `A11Y-017` & `A11Y-019` `PROPOSED`), and verification gates (`DEC-P1-001`, `ADR-008`). |
 | **Related Documents** | [10-ACCESSIBILITY-REQUIREMENTS.md](../01-requirements/10-ACCESSIBILITY-REQUIREMENTS.md), [09-WEB-PLATFORM-ARCHITECTURE.md](./09-WEB-PLATFORM-ARCHITECTURE.md), [10-NATIVE-PLATFORM-ARCHITECTURE.md](./10-NATIVE-PLATFORM-ARCHITECTURE.md), [14-DESIGN-TOKEN-ARCHITECTURE.md](./14-DESIGN-TOKEN-ARCHITECTURE.md), [19-TESTING-ARCHITECTURE.md](./19-TESTING-ARCHITECTURE.md), [ADR-008](./adr/ADR-008-accessibility-architecture-wcag-2-2-aa-and-native.md) |

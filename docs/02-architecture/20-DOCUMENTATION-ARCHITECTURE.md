@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-056` |
 | **Title** | Documentation Architecture |
-| **Version** | `1.2.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.2.1` |
+| **Status** | `APPROVED` |
 | **Owner** | Documentation Engineering Lead & DX Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define the consumer and contributor documentation architecture across Markdown specifications, automated TypeScript API extraction, runnable Web/Native examples, accessibility & theming guides, and docs-site synchronization. |
 | **Scope** | Specification governance (`docs/00`–`08/`), interactive docs portal (`apps/docs`), and automated documentation parity checks (`NFR-023`–`024`, `DTR-001`–`007`, `DXR-005`–`007`, `DXR-014`). |
 | **Related Documents** | [07-DOCUMENTATION-GOVERNANCE.md](../00-overview/07-DOCUMENTATION-GOVERNANCE.md), [12-DOCUMENTATION-AND-TESTING-REQUIREMENTS.md](../01-requirements/12-DOCUMENTATION-AND-TESTING-REQUIREMENTS.md), [19-TESTING-ARCHITECTURE.md](./19-TESTING-ARCHITECTURE.md), [ADR-010](./adr/ADR-010-testing-documentation-and-ci-verification-architecture.md) |

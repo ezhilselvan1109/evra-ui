@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-005` |
 | **Title** | Static Root SSR Helper, Consumer Pre-Hydration Script, Closed-Allowlist Subtree Fallback & Strict Array Native `themeCacheKey` Engine |
-| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Updated v1.5.0 in Phase 02.5.6 awaiting maintainer decision)* |
+| **Status** | `ACCEPTED` *(Formal Maintainer Acceptance — `Ezhil`, `2026-12-17`, Phase 02.8; Downstream SSR, Serializer, AX & Performance Gates Retained)* |
 | **Date** | `2026-12-17` |
 | **Version** | `1.5.0` *(Phase 02.5.6 Revision — Resolves `P255-FND-002`, `P255-FND-003`, `P255-FND-007`)* |
 
@@ -59,8 +59,8 @@ How should Web (`@evra-ui/react`) provide deterministic server-rendered `<html>`
        - *14. Functions, `Symbol`, `BigInt`, Non-Plain Prototypes (`Date`/`Map`/`Set`/`RegExp`/class):* Throw synchronous **`TypeError`**.
      * **Hash-Free Equality & Tuple Cache Key (`NFR-002` `TARGET_PENDING`):** Primary lookup keys directly off canonical `themeCacheKey` (`Map` string comparison); **any** future fixed-width hash shortcut MUST verify retained canonical string equality. Component LRU caches (cap `16`, pinned non-evicting `defaultLightTheme`/`defaultDarkTheme`) key on **`JSON.stringify([themeCacheKey, variant, size, Boolean(disabled), Boolean(pressed)])`** (extended with additional active variant/state tokens like `selected`/`color` whenever a sheet branches on them; dev `Object.freeze`). Note: serializer implementation has **not** yet been written or executed (`TEST_PENDING`).
 
-## 5. Proposed Decision *(Revised Proposal v1.5.0 — Awaiting Maintainer Decision)*
-**Proposed Recommendation: Option C — Adopt `getRootThemeProps()` server-safe helper for static SSR `<html>` emission, consumer-owned `<head>` `getThemeInitScript` (`JSON.stringify`, storage `try-catch`, CSP `nonce`, explicit `dangerouslySetInnerHTML`/`<Script>` guidance) + deterministic no-JS CSS fallback, strict closed-allowlist `{ children, theme, mode, target, defaultMode }` on inert `display: contents` fallback (`NODE_ENV` warn + unconditional runtime strip), and Native 14-case canonical serializer rejecting both sparse holes (`!(i in arr)`) and dense `undefined` elements with `TypeError` + JSON tuple LRU cache (`NFR-002` `TARGET_PENDING`).**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-17`)*
+**Accepted Decision: Option C — Adopt `getRootThemeProps()` server-safe helper for static SSR `<html>` emission (`P257-FND-002` ergonomics aligned across `./server` & root in Phases 04–05), consumer-owned `<head>` `getThemeInitScript` (`JSON.stringify`, storage `try-catch`, CSP `nonce`, explicit `dangerouslySetInnerHTML`/`<Script>` guidance) + deterministic no-JS CSS fallback, strict closed-allowlist `{ children, theme, mode, target, defaultMode }` on inert `display: contents` fallback (`NODE_ENV` warn + unconditional runtime strip), and Native 14-case canonical serializer rejecting both sparse holes (`!(i in arr)`) and dense `undefined` elements with `TypeError` + JSON tuple LRU cache (`NFR-002` `TARGET_PENDING`).**
 
 ## 6. Rationale
 Exposing `getRootThemeProps()` from `@evra-ui/react/server` gives explicit `"light"`/`"dark"` modes deterministic SSR `<html>` styling without impossible client-to-ancestor mutation; explaining `<script dangerouslySetInnerHTML>` + no-JS CSS fallbacks prevents broken consumer integrations; enforcing a closed prop allowlist closes `style`/`inert`/`ref`/event leaks in plain JS; and treating both sparse holes and dense array `undefined` consistently with `TypeError` eliminates `v1.4.0` ambiguity.
@@ -89,7 +89,7 @@ Exposing `getRootThemeProps()` from `@evra-ui/react/server` gives explicit `"lig
 * **Related:** `FR-041` (`PROPOSED`), `TSR-016` (`PROPOSED`).
 
 ## 12. Related Open Questions
-* `Q-015` *(Remains `OPEN` pending Maintainer acceptance of `ADR-005` `v1.5.0` and Phase 05–06 verification.)*
+* `Q-015` *(Design `ACCEPTED` in `ADR-005` `v1.5.0` on `2026-12-17`; Phase 05–06 SSR, AX, serializer & Native `NFR-002` profiling gates remain pending.)*
 
 ## 13. Related Architecture Documents
 * [09-WEB-PLATFORM-ARCHITECTURE.md](../09-WEB-PLATFORM-ARCHITECTURE.md) (`EVRA-DOC-045`)
@@ -109,7 +109,8 @@ Exposing `getRootThemeProps()` from `@evra-ui/react/server` gives explicit `"lig
 * `2026-12-16` — `1.2.0` (`PROPOSED`): Phase 02.4 revision (`REVISE` by `Ezhil`).
 * `2026-12-16` — `1.3.0` (`PROPOSED`): Phase 02.5.2 revision (`P251-COR-003`–`005`).
 * `2026-12-16` — `1.4.0` (`PROPOSED`): Phase 02.5.4 Revision (`P253-FND-002`, `007`, `008`): Formalized 7-layer Web theme initialization ownership table, JS fallback guard, and canonical `themeCacheKey` + tuple key.
-* `2026-12-17` — `1.5.0` (`PROPOSED`): **Phase 02.5.6 Revision (`P255-FND-002`, `003`, `007`):** Added server-safe `getRootThemeProps()` for static SSR `<html>` emission, documented consumer `<script dangerouslySetInnerHTML>` / Next `<Script>` insertion + no-JS CSS fallback rules, enforced closed prop allowlist `{ children, theme, mode, target, defaultMode }` on inert DOM fallback, and unified `6`-case array serializer throwing `TypeError` on both sparse holes and dense explicit `undefined`.
+* `2026-12-17` — `1.5.0` (`PROPOSED`): Phase 02.5.6 Revision (`P255-FND-002`, `003`, `007`): Added server-safe `getRootThemeProps()`, consumer `<script dangerouslySetInnerHTML>` / Next `<Script>` insertion + no-JS CSS fallback, closed allowlist `{ children, theme, mode, target, defaultMode }`, and unified sparse/dense array `TypeError`.
+* `2026-12-17` — `1.5.0` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.8 ruling following Phase 02.5.7 review [EVRA-DOC-107](../phase-02-5-7/71-PHASE-02-5-7-ADR-005-MAINTAINER-REVIEW.md)); `0` blocking findings, `P257-FND-002` (`LOW`) + serializer, SSR/hydration, AX & `NFR-002` `TARGET_PENDING` gates retained.
 
 ## 16. Supersession Information
-* Internally revises `v1.4.0` SSR root ownership, fallback prop allowlist, and sparse/dense array serialization rules. Remains `PROPOSED` awaiting Maintainer decision.
+* Internally revises `v1.4.0` SSR root ownership, fallback prop allowlist, and sparse/dense array serialization rules. Status: **`ACCEPTED`** (`2026-12-17` — `Ezhil`).

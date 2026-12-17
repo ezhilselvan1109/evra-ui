@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-044` |
 | **Title** | Shared Foundation Architecture |
-| **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.1.1` |
+| **Status** | `APPROVED` |
 | **Owner** | Shared Platform Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define the exact responsibilities, internal modules, purity constraints, contracts, state models, algorithms, and pure utilities permitted inside EVRA UI's platform-independent shared foundation (`@evra-ui/tokens`, `@evra-ui/theme`, `@evra-ui/core`). |
 | **Scope** | All platform-agnostic runtime and compile-time modules executing with zero `react-dom`, browser DOM, CSS, or `react-native` dependencies (`Q-003`, `REC-011`, `REC-013`). |
 | **Related Documents** | [04-ARCHITECTURE-BASELINE.md](../00-overview/04-ARCHITECTURE-BASELINE.md), [06-PACKAGE-ARCHITECTURE.md](./06-PACKAGE-ARCHITECTURE.md), [07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md](./07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md), [17-INTERACTION-AND-STATE-ARCHITECTURE.md](./17-INTERACTION-AND-STATE-ARCHITECTURE.md), [ADR-003](./adr/ADR-003-selective-hybrid-component-architecture.md) |

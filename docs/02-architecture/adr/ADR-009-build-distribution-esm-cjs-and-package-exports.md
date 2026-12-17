@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-009` |
 | **Title** | Retained `Rollup + PostCSS + tsc`, Dynamic Chunk-Relative `_internal/context.cjs` Externalization, Shared Neutral `.d.cts` Contract Types, Web-First `@evra-ui/icons` Exports & `Strict-ESM Edge: UNVERIFIED` |
-| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Updated v1.5.0 in Phase 02.5.6 awaiting re-review)* |
+| **Status** | `ACCEPTED` *(Formal Maintainer Acceptance — `Ezhil`, `2026-12-17`, Phase 02.8; `Strict-ESM Edge: UNVERIFIED` & Packed Smoke Gates Retained)* |
 | **Date** | `2026-12-17` |
 | **Version** | `1.5.0` *(Phase 02.5.6 Revision — Resolves `P255-FND-004`, `P255-FND-005` & `P255-FND-006`)* |
 
@@ -64,8 +64,8 @@ How should EVRA UI's retained `Rollup + PostCSS + tsc` pipeline emit `nodenext`-
 4. **RSC-Safe vs. Client-Only Entry Contract & `"sideEffects"` (`@evra-ui/react`):** `@evra-ui/react/server` contains strictly AST-verified hookless/contextless `STYLED_ONLY` components + `getRootThemeProps` / `getThemeInitScript` server helpers (`EVRA-ADR-005` `v1.5.0`); root `"."` and interactive subpaths retain `'use client'` via Rollup `preserveModules: true`; `"sideEffects": ["./dist/**/*.css"]`.
 5. **Packed-Package Consumer Smoke Verification (`SMK-01`–`SMK-12` — all `TEST_PENDING`, `SMK-12` `UNVERIFIED`):** `SMK-01` Tarball allowlist, `SMK-02` `attw` (`node16`/`esmOnly`/`bundler`), `SMK-03` strict `tsc` (`skipLibCheck: false`, mixed ESM+CJS `unique symbol` / brand identity + `TS1479`-free `.d.mts`/`.d.cts`), `SMK-04` `.mjs`, `SMK-05` `.cjs`, `SMK-06` mixed ESM+CJS Context (Node + Vite multi-subpath, packed `.tgz`), `SMK-07` Next App Router, `SMK-08` Next Pages + hydration/AX, `SMK-09` CSS deduplication (`DVG-005`), `SMK-10` Metro `packageExports: false`, `SMK-11` Metro `packageExports: true` (+ Expo Web `'browser'`), and **`SMK-12` Strict-ESM Edge (`UNVERIFIED` gate)**.
 
-## 5. Proposed Decision *(Revised Proposal v1.5.0 — Awaiting Maintainer Re-Review)*
-**Proposed Recommendation: Retain `Rollup + PostCSS + tsc`, mandate dynamic per-chunk Rollup externalization + cohesive Vite multi-subpath pre-bundling for `_internal/context.cjs` (`Strict-ESM Edge: UNVERIFIED` per Decision B), enforce format-native `.d.mts`/`.d.cts` declarations referencing non-exported `_shared/*.types.d.cts` contracts (zero `.js` cross-format `TS1479` hazards), reorder `@evra-ui/icons` `"."` exports Web-first (`"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"`) alongside `"./native"` and Metro fallbacks, lock `./server` vs. `'use client'`, and gate all claims on packed `SMK-01`–`SMK-12` (`TEST_PENDING`).**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-17`)*
+**Accepted Decision: Retain `Rollup + PostCSS + tsc`, mandate dynamic per-chunk Rollup externalization + cohesive Vite multi-subpath pre-bundling for `_internal/context.cjs` (`Strict-ESM Edge: UNVERIFIED` per Decision B), enforce format-native `.d.mts`/`.d.cts` declarations referencing per-subpath relative `_shared/*.types.d.cts` contracts (`P257-FND-003` tooling depth precision noted; zero `.js` cross-format `TS1479` hazards), reorder `@evra-ui/icons` `"."` exports Web-first (`"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"`) alongside `"./native"` and Metro fallbacks, lock `./server` vs. `'use client'`, and gate all claims on packed `SMK-01`–`SMK-12` (`TEST_PENDING`).**
 
 ## 6. Rationale
 Dynamic chunk-relative Rollup externalization fixes arbitrary nesting depths under `preserveModules: true`; cohesive Vite `optimizeDeps` pre-bundling avoids untransformed CJS browser errors; format-native `.d.mts`/`.d.cts` backed by neutral `_shared/*.types.d.cts` preserves `unique symbol` / branded types without triggering `TS1479`; and `"browser"`-first exports on `@evra-ui/icons` stop Web bundlers from accidentally importing RN SVG code while preserving Expo Web/Native clarity.
@@ -92,7 +92,7 @@ Dynamic chunk-relative Rollup externalization fixes arbitrary nesting depths und
 * **Related (`TARGET_PENDING` per `DEC-P1-002`):** `NFR-015` (`PROPOSED`), `NFR-016` (`PROPOSED`), `NFR-017`.
 
 ## 12. Related Open Questions
-* `Q-004`, `Q-010`, `Q-013`, `Q-014` (`ADR-004` `ACCEPTED`), `Q-016` *(Questions `Q-010`, `Q-013`, `Q-016` stay `OPEN` pending `ADR-009` v1.5.0 review & Phase 05–06 verification.)*
+* `Q-004`, `Q-010`, `Q-013`, `Q-014` (`ADR-004` `ACCEPTED`), `Q-016` *(Design `ACCEPTED` in `ADR-009` `v1.5.0` on `2026-12-17`; Phase 05–06 `attw`, mixed `tsc`, Vite/Next/Metro & `SMK-01`–`12` verification remain pending, with `Strict-ESM Edge: UNVERIFIED`.)*
 
 ## 13. Related Architecture Documents
 * [06-PACKAGE-ARCHITECTURE.md](../06-PACKAGE-ARCHITECTURE.md) (`EVRA-DOC-042`)
@@ -110,7 +110,8 @@ Dynamic chunk-relative Rollup externalization fixes arbitrary nesting depths und
 * `2026-12-16` — `1.2.0` (`PROPOSED`): Phase 02.4 revision (`REVISE` by `Ezhil`).
 * `2026-12-16` — `1.3.0` (`PROPOSED`): Phase 02.5.2 revision (`Decision B`: `Strict-ESM Edge: UNVERIFIED`, matched `"types"`, Metro `resolverMainFields`, `SMK-01`–`12`).
 * `2026-12-16` — `1.4.0` (`PROPOSED`): Phase 02.5.4 revision (`P253-FND-003`, `009`).
-* `2026-12-17` — `1.5.0` (`PROPOSED`): **Phase 02.5.6 Revision (`P255-FND-004`, `005`, `006`):** Replaced `.js` declaration re-exports with dual format-native `.d.mts`/`.d.cts` emits importing non-exported `_shared/*.types.d.cts` contracts (`TS1479`-free); mandated dynamic per-chunk Rollup externalization of `_internal/context.cjs` under `preserveModules: true`; required cohesive Vite subpath `optimizeDeps` pre-bundling rather than excluding raw `.cjs`; reordered `@evra-ui/icons` `"."` exports Web-first (`"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"`); kept `SMK-01`–`11` `TEST_PENDING` & `Strict-ESM Edge: UNVERIFIED`.
+* `2026-12-17` — `1.5.0` (`PROPOSED`): Phase 02.5.6 Revision (`P255-FND-004`, `005`, `006`): Replaced `.js` declaration re-exports with dual format-native `.d.mts`/`.d.cts` + `_shared/*.types.d.cts`; mandated dynamic chunk-relative `_internal/context.cjs` externalization & cohesive Vite subpath pre-bundling; reordered `@evra-ui/icons` Web-first; kept `SMK-01`–`11` `TEST_PENDING` & `Strict-ESM Edge: UNVERIFIED`.
+* `2026-12-17` — `1.5.0` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.8 ruling following Phase 02.5.7 review [EVRA-DOC-108](../phase-02-5-7/72-PHASE-02-5-7-ADR-009-MAINTAINER-REVIEW.md)); `0` blocking findings, `P257-FND-003` (`LOW`) + `Strict-ESM Edge: UNVERIFIED` (`SMK-12`) & `SMK-01`–`11` gates retained.
 
 ## 16. Supersession Information
-* Internally revises `v1.4.0` TS declaration strategy, dynamic Rollup externalization, Vite multi-subpath dev guidance, and `@evra-ui/icons` condition ordering. Remains `PROPOSED` awaiting Maintainer re-review.
+* Internally revises `v1.4.0` TS declaration strategy, dynamic Rollup externalization, Vite multi-subpath dev guidance, and `@evra-ui/icons` condition ordering. Status: **`ACCEPTED`** (`2026-12-17` — `Ezhil`).

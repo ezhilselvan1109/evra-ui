@@ -4,7 +4,7 @@
 |---|---|
 | **ADR Identifier** | `EVRA-ADR-002` |
 | **Title** | Platform-Split Runtime Compatibility Tiers (`Verified` vs. `Targeted` vs. `Unverified`), Unified `@evra-ui/icons` Peer Contract & Per-Cell CI Promotion |
-| **Status** | `PROPOSED` *(Revision Requested in Phase 02.3 — Coordinated v1.4.1 Update in Phase 02.5.6 awaiting maintainer decision)* |
+| **Status** | `ACCEPTED` *(Formal Maintainer Acceptance — `Ezhil`, `2026-12-17`, Phase 02.8; Downstream CI Verification Gates Retained)* |
 | **Date** | `2026-12-17` |
 | **Version** | `1.4.1` *(Phase 02.5.6 Coordinated Clarification — Synchronizes `@evra-ui/icons` `"browser"` -> `"react-native"` Export Precedence with `EVRA-ADR-009` `v1.5.0`)* |
 
@@ -46,8 +46,8 @@ How should EVRA UI model compatibility tiers across Web, Native, and the shared 
 * **Option B — Declare Targeted Versions Supported Immediately Based on Upstream Docs:** Rejected (`RCR-008` violation & Maintainer `REVISE` ruling).
 * **Option C — Conflicting Web vs. Native `react` Peer Strings on Single `@evra-ui/icons` Manifest (`v1.3.0`):** Rejected (`P253-FND-001`) — invalid single-`package.json` metadata.
 
-## 5. Proposed Decision *(Coordinated Proposal v1.4.1 — Awaiting Maintainer Decision)*
-**Proposed Recommendation: Option A — Keep `Officially Supported (VERIFIED)` = `NONE`, adopt bounded platform-split Targeted Candidate cells (`Web: React ^18.2.0 || ^19.0.0, Next.js 14/15, Chromium/Firefox/WebKit`; `Native: react ^18.2.0 + react-native >=0.74.0 <0.78.0 across bare RN 0.74–0.77 and Expo 51/52`; unified `@evra-ui/icons` manifest with `"react": "^18.2.0 || ^19.0.0"` + optional `"react-native-svg >=15.0.0"`, Web-first `"browser"` -> `"react-native"` root `"."` exports + explicit `./native`; `Node >=20.11.0`, `TS 5.x`), keep Strict-ESM Edge & `RN 0.78+` `UNVERIFIED`, and enforce strict Per-Cell 4-Gate CI Promotion.**
+## 5. Accepted Decision *(Maintainer Approved — `Ezhil`, `2026-12-17`)*
+**Accepted Decision: Option A — Keep `Officially Supported (VERIFIED)` = `NONE`, adopt bounded platform-split Targeted Candidate cells (`Web: React ^18.2.0 || ^19.0.0, Next.js 14/15, Chromium/Firefox/WebKit`; `Native: react ^18.2.0 + react-native >=0.74.0 <0.78.0 across bare RN 0.74–0.77 and Expo 51/52`; unified `@evra-ui/icons` manifest with `"react": "^18.2.0 || ^19.0.0"` + optional `"react-native-svg >=15.0.0"`, Web-first `"browser"` -> `"react-native"` root `"."` exports + explicit `./native`; `Node >=20.11.0`, `TS 5.x`), keep Strict-ESM Edge & `RN 0.78+` `UNVERIFIED`, and enforce strict Per-Cell 4-Gate CI Promotion (`P257-FND-001` workspace check retained).**
 
 ### Per-Cell 4-Gate Promotion Rule (`TEST_PENDING` — Zero Extrapolation)
 A compatibility cell (`Package Version + Framework + React Version + Bundler/Runtime + Browser Engine`) promotes from `TARGETED` / `UNVERIFIED` to **`VERIFIED`** **only when all 4 gates pass for that exact cell**:
@@ -82,7 +82,7 @@ Unifying `@evra-ui/icons` on a single `peerDependencies` contract (`react: "^18.
 * **Related:** `PLR-012`, `PLR-015`, `NFR-025`, `RCR-003`.
 
 ## 12. Related Open Questions
-* `Q-001`, `Q-011`, `Q-012` *(Remain `OPEN` pending Maintainer acceptance of `ADR-002` `v1.4.1` and Phase 05–07 per-cell CI smoke proof for `RCR-008`.)*
+* `Q-001`, `Q-011`, `Q-012` *(Design `ACCEPTED` in `ADR-002` `v1.4.1` on `2026-12-17`; per-cell CI smoke verification for `RCR-008` remains pending Phases 05–07.)*
 
 ## 13. Related Architecture Documents
 * [06-PACKAGE-ARCHITECTURE.md](../06-PACKAGE-ARCHITECTURE.md) (`EVRA-DOC-042`)
@@ -101,7 +101,8 @@ Unifying `@evra-ui/icons` on a single `peerDependencies` contract (`react: "^18.
 * `2026-12-16` — `1.2.0` (`PROPOSED`): Phase 02.4 revision (`REVISE` by `Ezhil`): Verified (`NONE`) vs. Targeted vs. Unverified, 4-gate promotion.
 * `2026-12-16` — `1.3.0` (`PROPOSED`): Phase 02.5.2 revision (`P251-COR-001`, `002`): bounded RN `<0.78.0`, split Next 14/15, multi-engine Playwright, per-cell promotion.
 * `2026-12-16` — `1.4.0` (`PROPOSED`): Phase 02.5.4 Revision (`P253-FND-001`): Unified `@evra-ui/icons` single-manifest `peerDependencies.react: "^18.2.0 || ^19.0.0"` + optional `react-native-svg`, distinguished metadata vs. hoisting vs. entry-level runtime imports (`"."` vs. `"./native"` / `"react-native"`), and tagged unexecuted checks explicitly `TEST_PENDING`/`UNVERIFIED`.
-* `2026-12-17` — `1.4.1` (`PROPOSED`): **Phase 02.5.6 Coordinated Clarification (`P255-FND-006`):** Reordered `@evra-ui/icons` root `"."` exports to `"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"` matching `EVRA-ADR-009` `v1.5.0` so Metro Web asserting `'browser'` alongside `'react-native'` never loads `react-native-svg`, while noting `NodeNext` neutral shared declaration backing (`SMK-02`/`03` `TEST_PENDING`). Remains `PROPOSED` awaiting explicit maintainer decision.
+* `2026-12-17` — `1.4.1` (`PROPOSED`): Phase 02.5.6 Coordinated Clarification (`P255-FND-006`): Reordered `@evra-ui/icons` root `"."` exports to `"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"` matching `EVRA-ADR-009` `v1.5.0`.
+* `2026-12-17` — `1.4.1` (`ACCEPTED`): Explicitly **`ACCEPTED`** by Maintainer (`Ezhil`, Phase 02.8 ruling following Phase 02.5.7 review [EVRA-DOC-106](../phase-02-5-7/70-PHASE-02-5-7-ADR-002-MAINTAINER-REVIEW.md)); `0` blocking findings, `P257-FND-001` (`LOW`) + `Officially Supported (VERIFIED) = NONE` & Per-Cell 4-Gate CI Smoke gates retained.
 
 ## 16. Supersession Information
-* Internally updates `v1.4.0` via coordinated condition-order clarification (`v1.4.1`). Remains `PROPOSED` awaiting Maintainer decision (`ACCEPT` / `REVISE` / `REJECT`).
+* Internally updates `v1.4.0` via coordinated condition-order clarification (`v1.4.1`). Status: **`ACCEPTED`** (`2026-12-17` — `Ezhil`).

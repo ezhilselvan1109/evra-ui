@@ -4,20 +4,20 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-054` |
 | **Title** | Build and Distribution Architecture |
-| **Version** | `1.5.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.6.0` |
+| **Status** | `APPROVED` |
 | **Owner** | Build & Release Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Define the retained `Rollup + PostCSS + tsc` compilation pipeline, per-package ESM/CJS module format justification, dynamic per-chunk Context singleton externalization, RSC server vs. client boundary contracts, Web-first `"exports"` + legacy Metro fallback fields, tree-shaking, and smoke-gated compatibility verification. |
-| **Scope** | Compilation, module format (`Q-013`), public entry points (`Q-010`), RSC contracts, CSS distribution (`ADR-004` `ACCEPTED`), dynamic chunk-relative `_internal/context.cjs` externalization, and build tools (`Q-016`) across the accepted 7 `@evra-ui/*` packages (`ADR-001` `ACCEPTED`, `ADR-009` `PROPOSED` `v1.5.0`). |
+| **Scope** | Compilation, module format (`Q-013`), public entry points (`Q-010`), RSC contracts, CSS distribution (`ADR-004` `ACCEPTED`), dynamic chunk-relative `_internal/context.cjs` externalization, and build tools (`Q-016`) across the accepted 7 `@evra-ui/*` packages (`ADR-001` & `ADR-009` `v1.5.0` `ACCEPTED`; `SMK-01`–`12` verification pending). |
 | **Related Documents** | [05-MONOREPO-AND-TOOLING-ARCHITECTURE.md](./05-MONOREPO-AND-TOOLING-ARCHITECTURE.md), [06-PACKAGE-ARCHITECTURE.md](./06-PACKAGE-ARCHITECTURE.md), [07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md](./07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md), [13-STYLING-ARCHITECTURE.md](./13-STYLING-ARCHITECTURE.md), [21-VERSIONING-AND-COMPATIBILITY-ARCHITECTURE.md](./21-VERSIONING-AND-COMPATIBILITY-ARCHITECTURE.md), [ADR-009](./adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) |
 | **Related Requirements** | `FR-005`, `FR-037`–`FR-039`, `FR-046`–`FR-048`, `TSR-008`, `NFR-012`, `NFR-015` (`TARGET_PENDING`), `NFR-016` (`TARGET_PENDING`), `NFR-017` (`TARGET_PENDING`), `NFR-018`, `NFR-025`, `PLR-005`, `PLR-012`, `PLR-015`, `PLR-017`, `DXR-002`–`004`, `RCR-007`–`008` |
 
 ---
 
-## 1. Retained Build Pipeline: Hybrid Rollup + PostCSS + `tsc` (`ADR-004` `ACCEPTED` / `ADR-009` `PROPOSED` `v1.5.0`)
+## 1. Retained Build Pipeline: Hybrid Rollup + PostCSS + `tsc` (`ADR-004` & `ADR-009` `v1.5.0` `ACCEPTED`)
 
 ```mermaid
 flowchart LR
@@ -33,7 +33,7 @@ flowchart LR
 
 ---
 
-## 2. Architecture Decisions (`ADR-009` `PROPOSED` `v1.5.0`)
+## 2. Architecture Decisions (`ADR-009` `ACCEPTED` `v1.5.0`; Runtime Smoke `TEST_PENDING`)
 
 ### 2.1 Per-Package Module Formats, Format-Native Types & Metro Resolution (`Q-013`, `P255-FND-004`, `P255-FND-006`)
 Each of the `7` public `@evra-ui/*` packages justifies ESM vs. CJS independently, emits **format-native `.d.mts` and `.d.cts` declaration trees importing shared opaque types and `unique symbol` brands from non-exported `./dist/types/_shared/<pkg>.types.d.cts`** (`0` cross-format `.js` re-exports that trigger `TS1479` under `nodenext`; verification via `attw` and `tsc --skipLibCheck: false` remains `TEST_PENDING` in `SMK-02`/`03`), and honors Metro `resolverMainFields: ['react-native', 'browser', 'main']`:
@@ -58,6 +58,6 @@ Each of the `7` public `@evra-ui/*` packages justifies ESM vs. CJS independently
 
 ---
 
-## 3. Published Tarball Hygiene (`RCR-007`, `RCR-009`, `ADR-011` `PROPOSED` `v1.5.0`)
+## 3. Published Tarball Hygiene (`RCR-007`, `RCR-009`, `ADR-011` `ACCEPTED` `v1.5.0`)
 
 Every published tarball MUST include strictly compiled `dist/` outputs, `"exports"` + legacy fallbacks, `README.md`, root `MIT LICENSE`, and collected third-party `NOTICE` attributions where required — with zero `src/`, `__tests__/`, or workspace scripts (`Gate 2 Integrity`). Quantitative budgets (`NFR-015`–`017`) remain `TARGET_PENDING` (`DEC-P1-002`).

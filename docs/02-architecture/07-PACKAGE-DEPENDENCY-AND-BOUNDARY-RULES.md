@@ -4,10 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-043` |
 | **Title** | Package Dependency and Boundary Rules |
-| **Version** | `1.5.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.6.0` |
+| **Status** | `APPROVED` |
 | **Owner** | Principal Software Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Define the exact allowed and forbidden dependency graph across EVRA UI packages and internal layers, platform isolation guarantees, public vs. internal import boundaries, and automated enforcement mechanisms. |
@@ -111,7 +111,7 @@ Within `@evra-ui/react` and `@evra-ui/native`, component-to-component imports mu
 
 ## 4. Public vs. Internal Import Encapsulation (`FR-005`, `DXR-002`, `NFR-030`)
 
-* **Package `exports`, Format-Native Declarations & Metro Legacy Fallback Enforcement (`COR-002`, `ADR-009` `PROPOSED` `v1.5.0`):** Every package declares an explicit `"exports"` field mapping only public entry points (`"."`, `"./server"` on `@evra-ui/react`, `"./<comp>"`, `"./headless"` on `@evra-ui/native`, `"./native"` on `@evra-ui/icons`, `"./styles.css"`, `"./<comp>.css"`, `"./tokens.css"`, `"./reset.css"`, omitting `"./src/*"` and `"./internal/*"`), supplying **format-native `.d.mts` / `.d.cts` `"types"` referencing non-exported shared `./dist/types/_shared/<pkg>.types.d.cts` contracts** (`0` cross-format `.js` re-exports triggering `TS1479`) inside `"browser"` (icons), `"react-native"` (native/icons), `"import"`, `"require"`, and `"default"` (verified via `@arethetypeswrong/cli` and `skipLibCheck: false` — `TEST_PENDING`), **plus** top-level legacy fields targeting compiled `dist/` outputs (`"react-native"`, `"browser"`, `"main"`, and `"module"` pointing cleanly per package; `@evra-ui/icons` orders `"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"`, with legacy Metro `packageExports: false` Web apps requiring Web `resolverMainFields` or `*.web.*`, and `0` runtime Foundation dependency). `"sideEffects": ["./dist/**/*.css"]` preserves stylesheet tree-shaking (`FR-005`, `DXR-002`). Strict-ESM Edge compatibility remains explicitly **`UNVERIFIED`**, and runtime compatibility awaits `SMK-01`–`SMK-12` smoke verification (`ADR-002` `v1.4.1`).
+* **Package `exports`, Format-Native Declarations & Metro Legacy Fallback Enforcement (`COR-002`, `ADR-009` `ACCEPTED` `v1.5.0`):** Every package declares an explicit `"exports"` field mapping only public entry points (`"."`, `"./server"` on `@evra-ui/react`, `"./<comp>"`, `"./headless"` on `@evra-ui/native`, `"./native"` on `@evra-ui/icons`, `"./styles.css"`, `"./<comp>.css"`, `"./tokens.css"`, `"./reset.css"`, omitting `"./src/*"` and `"./internal/*"`), supplying **format-native `.d.mts` / `.d.cts` `"types"` referencing non-exported shared `./dist/types/_shared/<pkg>.types.d.cts` contracts** (`0` cross-format `.js` re-exports triggering `TS1479`) inside `"browser"` (icons), `"react-native"` (native/icons), `"import"`, `"require"`, and `"default"` (verified via `@arethetypeswrong/cli` and `skipLibCheck: false` — `TEST_PENDING`), **plus** top-level legacy fields targeting compiled `dist/` outputs (`"react-native"`, `"browser"`, `"main"`, and `"module"` pointing cleanly per package; `@evra-ui/icons` orders `"browser"` -> `"react-native"` -> `"import"` -> `"require"` -> `"default"`, with legacy Metro `packageExports: false` Web apps requiring Web `resolverMainFields` or `*.web.*`, and `0` runtime Foundation dependency). `"sideEffects": ["./dist/**/*.css"]` preserves stylesheet tree-shaking (`FR-005`, `DXR-002`). Strict-ESM Edge compatibility remains explicitly **`UNVERIFIED`**, and runtime compatibility awaits `SMK-01`–`SMK-12` smoke verification (`ADR-002` `v1.4.1` `ACCEPTED`; `Officially Supported = NONE`).
 * **Cross-Package Internal Access Prohibited:** `@evra-ui/react` may import only public entry points of `@evra-ui/core` and `@evra-ui/headless-web` — never relative `../../core/src/...` paths (`NFR-030`).
 
 ---

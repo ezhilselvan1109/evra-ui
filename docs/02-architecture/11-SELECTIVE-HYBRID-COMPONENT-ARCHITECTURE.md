@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-047` |
 | **Title** | Selective Hybrid Component Architecture |
-| **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.1.1` |
+| **Status** | `APPROVED` |
 | **Owner** | UI Library Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define the selection rules, architectural responsibilities, API contracts, accessibility obligations, Web/Native implementation splits, testing strategies, and maintenance trade-offs across EVRA UI's three component tiers (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`). |
 | **Scope** | Component architecture classification framework applied during Phase 04 `EVRA-COMP-xxx` specifications without enumerating the 50 component categories (`Q-005`). |
 | **Related Documents** | [04-ARCHITECTURE-BASELINE.md](../00-overview/04-ARCHITECTURE-BASELINE.md), [08-SHARED-FOUNDATION-ARCHITECTURE.md](./08-SHARED-FOUNDATION-ARCHITECTURE.md), [09-WEB-PLATFORM-ARCHITECTURE.md](./09-WEB-PLATFORM-ARCHITECTURE.md), [10-NATIVE-PLATFORM-ARCHITECTURE.md](./10-NATIVE-PLATFORM-ARCHITECTURE.md), [ADR-003](./adr/ADR-003-selective-hybrid-component-architecture.md) |

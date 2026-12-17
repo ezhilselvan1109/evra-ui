@@ -4,10 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-053` |
 | **Title** | Interaction and State Architecture |
-| **Version** | `1.2.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.2.1` |
+| **Status** | `APPROVED` |
 | **Owner** | UI Interaction & State Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Define EVRA UI's interaction and state architecture across shared pure state models, Web keyboard/pointer/focus/portal/dismissal mechanics, Native touch/press/modal mechanics, controlled/uncontrolled ownership, and async interaction suppression. |

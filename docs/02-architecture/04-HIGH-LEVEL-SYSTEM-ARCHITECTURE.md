@@ -4,12 +4,12 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-040` |
 | **Title** | High-Level System Architecture |
-| **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.1.1` |
+| **Status** | `APPROVED` |
 | **Owner** | Principal Software Architect |
-| **Reviewer** | Maintainer (Pending Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Created Date** | `2026-12-16` |
-| **Updated Date** | `2026-12-16` |
+| **Updated Date** | `2026-12-17` |
 | **Purpose** | Define EVRA UI's overall end-to-end technical architecture, explicitly separating runtime execution paths across Web and Native consumers from build-time compilation, packaging, documentation, and verification workflows. |
 | **Scope** | System-wide architecture connecting consumer apps, public entry points, shared foundations, Web/Native adapters and components, theme/token engines, build/distribution, and docs/testing subsystems. |
 | **Related Documents** | [03-SYSTEM-CONTEXT-AND-BOUNDARIES.md](./03-SYSTEM-CONTEXT-AND-BOUNDARIES.md), [05-MONOREPO-AND-TOOLING-ARCHITECTURE.md](./05-MONOREPO-AND-TOOLING-ARCHITECTURE.md), [06-PACKAGE-ARCHITECTURE.md](./06-PACKAGE-ARCHITECTURE.md), [07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md](./07-PACKAGE-DEPENDENCY-AND-BOUNDARY-RULES.md), [18-BUILD-AND-DISTRIBUTION-ARCHITECTURE.md](./18-BUILD-AND-DISTRIBUTION-ARCHITECTURE.md) |
