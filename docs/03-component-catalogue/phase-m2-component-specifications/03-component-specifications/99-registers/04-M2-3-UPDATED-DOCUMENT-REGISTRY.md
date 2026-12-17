@@ -1,22 +1,22 @@
-# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`624`)
+# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`625`)
 
 | Field | Value |
 |---|---|
 | **Document ID** | `EVRA-DOC-554` |
-| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`624`) |
+| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`625`) |
 | **Version** | `1.5.0` *(Reconciled post Phase 05 M05.8 Closure Package `EVRA-DOC-621`–`624` & `587`/`596` Status Sync)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Documentation Governance Engineer |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), and complete Phase 05 Design Foundation & Closure Package (`EVRA-DOC-587`–`624`), totaling `635` indexed `.md` artifacts. |
-| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `624` sequential `EVRA-DOC` documents). |
+| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), and complete Phase 05 Design Foundation & Closure Package (`EVRA-DOC-587`–`624`), totaling `636` indexed `.md` artifacts. |
+| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `625` sequential `EVRA-DOC` documents). |
 | **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md](./22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md), [11-PHASE-05-FINAL-HANDOVER-REPORT.md](../../../../05-foundation/11-PHASE-05-FINAL-HANDOVER-REPORT.md), [12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md](../../../../05-foundation/12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md) |
 
 ---
 
-## 1. Master Repository Document & ADR Registry (`635` Artifacts Total)
+## 1. Master Repository Document & ADR Registry (`636` Artifacts Total)
 
 | Identifier | Relative Path (`docs/`) | Title | Status |
 |---|---|---|---|
@@ -655,3 +655,4 @@
 | `EVRA-DOC-622` | `05-foundation/13-PHASE-05-FORMAL-CLOSURE-REPORT.md` | Phase 05 — Formal Closure Report | `IN_REVIEW` |
 | `EVRA-DOC-623` | `05-foundation/14-RUNTIME-VERIFICATION-GATE-REGISTER.md` | Phase 05 — Runtime Verification Gate Register (`M057-RUN-01`–`04`) | `IN_REVIEW` |
 | `EVRA-DOC-624` | `05-foundation/15-PHASE-05-FINAL-RISK-REGISTER.md` | Phase 05 — Final Risk & Open Technical Item Register | `IN_REVIEW` |
+| `EVRA-DOC-625` | `05-foundation/16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md` | Phase 05 — Maintainer Final Decision Record (`ACCEPT_M05_8_CLOSURE`) | `IN_REVIEW` |
