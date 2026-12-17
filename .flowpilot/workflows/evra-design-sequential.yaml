@@ -1,0 +1,70 @@
+workflow_id: WF-EVRA-FIGMA-001
+workflow_name: EVRA UI Sequential Figma Design Workflow
+version: "1.0"
+description: Strictly sequential topological execution for EVRA UI Figma design tasks TASK-1000..TASK-1026 with mandatory independent verification and Maintainer approval gates.
+
+execution_strategy:
+  type: STRICT_SEQUENTIAL_DAG
+  max_parallel_tasks: 1
+  stop_on_first_unrecovered_failure: true
+  deterministic_ordering: PHASE_ASC_THEN_TASK_ID_ASC
+  override_task_execution_mode: false
+
+approval_policy:
+  mode: RESPECT_TASK_EXECUTION_MODE
+  default_if_unspecified: MANUAL
+  allow_prompt_editing: true
+  show_rendered_prompt_preview: true
+  allow_skip_action: false
+  approval_timeout_seconds: 0
+  halt_on_security_denylist_match: true
+  require_approval_when:
+    execution_mode_is:
+      - MANUAL
+    priority_in:
+      - CRITICAL
+    phase_in:
+      - PHASE-05
+
+retry_policy:
+  max_retries: 2
+  backoff_strategy: LINEAR
+  initial_delay_seconds: 5
+  inject_verification_errors: true
+  non_retryable_errors:
+    - SECURITY_VIOLATION
+    - INVALID_TASK_DEFINITION
+
+timeout_policy:
+  default_task_timeout_seconds: 1200
+  verification_timeout_seconds: 300
+  graceful_cancel_seconds: 5
+  on_timeout: CANCEL_AND_RETRY
+
+task_dependencies:
+  source_dir: docs/06-figma-design/tasks
+  include_phases:
+    - PHASE-00
+    - PHASE-01
+    - PHASE-02
+    - PHASE-03
+    - PHASE-04
+    - PHASE-05
+    - PHASE-06
+  validate_dag_before_start: true
+  fail_on_circular_dependency: true
+  fail_on_missing_dependency: true
+
+completion_conditions:
+  require_all_tasks_completed_or_skipped: true
+  require_independent_verification_pass: true
+  forbid_direct_running_to_completed: true
+  require_audit_approval_record: true
+
+failure_handling:
+  on_approval_rejected: PAUSE_FOR_INTERVENTION
+  on_verification_failure: TRANSITION_TO_RETRYING
+  on_retries_exhausted: PAUSE_FOR_INTERVENTION
+  on_adapter_unavailable: PAUSE_FOR_INTERVENTION
+  on_security_violation: PAUSE_FOR_INTERVENTION
+  preserve_checkpoint_on_failure: true

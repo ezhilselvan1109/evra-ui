@@ -1,0 +1,50 @@
+project:
+  id: evra-ui-figma-design
+  name: EVRA UI Figma Design
+  version: 0.1.0
+  language: TypeScript
+  java_version: "21" # Required non-blank key in FlowPilot ProjectConfig; JVM runtime used only by external flowpilot CLI
+  build_tool: pnpm
+  primary_doc_language: English
+
+paths:
+  docs_dir: docs/06-figma-design
+  tasks_dir: docs/06-figma-design/tasks
+  workflows_dir: .flowpilot/workflows
+  skills_dir: .flowpilot/skills
+  rules_dir: .flowpilot/rules
+  templates_dir: .flowpilot/templates
+  database_file: .flowpilot/state.db
+  logs_dir: .flowpilot/logs
+
+defaults:
+  workflow: .flowpilot/workflows/evra-design-sequential.yaml
+  execution_mode: HYBRID
+  preferred_adapter: antigravity-cli
+  fallback_adapters:
+    - python-sdk-bridge
+  allow_experimental_adapters: false
+  sandbox_enabled: true
+  max_prompt_tokens: 16000
+  task_timeout_seconds: 1200
+  max_retries: 2
+
+rules:
+  active:
+    - .flowpilot/rules/evra-design-standards.md
+    - .flowpilot/rules/verification-rules.md
+    - .flowpilot/rules/security-policy.md
+
+verification:
+  require_independent_verification: true
+  command_allowlist_prefixes:
+    - python
+    - git status
+    - git diff
+  command_denylist_patterns:
+    - "rm -rf /"
+    - "git push --force"
+    - "git push"
+    - "git commit"
+    - "format "
+    - "curl * | sh"

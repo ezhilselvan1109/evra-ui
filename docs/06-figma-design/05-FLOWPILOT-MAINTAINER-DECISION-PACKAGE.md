@@ -4,10 +4,10 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-634` |
 | **Title** | EVRA UI — FlowPilot Governance Maintainer Decision Package (`DEC-FP-001`–`DEC-FP-005`) |
-| **Version** | `0.1.0` |
-| **Status** | `IN_REVIEW` *(Decision rulings remain `PENDING_MAINTAINER`)* |
+| **Version** | `0.2.0` |
+| **Status** | `IN_REVIEW` *(Maintainer rulings `DEC-FP-001`–`005` recorded from `2026-12-18` instruction; Scopes `1`–`4` authorized, Scopes `5`–`6` withheld)* |
 | **Created Date** | `2026-12-17` |
-| **Updated Date** | `2026-12-17` |
+| **Updated Date** | `2026-12-18` |
 | **Owner** | Principal Software Architect & FlowPilot Workflow Architect |
 | **Reviewer** | `Ezhil` *(Maintainer Decision Gate)* |
 | **Purpose** | Present complete evidence-backed analyses, alternatives, risks, FlowPilot v1.0.1 configuration schemas, verification script designs, and blank Maintainer completion fields for pending governance decisions `DEC-FP-001` through `DEC-FP-005`. |
@@ -19,6 +19,7 @@
 | Version | Date | Author | Summary of Change | Approval Status |
 |---|---|---|---|---|
 | `0.1.0` | `2026-12-17` | Principal Software Architect & FlowPilot Workflow Architect | Authored decision-ready Maintainer package for `DEC-FP-001`–`DEC-FP-005` based on live inspection of `flowpilot 1.0.1`, `agy 1.5.32`, `EVRA-DOC-627`–`633`, and all `27` generated tasks (`TASK-1000`–`1026`); all rulings left `PENDING_MAINTAINER`. | `IN_REVIEW` |
+| `0.2.0` | `2026-12-18` | Principal Software Architect *(Maintainer Instruction: Ezhil)* | Recorded explicit Maintainer rulings: `DEC-FP-001`–`004` `APPROVE OPTION A`, and `DEC-FP-005` `APPROVE SCOPES 1–4 ONLY` (Option 6A, `PHASE-05` explicit approval gate enforced; Scopes `5`–`6` `NOT AUTHORIZED`). | `IN_REVIEW` |
 
 ---
 
@@ -85,9 +86,9 @@ Direct inspection of `d:/learning/flowpilot` (`dev` branch) and `d:/learning/flo
 - **Recommended Option:** **Option A — Retain `TASK-1000`–`TASK-1026` and `PHASE-00`–`PHASE-06`.**
 - **Consequences:** All downstream `.flowpilot/` configs, SQLite `task_executions` primary keys, git commit tags, and Figma evidence templates permanently key off `TASK-10XX` and `PHASE-00`–`06`.
 - **Rejected Alternatives (if Option A selected):** Option B (FlowPilot regex modification), Option C (`PHASE-00`–`10` split).
-- **Maintainer Ruling:** `[ APPROVE Option A | REJECT | DEFER | REVISE ]` *(To be completed by `Ezhil`)*
-- **Approval Date:** `[YYYY-MM-DD]`
-- **Approval Status:** `PENDING_MAINTAINER`
+- **Maintainer Ruling:** **APPROVE OPTION A** *(Supplied via Maintainer instruction `Ezhil`; retain `TASK-1000`–`1026`, `PHASE-00`–`06`, `EVRA-DOC-630` assignments, and existing `TaskId` / phase parsers without editing `flowpilot` Java code).*
+- **Approval Date:** `2026-12-18`
+- **Approval Status:** `APPROVED`
 
 ---
 
@@ -145,9 +146,9 @@ Direct inspection of `d:/learning/flowpilot` (`dev` branch) and `d:/learning/flo
 - **Recommended Option:** **Option A — Approve the `13 MANUAL / 11 HYBRID / 3 AUTOMATIC` split (`RESPECT_TASK_EXECUTION_MODE`), and optionally gate `PHASE-05` (`TASK-1020`) via `require_approval_when` if Maintainer prefers pre-dispatch pause there too.**
 - **Consequences:** Native Figma construction, subjective visual design, WCAG inspection, and final approvals remain strictly human-gated.
 - **Rejected Alternatives:** Option B (unnecessary slowdown on deterministic generators), Option C (weakens Domain/Platform checkpoints).
-- **Maintainer Ruling:** `[ APPROVE Option A | REJECT | DEFER | REVISE ]` *(To be completed by `Ezhil`)*
-- **Approval Date:** `[YYYY-MM-DD]`
-- **Approval Status:** `PENDING_MAINTAINER`
+- **Maintainer Ruling:** **APPROVE OPTION A** *(Supplied via Maintainer instruction `Ezhil`; retain `13 MANUAL / 11 HYBRID / 3 AUTOMATIC` split, `RESPECT_TASK_EXECUTION_MODE`, human approval on `HIGH`/`CRITICAL` hybrid & manual work, and explicit `PHASE-05` gate so `TASK-1020` cannot bypass approval).*
+- **Approval Date:** `2026-12-18`
+- **Approval Status:** `APPROVED`
 
 ---
 
@@ -175,9 +176,9 @@ Direct inspection of `d:/learning/flowpilot` (`dev` branch) and `d:/learning/flo
 - **Recommended Option:** **Option A — Commit `.png` visual evidence, `.svg` reference sheets, manifests, and checklists in Git; keep large `.fig` working backups outside Git** (preserving PNG size discipline — export clean review frames rather than uncompressed 8K dumps — and logging external `.fig` backup filenames/dates in phase evidence docs). Do not install Git LFS or modify `.gitattributes` without separate approval.
 - **Consequences:** GitHub PRs display full visual PNG proof alongside Markdown specs with zero LFS lock-in; Maintainer retains responsibility for off-repo `.fig` cloud/disk backup retention (`RISK-FP-10`).
 - **Rejected Alternatives:** Option B (operational & GitHub Free LFS quota overhead), Option C (loses self-contained PR visual traceability).
-- **Maintainer Ruling:** `[ APPROVE Option A | Option B | Option C | REJECT | DEFER ]` *(To be completed by `Ezhil`)*
-- **Approval Date:** `[YYYY-MM-DD]`
-- **Approval Status:** `PENDING_MAINTAINER`
+- **Maintainer Ruling:** **APPROVE OPTION A** *(Supplied via Maintainer instruction `Ezhil`; commit `.png` exports, `.svg` assets, JSON manifests, and Markdown checklists in Git; keep `.fig` backups external without Git LFS or fabricated placeholders).*
+- **Approval Date:** `2026-12-18`
+- **Approval Status:** `APPROVED`
 
 ---
 
@@ -207,9 +208,9 @@ Direct inspection of `d:/learning/flowpilot` (`dev` branch) and `d:/learning/flo
 - **Recommended Option:** **Option A — Adopt the `8`-component Pilot cohort (`EVRA-DOC-630`).**
 - **Consequences:** All `TASK-1006`–`1008` conventions locked ahead of `TASK-1009` apply uniformly to simple, complex, overlay, composite, and schematic components. Historical text in `EVRA-DOC-627` stays intact with cross-reference already recorded in `EVRA-DOC-632` (`GAP-DES-003`).
 - **Rejected Alternative:** Option B (incomplete architectural coverage in Pilot).
-- **Maintainer Ruling:** `[ APPROVE Option A | Option B | REJECT | DEFER ]` *(To be completed by `Ezhil`)*
-- **Approval Date:** `[YYYY-MM-DD]`
-- **Approval Status:** `PENDING_MAINTAINER`
+- **Maintainer Ruling:** **APPROVE OPTION A** *(Supplied via Maintainer instruction `Ezhil`; adopt `8`-component Pilot cohort `001, 011, 025, 039, 077, 096, 115, 137` per `EVRA-DOC-630`, preserving historical `5`-comp record in `EVRA-DOC-627` untouched).*
+- **Approval Date:** `2026-12-18`
+- **Approval Status:** `APPROVED`
 
 ---
 
@@ -235,9 +236,9 @@ Direct inspection of `d:/learning/flowpilot` (`dev` branch) and `d:/learning/flo
 - **Recommended Option:** **Option A — Authorize Scopes `1`–`4` only after `DEC-FP-001`–`004` approval; keep Scope `5` (`TASK-1001`) and Scope `6` (`TASK-1002`+) strictly separated until `flowpilot validate` passes.**
 - **Consequences:** Enables deterministic `flowpilot validate`, `flowpilot plan`, and `flowpilot verify` dry checks before invoking `agy.exe` on `TASK-1001`.
 - **Rejected Alternatives:** Option B (uncontrolled blanket execution), Option C (abandons reproducible FlowPilot state/audit checkpoints).
-- **Maintainer Ruling:** `[ Authorize Scopes 1–4 Only | Authorize Scopes 1–5 | REJECT | DEFER ]` *(To be completed per-scope by `Ezhil`)*
-- **Approval Date:** `[YYYY-MM-DD]`
-- **Approval Status:** `PENDING_MAINTAINER`
+- **Maintainer Ruling:** **APPROVE SCOPES 1–4 ONLY (Option 6A)** *(Supplied via Maintainer instruction `Ezhil`: Scopes `1`–`4` authorized for workspace setup and `phase-00/`–`06/` organization under `docs/06-figma-design/tasks/`; Scopes `5` (`TASK-1001`) and `6` (`TASK-1002`–`1026`) remain **`NOT AUTHORIZED`** pending separate approval).*
+- **Approval Date:** `2026-12-18`
+- **Approval Status:** `APPROVED_WITH_CONDITIONS` *(Scopes `1`–`4` Approved; Scopes `5`–`6` Withheld)*
 
 ---
 
@@ -316,12 +317,12 @@ Every configuration key below was verified against `ProjectConfig.java`, `Projec
 ```yaml
 project:
   id: evra-ui-figma-design
-  name: EVRA UI Figma Design System Programme
+  name: EVRA UI Figma Design
   version: 0.1.0
-  language: typescript
+  language: TypeScript
   java_version: "21"        # Mandatory non-blank key in ProjectConfig.ProjectMetadata; runtime JVM requirement for external flowpilot-cli
-  build_tool: pnpm-turborepo
-  primary_doc_language: en
+  build_tool: pnpm
+  primary_doc_language: English
 
 paths:
   docs_dir: docs/06-figma-design
@@ -393,6 +394,13 @@ approval_policy:
   allow_skip_action: false
   approval_timeout_seconds: 0
   halt_on_security_denylist_match: true
+  require_approval_when:
+    execution_mode_is:
+      - MANUAL
+    priority_in:
+      - CRITICAL
+    phase_in:
+      - PHASE-05
 
 retry_policy:
   max_retries: 2
@@ -496,23 +504,23 @@ Inspection confirms a naming split between **Prompt Section 8 / `EVRA-DOC-630` S
 
 ## 10. Maintainer Sign-Off & Explicit Authorization Sheet (`DEC-FP-001`–`DEC-FP-005`)
 
-> [!CAUTION]
-> **NO APPROVALS HAVE BEEN RECORDED YET.** All fields below MUST remain blank until explicitly authorized by Maintainer `Ezhil`.
+> [!NOTE]
+> **Rulings Recorded from Explicit Maintainer Instruction (`2026-12-18`):** All rulings below reflect the explicit `EVRA UI FLOWPILOT WORKSPACE INITIALIZATION` instruction supplied by Maintainer `Ezhil` on `2026-12-18`. Scopes `5` and `6` remain explicitly **`NOT AUTHORIZED`**.
 
 | Decision ID | Topic | Recommended Option | Maintainer Ruling (`Ezhil`) | Status | Decision Date |
 |---|---|---|---|---|---|
-| **`DEC-FP-001`** | Task & Phase Naming (`TASK-1000`–`1026`, `PHASE-00`–`06`) | Option A (Retain) | `[ PENDING ]` | `PENDING_MAINTAINER` | `[YYYY-MM-DD]` |
-| **`DEC-FP-002`** | Execution-Mode Matrix (`13 MANUAL / 11 HYBRID / 3 AUTOMATIC`) | Option A (Approve split) | `[ PENDING ]` | `PENDING_MAINTAINER` | `[YYYY-MM-DD]` |
-| **`DEC-FP-003`** | Visual Evidence Storage Policy (`.png`/`.md` in Git, `.fig` external) | Option A (`.png` Git / `.fig` ext) | `[ PENDING ]` | `PENDING_MAINTAINER` | `[YYYY-MM-DD]` |
-| **`DEC-FP-004`** | Pilot Component Cohort (`8` comps per `EVRA-DOC-630` vs historical `5`) | Option A (`8` Pilot comps) | `[ PENDING ]` | `PENDING_MAINTAINER` | `[YYYY-MM-DD]` |
-| **`DEC-FP-005` Scope 1** | Authorize creating `.flowpilot/project.yaml` + rules/templates | Option A *(after `001`–`004`)* | `[ PENDING ]` | `PENDING_MAINTAINER` | `[YYYY-MM-DD]` |
-| **`DEC-FP-005` Scope 2** | Authorize creating sequential workflow YAML | Option A *(after Scope 1)* | `[ PENDING ]` | `PENDING_MAINTAINER` | `[YYYY-MM-DD]` |
-| **`DEC-FP-005` Scope 3** | Authorize `phase-00/`–`phase-06/` layout (`Option 6A` or `Option 6B`) | Specify **`Option 6A`** or **`Option 6B`** | `[ PENDING ]` | `PENDING_MAINTAINER` | `[YYYY-MM-DD]` |
-| **`DEC-FP-005` Scope 4** | Authorize implementing deterministic `scripts/verify_*.py` suite | Option A *(after `001`–`004`)* | `[ PENDING ]` | `PENDING_MAINTAINER` | `[YYYY-MM-DD]` |
-| **`DEC-FP-005` Scope 5** | Authorize executing **`TASK-1001`** *(separate gate after `validate` passes)* | **Hold separately until `flowpilot validate` passes** | `[ PENDING ]` | `PENDING_MAINTAINER` | `[YYYY-MM-DD]` |
-| **`DEC-FP-005` Scope 6** | Authorize downstream **`TASK-1002`–`TASK-1026`** progression | **Enforce sequential dependencies + per-gate approval** | `[ PENDING ]` | `PENDING_MAINTAINER` | `[YYYY-MM-DD]` |
+| **`DEC-FP-001`** | Task & Phase Naming (`TASK-1000`–`1026`, `PHASE-00`–`06`) | Option A (Retain) | **APPROVE OPTION A** | `APPROVED` | `2026-12-18` |
+| **`DEC-FP-002`** | Execution-Mode Matrix (`13 MANUAL / 11 HYBRID / 3 AUTOMATIC` + `PHASE-05` gate) | Option A (Approve split) | **APPROVE OPTION A** *(with explicit `PHASE-05` gate)* | `APPROVED` | `2026-12-18` |
+| **`DEC-FP-003`** | Visual Evidence Storage Policy (`.png`/`.md` in Git, `.fig` external) | Option A (`.png` Git / `.fig` ext) | **APPROVE OPTION A** | `APPROVED` | `2026-12-18` |
+| **`DEC-FP-004`** | Pilot Component Cohort (`8` comps per `EVRA-DOC-630` vs historical `5`) | Option A (`8` Pilot comps) | **APPROVE OPTION A** | `APPROVED` | `2026-12-18` |
+| **`DEC-FP-005` Scope 1** | Authorize creating `.flowpilot/project.yaml` + rules/templates | Option A *(after `001`–`004`)* | **APPROVED** | `APPROVED` | `2026-12-18` |
+| **`DEC-FP-005` Scope 2** | Authorize creating sequential workflow YAML | Option A *(after Scope 1)* | **APPROVED** | `APPROVED` | `2026-12-18` |
+| **`DEC-FP-005` Scope 3** | Authorize `phase-00/`–`phase-06/` layout (`Option 6A`) | **Option 6A** | **APPROVED (`Option 6A`)** | `APPROVED` | `2026-12-18` |
+| **`DEC-FP-005` Scope 4** | Authorize implementing deterministic `scripts/verify_*.py` suite | Option A *(after `001`–`004`)* | **APPROVED** | `APPROVED` | `2026-12-18` |
+| **`DEC-FP-005` Scope 5** | Authorize executing **`TASK-1001`** *(separate gate after `validate` passes)* | **Withheld (`NOT AUTHORIZED`)** | **NOT AUTHORIZED** | `DEFERRED` | `2026-12-18` |
+| **`DEC-FP-005` Scope 6** | Authorize downstream **`TASK-1002`–`TASK-1026`** progression | **Withheld (`NOT AUTHORIZED`)** | **NOT AUTHORIZED** | `DEFERRED` | `2026-12-18` |
 
-**Maintainer Signature:** `___________________________` (`Ezhil`) &nbsp;&nbsp;|&nbsp;&nbsp; **Date:** `____-__-__`
+**Authorization Record:** Supplied via direct Maintainer instruction (`Ezhil`) for workspace initialization run on `2026-12-18` *(no handwritten/invented signature artifact claimed)*.
 
 ### Explicitly Excluded Authorizations (Remain Locked)
 - **`M05.9` Runtime Implementation (React / React Native / CSS / Package Init):** **`NOT AUTHORIZED`** (requires dedicated Phase 06+ engineering authorization after Figma design closure).
