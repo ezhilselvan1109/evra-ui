@@ -86,7 +86,7 @@ Decision: **APPROVED** by Maintainer decision EVRA-DOC-597.
 
 ## 6. Draft Decision Package — FR-041 TypeScript Theme Module Augmentation
 
-Current status: `PROPOSED`.
+Current status: `APPROVED` by Maintainer decision EVRA-DOC-597.
 
 Draft recommendation:
 - expose documented augmentation interfaces only if consumer extension use cases require compile-time custom semantic roles;
@@ -101,7 +101,7 @@ Risks:
 - duplicate declarations across package entry points can drift;
 - augmentation should not become a runtime mutation mechanism.
 
-Decision: recommendation only; Maintainer approval pending.
+Decision: **APPROVED** by Maintainer decision EVRA-DOC-597.
 
 ## 7. Pending Accessibility Requirement Decision Packages
 
@@ -141,7 +141,7 @@ interface ThemeSchema {
 
 ---
 
-## 10. Reconciled Multi-Hue Color Naming & Platform Emission Rules (`PROPOSED`)
+## 10. Reconciled Multi-Hue Color Naming & Platform Emission Rules (`APPROVED DESIGN CONTRACT`)
 
 ### 10.1 Canonical Three-Layer Color Naming Grammar (`DES-PROP-008`)
 

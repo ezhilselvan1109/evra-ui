@@ -10,7 +10,7 @@
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Documentation Governance Engineer |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, all Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), and Phase 05 Foundation (`EVRA-DOC-587`–`596`), totaling `608` indexed `.md` artifacts. |
+| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, all Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), and Phase 05 Foundation (`EVRA-DOC-587`–`597`), totaling `608` indexed `.md` artifacts. |
 | **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `597` sequential `EVRA-DOC` documents). |
 | **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md](./22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md), [06-PHASE-05-QA-AND-HANDOVER-REPORT.md](../../../../05-foundation/06-PHASE-05-QA-AND-HANDOVER-REPORT.md) |
 
