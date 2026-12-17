@@ -5,7 +5,7 @@
 | **Document ID** | `EVRA-DOC-587` |
 | **Title** | Phase 05 — Design Foundation Governance |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Govern Phase 05 design-system specification, decisions, validation, approval gates, and implementation boundaries, updated for the 13-family Tailwind CSS v4.x multi-hue color architecture. |
@@ -19,16 +19,11 @@
 | `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial Phase 05 governance package (`eef0165`) covering M05.1–M05.8 bounds and `EVRA-DOC-587`–`593`. | `IN_REVIEW` |
 | `1.1.0` | `2026-12-17` | Principal Design Systems Architect | Reconciled deliverable register to incorporate Tailwind CSS v4.x 13-family multi-hue color system (`EVRA-DOC-588` `v1.1.0`, `591` `v1.1.0`, `592` `v1.1.0`, `593` `v1.1.0`) and supporting deliverables `EVRA-DOC-594`–`596` while preserving `EVRA-DOC-589` & `590` intact. | `IN_REVIEW` |
 
-## 1. Maintainer Authorization
+## 1. Maintainer Authorization and Decision
 
-The Maintainer authorized:
-- M2.3/M2.3-D artifacts as Phase 05 baseline inputs, without promoting their lifecycle status.
-- Draft decision packages for `TSR-016` and `FR-041`; no approval is implied.
-- An engineering-recommended visual direction, with no supplied brand palette or font preference.
-- Evaluation of all `DES-PROP-001`–`006`, plus `avatar.size.*`, `typography.badge.xs`, and BottomSheet spring presets.
-- Documentation and QA through M05.8.
+The Maintainer explicitly approved the Phase 05 design direction and proposals enumerated in [EVRA-DOC-597](./10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md), including `DES-UNRES-001`, `DES-PROP-001`–`010`, `TSR-016`, `FR-041`, and `A11Y-011`, `A11Y-017`, `A11Y-019`. The formal decision record is authoritative.
 
-The Maintainer did **not** authorize runtime package implementation, source token files, CSS output, component implementation, or automatic approval of any proposal.
+Documentation, component mapping and QA through M05.8 are authorized. Runtime package implementation, source token files, CSS output and component implementation remain excluded pending separate M05.9 authorization.
 
 ## 2. Verified Baseline
 
@@ -92,7 +87,8 @@ Never claim:
 | `EVRA-DOC-593` | Phase 05 QA and handover | [06-PHASE-05-QA-AND-HANDOVER-REPORT.md](./06-PHASE-05-QA-AND-HANDOVER-REPORT.md) | `1.1.0` | `IN_REVIEW` |
 | `EVRA-DOC-594` | Complete visual color reference & swatch grids | [07-VISUAL-COLOR-SWATCH-REFERENCE.md](./07-VISUAL-COLOR-SWATCH-REFERENCE.md) | `1.0.0` | `IN_REVIEW` |
 | `EVRA-DOC-595` | Reproducible WCAG 2.2 AA contrast validation matrix | [08-WCAG-CONTRAST-VALIDATION-MATRIX.md](./08-WCAG-CONTRAST-VALIDATION-MATRIX.md) | `1.0.0` | `IN_REVIEW` |
-| `EVRA-DOC-596` | Phase 05 proposal & traceability register | [09-PHASE-05-PROPOSAL-AND-TRACEABILITY-REGISTER.md](./09-PHASE-05-PROPOSAL-AND-TRACEABILITY-REGISTER.md) | `1.0.0` | `IN_REVIEW` |
+| `EVRA-DOC-596` | Phase 05 proposal & traceability register | [09-PHASE-05-PROPOSAL-AND-TRACEABILITY-REGISTER.md](./09-PHASE-05-PROPOSAL-AND-TRACEABILITY-REGISTER.md) | `1.0.0` | `APPROVED` |
+| `EVRA-DOC-597` | Maintainer approval and decision record | [10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md](./10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md) | `1.0.0` | `APPROVED` |
 
 ## 7. Explicit Exclusions
 
@@ -100,14 +96,12 @@ No `package.json`, TypeScript source, CSS/SCSS, token JSON source, build configu
 
 ## 8. Approval Checklist
 
-- [ ] Visual direction approved.
-- [ ] Primitive palette approved.
-- [ ] Light/dark semantic mappings approved.
-- [ ] Typography and geometry scales approved.
-- [ ] Elevation and motion scales approved.
-- [ ] DES-PROP-001–006 individually ratified.
-- [ ] Additional icon/avatar/badge/overlay scales ratified.
-- [ ] TSR-016 and FR-041 decisions made.
+- [x] Visual direction, primitive palette and Light/Dark semantic mappings approved — EVRA-DOC-597.
+- [x] Typography, geometry, elevation and motion design direction approved — EVRA-DOC-597.
+- [x] DES-PROP-001–010 ratified — EVRA-DOC-597.
+- [x] Icon/avatar/badge/overlay/chart scales ratified — EVRA-DOC-597.
+- [x] TSR-016 and FR-041 approved — EVRA-DOC-597.
+- [x] A11Y-011, A11Y-017 and A11Y-019 design contracts approved — EVRA-DOC-597.
 - [ ] Component-level token mapping reviewed.
 - [ ] Independent QA accepted.
 - [ ] M05.8 formal Maintainer approval recorded.

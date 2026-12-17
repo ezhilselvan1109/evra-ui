@@ -1,22 +1,22 @@
-# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`596`)
+# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`597`)
 
 | Field | Value |
 |---|---|
 | **Document ID** | `EVRA-DOC-554` |
-| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`596`) |
+| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`597`) |
 | **Version** | `1.3.0` *(Reconciled post Phase 05 Multi-Hue Color System Foundation `EVRA-DOC-587`–`596`)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Documentation Governance Engineer |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, all Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), and Phase 05 Foundation (`EVRA-DOC-587`–`596`), totaling `607` indexed `.md` artifacts. |
-| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `596` sequential `EVRA-DOC` documents). |
+| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, all Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), and Phase 05 Foundation (`EVRA-DOC-587`–`596`), totaling `608` indexed `.md` artifacts. |
+| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `597` sequential `EVRA-DOC` documents). |
 | **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md](./22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md), [06-PHASE-05-QA-AND-HANDOVER-REPORT.md](../../../../05-foundation/06-PHASE-05-QA-AND-HANDOVER-REPORT.md) |
 
 ---
 
-## 1. Master Repository Document & ADR Registry (`607` Artifacts Total)
+## 1. Master Repository Document & ADR Registry (`608` Artifacts Total)
 
 | Identifier | Relative Path (`docs/`) | Title | Status |
 |---|---|---|---|
@@ -627,3 +627,4 @@
 | `EVRA-DOC-594` | `05-foundation/07-VISUAL-COLOR-SWATCH-REFERENCE.md` | EVRA UI Visual Color Reference & Swatch Grids | `IN_REVIEW` |
 | `EVRA-DOC-595` | `05-foundation/08-WCAG-CONTRAST-VALIDATION-MATRIX.md` | EVRA UI WCAG 2.2 AA Contrast Validation Matrix | `IN_REVIEW` |
 | `EVRA-DOC-596` | `05-foundation/09-PHASE-05-PROPOSAL-AND-TRACEABILITY-REGISTER.md` | Phase 05 Design Proposals & Traceability Register | `IN_REVIEW` |
+| `EVRA-DOC-597` | `05-foundation/10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md` | Phase 05 Maintainer Approval and Decision Record | `APPROVED` |

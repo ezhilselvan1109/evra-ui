@@ -64,7 +64,7 @@ Future implementation, only after separate authorization:
 
 ## 5. Draft Decision Package — TSR-016 Zero-Theme Fallback Safety
 
-Current status: `PROPOSED`.
+Current status: `APPROVED` by Maintainer decision EVRA-DOC-597.
 
 Problem: standalone component rendering without an explicit ThemeProvider needs deterministic, safe defaults while avoiding undefined token access.
 
@@ -82,7 +82,7 @@ Review risks:
 - verify no provider fallback masks invalid custom theme input;
 - reconcile Native fallback note already present in EVRA-DOC-051 with requirement status before changing lifecycle.
 
-Decision: recommendation only; Maintainer approval pending.
+Decision: **APPROVED** by Maintainer decision EVRA-DOC-597.
 
 ## 6. Draft Decision Package — FR-041 TypeScript Theme Module Augmentation
 
@@ -105,12 +105,12 @@ Decision: recommendation only; Maintainer approval pending.
 
 ## 7. Pending Accessibility Requirement Decision Packages
 
-This authorization requested draft packages for `TSR-016` and `FR-041` only. Other proposed accessibility requirements remain unchanged:
-- `A11Y-011` forced-colors support — remains PROPOSED.
-- `A11Y-017` Native keyboard/switch navigation — remains PROPOSED.
-- `A11Y-019` Native reduce-motion change subscription — remains PROPOSED.
+Maintainer decision EVRA-DOC-597 approves the design contracts for all three accessibility proposals:
+- `A11Y-011` forced-colors support — **APPROVED**.
+- `A11Y-017` Native keyboard/switch navigation — **APPROVED**.
+- `A11Y-019` Native reduce-motion change subscription — **APPROVED**.
 
-Phase 05 may document their dependencies but must not promote their statuses.
+Implementation and device-level verification remain future engineering work.
 
 ## 8. Theme Contract Type Illustration
 
