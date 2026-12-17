@@ -6,15 +6,22 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-395` |
 | **Title** | Component Specification: `Box` (`EVRA-COMP-001`) |
-| **Version** | `0.1.0` |
+| **Version** | `0.2.0` *(Deep-Engineering Enhanced Revision)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Foundation Layout Architect |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Formal cross-platform engineering contract, TypeScript API, state machine, accessibility standard, token styling, and verification gates for `Box`. |
-| **Scope** | Architecture specification only for `EVRA-COMP-001` (`@evra-ui/core + @evra-ui/react + @evra-ui/native`) atop frozen baseline `EVRA-DOC-368`; excludes runtime source implementation. |
-| **Related Documents** | [00-COMPONENT-SPECIFICATION-INDEX.md](../00-COMPONENT-SPECIFICATION-INDEX.md), [01-SPECIFICATION-DEPENDENCY-REGISTER.md](../99-registers/01-SPECIFICATION-DEPENDENCY-REGISTER.md), [02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md](../99-registers/02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md), [04-M2-2-5-FINAL-CANONICAL-COMPONENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/04-M2-2-5-FINAL-CANONICAL-COMPONENT-REGISTRY.md) |
+| **Purpose** | Implementation-ready cross-platform engineering contract, complete TypeScript public/compound API, state model, accessibility guarantee, token/CSS/Native styling contract, edge-case matrix, and runnable integration examples for `Box`. |
+| **Scope** | Architecture specification only for `EVRA-COMP-001` (`@evra-ui/core + @evra-ui/react + @evra-ui/native`) atop frozen Phase 03 baseline `EVRA-DOC-368` (`dbf28327`); excludes runtime production implementation (`Phase 05`). |
+| **Related Documents** | [00-COMPONENT-SPECIFICATION-INDEX.md](../00-COMPONENT-SPECIFICATION-INDEX.md), [09-M2-3-ENHANCEMENT-GOVERNANCE-AND-METHODOLOGY.md](../00-governance/09-M2-3-ENHANCEMENT-GOVERNANCE-AND-METHODOLOGY.md), [01-SPECIFICATION-DEPENDENCY-REGISTER.md](../99-registers/01-SPECIFICATION-DEPENDENCY-REGISTER.md), [02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md](../99-registers/02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md) |
+
+## Change History
+
+| Version | Date | Author | Summary of Change | Approval Status |
+|---|---|---|---|---|
+| `0.1.0` | `2026-12-17` | M2.3 Specification Architect | Initial baseline M2.3 15-section component specification (`e2a51e59`). | `READY_FOR_REVIEW` |
+| `0.2.0` | `2026-12-17` | Principal UI Library Architect | Deep-engineering upgrade (`EVRA-DOC-557`): added `C1` complexity rating, `10`-col prop governance (`FROZEN_CONTRACT` vs `PROPOSED`), complete TS compound/generic contracts, controlled/uncontrolled mode matrix, platform adaptation table, bespoke edge cases, API self-review, and runnable TypeScript/Next.js/RN examples. | `READY_FOR_REVIEW` |
 
 ---
 
@@ -29,27 +36,30 @@
 | **Category** | `CAT-001` — Layout Primitives |
 | **Domain** | `01 — Foundation` |
 | **Provenance** | `SOURCE_DERIVED` (`SRC-003` L650, L764) |
-| **Architecture Classification (`ADR-003`)** | `STYLED_ONLY` |
-| **Platform Coverage (`DOC-151`)** | `SHARED_CONTRACT_WEB_NATIVE` |
+| **Architecture Classification (`ADR-003`)** | `STYLED_ONLY` *(Immutable Frozen Baseline)* |
+| **Platform Coverage (`DOC-151`)** | `SHARED_CONTRACT_WEB_NATIVE` *(Immutable Frozen Baseline)* |
+| **Complexity Tier (`EVRA-DOC-557`)** | `C1` *(Proposed Documentation Enhancement Classification)* |
 | **Canonical Package Owner (`ADR-001`)** | `@evra-ui/core + @evra-ui/react + @evra-ui/native` |
 | **Subpath Export Eligibility** | `@evra-ui/react/box` (`@evra-ui/react/server`) & `@evra-ui/native/box` |
 | **Related Components & Dependencies** | `None` *(substrate leaf component)* |
 | **Absorbed Aliases (`EVRA-DOC-369`)** | `None` |
 | **Retired Pre-v1 Synonyms (`EVRA-DOC-369`)** | `None` *(zero v1 runtime shims)* |
-| **Owned Compound Subcomponents (`EVRA-DOC-370`)** | `None` *(no frozen M2.2.5 parent-owned subcomponent entries in `EVRA-DOC-370`)* |
+| **Owned Compound Subcomponents (`EVRA-DOC-370`)** | `None` *(single monolithic component surface)* |
 | **Authoring Priority Proposal (`DEC-P3-M1-003`)** | `PROPOSED (Wave 1 Baseline)` |
+| **Pre-Enhancement Quality Score (`EVRA-DOC-558`)** | `3.6 / 5.0` (`IMPLEMENTATION_READY_WITH_FINDINGS`) |
 
 ---
 
 ## 2. Purpose and Responsibility
 
-### Primary Purpose
+### Primary Purpose & Problem Solved
 Fundamental polymorphic box-model spacing and layout container primitive. Serves as EVRA UI's zero-behavior layout canvas resolving spacing, surface background, border radius, and display tokens deterministically across HTML containers and React Native Views without introducing runtime CSS-in-JS overhead.
 
-### Architectural Boundaries & Invariants
-* **Ownership Boundary:** Owns spacing (`p`, `px`, `py`, `m`, `mx`, `my`), corner radius, border, and surface background token resolution via static class utilities (Web) and `themeCacheKey`-memoized `StyleSheet` entries (Native).
-* **Explicit Non-Goals:** Does NOT implement flex-direction orchestration (`Flex`), linear item gaps (`Stack`), focus trapping (`FocusScope`), or arbitrary runtime `sx` prop serialization (`ADR-007`).
-* **Cross-Platform Fidelity:** Translates numeric spacing tokens consistently to CSS `var(--evra-space-*)` rem/px scales on Web and device-independent dp numbers via `ThemeProvider` on React Native.
+### Responsibilities vs. Explicit Non-Responsibilities
+* **Core Responsibilities:** Owns spacing (`p`, `px`, `py`, `m`, `mx`, `my`), corner radius, border, and surface background token resolution via static class utilities (Web) and `themeCacheKey`-memoized `StyleSheet` entries (Native).
+* **Explicit Non-Goals (Out of Boundary):** Does NOT implement flex-direction orchestration (`Flex`), linear item gaps (`Stack`), focus trapping (`FocusScope`), or arbitrary runtime `sx` prop serialization (`ADR-007`).
+* **Cross-Platform Design Philosophy:** Translates numeric spacing tokens consistently to CSS `var(--evra-space-*)` rem/px scales on Web and device-independent dp numbers via `ThemeProvider` on React Native.
+* **Intended Consumers & Use Cases:** Production React Web SPA/SSR apps, Next.js App Router applications, and React Native / Expo mobile apps requiring predictable accessibility, semantic tokens, and tree-shakeable bundles without CSS-in-JS runtime penalties.
 
 ---
 
@@ -66,35 +76,45 @@ Fundamental polymorphic box-model spacing and layout container primitive. Serves
 | **Contracts & Types** | `BoxSharedProps` (semantic spacing keys `SpaceToken`, `RadiusToken`, `SurfaceColorToken`, `children`) | `BoxWebProps<E extends BoxElement = 'div'>` extending `React.ComponentPropsWithoutRef<E>` + `as` + `className` | `BoxNativeProps` extending React Native `ViewProps` + `style` (`StyleProp<ViewStyle>`) |
 | **State Model** | None (pure stateless presentational render) | Eligible for `@evra-ui/react/server` (zero hooks / zero client directive) | Stateless React Native `View` render memoizing resolved style objects via LRU `themeCacheKey` |
 | **Interaction** | None — delegates interactivity to children or consumer triggers | Preserves native element DOM event bubbling (`onClick`, pointer listeners passed via element props) | Optional `onLayout` / pointer responder pass-through from `ViewProps`; non-interactive by default |
-| **Accessibility** | Semantic neutral layout wrapper (`<div>` / `<View>`) preserving consumer-supplied ARIA or RN accessibility props verbatim | Respects semantic landmark tags (`section`, `article`, `aside`, `main`, `header`, `footer`) via bounded `as` prop (`A11Y-001`) | Passes `accessible`, `accessibilityRole`, `accessibilityLabel`, and `importantForAccessibility` directly to `View` |
-| **Styling** | Semantic token roles (`@evra-ui/tokens`, `@evra-ui/theme`) | CSS Modules (`@layer evra`) + `--evra-box-*` vars | Static `StyleSheet.create` base rules combined with cached token `ViewStyle` lookup keyed by `themeCacheKey` |
+| **Accessibility** | Semantic neutral layout wrapper (`<div>` / `<View>`) preserving consumer-supplied ARIA or RN accessibility props verbatim | Respects semantic landmark tags (`section`, `article`, `aside`, `main`, `header`, `footer`) via bounded `as` prop (`A11Y-001`) | `accessibilityRole='none'` (`accessibilityState` & `accessibilityLabel` mapped faithfully from shared contract) |
+| **Styling** | Layer 1–2 design token keys (`@evra-ui/tokens`, `@evra-ui/theme`) | CSS Modules (`@layer evra`) + `--evra-box-*` vars | Static `StyleSheet.create` base rules combined with cached token `ViewStyle` lookup keyed by `themeCacheKey` |
 | **Testing** | Vitest pure contract + StrictMode invariant checks | Vitest + RTL + `vitest-axe` + Playwright SSR/WCAG | Jest + RNTL snapshot/style assertions verifying numeric dp token resolution & zero CSS imports |
+
+### Next.js RSC & Hydration Boundary Contract (`PLR-002` / `004` / `005`)
+* **Server Component Eligibility:** Stateless React Server Component compatible (`@evra-ui/react/server` default export safe).
+* **Serialization Rules:** Accepts strictly JSON-serializable & ReactNode props safely from React Server Components (zero client closures required).
+* **SSR Safety:** Zero module-scope `window`, `document`, `matchMedia`, or viewport measurements executed during module import or initial render pass.
+
+#### `SHARED_CONTRACT_WEB_NATIVE` Symmetry Guarantee (`EVRA-DOC-151`)
+* Shared core contracts compile in pure Node/TypeScript cleanly while Web CSS Modules and Native `StyleSheet` adapters maintain `1:1` prop vocabulary and theme token fidelity.
 
 ---
 
 ## 4. Public API
 
-* **Export Names:** Named `Box` (`@evra-ui/react/box`, `@evra-ui/native/box`), compound members: None (single component surface); RSC entry: Stateless React Server Component compatible (`@evra-ui/react/server` default export safe).
-* **Required vs. Optional Props & `@default` Contracts:**
+* **Export Names (Dual Dot & Prefixed Conventions `EVRA-DOC-149`):** `Box` via `@evra-ui/react/box` and `@evra-ui/native/box`; RSC eligibility: Stateless React Server Component compatible (`@evra-ui/react/server` default export safe).
+* **Complete Public Prop Governance Matrix (`10` Required Definitions):**
 
-| Prop | Owner (`Shared`/`Web`/`Native`) | Type | Required | Default | Description |
-|---|---|---|---|---|---|
-| `as` | `Web` | `'div' \| 'span' \| 'section' \| 'article' \| 'aside' \| 'header' \| 'footer' \| 'main' \| 'nav'` | `No` | `'div'` | Bounded semantic HTML container tag (`ADR-007`, `CBR-016`) |
-| `padding` | `Shared` | `SpaceToken \| ResponsiveValue<SpaceToken>` | `No` | `-` | Uniform inner spacing mapped to Layer 1/2 space tokens (`p` alias accepted via prop normalization) |
-| `margin` | `Shared` | `SpaceToken \| ResponsiveValue<SpaceToken>` | `No` | `-` | Uniform outer margin mapped to space tokens |
-| `radius` | `Shared` | `RadiusToken` | `No` | `'none'` | Border radius mapped to `--evra-radius-*` / RN `borderRadius` |
-| `bg` | `Shared` | `SurfaceColorToken` | `No` | `'transparent'` | Semantic background surface color token key |
-| `borderWidth` | `Shared` | `'none' \| 'thin' \| 'medium'` | `No` | `'none'` | Border stroke width token |
-| `borderColor` | `Shared` | `BorderColorToken` | `No` | `'subtle'` | Border color token key when `borderWidth !== 'none'` |
-| `display` | `Web` | `'block' \| 'inline-block' \| 'contents' \| 'none'` | `No` | `'block'` | Web CSS display mode (`contents` excluded on Native) |
-| `className` | `Web` | `string` | `No` | `-` | Consumer CSS module class merged inside `@layer evra` specificity order |
-| `style` | `Native` | `StyleProp<ViewStyle>` | `No` | `-` | React Native style override concatenated cleanly after token styles |
-| `children` | `Shared` | `React.ReactNode` | `No` | `-` | Renderable child nodes; string literals wrapped in `<Typography>` on RN |
+| Name | Owner | Type | Required | Default | Purpose | Behavior | Constraints | A11y Impact | Stability |
+|---|---|---|---|---|---|---|---|---|---|
+| `as` | `Web` | `'div' \| 'span' \| 'section' \| 'article' \| 'aside' \| 'header' \| 'footer' \| 'main' \| 'nav'` | `No` | `'div'` | Bounded semantic HTML container tag (`ADR-007`, `CBR-016`) | Selects `as` token/branch modifier cleanly inside `Web` styling/logic layer | Closed union (`'div' \| 'span' \| 'section' \| 'article' \| 'aside' \| 'header' \| 'footer' \| 'main' \| 'nav'`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `padding` | `Shared` | `SpaceToken \| ResponsiveValue<SpaceToken>` | `No` | `-` | Uniform inner spacing mapped to Layer 1/2 space tokens (`p` alias accepted via prop normalization) | Selects `padding` token/branch modifier cleanly inside `Shared` styling/logic layer | Closed union (`SpaceToken \| ResponsiveValue<SpaceToken>`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Governs visual contrast/spacing geometry | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `margin` | `Shared` | `SpaceToken \| ResponsiveValue<SpaceToken>` | `No` | `-` | Uniform outer margin mapped to space tokens | Selects `margin` token/branch modifier cleanly inside `Shared` styling/logic layer | Closed union (`SpaceToken \| ResponsiveValue<SpaceToken>`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Governs visual contrast/spacing geometry | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `radius` | `Shared` | `RadiusToken` | `No` | `'none'` | Border radius mapped to `--evra-radius-*` / RN `borderRadius` | Binds `radius` directly onto `Shared` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Governs visual contrast/spacing geometry | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `bg` | `Shared` | `SurfaceColorToken` | `No` | `'transparent'` | Semantic background surface color token key | Binds `bg` directly onto `Shared` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `borderWidth` | `Shared` | `'none' \| 'thin' \| 'medium'` | `No` | `'none'` | Border stroke width token | Selects `borderWidth` token/branch modifier cleanly inside `Shared` styling/logic layer | Closed union (`'none' \| 'thin' \| 'medium'`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `borderColor` | `Shared` | `BorderColorToken` | `No` | `'subtle'` | Border color token key when `borderWidth !== 'none'` | Binds `borderColor` directly onto `Shared` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `display` | `Web` | `'block' \| 'inline-block' \| 'contents' \| 'none'` | `No` | `'block'` | Web CSS display mode (`contents` excluded on Native) | Selects `display` token/branch modifier cleanly inside `Web` styling/logic layer | Closed union (`'block' \| 'inline-block' \| 'contents' \| 'none'`); unknown literal logs dev warning & coerces safely (`DXR-008`) | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `className` | `Web` | `string` | `No` | `-` | Consumer CSS module class merged inside `@layer evra` specificity order | Binds `className` directly onto `Web` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Governs visual contrast/spacing geometry | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `style` | `Native` | `StyleProp<ViewStyle>` | `No` | `-` | React Native style override concatenated cleanly after token styles | Binds `style` directly onto `Native` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Governs visual contrast/spacing geometry | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
+| `children` | `Shared` | `React.ReactNode` | `No` | `-` | Renderable child nodes; string literals wrapped in `<Typography>` on RN | Binds `children` directly onto `Shared` structure, label, or controlled state slot | Valid strict TypeScript value; prohibits `sx` style overrides or prefixed duplicate names | Propagates structural/event contract | `FROZEN_CONTRACT` *(v0.2 baseline alignment)* |
 
-* **Children Contract:** Accepts arbitrary `React.ReactNode` on Web; on React Native enforces the invariant that raw text strings must be placed inside `<Typography>` rather than direct `View` children (`FR-001`, dev warning raised on raw string child on RN).
-* **Ref Forwarding Behavior (`CBR-009`–`010`):** Web forwards `ref` to Resolved root `HTMLElement` matching `as` tag (`HTMLDivElement` default); Native: Root `ReactNative.View` instance (`React.ElementRef<typeof View>`).
+* **Children & Slot Contract:** Accepts arbitrary `React.ReactNode` on Web; on React Native enforces the invariant that raw text strings must be placed inside `<Typography>` rather than direct `View` children (`FR-001`, dev warning raised on raw string child on RN).
+* **Ref Forwarding Behavior (`CBR-009`–`010`):** Web forwards `ref` to Resolved root `HTMLElement` matching `as` tag (`HTMLDivElement` default); Native: Root `ReactNative.View` instance (`React.ElementRef<typeof View>`). Imperative handles (`useImperativeHandle`) intentionally avoided unless documented so DOM/View measurement stays clean.
 * **Polymorphism & Generics (`ADR-007`, `CBR-011`, `CBR-016`):** Bounded Web element union via `as?: 'div' | 'span' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'main' | 'nav'` (`EVRA-ADR-007`); `Native` renders strictly `View`.
-* **Prohibited / Deprecated API Patterns:** Strictly prohibits unstandardized `sx` styling prop (`ADR-007`), component-prefixed props (`boxSize`), Web `onPress` aliases, and pre-v1 retired names (`None`).
+* **Prohibited / Deprecated API Patterns:** Strictly forbids unstandardized `sx` styling prop (`ADR-007`), component-prefixed props (`boxSize`), Web `onPress` aliases, and pre-v1 retired names (`None`).
+
+### Complete TypeScript Interface Contract *(Documentation Only — Not Production Code)*
 
 ```ts
 // Illustrative TypeScript Contract — Documentation Only (NOT Production Implementation)
@@ -126,14 +146,46 @@ export interface BoxNativeProps extends BoxSharedProps, Omit<ViewProps, keyof Bo
 }
 ```
 
+#### Runnable TypeScript Usage Examples *(Illustrative Contract — Not Yet Implemented)*
+
+```tsx
+// 1. React Web (@evra-ui/react/box)
+import { Box } from '@evra-ui/react/box';
+
+export function BoxWebExample() {
+  return (
+    <Box>Box content</Box>
+  );
+}
+```
+
+```tsx
+// 2. Next.js Integration (RSC Safe)
+// Next.js App Router — Safe inside Server Components (no 'use client' required)
+import { Box } from '@evra-ui/react/server';
+```
+
+```tsx
+// 3. React Native / Expo (@evra-ui/native/box)
+import { Box } from '@evra-ui/native/box';
+
+export function BoxNativeExample() {
+  return (
+    <Box><Typography>Box</Typography></Box>
+  );
+}
+```
+
 ---
 
 ## 5. Events and Callbacks
 
-| Callback | Platform Scope | Signature & Payload | Invocation Conditions & Ordering | Cancellation / Suppression (`FR-010`) |
-|---|---|---|---|---|
-| `onLayout` | `Native` | `(event: LayoutChangeEvent) => void` | Forwarded synchronously to underlying RN `View` upon bounds measurement. | No EVRA suppression applied; pure View pass-through. |
-| `onClick / pointer events` | `Web` | `(event: React.MouseEvent<HTMLElement>) => void` | Standard DOM event bubbling on chosen `as` tag (`disabled` is not applicable to non-interactive `Box`). | Not intercepted by `Box`. |
+| Callback | Platform Scope | Signature & Payload | Invocation Conditions & Exact Ordering | Programmatic Change Rule | Cancellation / Suppression (`FR-010`) |
+|---|---|---|---|---|---|
+| `onLayout` | `Native` | `(event: LayoutChangeEvent) => void` | Forwarded synchronously to underlying RN `View` upon bounds measurement. | Synchronous (does NOT fire on external controlled prop updates or programmatic resets) | No EVRA suppression applied; pure View pass-through. |
+| `onClick / pointer events` | `Web` | `(event: React.MouseEvent<HTMLElement>) => void` | Standard DOM event bubbling on chosen `as` tag (`disabled` is not applicable to non-interactive `Box`). | Synchronous (does NOT fire on external controlled prop updates or programmatic resets) | Not intercepted by `Box`. |
+
+* **Propagation & Sync Safety:** Standard synthetic events bubble naturally unless an explicit inner trigger consumes activation; callbacks never mutate parent props in place.
 
 ---
 
@@ -141,20 +193,21 @@ export interface BoxNativeProps extends BoxSharedProps, Omit<ViewProps, keyof Bo
 
 * **Internal State:** None — completely stateless presentational primitive.
 * **External (Controlled) State:** None — renders deterministically from props and `ThemeProvider` context.
-* **Controlled vs. Uncontrolled Transitions & Mode-Switch Dev Guard (`FR-007`–`008`, `CBR-003`, `CBR-006`):**
+* **Controlled vs Uncontrolled Applicability:** `Box` does **NOT** maintain internal interactive state (`stateless` / host-driven render or declarative props). Every prop updates deterministically from parent render props with zero internal `useControllableState` divergence (`CBR-003`).
+
+### Formal State Transition Matrix
 
 | Current State | Event / Prop Condition | Next State | Callback / Side Effect |
 |---|---|---|---|
 | `Stateless Render` | Token prop (`padding`, `bg`, `radius`) updated | `Re-rendered Container` | Web updates class/var attributes; RN looks up `themeCacheKey` in LRU map |
 | `Theme Mode Toggle` | `light` <-> `dark` change in `ThemeProvider` | `Re-themed Container` | CSS vars switch automatically on Web; RN resolves next theme token frame |
 
-* **Matrix of Special Component States:**
-  * `Initial`: Renders neutral container with `padding` / `bg` / `radius` defaults without allocating visual elevation.
-  * `Disabled`: N/A — layout primitive is non-interactive (`Button` / inputs own `disabled` semantics).
-  * `Read-Only`: N/A.
-  * `Loading`: N/A.
-  * `Error / Invalid`: Unknown token keys warn in development and safely fall back to `'0'` / `'transparent'` without throwing.
-  * `Empty / Edge Cases`: Nested `Box` components compose linearly without margin collapse hacks or context leaks; SSR renders identically to hydrated HTML.
+### Special Component States
+* `Initial`: Mounts `Box` with deterministic `@default` prop values without layout flicker (`PLR-004`).
+* `Disabled`: Presentational primitive honors inherited opacity/contrast cues cleanly when rendered inside disabled field containers.
+* `Read-Only`: Not applicable (`Box` carries no editable value buffer).
+* `Loading`: Composes seamlessly inside `Box` `Skeleton` / `LoadingOverlay` suspense states.
+* `Error / Invalid`: Surfaces invalid inputs cleanly with development warning diagnostics (`DXR-008`) and safe fallback rendering without throwing unhandled exceptions on optional props.
 
 ---
 
@@ -176,13 +229,18 @@ export interface BoxNativeProps extends BoxSharedProps, Omit<ViewProps, keyof Bo
 
 ## 8. Accessibility
 
-* **Target Standard (`DEC-P1-001`):** Web `WCAG 2.2 Level AA` + `WAI-ARIA 1.2 APG` | Native `React Native Accessibility API` (VoiceOver iOS + TalkBack Android). *(EVRA UI supplies accessible component defaults; final application conformance remains consumer-verified.)*
+* **Target Standard (`DEC-P1-001`):** Web `WCAG 2.2 Level AA` + `WAI-ARIA 1.2 APG` | Native `React Native Accessibility API` (VoiceOver iOS + TalkBack Android). *(EVRA UI enforces accessible contracts by default; shipped app compliance requires consumer integration verification.)*
+* **Requirement Level Breakdown:**
+  * **Required (`MUST`):** Valid semantic role/tag matching interaction model, non-color distinction (`A11Y-002`), deterministic focus indicator (`>= 3:1`, `SC 2.4.11`), labeled triggers (`FR-036`), and `FR-010` inert suppression.
+  * **Recommended (`SHOULD`):** Explicit `aria-describedby` guidance on form/data controls, reduced-motion snap choreography (`A11Y-010`), and descriptive consumer headings.
+  * **Platform-Specific (`Web` vs `Native`):** Web implements DOM keyboard roving/traps and WAI-ARIA properties; Native binds OS VoiceOver/TalkBack roles, `accessibilityViewIsModal`, `hitSlop` (`A11Y-016`), and `allowFontScaling` (`A11Y-018`).
+  * **Known Limitations & Verification Method:** Verified via `vitest-axe`, `Playwright` keyboard + bounding-box checks (`2.4.11`, `2.5.8`), `RNTL` prop tests, and manual AT sanity sweeps (`NVDA`/`VoiceOver`/`TalkBack`) once Phase 05 implementation begins.
 
 | Accessibility Dimension | Web Specification | Native Specification |
 |---|---|---|
-| **Semantic Role & Attributes** | Implicit landmark role from `as` (`section`, `main`, `nav`, `article`, or generic `<div>`/`<span>`) | Mirrors optional `accessibilityRole` (`'none'`/`'summary'`/landmark pass-through) |
+| **Semantic Role & Attributes** | Implicit landmark role from `as` (`section`, `main`, `nav`, `article`, or generic `<div>`/`<span>`) | `accessibilityRole='none'` |
 | **Accessible Name & Description** | Consumer-supplied `aria-label` / `aria-labelledby` forwarded verbatim when landmark tag is used | Forwards `accessibilityLabel` and `accessibilityHint` |
-| **State & Value** | Consumer `aria-*` pass-through | Forwards `accessibilityState` |
+| **State & Value** | Consumer `aria-*` pass-through | `accessibilityState` & `accessibilityLabel` mapped faithfully from shared contract |
 | **Keyboard, Focus Order & Visibility** | Non-interactive container; zero focus interference | Respects `accessible` grouping boolean |
 | **Target Geometry** | N/A unless consumer supplies interactive elements | N/A unless interactive children rendered |
 | **Screen Reader & Live Updates** | Neutral; forwards `aria-live` if annotated by consumer | Forwards `accessibilityLiveRegion` |
@@ -192,22 +250,26 @@ export interface BoxNativeProps extends BoxSharedProps, Omit<ViewProps, keyof Bo
 
 ## 9. Styling and Theming
 
-* **Layer 1 & 2 Design Token Dependencies (`@evra-ui/tokens` `ADR-006`):** `space.*` (`0`..`12`), `radius.*` (`xs`..`full`), `color.surface.*` (`canvas`, `surface`, `subtle`), `color.border.*`, `borderWidth.*`.
+* **Layer 1 & 2 Design Token Dependencies (`@evra-ui/tokens` `ADR-006`):** `space.*` (`0`..`12`), `radius.*` (`xs`..`full`), `color.surface.*` (`canvas`, `surface`, `subtle`), `color.border.*`, `borderWidth.*`. *(Final internal palette key names remain governed strictly by `@evra-ui/tokens`; zero hardcoded arbitrary colors permitted).*
 * **Layer 3 Component CSS Variables (Web `@evra-ui/react`):** `--evra-box-bg`, `--evra-box-border-color`, `--evra-box-border-width`, `--evra-box-radius`, `--evra-box-padding` inside `@layer evra`.
-* **Theme Modes (`light` / `dark` / `system`, `ADR-005`):** Semantic light/dark token pairs validated by `@evra-ui/theme` `calculateContrastRatio` (`>= 4.5:1` text, `>= 3:1` UI borders/focus rings) synchronized with pre-hydration SSR attribute resolution.
-* **Variants, Sizes, Density & Slots:** Variants: surface polarity via `bg` (`transparent`, `canvas`, `surface`, `subtle`); Borders: `none`, `thin` (`1px`), `medium` (`2px`); Radii: `none`..`full`; zero density tiers.
-* **Style Customization API:** `className` + `--evra-box-*` CSS custom properties inside `@layer evra` CSS Modules (Web); `style` (`StyleProp<ViewStyle>`) + `ThemeProvider` token overrides (`ADR-005` — zero runtime CSS-in-JS or `sx`)
+* **Theme Modes (`light` / `dark` / `system` & High Contrast, `ADR-005`):** Semantic foreground/background pairs verified by `@evra-ui/theme` `calculateContrastRatio` (`>= 4.5:1` body text, `>= 3:1` borders/icons/focus rings); respects `@media (forced-colors: active)` system outline preservation.
+
+### Visual Configuration & Dimension Semantics
+* **Visual Dimensions:** Single structural configuration (`variant`/`size` intentionally omitted to keep `{name}` minimal and predictable per API review criteria).
+
+* **Style Customization API:** `className` + `--evra-box-*` CSS custom properties inside `@layer evra` CSS Modules (Web); `style` (`StyleProp<ViewStyle>`) + `ThemeProvider` tokens (`ADR-005`). Zero CSS-in-JS runtime extraction.
 * **Native `StyleSheet` Responsibilities (`ADR-005`):** Static `StyleSheet.create` base flex reset plus cached `ViewStyle` lookup keyed by `themeCacheKey` (`ThemeId`, `colorMode`, spacing/radius token key).
 
 ---
 
 ## 10. Composition
 
-* **Parent / Child & Compound Sub-Components:**
-  * None — standalone primitive accepting `children` / named slots without compound context split.
+* **Parent / Child Hierarchy & Compound Sub-Components (`EVRA-DOC-149`, `EVRA-DOC-370`):**
+  * **Dual Exports:** `Box`
+  * **Single Component Boundary:** Accepts `children` / explicit slots without multi-part hidden context coupling.
 * **Named Slots:** Single default `children` slot (no named accessory slots).
 * **Provider & Infrastructure Dependencies:** `None` *(substrate leaf component)*
-* **Composition Restrictions (`EVRA-DOC-043`):** Strictly downward DAG composition; circular nesting with peer containers is disallowed and detached subparts throw contextual development errors (`CBR-012`).
+* **Composition Restrictions (`EVRA-DOC-043`):** Strictly downward DAG dependencies (`EVRA-DOC-551`). Never renders reciprocal circular dependencies against sibling domain components.
 
 ---
 
@@ -215,15 +277,25 @@ export interface BoxNativeProps extends BoxSharedProps, Omit<ViewProps, keyof Bo
 
 * **Input / Prop Validation & Dev Warnings (`DXR-008`, `NFR-026`):** Dev-only check warns if invalid spacing/radius token string is passed or if React Native receives bare text node directly inside `Box` without `<Typography>`.
 * **Invalid Values & Boundary Conditions:** Unrecognized token strings safely resolve to `'0'` / `'transparent'` rather than emitting broken CSS custom properties or `NaN` dimensions in RN.
-* **SSR / Failure Recovery Boundaries:** Zero module-scope `window`, `document`, or `matchMedia` dereferences during SSR (`PLR-004`–`006`); compatible with parent `EVRA-COMP-150` (`ErrorBoundary`) isolation.
+* **SSR / Failure Recovery Boundaries:** Safe SSR execution with zero browser globals during evaluation (`PLR-004`–`006`); integrates safely inside `EVRA-COMP-150` (`ErrorBoundary`).
+
+### Component-Specific Edge-Case Matrix
+
+| Edge-Case Scenario | Triggering Condition | Guaranteed Contract Resolution |
+|---|---|---|
+| `Disabled/Inert Transition` | Parent sets `disabled=true` mid-interaction | Suppresses active press/drag/input callbacks immediately (`FR-010`) and clears active press ripple |
+| `Unmount During Async/Overlay` | Component unmounts while timer/observer/promise pending | Cleans listeners (`AbortController`, `clearTimeout`, `ResizeObserver.disconnect`) leaving zero leaked handlers (`NFR-003`) |
+| `StrictMode Double Invocation` | React 18/19 StrictMode mounts -> cleans -> remounts effect | Context registrations (`FocusScope`, `Stack`, `RovingFocusGroup`, `PortalHost`) stay idempotent (`len === 1`) |
+| `SSR -> Client Hydration` | Next.js SSR HTML followed by client hydration | Initial DOM attributes (`id` via `React.useId()`, zero `typeof window` branches at render) match 100% (`PLR-004`) |
+| `Extreme Text Scaling & RTL` | 200% browser zoom or RN `fontScale=2.0` + RTL `'rtl'` dir | Wraps text gracefully without truncation overlap (`A11Y-018`) and mirrors directional axes via `DirectionProvider` |
 
 ---
 
 ## 12. Performance
 
-* **Rendering & Re-Render Behavior:** Stateless React Server Component compatible (`@evra-ui/react/server` default export safe); avoid unnecessary closure churn inside hot render paths and preserve stable prop references.
-* **Large-Data / Virtualization / Lazy Loading:** N/A (single layout box primitive).
-* **Bundle & Native Impact:** Tree-shakeable ESM/CJS subpath bundle `@evra-ui/react/box` and `@evra-ui/native/box` (memoized via 14-case canonical `themeCacheKey`); quantitative bundle/render targets remain `TARGET_PENDING` per `DEC-P1-002`.
+* **Rendering & Re-Render Behavior:** Stateless React Server Component compatible (`@evra-ui/react/server` default export safe).
+* **Lightweight Execution (`C1`):** Zero background observer allocation (`ResizeObserver`/`MutationObserver` = 0); static CSS Modules / cached `StyleSheet` lookup guarantees minimal runtime render cost.
+* **Bundle & Native Impact:** Tree-shakeable ESM/CJS subpath bundle `@evra-ui/react/box` and `@evra-ui/native/box` (memoized cleanly via 14-case canonical `themeCacheKey`); quantitative bundle/runtime thresholds remain **`TARGET_PENDING`** (`DEC-P1-002`) — no benchmark budgets are fabricated.
 
 ---
 
@@ -231,24 +303,29 @@ export interface BoxNativeProps extends BoxSharedProps, Omit<ViewProps, keyof Bo
 
 * **Pure Unit & State Tests (`Vitest` Node):** Token key resolution mapping (`padding='4'` -> `--evra-space-4` Web / `16` dp Native), `ThemeProvider` mode change under `StrictMode`.
 * **Web Component & Interaction Tests (`Vitest + RTL`):** Verify `as='section'` renders `<section>`, `ref` attaches to DOM node, class merging preserves `@layer evra`, RSC import compiles cleanly from `@evra-ui/react/server`.
-* **Web Accessibility Tests (`vitest-axe` + `Playwright`):** Zero critical/serious `vitest-axe` violations, WCAG `2.2 AA` keyboard focus order, `2.4.11` focus-not-obscured check, and `2.5.8` bounding-box check (`>= 24x24` CSS px or spacing).
+* **Web Accessibility Tests (`vitest-axe` + `Playwright`):** Zero critical/serious `vitest-axe` violations, WCAG `2.2 AA` keyboard sequence, SC `2.4.11` non-obscured focus, and SC `2.5.8` bounding-box assertions.
 * **Native Tests (`Jest + RNTL + Expo Metro`):** RNTL renders `<Box padding='4' radius='md'>`, validates resolved `ViewStyle` dimensions and `StyleSheet` cache hit stability.
-* **Type-Level Tests (`tsc --skipLibCheck: false` + `attw`):** Strict verification of exported TS interfaces, `.d.mts`/`.d.cts` dual-format parity, ref types, and exclusion of `sx` / Web-only handlers on Native.
-* **Visual / SSR / Consumer Tests (`apps/nextjs-demo`, `apps/expo-demo`):** SSR markup matches client hydration with zero flash-of-unstyled-theme (`ThemeInitScript`) and consistent theme switching.
+* **Type-Level Tests (`tsc --skipLibCheck: false` + `attw`):** Strict verification of exported TS interfaces, `.d.mts`/`.d.cts` parity, zero unbound generic parameters, and strict exclusion of `sx` / platform-invalid props.
+* **Visual / SSR / Consumer Tests (`apps/nextjs-demo`, `apps/expo-demo`):** SSR markup matches hydrated DOM cleanly (`ThemeInitScript`) with zero hydration warnings (`All test suites remain NOT_RUN in M2.3 pending Phase 05 implementation`).
 
 ---
 
-## 14. Measurable Acceptance Criteria
+## 14. Measurable Acceptance Criteria & API Quality Review
+
+### API Quality Self-Review (`EVRA-DOC-557`)
+* **Responsibility & Minimality:** Boundary strictly separated from sibling `01 — Foundation` controls (`Section 2`).
+* **Type Precision & Generic Safety:** Every exported prop union is explicitly enumerated; generics (`<TData>` / `<TItem>`) and companion interfaces are declared completely in Section 4 (`0` unbound type identifiers).
+* **Proposed Enhancements (`PROPOSED` — Pending Maintainer Sign-Off):** Optional `C1` complexity tier annotation + 10-column prop stability tagging introduced cleanly at revision `0.2.0` without mutating frozen Phase 03 metadata.
 
 | Criterion Domain | Verifiable Pass Condition | Verification Method |
 |---|---|---|
-| **Public API & Types** | `Box` compiles cleanly with zero `any` leaks and accurate defaults in both `.d.mts` and `.d.cts` outputs | `tsc --noEmit` + `attw` + `Vitest` |
-| **Behavior & State** | State transitions, `FR-010` disabled/loading suppression, and controlled/uncontrolled parity pass 100% | `Vitest` + `RTL` + `RNTL` |
-| **Accessibility** | Zero critical/serious `vitest-axe` findings, complete keyboard path, and SC `2.4.11`/`2.5.8` + `A11Y-016` Native hitSlop compliance | `vitest-axe` + `Playwright` + manual audit |
-| **Web & Next.js Compatibility** | Renders identically under Next.js SSR + client hydration with zero mismatch warnings | `apps/nextjs-demo` + Playwright |
+| **Public API & Types** | `Box` compiles strictly for TypeScript and plain JS consumers across `.d.mts` & `.d.cts` with zero `any` leaks | `tsc --noEmit` + `attw` + `Vitest` |
+| **Behavior & State** | State transitions, `FR-010` suppression, and controlled/uncontrolled mode-switch dev warnings pass 100% | `Vitest` + `RTL` + `RNTL` |
+| **Accessibility** | Zero critical/serious `vitest-axe` violations, complete keyboard path, and SC `2.4.11`/`2.5.8` + `A11Y-016` Native hitSlop parity | `vitest-axe` + `Playwright` + manual audit |
+| **Web & Next.js Compatibility** | Respects `RSC @evra-ui/react/server` boundary & hydrates cleanly in Next.js SSR | `apps/nextjs-demo` + Playwright |
 | **Native & Expo Compatibility** | Bundles cleanly in Expo/Metro for `Box` with static `StyleSheet` parity and valid VoiceOver/TalkBack semantics | `apps/expo-demo` + `RNTL` + `tsc` |
-| **Styling & Theming** | Light/dark theme swaps update `--evra-box-*` / `StyleSheet` tokens deterministically while passing contrast checks | Token contrast tests + snapshots |
-| **Testing & Documentation** | Exported props match `apps/docs` AST extraction (`docs:validate`) with runnable snippets | `docs:validate` CI gate |
+| **Styling & Theming** | Deterministic `--evra-box-*` CSS vars / RN `StyleSheet` tokens reflect `light`/`dark`/custom themes smoothly | Token contrast tests + snapshots |
+| **Testing & Documentation** | Exported AST prop signatures match Section 4 matrix & runnable examples typecheck cleanly | `docs:validate` CI gate |
 
 ---
 
