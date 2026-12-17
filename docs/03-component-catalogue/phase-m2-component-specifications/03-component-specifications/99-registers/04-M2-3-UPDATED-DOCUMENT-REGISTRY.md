@@ -1,22 +1,22 @@
-# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`556`)
+# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`563`)
 
 | Field | Value |
 |---|---|
 | **Document ID** | `EVRA-DOC-554` |
-| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`556`) |
-| **Version** | `1.0.0` |
+| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`563`) |
+| **Version** | `1.1.0` *(Reconciled post v0.2.0 Deep-Engineering Enhancement)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Documentation Governance Engineer |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Extend frozen registry `EVRA-DOC-385` with all `170` new Phase 04 Milestone M2.3 deliverables (`EVRA-DOC-387`–`556`), yielding `567` cleanly indexed `.md` artifacts (`0` gaps, `0` duplicates). |
-| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `556` sequential `EVRA-DOC` documents). |
-| **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [06-M2-3-COMPLETION-AND-HANDOVER-REPORT.md](./06-M2-3-COMPLETION-AND-HANDOVER-REPORT.md) |
+| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records plus all Phase 04 M2.3 specifications (`v0.2.0`) and deep-engineering deliverables (`EVRA-DOC-387`–`563`), totaling `574` indexed `.md` artifacts. |
+| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `563` sequential `EVRA-DOC` documents). |
+| **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [11-M2-3-ENHANCEMENT-COMPLETION-AND-HANDOVER.md](./11-M2-3-ENHANCEMENT-COMPLETION-AND-HANDOVER.md) |
 
 ---
 
-## 1. Master Repository Document & ADR Registry (`567` Artifacts Total)
+## 1. Master Repository Document & ADR Registry (`574` Artifacts Total)
 
 | Identifier | Relative Path (`docs/`) | Title | Status |
 |---|---|---|---|
@@ -584,6 +584,13 @@
 | `EVRA-DOC-551` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/01-SPECIFICATION-DEPENDENCY-REGISTER.md` | Phase 04 M2.3 — Specification Dependency Register & Acyclic DAG (EVRA-COMP-001–155) | `READY_FOR_REVIEW` |
 | `EVRA-DOC-552` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md` | Phase 04 M2.3 — Bidirectional Requirements Traceability Matrix (186 Reqs <-> 155 Specs) | `READY_FOR_REVIEW` |
 | `EVRA-DOC-553` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/03-M2-3-VERIFICATION-AND-QA-REPORT.md` | Phase 04 M2.3 — Independent Verification and Quality Assurance Report | `READY_FOR_REVIEW` |
-| `EVRA-DOC-554` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/04-M2-3-UPDATED-DOCUMENT-REGISTRY.md` | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`556`) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-554` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/04-M2-3-UPDATED-DOCUMENT-REGISTRY.md` | Phase 04 M2.3 — Updated Repository Document & ADR Registry (EVRA-DOC-001–556) | `READY_FOR_REVIEW` |
 | `EVRA-DOC-555` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/05-M2-3-RISKS-AND-NON-EXECUTED-GATES.md` | Phase 04 M2.3 — Risks, Limitations and Non-Executed Verification Gates | `READY_FOR_REVIEW` |
 | `EVRA-DOC-556` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/06-M2-3-COMPLETION-AND-HANDOVER-REPORT.md` | Phase 04 M2.3 — Milestone Completion and Maintainer Handover Report | `READY_FOR_REVIEW` |
+| `EVRA-DOC-557` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/09-M2-3-ENHANCEMENT-GOVERNANCE-AND-METHODOLOGY.md` | Phase 04 M2.3 — Deep-Engineering Specification Enhancement Governance & Methodology | `READY_FOR_REVIEW` |
+| `EVRA-DOC-558` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/10-M2-3-INITIAL-DISCOVERY-AND-GAP-REPORT.md` | Phase 04 M2.3 — Live Repository Discovery & Quality Gap Analysis Report | `READY_FOR_REVIEW` |
+| `EVRA-DOC-559` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/07-M2-3-COMPONENT-QUALITY-ASSESSMENT.md` | Phase 04 M2.3 — Complete 155-Component Quality Assessment Scorecard | `READY_FOR_REVIEW` |
+| `EVRA-DOC-560` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/08-M2-3-API-CONSISTENCY-MATRIX.md` | Phase 04 M2.3 — Cross-Component API Consistency Matrix (155 Specs) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-561` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/09-M2-3-RISK-AND-PROPOSED-DECISION-REGISTER.md` | Phase 04 M2.3 — Risks & Proposed API Decision Register | `READY_FOR_REVIEW` |
+| `EVRA-DOC-562` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/10-M2-3-ENHANCEMENT-INDEPENDENT-QA-REPORT.md` | Phase 04 M2.3 — Independent Deep-Engineering Verification & QA Report | `READY_FOR_REVIEW` |
+| `EVRA-DOC-563` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/11-M2-3-ENHANCEMENT-COMPLETION-AND-HANDOVER.md` | Phase 04 M2.3 — Deep-Engineering Enhancement Completion & Maintainer Handover Report | `READY_FOR_REVIEW` |
