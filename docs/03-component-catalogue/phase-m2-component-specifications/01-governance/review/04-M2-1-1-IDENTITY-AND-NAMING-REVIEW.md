@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-158` |
 | **Title** | Phase 03 M2.1.1 — Component Identity, Naming & Versioning Review (Dimension C) |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — Historical Independent Review Record Ratified `M2.1.2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Independent Technical & Governance Reviewer |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Review & Decision) |
+| **Reviewer** | Maintainer (`Ezhil` — Formally Reviewed & Ratified `2026-12-17`) |
 | **Purpose** | Independently verify Dimension C (Component Identity and Naming Standard) on `EVRA-DOC-149` (`03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md`, lines `1`–`70`). |
 | **Scope** | Validate `EVRA-COMP-NNN` ID format, `EVRA-DOC-XXX` pairing, canonical category ownership rules, provenance tracking (`SOURCE_DERIVED`, `PROPOSED (Source-Adapted)`, `PROPOSED`), public PascalCase / kebab-case naming rules, package placement rules, and **specification versioning & component renaming governance**. |
 | **Related Documents** | [03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md](../03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [ADR-001-monorepo-package-naming-and-topology.md](../../../../02-architecture/adr/ADR-001-monorepo-package-naming-and-topology.md), [ADR-009-build-distribution-esm-cjs-and-package-exports.md](../../../../02-architecture/adr/ADR-009-build-distribution-esm-cjs-and-package-exports.md) |

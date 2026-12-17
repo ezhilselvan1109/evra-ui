@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-153` |
 | **Title** | Phase 03 M2.1 — Specification Governance Validation Report |
 | **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — Historical M2.1 Validation Record Ratified `M2.1.2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Specification QA Auditor |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.1 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Validate M2.1 governance deliverables (`EVRA-DOC-147`–`152`) against all 11 accepted Phase 02 ADRs, M1 ratified taxonomy invariants (`DEC-P3-M1-001`–`003`), Phase 01 requirements baseline, and documentation QA rules. |
 | **Scope** | Covers `EVRA-DOC-147` through `EVRA-DOC-154` under `phase-m2-component-specifications/01-governance/`. |
 | **Related Documents** | [01-M2-1-SPECIFICATION-GOVERNANCE-OVERVIEW.md](./01-M2-1-SPECIFICATION-GOVERNANCE-OVERVIEW.md)–[06-SPECIFICATION-ACCEPTANCE-CHECKLIST.md](./06-SPECIFICATION-ACCEPTANCE-CHECKLIST.md), [08-M2-1-COMPLETION-AND-HANDOVER-REPORT.md](./08-M2-1-COMPLETION-AND-HANDOVER-REPORT.md) |

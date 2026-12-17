@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-150` |
 | **Title** | EVRA UI — Component Architecture Classification Standard (`ADR-003` & `Q-020`) |
 | **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-004` `APPROVED`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Selective Hybrid Architecture Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.1 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Codify the mandatory component-level classification standard under accepted `EVRA-ADR-003` and ratified decision `DEC-P3-M1-002` (`Q-020`), strictly distinguishing component tiers from taxonomy groupings. |
 | **Scope** | Binding assignment rules for `STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, and `HEADLESS_AND_STYLED` across every M2 component specification. |
 | **Related Documents** | [ADR-003](../../../02-architecture/adr/ADR-003-selective-hybrid-component-architecture.md), [11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md](../../../02-architecture/11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md), [03-M1-2-Q020-RESOLUTION.md](../../phase-m1-2-ratification/03-M1-2-Q020-RESOLUTION.md), [05-PLATFORM-COVERAGE-STANDARD.md](./05-PLATFORM-COVERAGE-STANDARD.md) |

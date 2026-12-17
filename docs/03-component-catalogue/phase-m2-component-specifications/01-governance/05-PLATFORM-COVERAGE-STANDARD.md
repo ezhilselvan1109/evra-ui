@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-151` |
 | **Title** | EVRA UI — Platform Coverage & Separation Standard (`Web` vs. `Native` vs. `Shared`) |
 | **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-005` `APPROVED`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Cross-Platform Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.1 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Define EVRA UI's four authoritative platform coverage classifications (`SHARED_CONTRACT_WEB_NATIVE`, `WEB_PRIMARY_NATIVE_ADAPTED`, `WEB_ONLY`, `NATIVE_ONLY`), enforce strict Web/Native/Shared boundary matrices, and preserve styling, accessibility, compatibility, and release-wave invariants. |
 | **Scope** | Applies across all canonical components in `M2.2`–`M2.12`, governed by `EVRA-ADR-001`–`011` and `DEC-P3-M1-003`. |
 | **Related Documents** | [09-WEB-PLATFORM-ARCHITECTURE.md](../../../02-architecture/09-WEB-PLATFORM-ARCHITECTURE.md), [10-NATIVE-PLATFORM-ARCHITECTURE.md](../../../02-architecture/10-NATIVE-PLATFORM-ARCHITECTURE.md), [04-ARCHITECTURE-CLASSIFICATION-STANDARD.md](./04-ARCHITECTURE-CLASSIFICATION-STANDARD.md), [04-M1-2-Q021-RESOLUTION.md](../../phase-m1-2-ratification/04-M1-2-Q021-RESOLUTION.md) |

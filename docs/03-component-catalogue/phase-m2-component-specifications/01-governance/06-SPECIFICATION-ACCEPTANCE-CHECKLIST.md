@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-152` |
 | **Title** | EVRA UI — Component Specification Acceptance Checklist (`18` Quality Gates) |
 | **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-006` `APPROVED`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Specification QA Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.1 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Enforce all 18 mandatory component-level quality gates (`Section 10`), specification lifecycle states, ADR conflict logging procedures (`Section 11`), and Phase 01 traceability integrity before marking any spec `READY_FOR_REVIEW`. |
 | **Scope** | All component specifications authored across M2.3–M2.12 under `03-component-specifications/`. |
 | **Related Documents** | [02-COMPONENT-SPECIFICATION-TEMPLATE.md](./02-COMPONENT-SPECIFICATION-TEMPLATE.md), [03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md](./03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md), [04-ARCHITECTURE-CLASSIFICATION-STANDARD.md](./04-ARCHITECTURE-CLASSIFICATION-STANDARD.md), [05-PLATFORM-COVERAGE-STANDARD.md](./05-PLATFORM-COVERAGE-STANDARD.md) |

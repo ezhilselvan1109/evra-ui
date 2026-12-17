@@ -4,24 +4,28 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-148` |
 | **Title** | EVRA UI — Authoritative Component Specification Template (`EVRA-COMP-NNN`) |
-| **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Version** | `1.1.0` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-002` `ACCEPT_WITH_CONDITIONS` -> Conditions Verified Closed `M2.1.2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Specification Standards Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.1 Review) |
-| **Purpose** | Provide the mandatory 15-section canonical specification template (`Sections 6.1`–`6.15`) and cross-platform separation table (`Section 7`) required for every component specification in M2.3–M2.10. |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
+| **Purpose** | Provide the mandatory dual-layer metadata schema (`EVRA-DOC-008` governance layer + component identity layer), 15-section canonical specification template (`Sections 1`–`15`), and 6-row cross-platform separation matrix required for every component specification in M2.3–M2.10. |
 | **Scope** | All canonical `EVRA-COMP-NNN` specification documents under `03-component-specifications/<domain>/`. |
-| **Related Documents** | [01-M2-1-SPECIFICATION-GOVERNANCE-OVERVIEW.md](./01-M2-1-SPECIFICATION-GOVERNANCE-OVERVIEW.md), [03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md](./03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md), [04-ARCHITECTURE-CLASSIFICATION-STANDARD.md](./04-ARCHITECTURE-CLASSIFICATION-STANDARD.md), [05-PLATFORM-COVERAGE-STANDARD.md](./05-PLATFORM-COVERAGE-STANDARD.md), [06-SPECIFICATION-ACCEPTANCE-CHECKLIST.md](./06-SPECIFICATION-ACCEPTANCE-CHECKLIST.md) |
+| **Related Documents** | [01-M2-1-SPECIFICATION-GOVERNANCE-OVERVIEW.md](./01-M2-1-SPECIFICATION-GOVERNANCE-OVERVIEW.md), [03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md](./03-COMPONENT-IDENTITY-AND-NAMING-STANDARD.md), [04-ARCHITECTURE-CLASSIFICATION-STANDARD.md](./04-ARCHITECTURE-CLASSIFICATION-STANDARD.md), [05-PLATFORM-COVERAGE-STANDARD.md](./05-PLATFORM-COVERAGE-STANDARD.md), [06-SPECIFICATION-ACCEPTANCE-CHECKLIST.md](./06-SPECIFICATION-ACCEPTANCE-CHECKLIST.md), [06-M2-1-2-DOCUMENT-AND-COMPONENT-METADATA-PROFILE.md](./ratification/06-M2-1-2-DOCUMENT-AND-COMPONENT-METADATA-PROFILE.md) |
 | **Source References** | `SRC-003` Sec. 3 (`L191–238`), M2 Specification Standard (`Sec. 6` & `Sec. 7`), `EVRA-ADR-001`–`011`. |
 
 ---
 
 ## Usage Rules
 
-1. Every canonical component specification document **must** preserve Sections `1` through `15` below (matching M2 `Sections 6.1`–`6.15`) in exact numerical order.
-2. Illustrative TypeScript interfaces and usage snippets must be non-executable documentation examples conforming strictly to accepted ADRs (e.g., no `sx` prop, no Tailwind classes, no runtime CSS-in-JS, no Web `onPress`, no Native DOM attributes).
-3. Phase 01 requirement IDs cited in Section `15` must come verbatim from [14-REQUIREMENTS-TRACEABILITY-MATRIX.md](../../../01-requirements/14-REQUIREMENTS-TRACEABILITY-MATRIX.md) (`186` IDs); unbacked claims or `TARGET_PENDING` metrics (`DEC-P1-002`) must be labeled transparently.
+1. Every canonical component specification document **must** preserve the top-level **Document Governance Metadata** table (`EVRA-DOC-008` profile) followed by Sections `1` through `15` below (`M2 Sections 6.1`–`6.15`) in exact numerical order.
+2. **Metadata Layer Separation (`M211-FND-004`):** Top-level **Document Governance Metadata** (`EVRA-DOC-XXX`, `Title`, `Owner`, `Purpose`, `Scope`, `Status`, `Version`, `Author / Maintainer`, `Approval Information`, `Created Date`, `Updated Date`, `Related Documents`) identifies and governs the controlled Markdown document per `EVRA-DOC-008`. **Section 1 (`Component Identity`)** captures **Component Specification Identity Metadata** (`EVRA-COMP-NNN`, `Component Name`, `Slug`, `Canonical Category ID`, `Canonical Category Name`, `Domain`, `Architecture Classification`, `Platform Coverage`, `Component Specification Version`, `Provenance`, `Related Components`). **`Document ID` and `Component ID` identify separate entities (`EVRA-DOC-149` Sec. 1) and must never be conflated; governance fields are never duplicated across the two tables.**
+3. **Approved Status Vocabulary (`M211-FND-002`):** Every specification uses exclusively the six approved statuses defined in `EVRA-DOC-152` Section 1 (`DRAFT`, `IN_REVIEW`, `READY_FOR_REVIEW`, `APPROVED`, `BLOCKED`, `DEFERRED`).
+4. Illustrative TypeScript interfaces and usage snippets must be non-executable documentation examples conforming strictly to accepted ADRs (e.g., no `sx` prop, no Tailwind classes, no runtime CSS-in-JS, no Web `onPress`, no Native DOM attributes).
+5. Phase 01 requirement IDs cited in Section `15` must come verbatim from [14-REQUIREMENTS-TRACEABILITY-MATRIX.md](../../../01-requirements/14-REQUIREMENTS-TRACEABILITY-MATRIX.md) (`186` IDs); unbacked claims or `TARGET_PENDING` metrics (`DEC-P1-002`) must be labeled transparently.
 
 ---
 
@@ -30,22 +34,39 @@
 ````markdown
 # `EVRA-COMP-NNN` — <ComponentName>
 
-## 1. Component Identity
-
 | Field | Value |
 |---|---|
 | **Document ID** | `EVRA-DOC-XXX` |
-| **Component ID** | `EVRA-COMP-NNN` |
+| **Title** | `EVRA-COMP-NNN` — <ComponentName> |
+| **Version** | `1.0.0` *(Document governance version per `EVRA-DOC-008`)* |
+| **Status** | `DRAFT` \| `IN_REVIEW` \| `READY_FOR_REVIEW` \| `APPROVED` \| `BLOCKED` \| `DEFERRED` |
+| **Owner** | `<Specification Lead / Component Owner>` |
+| **Author / Maintainer** | `<Author>; Maintainer Approver: Ezhil` |
+| **Approval Information** | `<Pending Maintainer Review / Approved YYYY-MM-DD by Ezhil>` |
+| **Created Date** | `YYYY-MM-DD` |
+| **Updated Date** | `YYYY-MM-DD` |
+| **Purpose** | `<Single-sentence governance summary of why this specification exists per EVRA-DOC-008>` |
+| **Scope** | `<Platforms, packages, and category boundaries covered by this specification>` |
+| **Related Documents** | `[02-50-CATEGORY-MASTER-CATALOGUE.md](...), [Canonical Component Inventory](...), [Applicable EVRA-ADR-xxx](...)` |
+
+---
+
+## 1. Component Identity
+
+> *(Component specification identity metadata only — distinct from `EVRA-DOC-XXX` document governance metadata above; do not duplicate governance fields.)*
+
+| Field | Value |
+|---|---|
+| **Component ID** | `EVRA-COMP-NNN` *(Immutable canonical component identity; never reused)* |
 | **Component Name** | `<PascalCaseName>` |
 | **Slug** | `<kebab-case-slug>` |
 | **Package / Subpath Proposal** | Shared: `@evra-ui/core` (if applicable) \| Web: `@evra-ui/react/<subpath>` (`@evra-ui/headless-web` if Tier 3) \| Native: `@evra-ui/native/<subpath>` (`@evra-ui/native/headless` if Tier 3) |
 | **Canonical Category ID** | `CAT-NNN` |
-| **Category Name** | `<Approved Category Name from EVRA-DOC-121>` |
+| **Canonical Category Name** | `<Approved Category Name from EVRA-DOC-121>` |
 | **Domain** | `<One of 8 Approved Domains>` |
-| **Specification Version** | `1.0.0` |
-| **Status** | `DRAFT` \| `READY_FOR_REVIEW` \| `APPROVED` \| `BLOCKED` \| `DEFERRED` |
-| **Created Date** | `YYYY-MM-DD` |
-| **Updated Date** | `YYYY-MM-DD` |
+| **Architecture Classification** | `STYLED_ONLY` \| `STYLED_WITH_BASIC_BEHAVIOR` \| `HEADLESS_AND_STYLED` |
+| **Platform Coverage** | `SHARED_CONTRACT_WEB_NATIVE` \| `WEB_PRIMARY_NATIVE_ADAPTED` \| `WEB_ONLY` \| `NATIVE_ONLY` |
+| **Component Specification Version** | `1.0.0` *(Semantic contract version per `EVRA-DOC-149` Sec. 5 — distinct from runtime package version)* |
 | **Provenance** | `SOURCE_DERIVED` \| `SOURCE_ADAPTED` \| `NEW_CANONICAL` *(with citation)* |
 | **Related Components** | `<EVRA-COMP-xxx list or None>` |
 
@@ -66,8 +87,8 @@
 
 ## 3. Architecture Classification & Platform Coverage
 
-* **ADR-003 Architecture Classification:** `STYLED_ONLY` \| `STYLED_WITH_BASIC_BEHAVIOR` \| `HEADLESS_AND_STYLED` *(Component-level assignment per `DEC-P3-M1-002`)*
-* **Platform Coverage Classification:** `SHARED_CONTRACT_WEB_NATIVE` \| `WEB_PRIMARY_NATIVE_ADAPTED` \| `WEB_ONLY` \| `NATIVE_ONLY`
+* **Assigned Classifications Reference:** Uses the canonical `Architecture Classification` (`ADR-003` / `DEC-P3-M1-002`) and `Platform Coverage` recorded in Section `1` without duplication.
+* **Platform Coverage Justification (`EVRA-DOC-151`):** `<Rationale for runtime scope; mandatory justification if WEB_ONLY or NATIVE_ONLY>`
 * **Classification Rationale:** `<Why this tier fits state, focus, keyboard, and a11y complexity>`
 * **Interaction Ownership:** `<Owns simple/complex interaction or stateless visual only>`
 * **Headless Behavior Justification (`DEC-P3-M1-002`):** `<Why headless hooks/primitives are exposed or intentionally omitted>`
@@ -78,7 +99,7 @@
 |---|---|---|---|
 | **Public Contract** | `<Shared union/state interfaces>` | `<Web HTML attrs, className, onClick>` | `<Native Pressable/ViewProps, style, onPress>` |
 | **State Model** | `<Pure controllable/reducer model or None>` | `<Web state binding / RSC boundary>` | `<Native state binding>` |
-| **Interaction** | `<Abstract state rules>` | `<Keyboard, pointer, FocusScope, Portal>` | `<Touch/Pressable, hitSlop,Modal/onRequestClose>` |
+| **Interaction** | `<Abstract state rules>` | `<Keyboard, pointer, FocusScope, Portal>` | `<Touch/Pressable, hitSlop, Modal/onRequestClose>` |
 | **Accessibility** | `<Semantic intent & contrast token refs>` | `<WCAG 2.2 AA, WAI-ARIA, SC 2.4.11/2.5.7/2.5.8>` | `<accessibilityRole/State/Label, allowFontScaling, VoiceOver/TalkBack>` |
 | **Styling** | `<Layer 1–2 design tokens>` | `<CSS Modules, --evra-<comp>-* Layer 3 vars, @layer evra>` | `<React Native StyleSheet + LRU themeCacheKey>` |
 | **Testing** | `<Pure Node / StrictMode unit suite>` | `<Vitest + RTL + vitest-axe + Playwright>` | `<Jest/RNTL + Expo Metro smoke>` |
@@ -192,7 +213,7 @@
 
 * **Rendering & Re-Render Behavior:** `<Stateless RSC eligibility (@evra-ui/react/server) vs 'use client' boundary; memoization notes only where justified>`
 * **Large-Data / Virtualization / Lazy Loading:** `<Applicable if collection/chart/virtualized; otherwise N/A>`
-* **Bundle & Native Impact:** `<Tree-shakeable ESM/CJS subpath impact; Native StyleSheet LRU cache key stability (`NFR-002` `TARGET_PENDING`)>`
+* **Bundle & Native Impact:** `<Tree-shakeable ESM/CJS subpath impact; Native StyleSheet LRU cache key stability (NFR-002 TARGET_PENDING)>`
 
 ---
 

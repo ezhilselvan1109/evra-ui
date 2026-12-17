@@ -4,15 +4,17 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-149` |
 | **Title** | EVRA UI — Component Identity, Naming & Ownership Standard |
-| **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Version** | `1.1.0` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-003` `ACCEPT_WITH_CONDITIONS` -> Conditions Verified Closed `M2.1.2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & API Naming Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.1 Review) |
-| **Purpose** | Define immutable `EVRA-COMP-NNN` component identifiers, naming conventions, file paths, canonical ownership rules, provenance tracking, and package/subpath ownership rules for M2.2–M2.12. |
-| **Scope** | Component identity assignment, file layout under `03-component-specifications/`, and package boundary mapping (`EVRA-ADR-001`, `EVRA-ADR-007`). |
-| **Related Documents** | [01-M2-1-SPECIFICATION-GOVERNANCE-OVERVIEW.md](./01-M2-1-SPECIFICATION-GOVERNANCE-OVERVIEW.md), [02-COMPONENT-SPECIFICATION-TEMPLATE.md](./02-COMPONENT-SPECIFICATION-TEMPLATE.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [07-DOCUMENTATION-GOVERNANCE.md](../../../00-overview/07-DOCUMENTATION-GOVERNANCE.md) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
+| **Purpose** | Define immutable `EVRA-COMP-NNN` component identifiers, naming conventions, file paths, canonical ownership rules, provenance tracking, package/subpath ownership, and specification versioning & lifecycle governance for M2.2–M2.12. |
+| **Scope** | Component identity assignment, lifecycle governance (`SemVer`, rename, split, merge, deprecation, retirement), file layout under `03-component-specifications/`, and package boundary mapping (`EVRA-ADR-001`, `EVRA-ADR-007`). |
+| **Related Documents** | [01-M2-1-SPECIFICATION-GOVERNANCE-OVERVIEW.md](./01-M2-1-SPECIFICATION-GOVERNANCE-OVERVIEW.md), [02-COMPONENT-SPECIFICATION-TEMPLATE.md](./02-COMPONENT-SPECIFICATION-TEMPLATE.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [07-DOCUMENTATION-GOVERNANCE.md](../../../00-overview/07-DOCUMENTATION-GOVERNANCE.md), [04-M2-1-2-COMPONENT-SPEC-LIFECYCLE-AND-VERSIONING-ADDENDUM.md](./ratification/04-M2-1-2-COMPONENT-SPEC-LIFECYCLE-AND-VERSIONING-ADDENDUM.md) |
 | **Source References** | `EVRA-DOC-008` (`EVRA-COMP-NNN` reserved format), `EVRA-ADR-001`, `EVRA-ADR-007`, `EVRA-DOC-130`. |
 
 ---
@@ -68,3 +70,37 @@ EVRA UI strictly separates four distinct identifier namespaces—**never reuse o
 | Web styled components (`@evra-ui/react`) | `@evra-ui/react`, `./<comp>`, `./server` *(if stateless RSC)* | CSS Modules + `--evra-<comp>-*` vars inside `@layer evra` |
 | Native styled components (`@evra-ui/native`) | `@evra-ui/native`, `./<comp>` | `StyleSheet` + LRU cache |
 | Vector iconography (`CAT-004`) | `@evra-ui/icons`, `@evra-ui/icons/native` | `0` Foundation runtime deps; optional `react-native-svg` peer |
+
+---
+
+## 5. Component Specification Lifecycle & Versioning Governance (`M211-FND-001`)
+
+### 5.1 Three-Way Separation: Document Version vs. Component ID vs. Package Version
+
+EVRA UI strictly separates three independent versioning and identity planes—never assume a change in one automatically forces a change in another:
+
+| Plane | Governing Standard | Purpose | Isolation Rule |
+|---|---|---|---|
+| **Specification Document Version** (`EVRA-DOC-XXX` `Version`) & **Component Specification Version** (`EVRA-COMP-NNN` spec contract `MAJOR.MINOR.PATCH`) | `EVRA-DOC-008` Sec. 4 & this section | Tracks maturity (`0.1.0` draft -> `1.0.0` ratified baseline) and post-approval specification edits | Never automatically determines or triggers an npm package bump |
+| **Canonical Component Identity** (`EVRA-COMP-NNN`) | `EVRA-DOC-149` Sec. 1 | Permanent identity slot across M2 specs, M2.2 inventory, M3 registry, & traceability | **Immutable:** never reused or silently reassigned, even after deprecation/retirement |
+| **Future Runtime Package Version** (`@evra-ui/*`) | `EVRA-ADR-011` (`fixed` Core, Web `linked`, independent `native`/`icons`, Changesets) | Semantic versioning of published runtime tarballs for consumers | Determined strictly by shipped runtime code changeset & `ADR-011` rules |
+
+### 5.2 Specification Semantic Versioning Triggers (`MAJOR.MINOR.PATCH`)
+
+| Bump Level | Triggering Specification Change | Maintainer Gate |
+|---|---|---|
+| **`MAJOR` (`X.0.0`)** | Breaking specification change: altered required prop types or removal/renaming of public exports, incompatible state-machine invariant changes, package-ownership shifts, or `ADR-003` tier/a11y contract breaking updates | Mandatory Maintainer approval (`Ezhil`) |
+| **`MINOR` (`0.X.0`)** | Backward-compatible specification addition: new optional props, additive variants/slots, additive edge cases/test requirements, platform-support clarifications, or deprecation warning notices | Mandatory Maintainer approval (`Ezhil`) |
+| **`PATCH` (`0.0.X`)** | Editorial correction: typos, relative link repairs, formatting/clarity improvements with zero API, behavioral, traceability, or ADR changes | Reviewed editorial check & Maintainer sign-off |
+
+### 5.3 Component Renaming, Splitting, Merging, Deprecation & Retirement Rules
+
+| Lifecycle Action | Rule on `EVRA-COMP-NNN` Identity & Canonical `CAT-NNN` | Cross-Document, Migration & Approval Obligations |
+|---|---|---|
+| **Component Renaming** | Preserve the existing `EVRA-COMP-NNN` ID and canonical `CAT-NNN` (unless category reassignment receives separate Maintainer authorization). Update `Component Name` / `<slug>`, increment Spec `MAJOR` (or `MINOR` if dual alias preserved during deprecation window). | Record previous name/alias in identity notes, update `M2.2` inventory, `M2.10` traceability, cross-component refs, and Change History; requires `Ezhil` approval. |
+| **Component Splitting** | Retain the parent `EVRA-COMP-NNN` for the surviving primary component (or mark it `DEPRECATED`/`SUPERSEDED` if replaced cleanly) and allocate **new sequential `EVRA-COMP-NNN` IDs** for extracted child components. | Link parent provenance in every split child spec, validate `CAT-NNN` ownership (`M2-GATE-02`/`03`), update `M2.2`–`M2.11` refs, log Change History, and obtain `Ezhil` approval. |
+| **Component Merging** | Keep the primary surviving `EVRA-COMP-NNN`; mark the absorbed `EVRA-COMP-NNN` as **`DEPRECATED`** / **`SUPERSEDED`** (per `EVRA-DOC-008` Sec. 8.3) — **never delete or reassign its ID**. | Add prominent successor pointer (`Replaced By`), migrate unique props/accessibility obligations into survivor (`MINOR`/`MAJOR` bump), update `M2.2`–`M2.11`, require `Ezhil` approval. |
+| **Component Deprecation** | Retain `EVRA-COMP-NNN`, canonical `CAT-NNN`, and full specification intact with `Status` transition per Maintainer ruling (`DEPRECATED` notice banner at top of spec). | Document replacement target, rationale, migration steps, and deprecation window notes; update active cross-references and log Change History; requires `Ezhil` approval. |
+| **Component Retirement** | Transition terminal archived spec via Maintainer approval (`DEPRECATED` / `SUPERSEDED` permanent terminal record indicating withdrawal from future implementation scope); **canonical `EVRA-COMP-NNN` stays locked forever**. | Verify zero dangling active dependents across `03-component-specifications/` and `M2.2` inventory, record final Change History entry, and retain historical file intact. |
+
+*(Every specification amendment or lifecycle event must record a structured **Change History** entry citing date, version, author, summary, impacted `EVRA-DOC-XXX` / `EVRA-COMP-NNN` links, and Maintainer approval; see workflow in `EVRA-DOC-147` Sec. 5.)*
