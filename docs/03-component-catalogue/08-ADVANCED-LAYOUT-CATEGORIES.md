@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-127` |
 | **Title** | Advanced Layout Categories (`CAT-030` – `CAT-035`) |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M1-001`, `DEC-P3-M1-002`, `DEC-P3-M1-003`; M1.1 evidence `EVRA-DOC-133`–`139`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Layout Systems Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M1 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Define, bound, and classify all six component categories in the `Advanced Layout` domain (`30–35`) with complete 15-field taxonomy specifications. |
 | **Scope** | `CAT-030` through `CAT-035` (`Advanced Layout`, `30–35`): app shells, grid systems, split/resizable panes, drawers/sheets, scroll/virtualized views, and responsive/adaptive containers. |
 | **Related Documents** | [01-M1-COMPONENT-TAXONOMY-OVERVIEW.md](./01-M1-COMPONENT-TAXONOMY-OVERVIEW.md), [02-50-CATEGORY-MASTER-CATALOGUE.md](./02-50-CATEGORY-MASTER-CATALOGUE.md), [03-FOUNDATION-CATEGORIES.md](./03-FOUNDATION-CATEGORIES.md), [05-NAVIGATION-CATEGORIES.md](./05-NAVIGATION-CATEGORIES.md), [07-FEEDBACK-CATEGORIES.md](./07-FEEDBACK-CATEGORIES.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](./11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md) |

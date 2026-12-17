@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-121` |
 | **Title** | EVRA UI — 50-Category Master Catalogue |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M1-001`, `DEC-P3-M1-002`, `DEC-P3-M1-003`; M1.1 evidence `EVRA-DOC-133`–`139`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Component System Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M1 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Provide the single consolidated master table of all 50 EVRA UI component categories (`CAT-001`–`CAT-050`) across the eight domains, synchronized 1-to-1 with domain documents `EVRA-DOC-122` through `EVRA-DOC-129`. |
 | **Scope** | Complete 50-category reference table preserving `SRC-003` domain ranges and distinguishing `SOURCE_DERIVED` vs. `PROPOSED` category names. |
 | **Related Documents** | [01-M1-COMPONENT-TAXONOMY-OVERVIEW.md](./01-M1-COMPONENT-TAXONOMY-OVERVIEW.md), [03-FOUNDATION-CATEGORIES.md](./03-FOUNDATION-CATEGORIES.md), [04-FORM-CATEGORIES.md](./04-FORM-CATEGORIES.md), [05-NAVIGATION-CATEGORIES.md](./05-NAVIGATION-CATEGORIES.md), [06-DATA-DISPLAY-CATEGORIES.md](./06-DATA-DISPLAY-CATEGORIES.md), [07-FEEDBACK-CATEGORIES.md](./07-FEEDBACK-CATEGORIES.md), [08-ADVANCED-LAYOUT-CATEGORIES.md](./08-ADVANCED-LAYOUT-CATEGORIES.md), [09-SPECIALIZED-CATEGORIES.md](./09-SPECIALIZED-CATEGORIES.md), [10-INFRASTRUCTURE-CATEGORIES.md](./10-INFRASTRUCTURE-CATEGORIES.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](./11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md](./12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md) |

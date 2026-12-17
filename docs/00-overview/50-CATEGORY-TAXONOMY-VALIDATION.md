@@ -4,11 +4,11 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-013` |
 | **Title** | EVRA UI 50-Category Taxonomy Validation |
-| **Version** | `1.3.0` |
-| **Status** | `IN_REVIEW` *(Phase 00.8 `APPROVED` baseline preserved; Phase 03 M1 taxonomy addendum pending Maintainer M1 approval)* |
-| **Approved Date** | `2026-12-16` *(Phase 00.8)* |
-| **Approved By** | Maintainer (`MANUAL` approval — Phase 00.8; M1 addendum pending) |
-| **Phase** | `00` *(Reconciled in Phase 03 M1 — `2026-12-17`)* |
+| **Version** | `1.4.0` |
+| **Status** | `APPROVED` *(Phase 00.8 `APPROVED` history & `BLOCKED` `SRC-003` audit preserved; Formal Phase 03 M1.2 Ratification `APPROVED` `2026-12-17`)* |
+| **Approved Date** | `2026-12-17` *(M1.2 Ratification; prior Phase 00.8 audit approved `2026-12-16`)* |
+| **Approved By** | Maintainer (`Ezhil` — `MANUAL` approval: `DEC-P3-M1-001`, `DEC-P3-M1-002`, `DEC-P3-M1-003`) |
+| **Phase** | `00` *(Reconciled in Phase 03 M1 & formally ratified in M1.2 — `2026-12-17`)* |
 | **Created Date** | `2026-12-16` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Extract, audit, and validate EVRA UI's planned 50-category component taxonomy directly from `UI Component Categories.txt` (`SRC-003`), separating verified source facts from missing upstream specifications and proposed corrections. |
@@ -21,8 +21,8 @@
 
 * **Authoring Role:** Senior Software Architect & Technical Documentation Auditor
 * **Authoritative Baseline:** EVRA UI Phase 00 Approved Architecture (`EVRA-DOC-005`) and Documentation Governance (`EVRA-DOC-008`)
-* **Document Status:** `IN_REVIEW` (`2026-12-17` M1 Reconciliation Addendum; Phase 00.8 historical `APPROVED` baseline `2026-12-16` preserved)
-* **Taxonomy Validation Status:** **`IN_REVIEW` — 50 Categories Authored & Technically Validated in Phase 03 M1 (`READY_FOR_MAINTAINER_REVIEW`)** *(Phase 00 historical status was `BLOCKED` / Not Validated because `0` numbered categories appeared in `SRC-003`; Phase 03 Milestone `M1` subsequently authored and validated all `50` categories [`CAT-001`–`CAT-050`] across the 8 domains in [02-50-CATEGORY-MASTER-CATALOGUE.md](../03-component-catalogue/02-50-CATEGORY-MASTER-CATALOGUE.md) and `EVRA-DOC-120`–`132`, awaiting formal Maintainer M1 approval)*
+* **Document Status:** `APPROVED` (`2026-12-17` Formal Phase 03 M1.2 Ratification; Phase 00.8 `APPROVED` `2026-12-16` and M1 `IN_REVIEW` history preserved)
+* **Taxonomy Validation Status:** **`APPROVED` / `VALIDATED` (Phase 03 M1.2 — `2026-12-17`)** *(Historical Phase 00 status was `BLOCKED` / Not Validated because `0` numbered categories existed in `SRC-003`; Phase 03 `M1` authored `CAT-001`–`CAT-050`, `M1.1` completed independent validation across `EVRA-DOC-133`–`139`, and Maintainer `Ezhil` formally accepted `DEC-P3-M1-001`–`003`, approving `EVRA-DOC-120`–`146`)*
 * **Repository Context:** `dev/create-document` (`71b634dc7e16d8a353fa11004270dbd14d3e518b`)
 
 ---
@@ -303,8 +303,8 @@ The following recommendations are **proposed** for Phase 01–04 governance and 
 
 ## 20. Review and Approval Requirements
 
-1. **Document Governance Status:** `APPROVED` (`2026-12-16`, Phase 00.8 historical source audit); Phase 03 `M1` Addendum (`v1.3.0`, `2026-12-17`) is **`IN_REVIEW`** awaiting Maintainer M1 ratification.
-2. **Taxonomy Validation Status:** Historical Phase 00 status (`BLOCKED` due to missing slots `01–50` in `SRC-003`) has been fulfilled by Phase 03 Milestone `M1` (`docs/03-component-catalogue/`, `EVRA-DOC-120`–`132`), transitioning taxonomy status to **`IN_REVIEW` (`READY_FOR_MAINTAINER_REVIEW`)**. Transition to final `VALIDATED / APPROVED` occurs upon explicit Maintainer M1 sign-off.
+1. **Document Governance Status:** `APPROVED` (`2026-12-16` Phase 00.8 source audit history preserved; `v1.4.0` formally **`APPROVED`** `2026-12-17` under M1.2 Maintainer ratification `DEC-P3-M1-001`–`003`).
+2. **Taxonomy Validation Status:** Historical Phase 00 `BLOCKED` record (`SRC-003` missing slots `01–50`), `Q-005` deferral history (`2026-12-16`), Phase 03 `M1` execution history (`EVRA-DOC-120`–`132`), and `M1.1` independent review (`EVRA-DOC-133`–`139`) are preserved intact. Authoritative status is now **`APPROVED` / `VALIDATED` (`2026-12-17`)** under `DEC-P3-M1-001`–`003`.
 
 ---
 
@@ -325,3 +325,14 @@ Per `Q-005` (`APPROVED` Option A, `2026-12-16`), Phase 03 Milestone `M1` authore
 | **Total** | **`01–50`** | **`CAT-001`–`CAT-050`** | **`50`** | **`6` `SOURCE_DERIVED`, `2` `PROPOSED (Source-Adapted)`, `42` `PROPOSED`** | [02-50-CATEGORY-MASTER-CATALOGUE.md](../03-component-catalogue/02-50-CATEGORY-MASTER-CATALOGUE.md) (`EVRA-DOC-121`) |
 
 * **Overview & Audit Package:** [01-M1-COMPONENT-TAXONOMY-OVERVIEW.md](../03-component-catalogue/01-M1-COMPONENT-TAXONOMY-OVERVIEW.md) (`EVRA-DOC-120`), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../03-component-catalogue/11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md) (`EVRA-DOC-130`), [12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md](../03-component-catalogue/12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md) (`EVRA-DOC-131`), [13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md](../03-component-catalogue/13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md) (`EVRA-DOC-132`).
+
+---
+
+## 22. Phase 03 M1.2 Formal Maintainer Ratification (`2026-12-17`)
+
+Following completion of the M1.1 independent review (`EVRA-DOC-133`–`139`), Maintainer (`Ezhil`) issued explicit formal approval on `2026-12-17`:
+
+1. **`DEC-P3-M1-001` (`ACCEPT` — `APPROVED`):** Formally ratifies all `50` component categories (`CAT-001` through `CAT-050`) across the `8` accepted domains (`Foundation: 6`, `Forms: 8`, `Navigation: 3`, `Data Display: 6`, `Feedback: 6`, `Advanced Layout: 6`, `Specialized: 8`, `Infrastructure: 7`), honoring `6` `SOURCE_DERIVED`, `2` `PROPOSED (Source-Adapted)`, and `42` `PROPOSED` entries.
+2. **`DEC-P3-M1-002` (`ACCEPT` — `APPROVED`):** Resolves `Q-020` cleanly under `EVRA-ADR-003` (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`), binding architecture classification **per individual component** rather than per category (`M11-FND-001` resolved).
+3. **`DEC-P3-M1-003` (`ACCEPT` — `APPROVED`):** Resolves `Q-021`, establishing that canonical taxonomy inclusion does **not** imply Wave-1 implementation priority or release commitment and preserving permanent `OUT_OF_SCOPE` exclusion of `ProductCard` (`EVRA-DOC-009`, `M11-FND-002` resolved).
+4. **Approved M1–M1.2 Corpus:** `EVRA-DOC-120`–`132` (`M1`), `EVRA-DOC-133`–`139` (`M1.1` review evidence), `EVRA-DOC-140`–`146` (`M1.2` ratification records), `Q-005` (`RESOLVED — M1 APPROVED` in [05-ASSUMPTIONS-AND-CONSTRAINTS.md](./05-ASSUMPTIONS-AND-CONSTRAINTS.md)), and `EVRA-DOC-013` (`v1.4.0` `APPROVED`). Phase 03 Milestone `M2` remains `NOT_STARTED` awaiting separate Maintainer authorization.

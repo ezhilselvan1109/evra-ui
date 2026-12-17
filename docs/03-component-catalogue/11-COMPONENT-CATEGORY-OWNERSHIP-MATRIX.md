@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-130` |
 | **Title** | EVRA UI — Component-to-Category Canonical Ownership Matrix |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M1-001`, `DEC-P3-M1-002`, `DEC-P3-M1-003`; M1.1 evidence `EVRA-DOC-133`–`139`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Taxonomy Auditor |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M1 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Enforce the `SRC-003` Section 2 single-canonical-category ownership invariant across representative components, trace every `SRC-003` symbol (`41` symbols + key expanded primitives), and explicitly document ownership rationales, related categories, platform applicability, and boundary resolutions. |
 | **Scope** | Canonical ownership mapping across `CAT-001`–`CAT-050`; does not finalize Phase 03 `M2` prop API contracts or Phase 04 `EVRA-COMP-xxx` specs. |
 | **Related Documents** | [01-M1-COMPONENT-TAXONOMY-OVERVIEW.md](./01-M1-COMPONENT-TAXONOMY-OVERVIEW.md), [02-50-CATEGORY-MASTER-CATALOGUE.md](./02-50-CATEGORY-MASTER-CATALOGUE.md), [12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md](./12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md), [08-PROJECT-BOUNDARIES.md](../00-overview/08-PROJECT-BOUNDARIES.md), [11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md](../02-architecture/11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md) |

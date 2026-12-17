@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-129` |
 | **Title** | Infrastructure Categories (`CAT-044` – `CAT-050`) |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M1-001`, `DEC-P3-M1-002`, `DEC-P3-M1-003`; M1.1 evidence `EVRA-DOC-133`–`139`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Runtime Infrastructure Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M1 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Define, bound, and classify all seven component categories in the `Infrastructure` domain (`44–50`) with complete 15-field taxonomy specifications. |
 | **Scope** | `CAT-044` through `CAT-050` (`Infrastructure`, `44–50`): context providers, portals/overlay layers, focus/interaction guards, accessibility helpers, floating positioning, SSR/hydration/error boundaries, and responsive/capability primitives. |
 | **Related Documents** | [01-M1-COMPONENT-TAXONOMY-OVERVIEW.md](./01-M1-COMPONENT-TAXONOMY-OVERVIEW.md), [02-50-CATEGORY-MASTER-CATALOGUE.md](./02-50-CATEGORY-MASTER-CATALOGUE.md), [07-FEEDBACK-CATEGORIES.md](./07-FEEDBACK-CATEGORIES.md), [08-ADVANCED-LAYOUT-CATEGORIES.md](./08-ADVANCED-LAYOUT-CATEGORIES.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](./11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [15-THEME-ARCHITECTURE.md](../02-architecture/15-THEME-ARCHITECTURE.md), [16-ACCESSIBILITY-ARCHITECTURE.md](../02-architecture/16-ACCESSIBILITY-ARCHITECTURE.md) |

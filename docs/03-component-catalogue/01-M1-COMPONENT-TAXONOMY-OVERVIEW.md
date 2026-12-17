@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-120` |
 | **Title** | Phase 03 M1 Overview — EVRA UI Component Taxonomy |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M1-001`, `DEC-P3-M1-002`, `DEC-P3-M1-003`; M1.1 evidence `EVRA-DOC-133`–`139`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Component System Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M1 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Establish the scope, governance boundaries, source provenance rules, eight-domain structure, architectural constraints, and acceptance criteria for Phase 03 Milestone M1 (50-Category Component Taxonomy). |
 | **Scope** | Authoring and validation of `CAT-001` through `CAT-050` across all eight domains under `docs/03-component-catalogue/` (`EVRA-DOC-120`–`132`); excludes Phase 03 M2 component specs, M3 TypeScript registry code, manifests, and component implementation. |
 | **Related Documents** | [02-50-CATEGORY-MASTER-CATALOGUE.md](./02-50-CATEGORY-MASTER-CATALOGUE.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](./11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md](./12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md), [13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md](./13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md), [50-CATEGORY-TAXONOMY-VALIDATION.md](../00-overview/50-CATEGORY-TAXONOMY-VALIDATION.md), [05-ASSUMPTIONS-AND-CONSTRAINTS.md](../00-overview/05-ASSUMPTIONS-AND-CONSTRAINTS.md), [08-PROJECT-BOUNDARIES.md](../00-overview/08-PROJECT-BOUNDARIES.md), [06-PACKAGE-ARCHITECTURE.md](../02-architecture/06-PACKAGE-ARCHITECTURE.md), [11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md](../02-architecture/11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md) |
@@ -71,19 +73,19 @@ Phase 03 Milestone `M1` (**Component Taxonomy**) defines, classifies, documents,
 
 | Doc ID | File | Scope | Status |
 |---|---|---|---|
-| `EVRA-DOC-120` | [01-M1-COMPONENT-TAXONOMY-OVERVIEW.md](./01-M1-COMPONENT-TAXONOMY-OVERVIEW.md) | M1 overview, scope, source provenance, and architecture constraints | `IN_REVIEW` |
-| `EVRA-DOC-121` | [02-50-CATEGORY-MASTER-CATALOGUE.md](./02-50-CATEGORY-MASTER-CATALOGUE.md) | Consolidated 50-category master reference table (`CAT-001`–`CAT-050`) | `IN_REVIEW` |
-| `EVRA-DOC-122` | [03-FOUNDATION-CATEGORIES.md](./03-FOUNDATION-CATEGORIES.md) | Foundation domain (`CAT-001`–`CAT-006`) | `IN_REVIEW` |
-| `EVRA-DOC-123` | [04-FORM-CATEGORIES.md](./04-FORM-CATEGORIES.md) | Forms domain (`CAT-007`–`CAT-014`) | `IN_REVIEW` |
-| `EVRA-DOC-124` | [05-NAVIGATION-CATEGORIES.md](./05-NAVIGATION-CATEGORIES.md) | Navigation domain (`CAT-015`–`CAT-017`) | `IN_REVIEW` |
-| `EVRA-DOC-125` | [06-DATA-DISPLAY-CATEGORIES.md](./06-DATA-DISPLAY-CATEGORIES.md) | Data Display domain (`CAT-018`–`CAT-023`) | `IN_REVIEW` |
-| `EVRA-DOC-126` | [07-FEEDBACK-CATEGORIES.md](./07-FEEDBACK-CATEGORIES.md) | Feedback domain (`CAT-024`–`CAT-029`) | `IN_REVIEW` |
-| `EVRA-DOC-127` | [08-ADVANCED-LAYOUT-CATEGORIES.md](./08-ADVANCED-LAYOUT-CATEGORIES.md) | Advanced Layout domain (`CAT-030`–`CAT-035`) | `IN_REVIEW` |
-| `EVRA-DOC-128` | [09-SPECIALIZED-CATEGORIES.md](./09-SPECIALIZED-CATEGORIES.md) | Specialized domain (`CAT-036`–`CAT-043`) | `IN_REVIEW` |
-| `EVRA-DOC-129` | [10-INFRASTRUCTURE-CATEGORIES.md](./10-INFRASTRUCTURE-CATEGORIES.md) | Infrastructure domain (`CAT-044`–`CAT-050`) | `IN_REVIEW` |
-| `EVRA-DOC-130` | [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](./11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md) | Representative component canonical ownership matrix & boundary resolutions | `IN_REVIEW` |
-| `EVRA-DOC-131` | [12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md](./12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md) | Completeness, domain, slug, ownership, platform & ADR consistency audit | `IN_REVIEW` |
-| `EVRA-DOC-132` | [13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md](./13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md) | M1 completion summary, QA results, maintainer decisions & M2 handover gate | `IN_REVIEW` |
+| `EVRA-DOC-120` | [01-M1-COMPONENT-TAXONOMY-OVERVIEW.md](./01-M1-COMPONENT-TAXONOMY-OVERVIEW.md) | M1 overview, scope, source provenance, and architecture constraints | `APPROVED` |
+| `EVRA-DOC-121` | [02-50-CATEGORY-MASTER-CATALOGUE.md](./02-50-CATEGORY-MASTER-CATALOGUE.md) | Consolidated 50-category master reference table (`CAT-001`–`CAT-050`) | `APPROVED` |
+| `EVRA-DOC-122` | [03-FOUNDATION-CATEGORIES.md](./03-FOUNDATION-CATEGORIES.md) | Foundation domain (`CAT-001`–`CAT-006`) | `APPROVED` |
+| `EVRA-DOC-123` | [04-FORM-CATEGORIES.md](./04-FORM-CATEGORIES.md) | Forms domain (`CAT-007`–`CAT-014`) | `APPROVED` |
+| `EVRA-DOC-124` | [05-NAVIGATION-CATEGORIES.md](./05-NAVIGATION-CATEGORIES.md) | Navigation domain (`CAT-015`–`CAT-017`) | `APPROVED` |
+| `EVRA-DOC-125` | [06-DATA-DISPLAY-CATEGORIES.md](./06-DATA-DISPLAY-CATEGORIES.md) | Data Display domain (`CAT-018`–`CAT-023`) | `APPROVED` |
+| `EVRA-DOC-126` | [07-FEEDBACK-CATEGORIES.md](./07-FEEDBACK-CATEGORIES.md) | Feedback domain (`CAT-024`–`CAT-029`) | `APPROVED` |
+| `EVRA-DOC-127` | [08-ADVANCED-LAYOUT-CATEGORIES.md](./08-ADVANCED-LAYOUT-CATEGORIES.md) | Advanced Layout domain (`CAT-030`–`CAT-035`) | `APPROVED` |
+| `EVRA-DOC-128` | [09-SPECIALIZED-CATEGORIES.md](./09-SPECIALIZED-CATEGORIES.md) | Specialized domain (`CAT-036`–`CAT-043`) | `APPROVED` |
+| `EVRA-DOC-129` | [10-INFRASTRUCTURE-CATEGORIES.md](./10-INFRASTRUCTURE-CATEGORIES.md) | Infrastructure domain (`CAT-044`–`CAT-050`) | `APPROVED` |
+| `EVRA-DOC-130` | [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](./11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md) | Representative component canonical ownership matrix & boundary resolutions | `APPROVED` |
+| `EVRA-DOC-131` | [12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md](./12-TAXONOMY-VALIDATION-AND-QUALITY-REPORT.md) | Completeness, domain, slug, ownership, platform & ADR consistency audit | `APPROVED` |
+| `EVRA-DOC-132` | [13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md](./13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md) | M1 completion summary, QA results, maintainer decisions & M2 handover gate | `APPROVED` |
 
 ---
 

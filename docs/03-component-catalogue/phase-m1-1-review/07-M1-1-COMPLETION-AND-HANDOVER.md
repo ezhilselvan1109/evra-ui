@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-139` |
 | **Title** | Phase 03 M1.1 — Completion & Handover Report |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — Formal M1.2 Ratification: `DEC-P3-M1-001`, `002`, `003`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Independent Reviewer |
-| **Reviewer** | Maintainer (`Ezhil` — Awaiting Formal Ratification) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Summarize M1.1 independent review results, QA automation checks, non-blocking findings, preserved `IN_REVIEW` governance state, 13-criterion M1 acceptance assessment, and separated Git + Milestone `M2` authorization gates. |
 | **Scope** | Complete M1.1 review package (`EVRA-DOC-133`–`139`) auditing `EVRA-DOC-120`–`132`, `EVRA-DOC-013`, `EVRA-DOC-006`, and accepted Phase 02 ADRs. |
 | **Related Documents** | [01-M1-1-REVIEW-OVERVIEW.md](./01-M1-1-REVIEW-OVERVIEW.md)–[06-M1-1-FORMAL-MAINTAINER-DECISIONS.md](./06-M1-1-FORMAL-MAINTAINER-DECISIONS.md), [13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md](../13-M1-COMPLETION-AND-MAINTAINER-REVIEW.md) |
@@ -18,8 +20,8 @@
 
 ## 1. M1.1 Review Outcome
 
-* **Final M1.1 Status:** **`READY_FOR_MAINTAINER_RATIFICATION`**
-* **Maintainer Approval State:** All `13` M1 deliverables (`EVRA-DOC-120`–`132`), all `7` M1.1 review deliverables (`EVRA-DOC-133`–`139`), and [50-CATEGORY-TAXONOMY-VALIDATION.md](../../00-overview/50-CATEGORY-TAXONOMY-VALIDATION.md) (`EVRA-DOC-013` `v1.3.0`) remain **`IN_REVIEW`** pending explicit Maintainer (`Ezhil`) rulings on `DEC-P3-M1-001`–`003`.
+* **Historical M1.1 Pre-Ratification Status:** `READY_FOR_MAINTAINER_RATIFICATION` (`2026-12-17`, commit `9ec86f2`)
+* **Current Formal M1.2 Status (`2026-12-17`):** **`APPROVED`** — Maintainer (`Ezhil`) explicitly ruled **`ACCEPT`** on `DEC-P3-M1-001`, `DEC-P3-M1-002`, and `DEC-P3-M1-003`, promoting `EVRA-DOC-120`–`139` and `EVRA-DOC-013` (`v1.4.0`) to `APPROVED` (see `../phase-m1-2-ratification/`).
 * **Baseline Commit Verified:** `ad13e6ab92b21e0047a1e503f95ff5bf09ea5613` (`dev/create-document` == `origin/dev/create-document`).
 
 ---

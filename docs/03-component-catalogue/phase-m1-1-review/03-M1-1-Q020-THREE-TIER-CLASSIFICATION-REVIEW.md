@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-135` |
 | **Title** | Phase 03 M1.1 — Q-020 Review: Three-Tier Component Classification (`ADR-003`) |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M1-002` `ACCEPT`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Component Architecture Reviewer |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Decision) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Audit M1's conformance to `EVRA-ADR-003`'s three component classifications (`STYLED_ONLY`, `STYLED_WITH_BASIC_BEHAVIOR`, `HEADLESS_AND_STYLED`), resolve `Q-020`, and recommend the binding per-component classification rule ahead of `M2` and `M3`. |
 | **Scope** | Evaluates `Q-020` across `SRC-003` (`L273` vs `L648`), `EVRA-ADR-003`, `EVRA-DOC-047`, domain docs `EVRA-DOC-122`–`129`, and ownership matrix `EVRA-DOC-130`. |
 | **Related Documents** | [ADR-003](../../02-architecture/adr/ADR-003-selective-hybrid-component-architecture.md), [11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md](../../02-architecture/11-SELECTIVE-HYBRID-COMPONENT-ARCHITECTURE.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [06-M1-1-FORMAL-MAINTAINER-DECISIONS.md](./06-M1-1-FORMAL-MAINTAINER-DECISIONS.md) |
@@ -32,10 +34,10 @@
 
 ---
 
-## 3. Recommendation & Pending Decision Record (`Q-020`)
+## 3. Recommendation & Binding Decision (`Q-020` / `DEC-P3-M1-002`)
 
-* **Reviewer Recommendation:** **`ACCEPT`** *(Recommend Maintainer acceptance with explicit binding per-component rule, without altering `EVRA-ADR-003`)*
-* **Maintainer Status:** **`PENDING_MAINTAINER_DECISION`** *(No choice fabricated; awaits `Ezhil` ruling in [06-M1-1-FORMAL-MAINTAINER-DECISIONS.md](./06-M1-1-FORMAL-MAINTAINER-DECISIONS.md))*
+* **Reviewer Recommendation (M1.1 Historical):** **`ACCEPT`** *(with explicit binding per-component rule)*
+* **Formal Maintainer Ruling (M1.2 — `2026-12-17`):** **`ACCEPT` (`APPROVED` by `Ezhil`, `DEC-P3-M1-002` — resolves `M11-FND-001` without altering `EVRA-ADR-003`)**
 * **Proposed Binding Rule Once Accepted:**
   1. Retire `SRC-003` L273 `ComponentLayer = "styled" | "headless" | "both"` permanently in favor of `STYLED_ONLY | STYLED_WITH_BASIC_BEHAVIOR | HEADLESS_AND_STYLED` (`Q-020` resolved).
   2. Assign architectural tier **per component** in Phase 03 `M2` specifications and Phase 03 `M3` TypeScript registry entries—never forcing every component in a category into a single tier (`M11-FND-001`).

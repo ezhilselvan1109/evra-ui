@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-136` |
 | **Title** | Phase 03 M1.1 — Q-021 Review: Specialized & Heavy-Widget Scope Boundary |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M1-003` `ACCEPT`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Scope Governance Reviewer |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Decision) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Audit specialized and heavy component categories against `EVRA-DOC-009` (`ProductCard` exclusion) and separate canonical taxonomy ownership (`M1`) from specification effort, complexity, implementation wave, and release readiness (`Q-021`). |
 | **Scope** | Evaluates `CAT-013`, `CAT-021`, `CAT-023`, `CAT-032`, `CAT-036`–`CAT-043`, plus `ProductCard` (`SRC-003` L576). |
 | **Related Documents** | [08-PROJECT-BOUNDARIES.md](../../00-overview/08-PROJECT-BOUNDARIES.md), [06-DATA-DISPLAY-CATEGORIES.md](../06-DATA-DISPLAY-CATEGORIES.md), [09-SPECIALIZED-CATEGORIES.md](../09-SPECIALIZED-CATEGORIES.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [06-M1-1-FORMAL-MAINTAINER-DECISIONS.md](./06-M1-1-FORMAL-MAINTAINER-DECISIONS.md) |
@@ -36,10 +38,10 @@ Taxonomy inclusion establishes **canonical category ownership and architectural 
 
 ---
 
-## 3. Recommendation & Pending Decision Record (`Q-021`)
+## 3. Recommendation & Binding Decision (`Q-021` / `DEC-P3-M1-003`)
 
-* **Reviewer Recommendation:** **`ACCEPT`** *(Recommend Maintainer acceptance decoupling canonical taxonomy from implementation wave priority and locking `ProductCard` exclusion)*
-* **Maintainer Status:** **`PENDING_MAINTAINER_DECISION`** *(No choice fabricated; awaits `Ezhil` ruling in [06-M1-1-FORMAL-MAINTAINER-DECISIONS.md](./06-M1-1-FORMAL-MAINTAINER-DECISIONS.md))*
+* **Reviewer Recommendation (M1.1 Historical):** **`ACCEPT`** *(decoupling canonical taxonomy from implementation wave priority)*
+* **Formal Maintainer Ruling (M1.2 — `2026-12-17`):** **`ACCEPT` (`APPROVED` by `Ezhil`, `DEC-P3-M1-003` — resolves `M11-FND-002` and locks `ProductCard` `OUT_OF_SCOPE` exclusion)**
 * **Proposed Binding Rule Once Accepted:**
   1. Permanently exclude `ProductCard` (`SRC-003` L576) and all business-entity components from `@evra-ui/*` packages per `EVRA-DOC-009` Sec. 4.
   2. Retain `CAT-013`, `CAT-021`, `CAT-023`, `CAT-032`, and `CAT-036`–`CAT-043` inside the authoritative 50-category taxonomy with explicit **`M1` Taxonomy Inclusion != Implementation Priority / Release Commitment** governance (`M11-FND-002`).
