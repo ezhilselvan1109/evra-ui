@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-389` |
 | **Title** | Phase 04 M2.3 — Validated Component Specification Template |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` *(Deep-Engineering Subsection Model Added)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Component API Architect & Design System Architect |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Scope** | Operational M2.3 markdown skeleton enforcing every requirement of approved `EVRA-DOC-148` (`v1.1.0`) across all `155` EVRA UI components. |
+| **Scope** | Operational M2.3 deep-engineering markdown skeleton preserving all `15` mandatory sections of `EVRA-DOC-148` (`v1.1.0`) while requiring full Sections `8.1`–`8.18` engineering subsections across all `155` EVRA UI specifications (`v0.2.0`). |
 | **Purpose** | Provide an unambiguous, machine-auditable 15-section template eliminating structural drift between pilot specs and batch specs. |
 | **Source References** | [02-COMPONENT-SPECIFICATION-TEMPLATE.md](../../01-governance/02-COMPONENT-SPECIFICATION-TEMPLATE.md) (`EVRA-DOC-148` `v1.1.0`), [06-SPECIFICATION-ACCEPTANCE-CHECKLIST.md](../../01-governance/06-SPECIFICATION-ACCEPTANCE-CHECKLIST.md) (`EVRA-DOC-152`) |
 | **Related Documents** | [01-M2-3-SPECIFICATION-GOVERNANCE-OVERVIEW.md](./01-M2-3-SPECIFICATION-GOVERNANCE-OVERVIEW.md), [04-M2-3-DIRECTORY-AND-NAMING-STANDARD.md](./04-M2-3-DIRECTORY-AND-NAMING-STANDARD.md) |
@@ -19,10 +19,23 @@
 
 ## 1. Template Verification Against `EVRA-DOC-148` (`v1.1.0`)
 
-Every individual specification (`EVRA-COMP-001`–`155`) MUST include:
-1. Top `# <EVRA-COMP-NNN>: <ComponentName> (<Slug>)` title.
-2. **Document Governance Metadata** table containing `Document ID` (`EVRA-DOC-395`–`549`), `Title`, `Version` (`0.1.0`), `Status` (`READY_FOR_REVIEW`), `Created Date`, `Updated Date`, `Owner`, `Reviewer` (`Ezhil`), `Purpose`, `Scope`, and `Related Documents`.
-3. **All `15` Top-Level Mandatory Sections (`## 1.` through `## 15.`)** in exact sequence without omitting any required subsection or table column defined in `EVRA-DOC-148`.
+Every individual specification (`EVRA-COMP-001`–`155`) preserves all `15` mandatory top-level headings (`M2-GATE-02`) and enhances them with deep engineering subsections (`v0.2.0`):
+1. Top `# EVRA-COMP-<NNN>: <ComponentName>` title + **Document Governance Metadata** table (`EVRA-DOC-395`–`549`, `Version: 0.2.0`, `Status: READY_FOR_REVIEW`, Change History `0.1.0` -> `0.2.0`).
+2. **`## 1.` Identity + `Complexity Tier` (`C1`–`C5`)** + boundary links.
+3. **`## 2.` Architectural Intent**: Problem Solved, Responsibilities vs Explicit Non-Responsibilities, Design Philosophy, Intended Consumers & Use Cases.
+4. **`## 3.` Architecture, Platform & Next.js Boundary**: Tier rationale, Platform rationale, 3-way table (`Shared | Web | Native`), SSR/Hydration/Serialization contract, `WEB_PRIMARY_NATIVE_ADAPTED` delta table where applicable.
+5. **`## 4.` Complete Public API**: Export list (including parent-prefixed + dot subparts), `10`-column Prop Governance Table (`Prop`, `Owner`, `Type`, `Required`, `Default`, `Purpose`, `Behavior`, `Constraints`, `A11y Impact`, `Stability`), Syntactically Valid TypeScript Contracts (`<TData>`/`<TItem>` declared, all helper & compound subpart interfaces included), Children/Ref/Polymorphism rationale, **Runnable TS Examples (Minimal, Controlled, Next.js SSR/`'use client'`, React Native where applicable)**.
+6. **`## 5.` Events & Callbacks**: Signature, Platform Scope, Ordering, Programmatic trigger rules, Cancellation/Async safety, `FR-010` suppression.
+7. **`## 6.` Behavioral Contract & State Model**: State machine transition table, Controlled vs Uncontrolled (`CBR-003`) full contract (`value`/`defaultValue` mutation rules, mode-switch dev guard, reset & cleanup), tailored Special States matrix.
+8. **`## 7.` Interaction Contract**: Detailed Web (Pointer, Keyboard, Focus, SSR/Browser) + Detailed Native (Touch, VoiceOver/TalkBack, iOS/Android deltas, `CBR-015` contrasts) or strict `N/A (WEB_ONLY)`.
+9. **`## 8.` Accessibility Engineering**: Required vs Recommended vs Platform-Specific vs Known Limitations + Verification Method + 7-row ARIA/RN matrix.
+10. **`## 9.` Design Tokens & Visual Configuration**: Token dependencies, Layer 3 CSS vars, Variant/Size/Density impact tables (strictly matching component's real props!), Native `StyleSheet` + `themeCacheKey` caching.
+11. **`## 10.` Composition, Overlay Layering & Form Integration**: Compound context hierarchy, detached errors (`CBR-012`), `Portal`/`FocusScope`/`ScrollLock` stack behavior, HTML `<form>`/`FormField` wiring.
+12. **`## 11.` Validation, Error Handling & Component-Specific Edge Cases**: Tailored 8+ component-specific edge cases (no generic filler), dev warnings (`DXR-008`), SSR boundaries.
+13. **`## 12.` Data Structures, Algorithms & Performance**: Complexity / virtualization / memoization contracts (`C4`/`C5` deep algorithms where applicable; `NFR-002 TARGET_PENDING`).
+14. **`## 13.` Testing Strategy & Verification Matrix**: Unit, `tsc`/`attw` type tests, RTL, `vitest-axe`, Playwright `2.4.11`/`2.5.8`, RNTL/Expo, SSR hydration.
+15. **`## 14.` API Quality Self-Review & Acceptance Criteria**: `PROPOSED` API refinements + measurable acceptance table.
+16. **`## 15.` Requirement Traceability (`EVRA-DOC-027`)**: Exact Phase 01 IDs + verbatim titles + immutable statuses (`165`/`20`/`1`).
 
 ---
 
