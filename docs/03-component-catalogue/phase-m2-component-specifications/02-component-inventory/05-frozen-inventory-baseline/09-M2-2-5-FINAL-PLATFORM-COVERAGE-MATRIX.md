@@ -1,0 +1,190 @@
+# Phase 03 M2.2.5 — Final Platform Coverage Matrix
+
+| Field | Value |
+|---|---|
+| **Document ID** | `EVRA-DOC-373` |
+| **Title** | Phase 03 M2.2.5 — Final Platform Coverage Matrix |
+| **Version** | `1.0.0` |
+| **Status** | `APPROVED` |
+| **Created Date** | `2026-12-17` |
+| **Updated Date** | `2026-12-17` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `APPROVE_M2_2_5` / `APPROVED — ALL REMAINING PHASE 03 MILESTONES`)* |
+| **Owner** | Cross-Platform Architect |
+| **Reviewer** | `Ezhil` *(Maintainer)* |
+| **Approval Status** | `APPROVED` |
+| **Baseline State** | `FROZEN` *(v1.0.0 Canonical Inventory Baseline)* |
+| **Source References** | `EVRA-DOC-151`, `EVRA-DOC-324`, `EVRA-DOC-356` |
+| **Related Documents** | [08-M2-2-5-FINAL-CATEGORY-AND-ARCHITECTURE-MATRIX.md](./08-M2-2-5-FINAL-CATEGORY-AND-ARCHITECTURE-MATRIX.md) |
+| **Scope** | Frozen `EVRA-DOC-151` distribution: `136` `SHARED_CONTRACT_WEB_NATIVE`, `15` `WEB_PRIMARY_NATIVE_ADAPTED`, `4` `WEB_ONLY`, `0` `NATIVE_ONLY`. |
+| **Purpose** | Lock independent Web/Native platform classifications. |
+
+## Change History
+
+| Version | Date | Author | Summary of Change | Approval Status |
+|---|---|---|---|---|
+| `1.0.0` | `2026-12-17` | Cross-Platform Architect | Established frozen v1.0.0 canonical component inventory baseline atop M2.2.4 SHA `3c1a7673fc0c2f6b4e92733adf2f178d52f9601e`. | `APPROVED` |
+
+---
+
+## 1. Frozen Platform Coverage Totals (`155` Canonical Components)
+
+* `SHARED_CONTRACT_WEB_NATIVE`: **`136`** | `WEB_PRIMARY_NATIVE_ADAPTED`: **`15`** | `WEB_ONLY`: **`4`** | `NATIVE_ONLY`: **`0`**
+
+| Comp ID | Name | `CAT-ID` | Platform Coverage |
+|---|---|---|---|
+| `EVRA-COMP-001` | `Box` | `CAT-001` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-002` | `Stack` | `CAT-001` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-003` | `Flex` | `CAT-001` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-004` | `Spacer` | `CAT-001` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-005` | `AspectRatio` | `CAT-001` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-006` | `Typography` | `CAT-002` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-007` | `Heading` | `CAT-002` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-008` | `InlineCode` | `CAT-002` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-009` | `Blockquote` | `CAT-002` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-010` | `HighlightText` | `CAT-002` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-011` | `Button` | `CAT-003` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-012` | `IconButton` | `CAT-003` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-013` | `ToggleButton` | `CAT-003` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-014` | `ButtonGroup` | `CAT-003` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-015` | `SplitButton` | `CAT-003` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-016` | `Icon` | `CAT-004` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-017` | `Divider` | `CAT-005` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-018` | `Surface` | `CAT-006` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-019` | `Form` | `CAT-007` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-020` | `FormField` | `CAT-007` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-021` | `FormLabel` | `CAT-007` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-022` | `FormHelperText` | `CAT-007` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-023` | `FormErrorMessage` | `CAT-007` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-024` | `Fieldset` | `CAT-007` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-025` | `Input` | `CAT-008` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-026` | `TextField` | `CAT-008` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-027` | `Textarea` | `CAT-008` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-028` | `PasswordInput` | `CAT-008` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-029` | `SearchInput` | `CAT-008` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-030` | `MaskedInput` | `CAT-008` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-031` | `NumberInput` | `CAT-009` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-032` | `Slider` | `CAT-009` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-033` | `Rating` | `CAT-009` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-034` | `Checkbox` | `CAT-010` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-035` | `CheckboxGroup` | `CAT-010` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-036` | `Radio` | `CAT-010` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-037` | `RadioGroup` | `CAT-010` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-038` | `Switch` | `CAT-010` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-039` | `Select` | `CAT-011` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-040` | `Option` | `CAT-011` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-041` | `Autocomplete` | `CAT-011` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-042` | `Combobox` | `CAT-011` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-043` | `DatePicker` | `CAT-012` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-044` | `DateRangePicker` | `CAT-012` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-045` | `TimePicker` | `CAT-012` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-046` | `DateTimePicker` | `CAT-012` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-047` | `DateField` | `CAT-012` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-048` | `FileUpload` | `CAT-013` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-049` | `Dropzone` | `CAT-013` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-050` | `PinInput` | `CAT-014` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-051` | `TagInput` | `CAT-014` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-052` | `ColorInput` | `CAT-014` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-053` | `Link` | `CAT-015` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-054` | `NavBar` | `CAT-015` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-055` | `NavRail` | `CAT-015` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-056` | `BottomNavBar` | `CAT-015` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-057` | `Tabs` | `CAT-016` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-058` | `SegmentedControl` | `CAT-016` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-059` | `Breadcrumbs` | `CAT-016` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-060` | `Stepper` | `CAT-016` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-061` | `Menu` | `CAT-017` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-062` | `ContextMenu` | `CAT-017` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-063` | `Pagination` | `CAT-017` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-064` | `Avatar` | `CAT-018` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-065` | `AvatarGroup` | `CAT-018` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-066` | `Badge` | `CAT-018` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-067` | `Tag` | `CAT-018` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-068` | `Chip` | `CAT-018` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-069` | `Card` | `CAT-019` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-070` | `StatCard` | `CAT-019` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-071` | `Accordion` | `CAT-019` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-072` | `Collapsible` | `CAT-019` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-073` | `List` | `CAT-020` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-074` | `DescriptionList` | `CAT-020` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-075` | `TreeView` | `CAT-020` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-076` | `Timeline` | `CAT-020` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-077` | `Table` | `CAT-021` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-078` | `DataTable` | `CAT-021` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-079` | `Image` | `CAT-022` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-080` | `Carousel` | `CAT-022` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-081` | `ImageGallery` | `CAT-022` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-082` | `ChartContainer` | `CAT-023` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-083` | `BarChart` | `CAT-023` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-084` | `LineChart` | `CAT-023` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-085` | `AreaChart` | `CAT-023` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-086` | `PieChart` | `CAT-023` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-087` | `Sparkline` | `CAT-023` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-088` | `Alert` | `CAT-024` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-089` | `Banner` | `CAT-024` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-090` | `Toast` | `CAT-025` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-091` | `ToastProvider` | `CAT-025` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-092` | `Spinner` | `CAT-026` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-093` | `Progress` | `CAT-026` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-094` | `Skeleton` | `CAT-026` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-095` | `LoadingOverlay` | `CAT-026` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-096` | `Dialog` | `CAT-027` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-097` | `AlertDialog` | `CAT-027` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-098` | `Tooltip` | `CAT-028` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-099` | `Popover` | `CAT-028` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-100` | `EmptyState` | `CAT-029` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-101` | `ErrorFallback` | `CAT-029` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-102` | `AppShell` | `CAT-030` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-103` | `Grid` | `CAT-031` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-104` | `MasonryGrid` | `CAT-031` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-105` | `SplitPane` | `CAT-032` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-106` | `Drawer` | `CAT-033` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-107` | `BottomSheet` | `CAT-033` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-108` | `ActionSheet` | `CAT-033` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-109` | `ScrollArea` | `CAT-034` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-110` | `VirtualList` | `CAT-034` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-111` | `StickyHeaderSection` | `CAT-034` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-112` | `Container` | `CAT-035` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-113` | `SafeAreaContainer` | `CAT-035` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-114` | `MasterDetailLayout` | `CAT-035` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-115` | `Calendar` | `CAT-036` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-116` | `TimeClock` | `CAT-036` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-117` | `EventCalendar` | `CAT-037` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-118` | `TimeSlotPicker` | `CAT-037` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-119` | `CommandPalette` | `CAT-038` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-120` | `Kbd` | `CAT-038` | `WEB_ONLY` |
+| `EVRA-COMP-121` | `MarkdownEditor` | `CAT-039` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-122` | `MarkdownRenderer` | `CAT-039` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-123` | `CodeBlock` | `CAT-040` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-124` | `DiffViewer` | `CAT-040` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-125` | `JsonInspector` | `CAT-040` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-126` | `SortableList` | `CAT-041` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-127` | `FilterBar` | `CAT-042` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-128` | `FacetedFilterGroup` | `CAT-042` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-129` | `SortSelector` | `CAT-042` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-130` | `Tour` | `CAT-043` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-131` | `OnboardingChecklist` | `CAT-043` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-132` | `FeatureBeacon` | `CAT-043` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-133` | `ThemeProvider` | `CAT-044` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-134` | `EvraProvider` | `CAT-044` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-135` | `DirectionProvider` | `CAT-044` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-136` | `ReducedMotionProvider` | `CAT-044` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-137` | `Portal` | `CAT-045` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-138` | `PortalHost` | `CAT-045` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-139` | `Overlay` | `CAT-045` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-140` | `FocusScope` | `CAT-046` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-141` | `RovingFocusGroup` | `CAT-046` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-142` | `DismissableLayer` | `CAT-046` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-143` | `ScrollLock` | `CAT-046` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-144` | `VisuallyHidden` | `CAT-047` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-145` | `LiveRegion` | `CAT-047` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-146` | `SkipLink` | `CAT-047` | `WEB_ONLY` |
+| `EVRA-COMP-147` | `FloatingAnchor` | `CAT-048` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-148` | `Positioner` | `CAT-048` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-149` | `ClientOnly` | `CAT-049` | `WEB_ONLY` |
+| `EVRA-COMP-150` | `ErrorBoundary` | `CAT-049` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-151` | `ThemeInitScript` | `CAT-049` | `WEB_ONLY` |
+| `EVRA-COMP-152` | `BreakpointShow` | `CAT-050` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-153` | `ResizeObserverBox` | `CAT-050` | `SHARED_CONTRACT_WEB_NATIVE` |
+| `EVRA-COMP-154` | `ViewportSentinel` | `CAT-050` | `WEB_PRIMARY_NATIVE_ADAPTED` |
+| `EVRA-COMP-155` | `OutsidePressDetector` | `CAT-050` | `SHARED_CONTRACT_WEB_NATIVE` |
