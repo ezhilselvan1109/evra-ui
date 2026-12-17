@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-618` |
 | **Title** | M05.7 Defect & Risk Register |
-| **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.0.1` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Independent Documentation QA Engineer |
@@ -19,6 +19,7 @@
 | Version | Date | Author | Summary of Change | Approval Status |
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-17` | Independent Documentation QA Engineer | Logged closed defect `M057-DEF-001` and carried pre-runtime technical risks cleanly for Maintainer handover. | `IN_REVIEW` |
+| `1.0.1` | `2026-12-17` | Documentation Governance Engineer *(Maintainer Authority: Ezhil)* | Promoted `IN_REVIEW` -> `APPROVED` under `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`, [`EVRA-DOC-625`](../16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md)); technical content, carried scalar notes, technical risks, and `NOT_TESTED` runtime gates preserved. | `APPROVED` |
 
 ---
 

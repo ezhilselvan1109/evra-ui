@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-594` |
 | **Title** | EVRA UI Visual Color Reference & Swatch Grids |
-| **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.0.1` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Design Systems Architect |
@@ -19,6 +19,7 @@
 | Version | Date | Author | Summary of Change | Approval Status |
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial inspectable visual swatch grid catalog spanning Base, Brand Violet, all 13 families, Light/Dark boards, Status, and Chart palettes. | `IN_REVIEW` |
+| `1.0.1` | `2026-12-17` | Documentation Governance Engineer *(Maintainer Authority: Ezhil)* | Promoted `IN_REVIEW` -> `APPROVED` under `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`, [`EVRA-DOC-625`](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md)); technical content, carried scalar notes, technical risks, and `NOT_TESTED` runtime gates preserved. | `APPROVED` |
 
 ---
 

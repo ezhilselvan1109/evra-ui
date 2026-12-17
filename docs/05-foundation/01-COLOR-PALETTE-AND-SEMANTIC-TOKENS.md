@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-588` |
 | **Title** | EVRA UI Color Palette, Brand Identity & Semantic Tokens |
-| **Version** | `1.1.1` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.1.2` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Design Systems Architect |
@@ -21,6 +21,7 @@
 | `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial Phase 05 restrained Indigo + Slate color palette and semantic token candidate (`eef0165`). | `IN_REVIEW` |
 | `1.1.0` | `2026-12-17` | Principal Design Systems Architect | Replaced limited Indigo + Slate draft with complete multi-hue Tailwind v4.x architecture (`13` families × `11` shades + White/Black = `145` hexes), Brand Violet spec, Light/Dark `84`-key semantics, Status & `8`-color Chart system, and `EVRA-DOC-050` reconciliation. | `IN_REVIEW` |
 | `1.1.1` | `2026-12-17` | Principal Design Systems Architect & Delivery Lead | Added Section `7` historical reconciliation addendum referencing formal design-decision approval in `EVRA-DOC-597` and full 155-component mapping (`EVRA-DOC-598`–`615`). | `IN_REVIEW` |
+| `1.1.2` | `2026-12-17` | Documentation Governance Engineer *(Maintainer Authority: Ezhil)* | Promoted `IN_REVIEW` -> `APPROVED` under `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`, [`EVRA-DOC-625`](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md)); technical content, carried scalar notes, technical risks, and `NOT_TESTED` runtime gates preserved. | `APPROVED` |
 
 ---
 

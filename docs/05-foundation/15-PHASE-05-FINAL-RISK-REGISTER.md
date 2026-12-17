@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-624` |
 | **Title** | Phase 05 — Final Risk & Open Technical Item Register |
-| **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.0.1` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Independent Documentation QA Engineer & Principal Design Systems Architect |
@@ -19,6 +19,7 @@
 | Version | Date | Author | Summary of Change | Approval Status |
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-17` | Independent Documentation QA Engineer & Principal Design Systems Architect | Consolidated `M05.7` risk register, `M05.6` non-color scalar locks (`EVRA-DOC-614`), closed defect status, and carried Phase 01/02 verification gaps into the formal Phase 05 closure risk baseline. | `IN_REVIEW` |
+| `1.0.1` | `2026-12-17` | Documentation Governance Engineer *(Maintainer Authority: Ezhil)* | Promoted `IN_REVIEW` -> `APPROVED` under `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`, [`EVRA-DOC-625`](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md)); technical content, carried scalar notes, technical risks, and `NOT_TESTED` runtime gates preserved. | `APPROVED` |
 
 ---
 

@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-592` |
 | **Title** | Phase 05 — Theme Schema and Token Pipeline Contract |
-| **Version** | `1.1.1` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.1.2` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Specify the proposed design-token schema, reconciled color naming grammar (`EVRA-DOC-050`), Web/Native delivery contracts and draft decisions for pending theme requirements (`TSR-016`, `FR-041`). |
@@ -19,6 +19,7 @@
 | `1.0.0` | `2026-12-17` | Senior UI Infrastructure Engineer | Initial Phase 05 theme schema, pipeline contract, and `TSR-016`/`FR-041` decision packages (`eef0165`). | `IN_REVIEW` |
 | `1.1.0` | `2026-12-17` | Senior UI Infrastructure Engineer | Added Section `10` codifying the unified `colors.*` / `color.*` / `--evra-*` color naming grammar (`EVRA-DOC-050` reconciled), 145-primitive / 84-role Light & Dark emission rules, and Native `rgba` scrim contract. | `IN_REVIEW` |
 | `1.1.1` | `2026-12-17` | Senior UI Infrastructure Engineer | Added Historical Reconciliation Addendum clarifying Section `9` historical checklist vs. `EVRA-DOC-597` (`APPROVED`) and preserving `M05.9` runtime exclusion. | `IN_REVIEW` |
+| `1.1.2` | `2026-12-17` | Documentation Governance Engineer *(Maintainer Authority: Ezhil)* | Promoted `IN_REVIEW` -> `APPROVED` under `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`, [`EVRA-DOC-625`](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md)); technical content, carried scalar notes, technical risks, and `NOT_TESTED` runtime gates preserved. | `APPROVED` |
 
 ## 1. Status and Scope
 

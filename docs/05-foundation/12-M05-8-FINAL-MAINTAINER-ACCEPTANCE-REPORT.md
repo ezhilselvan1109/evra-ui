@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-621` |
 | **Title** | Phase 05 — `M05.8` Final Maintainer Acceptance Report |
-| **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.1.1` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Design Systems Architect & Documentation Governance Lead |
@@ -18,7 +18,9 @@
 
 | Version | Date | Author | Summary of Change | Approval Status |
 |---|---|---|---|---|
-| `1.0.0` | `2026-12-17` | Principal Design Systems Architect & Documentation Governance Lead | Authored M05.8 independent acceptance review, proposed promotion schedule, and Maintainer decision capture form. | `IN_REVIEW` |\n| `1.1.0` | `2026-12-17` | Project Maintainer | Recorded `ACCEPT_M05_8_CLOSURE` under `DEC-P5-M058-001`; see [EVRA-DOC-625](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md). | `IN_REVIEW` pending document metadata promotion |
+| `1.0.0` | `2026-12-17` | Principal Design Systems Architect & Documentation Governance Lead | Authored M05.8 independent acceptance review, proposed promotion schedule, and Maintainer decision capture form. | `IN_REVIEW` |
+| `1.1.0` | `2026-12-17` | Project Maintainer | Recorded `ACCEPT_M05_8_CLOSURE` under `DEC-P5-M058-001`; see [EVRA-DOC-625](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md). | `IN_REVIEW` pending document metadata promotion |
+| `1.1.1` | `2026-12-17` | Documentation Governance Engineer *(Maintainer Authority: Ezhil)* | Promoted `IN_REVIEW` -> `APPROVED` under `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`, [`EVRA-DOC-625`](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md)); technical content, carried scalar notes, technical risks, and `NOT_TESTED` runtime gates preserved. | `APPROVED` |
 
 ---
 

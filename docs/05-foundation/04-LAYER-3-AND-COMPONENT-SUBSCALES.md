@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-591` |
 | **Title** | Phase 05 — Layer 3 and Component Sub-Scale Proposals |
-| **Version** | `1.1.1` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.1.2` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Evaluate DES-PROP-001–006 and additional sub-scale gaps while preserving the accepted three-layer token ownership model, and define Layer 3 color mappings across 19 priority UI component families. |
@@ -19,6 +19,7 @@
 | `1.0.0` | `2026-12-17` | Principal UI Library Architect | Initial evaluation of `DES-PROP-001`–`006` and `EVRA-DOC-579` sub-scale gaps (`eef0165`). | `IN_REVIEW` |
 | `1.1.0` | `2026-12-17` | Principal UI Library Architect | Added Section `10` defining normalized Layer 3 component-color contracts across all `19` core component families referencing `EVRA-DOC-588` `v1.1.0` Layer 2 semantic roles (`DES-PROP-001` + `DES-PROP-006`). | `IN_REVIEW` |
 | `1.1.1` | `2026-12-17` | Principal UI Library Architect | Added Historical Reconciliation Addendum aligning Section `1`/`9` pre-approval snapshot with `EVRA-DOC-597` (`APPROVED`) and `EVRA-DOC-609` (`80` deduplicated Layer 3 slots). | `IN_REVIEW` |
+| `1.1.2` | `2026-12-17` | Documentation Governance Engineer *(Maintainer Authority: Ezhil)* | Promoted `IN_REVIEW` -> `APPROVED` under `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`, [`EVRA-DOC-625`](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md)); technical content, carried scalar notes, technical risks, and `NOT_TESTED` runtime gates preserved. | `APPROVED` |
 
 ## 1. Decision Status
 

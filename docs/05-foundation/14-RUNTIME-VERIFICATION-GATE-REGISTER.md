@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-623` |
 | **Title** | Phase 05 — Runtime Verification Gate Register (`M057-RUN-01`–`04`) |
-| **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.0.1` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Independent Documentation QA Engineer & Delivery Lead |
@@ -19,6 +19,7 @@
 | Version | Date | Author | Summary of Change | Approval Status |
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-17` | Independent Documentation QA Engineer & Delivery Lead | Extracted and formalized runtime verification gates `M057-RUN-01`–`04` (`NOT_TESTED`) with objective closure criteria for `M05.9+`. | `IN_REVIEW` |
+| `1.0.1` | `2026-12-17` | Documentation Governance Engineer *(Maintainer Authority: Ezhil)* | Promoted `IN_REVIEW` -> `APPROVED` under `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`, [`EVRA-DOC-625`](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md)); technical content, carried scalar notes, technical risks, and `NOT_TESTED` runtime gates preserved. | `APPROVED` |
 
 ---
 

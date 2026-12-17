@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-589` |
 | **Title** | Phase 05 — Typography, Spacing and Layout Scales |
-| **Version** | `1.0.1` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.0.2` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Propose numeric typography, spacing, geometry, sizing and responsive scales for cross-platform design review. |
@@ -18,6 +18,7 @@
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial typography, spacing, geometry, sizing, and responsive layout scale proposals (`eef0165`). | `IN_REVIEW` |
 | `1.0.1` | `2026-12-17` | Principal Design Systems Architect & Delivery Lead | Added dated historical reconciliation addendum noting `EVRA-DOC-597` design approval and `EVRA-DOC-614` carried scalar gate (`M05.9`). | `IN_REVIEW` |
+| `1.0.2` | `2026-12-17` | Documentation Governance Engineer *(Maintainer Authority: Ezhil)* | Promoted `IN_REVIEW` -> `APPROVED` under `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`, [`EVRA-DOC-625`](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md)); technical content, carried scalar notes, technical risks, and `NOT_TESTED` runtime gates preserved. | `APPROVED` |
 
 ## 1. Status
 

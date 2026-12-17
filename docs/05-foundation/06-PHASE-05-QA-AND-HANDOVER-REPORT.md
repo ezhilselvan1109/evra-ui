@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-593` |
 | **Title** | Phase 05 — QA and Handover Report |
-| **Version** | `1.2.0` |
-| **Status** | `IN_REVIEW` |
+| **Version** | `1.2.1` |
+| **Status** | `APPROVED` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Record Phase 05 documentation deliverables, automated color-system QA verification, validation scope, outstanding findings, approval status and implementation handover boundary. |
@@ -19,6 +19,7 @@
 | `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial Phase 05 QA and handover baseline (`eef0165`, `EVRA-DOC-587`–`593`). | `IN_REVIEW` |
 | `1.1.0` | `2026-12-17` | Independent QA Auditor | Updated deliverables & added Section `8` multi-hue color QA record (`13/13` checks passing across `607` repo `.md` artifacts including `EVRA-DOC-594`–`596`). | `IN_REVIEW` |
 | `1.2.0` | `2026-12-17` | Independent QA Auditor & Delivery Lead | Added Section `9` historical reconciliation addendum aligning pre-`EVRA-DOC-597`/pre-`M05.6` Sections `1`–`8` with `EVRA-DOC-597` (`APPROVED`), `EVRA-DOC-598`–`619`, and Closure Package `EVRA-DOC-620`–`624`. | `IN_REVIEW` |
+| `1.2.1` | `2026-12-17` | Documentation Governance Engineer *(Maintainer Authority: Ezhil)* | Promoted `IN_REVIEW` -> `APPROVED` under `DEC-P5-M058-001` (`ACCEPT_M05_8_CLOSURE`, [`EVRA-DOC-625`](./16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md)); technical content, carried scalar notes, technical risks, and `NOT_TESTED` runtime gates preserved. | `APPROVED` |
 
 ## 1. Executive Status
 
