@@ -1,22 +1,22 @@
-# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`563`)
+# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`586`)
 
 | Field | Value |
 |---|---|
 | **Document ID** | `EVRA-DOC-554` |
-| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`563`) |
-| **Version** | `1.1.0` *(Reconciled post v0.2.0 Deep-Engineering Enhancement)* |
+| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`586`) |
+| **Version** | `1.2.0` *(Reconciled post M2.3-D `v0.3.0` Component Design Enhancement)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Documentation Governance Engineer |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records plus all Phase 04 M2.3 specifications (`v0.2.0`) and deep-engineering deliverables (`EVRA-DOC-387`–`563`), totaling `574` indexed `.md` artifacts. |
-| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `563` sequential `EVRA-DOC` documents). |
-| **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [11-M2-3-ENHANCEMENT-COMPLETION-AND-HANDOVER.md](./11-M2-3-ENHANCEMENT-COMPLETION-AND-HANDOVER.md) |
+| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records plus all Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), totaling `597` indexed `.md` artifacts. |
+| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `586` sequential `EVRA-DOC` documents). |
+| **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md](./22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md) |
 
 ---
 
-## 1. Master Repository Document & ADR Registry (`574` Artifacts Total)
+## 1. Master Repository Document & ADR Registry (`597` Artifacts Total)
 
 | Identifier | Relative Path (`docs/`) | Title | Status |
 |---|---|---|---|
@@ -584,7 +584,7 @@
 | `EVRA-DOC-551` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/01-SPECIFICATION-DEPENDENCY-REGISTER.md` | Phase 04 M2.3 — Specification Dependency Register & Acyclic DAG (EVRA-COMP-001–155) | `READY_FOR_REVIEW` |
 | `EVRA-DOC-552` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/02-M2-3-REQUIREMENTS-TRACEABILITY-MATRIX.md` | Phase 04 M2.3 — Bidirectional Requirements Traceability Matrix (186 Reqs <-> 155 Specs) | `READY_FOR_REVIEW` |
 | `EVRA-DOC-553` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/03-M2-3-VERIFICATION-AND-QA-REPORT.md` | Phase 04 M2.3 — Independent Verification and Quality Assurance Report | `READY_FOR_REVIEW` |
-| `EVRA-DOC-554` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/04-M2-3-UPDATED-DOCUMENT-REGISTRY.md` | Phase 04 M2.3 — Updated Repository Document & ADR Registry (EVRA-DOC-001–556) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-554` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/04-M2-3-UPDATED-DOCUMENT-REGISTRY.md` | Phase 04 M2.3 — Updated Repository Document & ADR Registry (EVRA-DOC-001–563) | `READY_FOR_REVIEW` |
 | `EVRA-DOC-555` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/05-M2-3-RISKS-AND-NON-EXECUTED-GATES.md` | Phase 04 M2.3 — Risks, Limitations and Non-Executed Verification Gates | `READY_FOR_REVIEW` |
 | `EVRA-DOC-556` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/06-M2-3-COMPLETION-AND-HANDOVER-REPORT.md` | Phase 04 M2.3 — Milestone Completion and Maintainer Handover Report | `READY_FOR_REVIEW` |
 | `EVRA-DOC-557` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/09-M2-3-ENHANCEMENT-GOVERNANCE-AND-METHODOLOGY.md` | Phase 04 M2.3 — Deep-Engineering Specification Enhancement Governance & Methodology | `READY_FOR_REVIEW` |
@@ -594,3 +594,26 @@
 | `EVRA-DOC-561` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/09-M2-3-RISK-AND-PROPOSED-DECISION-REGISTER.md` | Phase 04 M2.3 — Risks & Proposed API Decision Register | `READY_FOR_REVIEW` |
 | `EVRA-DOC-562` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/10-M2-3-ENHANCEMENT-INDEPENDENT-QA-REPORT.md` | Phase 04 M2.3 — Independent Deep-Engineering Verification & QA Report | `READY_FOR_REVIEW` |
 | `EVRA-DOC-563` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/11-M2-3-ENHANCEMENT-COMPLETION-AND-HANDOVER.md` | Phase 04 M2.3 — Deep-Engineering Enhancement Completion & Maintainer Handover Report | `READY_FOR_REVIEW` |
+| `EVRA-DOC-564` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/01-M2-3D-DESIGN-ENHANCEMENT-OVERVIEW.md` | Phase 04 M2.3-D — Deep Component Design Specification Overview | `READY_FOR_REVIEW` |
+| `EVRA-DOC-565` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/02-M2-3D-DESIGN-SPECIFICATION-METHODOLOGY.md` | Phase 04 M2.3-D — Design Specification Methodology & Terminology Glossary | `READY_FOR_REVIEW` |
+| `EVRA-DOC-566` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/03-M2-3D-COMPONENT-DESIGN-TEMPLATE.md` | Phase 04 M2.3-D — Component Design Specification Template (Section 16) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-567` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/04-M2-3D-VISUAL-ANATOMY-STANDARDS.md` | Phase 04 M2.3-D — Visual Anatomy Standards | `READY_FOR_REVIEW` |
+| `EVRA-DOC-568` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/05-M2-3D-LAYOUT-AND-GEOMETRY-STANDARDS.md` | Phase 04 M2.3-D — Layout and Geometry Standards | `READY_FOR_REVIEW` |
+| `EVRA-DOC-569` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/06-M2-3D-VARIANT-AND-SIZE-STANDARDS.md` | Phase 04 M2.3-D — Variant and Size Standards | `READY_FOR_REVIEW` |
+| `EVRA-DOC-570` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/07-M2-3D-STATE-DESIGN-STANDARDS.md` | Phase 04 M2.3-D — Visual State Design Standards | `READY_FOR_REVIEW` |
+| `EVRA-DOC-571` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/08-M2-3D-RESPONSIVE-DESIGN-STANDARDS.md` | Phase 04 M2.3-D — Responsive Design Standards | `READY_FOR_REVIEW` |
+| `EVRA-DOC-572` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/09-M2-3D-CROSS-PLATFORM-VISUAL-ADAPTATION-STANDARDS.md` | Phase 04 M2.3-D — Cross-Platform Web & Native Visual Adaptation Standards | `READY_FOR_REVIEW` |
+| `EVRA-DOC-573` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/10-M2-3D-DESIGN-TOKEN-MAPPING-STANDARDS.md` | Phase 04 M2.3-D — Design-Token Mapping Standards | `READY_FOR_REVIEW` |
+| `EVRA-DOC-574` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/11-M2-3D-DESIGN-REVIEW-AND-ACCEPTANCE-CRITERIA.md` | Phase 04 M2.3-D — Design Review, Scoring & Acceptance Criteria | `READY_FOR_REVIEW` |
+| `EVRA-DOC-575` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/00-governance/design-governance/12-M2-3D-DESIGN-ENHANCEMENT-PROGRESS-TRACKER.md` | Phase 04 M2.3-D — Design Enhancement Execution Tracker | `READY_FOR_REVIEW` |
+| `EVRA-DOC-576` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/12-M2-3D-INITIAL-DESIGN-GAP-ASSESSMENT.md` | Phase 04 M2.3-D — Initial Component Design Gap Assessment (v0.2.0 Baseline) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-577` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/13-M2-3D-PILOT-DESIGN-EVALUATION-REPORT.md` | Phase 04 M2.3-D — Pilot Component Design Evaluation Report (8 Representative Archetypes) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-578` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/14-M2-3D-DESIGN-SPECIFICATION-INDEX.md` | Phase 04 M2.3-D — 155-Component Design Specification Index (Section 16) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-579` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/15-M2-3D-GLOBAL-TOKEN-COVERAGE-MATRIX.md` | Phase 04 M2.3-D — Global Design-Token Coverage Matrix (EVRA-DOC-050) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-580` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/16-M2-3D-VISUAL-CONSISTENCY-MATRIX.md` | Phase 04 M2.3-D — Cross-Component Visual Consistency Matrix (19 Core Families) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-581` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/17-M2-3D-RESPONSIVE-DESIGN-MATRIX.md` | Phase 04 M2.3-D — Responsive Design Consistency Matrix (155 Components) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-582` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/18-M2-3D-WEB-NATIVE-VISUAL-ADAPTATION-MATRIX.md` | Phase 04 M2.3-D — Web and Native Visual Adaptation Matrix (155 Components) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-583` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/19-M2-3D-COMPONENT-DESIGN-QUALITY-SCORECARD.md` | Phase 04 M2.3-D — Component Design Quality Scorecard (155 / 155) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-584` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/20-M2-3D-DESIGN-DECISIONS-AND-PROPOSALS-REGISTER.md` | Phase 04 M2.3-D — Design Decisions & Unresolved Proposals Register | `READY_FOR_REVIEW` |
+| `EVRA-DOC-585` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/21-M2-3D-INDEPENDENT-DESIGN-QA-REPORT.md` | Phase 04 M2.3-D — Independent Component Design QA Report (20-Check Matrix) | `READY_FOR_REVIEW` |
+| `EVRA-DOC-586` | `03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md` | Phase 04 M2.3-D — Deep Component Design Completion & Maintainer Handover Report | `READY_FOR_REVIEW` |

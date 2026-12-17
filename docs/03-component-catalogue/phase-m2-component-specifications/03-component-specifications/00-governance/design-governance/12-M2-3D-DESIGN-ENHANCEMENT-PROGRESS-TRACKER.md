@@ -25,7 +25,7 @@
 
 | Stage | Scope | Target Components | Status |
 |---|---|---|---|
-| **M2.3-D Governance & Gap Audit** | `EVRA-DOC-564`–`576` (`12` governance + initial gap report) | Infrastructure Governance | `IN_PROGRESS` *(Commit 1)* |
-| **Pilot 8 Design Validation** | `001`, `011`, `025`, `039`, `077`, `096`, `115`, `137` + `EVRA-DOC-577` | `8` Archetype Pilots | `PENDING` |
-| **Bulk v0.3.0 Enhancement** | Foundation+Infra, Forms+Nav, DataDisplay+Feedback, AdvLayout+Specialized | `147` Remaining Specs | `PENDING` |
-| **Cross-Component Matrices & QA** | `EVRA-DOC-578`–`586` + Registry `EVRA-DOC-554` + Final QA | `155 / 155` Total | `PENDING` |
+| **M2.3-D Governance & Gap Audit** | `EVRA-DOC-564`–`576` (`12` governance + initial gap report) | Infrastructure Governance | `COMPLETED` (`f1d6478`) |
+| **Pilot 8 Design Validation** | `001`, `011`, `025`, `039`, `077`, `096`, `115`, `137` + `EVRA-DOC-577` | `8` Archetype Pilots | `COMPLETED` (`0e93368`) |
+| **Bulk v0.3.0 Enhancement** | Foundation+Infra, Forms+Nav, DataDisplay+Feedback, AdvLayout+Specialized | `147` Remaining Specs | `COMPLETED` (`8c68de2`..`253523f`) |
+| **Cross-Component Matrices & QA** | `EVRA-DOC-578`–`586` + Registry `EVRA-DOC-554` + Final QA | `155 / 155` Total | `COMPLETED` (`READY_FOR_REVIEW`) |
