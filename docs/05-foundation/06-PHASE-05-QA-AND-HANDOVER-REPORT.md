@@ -4,13 +4,20 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-593` |
 | **Title** | Phase 05 — QA and Handover Report |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
-| **Purpose** | Record Phase 05 documentation deliverables, validation scope, outstanding findings, approval status and implementation handover boundary. |
-| **Scope** | M05.1–M05.8 documentation and QA status; no runtime implementation. |
-| **Related Documents** | [Governance](./00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md), [Color proposal](./01-COLOR-PALETTE-AND-SEMANTIC-TOKENS.md), [Typography and geometry](./02-TYPOGRAPHY-SPACING-AND-LAYOUT-SCALES.md), [Elevation and accessibility](./03-ELEVATION-MOTION-AND-ACCESSIBILITY-MATRIX.md), [Layer 3 proposals](./04-LAYER-3-AND-COMPONENT-SUBSCALES.md), [Theme contract](./05-THEME-SCHEMA-AND-PIPELINE-CONTRACT.md) |
+| **Purpose** | Record Phase 05 documentation deliverables, automated color-system QA verification, validation scope, outstanding findings, approval status and implementation handover boundary. |
+| **Scope** | M05.1–M05.8 documentation (`EVRA-DOC-587`–`596`) and QA status; no runtime implementation. |
+| **Related Documents** | [Governance](./00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md), [Color proposal](./01-COLOR-PALETTE-AND-SEMANTIC-TOKENS.md), [Typography and geometry](./02-TYPOGRAPHY-SPACING-AND-LAYOUT-SCALES.md), [Elevation and accessibility](./03-ELEVATION-MOTION-AND-ACCESSIBILITY-MATRIX.md), [Layer 3 proposals](./04-LAYER-3-AND-COMPONENT-SUBSCALES.md), [Theme contract](./05-THEME-SCHEMA-AND-PIPELINE-CONTRACT.md), [Visual Swatch Reference](./07-VISUAL-COLOR-SWATCH-REFERENCE.md), [WCAG Contrast Matrix](./08-WCAG-CONTRAST-VALIDATION-MATRIX.md), [Proposal & Traceability Register](./09-PHASE-05-PROPOSAL-AND-TRACEABILITY-REGISTER.md) |
+
+## Change History
+
+| Version | Date | Author | Summary of Change | Approval Status |
+|---|---|---|---|---|
+| `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial Phase 05 QA and handover baseline (`eef0165`, `EVRA-DOC-587`–`593`). | `IN_REVIEW` |
+| `1.1.0` | `2026-12-17` | Independent QA Auditor | Updated deliverables & added Section `8` multi-hue color QA record (`13/13` checks passing across `607` repo `.md` artifacts including `EVRA-DOC-594`–`596`). | `IN_REVIEW` |
 
 ## 1. Executive Status
 
@@ -20,15 +27,18 @@ All new design values and proposal recommendations remain `PROPOSED`. All six M2
 
 ## 2. Deliverables
 
-| ID | Deliverable | Review state |
-|---|---|---|
-| EVRA-DOC-587 | Governance and milestones | IN_REVIEW |
-| EVRA-DOC-588 | Candidate color ramps and semantic mappings | IN_REVIEW |
-| EVRA-DOC-589 | Typography, spacing, geometry and responsive candidates | IN_REVIEW |
-| EVRA-DOC-590 | Elevation, motion and accessibility specification | IN_REVIEW |
-| EVRA-DOC-591 | DES-PROP-001–006 and sub-scale recommendations | IN_REVIEW |
-| EVRA-DOC-592 | Theme schema and pending requirement decision packages | IN_REVIEW |
-| EVRA-DOC-593 | QA and handover | IN_REVIEW |
+| ID | Deliverable | Version | Review state |
+|---|---|---|---|
+| EVRA-DOC-587 | Governance and milestones | `1.1.0` | IN_REVIEW |
+| EVRA-DOC-588 | Multi-hue color palette (`145` hexes) and Light/Dark semantic mappings | `1.1.0` | IN_REVIEW |
+| EVRA-DOC-589 | Typography, spacing, geometry and responsive candidates | `1.0.0` | IN_REVIEW |
+| EVRA-DOC-590 | Elevation, motion and accessibility specification | `1.0.0` | IN_REVIEW |
+| EVRA-DOC-591 | Layer 3 (`19` families) and `DES-PROP-001`–`006` recommendations | `1.1.0` | IN_REVIEW |
+| EVRA-DOC-592 | Theme schema, naming grammar and pending requirement packages | `1.1.0` | IN_REVIEW |
+| EVRA-DOC-593 | QA and handover | `1.1.0` | IN_REVIEW |
+| EVRA-DOC-594 | Complete visual color reference & horizontal swatch grids | `1.0.0` | IN_REVIEW |
+| EVRA-DOC-595 | Reproducible WCAG 2.2 AA contrast validation matrix | `1.0.0` | IN_REVIEW |
+| EVRA-DOC-596 | Phase 05 proposal & traceability register | `1.0.0` | IN_REVIEW |
 
 ## 3. QA Performed / Evidence Boundary
 
@@ -98,3 +108,15 @@ M05.9 is not authorized. Before implementation:
 **Phase 05 documentation package: IN_REVIEW / WITH FINDINGS.**
 
 This is not a completion claim for M05.2–M05.8. M05.2 visual sign-off, M05.3 proposal ratification, M05.6 full 155-component mapping, M05.7 independent QA, and M05.8 manual approval remain outstanding. No runtime implementation was authorized or performed.
+
+---
+
+## 8. Multi-Hue Color System Automated QA Record (`v1.1.0` Addendum)
+
+Executed via Python Phase 05 validator (`qa_phase05.py` + `verify_evra_colors.py`) across all `607` Markdown documents (`11` `EVRA-ADR-001`–`011` + sequential `EVRA-DOC-001`–`596`):
+
+1. **Primitive Completeness & Format:** `13` families × `11` shades (`50`–`950`) + `White`/`Black` = `145` valid `#RRGGBB` literals verified verbatim in both `EVRA-DOC-588` (`v1.1.0`) and `EVRA-DOC-594`.
+2. **Semantic Integrity & Contrast:** `84` Light == `84` Dark semantic keys, `0` dangling primitive refs, reproducible WCAG 2.2 AA math verified in `EVRA-DOC-595` (including explicit recording of `color.text.muted` on Light `color.surface.subtle` = `4.35:1` restriction and adjacent `< 3:1` chart slices requiring surface gaps/SVG patterns).
+3. **Layer 3 & Platform Isolation:** All `19` core component contracts in `EVRA-DOC-591` (`v1.1.0`) resolve strictly to normalized Layer 2 keys (`0` invalid `color.*` refs, `0` raw hexes in semantic defaults); Web (`tokens.css`, `@layer evra`, CSS Modules) and Native (`ThemeSchema`, `StyleSheet`, `serializeThemeKey()`) contracts stay separated in `EVRA-DOC-592` (`v1.1.0`).
+4. **Governance & Baseline:** `0` broken relative links, `0` `APPROVED` status labels in `docs/05-foundation/`, `0` diffs against frozen Phase 03 baseline (`dbf28327`), and `0` runtime source/package files emitted.
+

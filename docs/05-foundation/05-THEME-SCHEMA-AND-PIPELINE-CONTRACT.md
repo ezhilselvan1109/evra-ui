@@ -4,13 +4,20 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-592` |
 | **Title** | Phase 05 — Theme Schema and Token Pipeline Contract |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
-| **Purpose** | Specify the proposed design-token schema, Web/Native delivery contracts and draft decisions for pending theme requirements. |
-| **Scope** | ThemeSchema alignment, token schema and emission, CSS variables, Native mapping, TSR-016 and FR-041 decision packages. |
-| **Related Documents** | [Governance](./00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md), [Token architecture](../02-architecture/14-DESIGN-TOKEN-ARCHITECTURE.md), [Theme architecture](../02-architecture/15-THEME-ARCHITECTURE.md), [Styling architecture](../02-architecture/13-STYLING-ARCHITECTURE.md), [Requirements](../01-requirements/07-THEMING-AND-STYLING-REQUIREMENTS.md) |
+| **Purpose** | Specify the proposed design-token schema, reconciled color naming grammar (`EVRA-DOC-050`), Web/Native delivery contracts and draft decisions for pending theme requirements (`TSR-016`, `FR-041`). |
+| **Scope** | ThemeSchema alignment, token schema and emission, normalized naming grammar, CSS variables, Native `StyleSheet` mapping, `TSR-016` and `FR-041` decision packages. |
+| **Related Documents** | [Governance](./00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md), [Color Palette & Semantic Tokens](./01-COLOR-PALETTE-AND-SEMANTIC-TOKENS.md), [Layer 3 Sub-Scales](./04-LAYER-3-AND-COMPONENT-SUBSCALES.md), [Token architecture](../02-architecture/14-DESIGN-TOKEN-ARCHITECTURE.md), [Theme architecture](../02-architecture/15-THEME-ARCHITECTURE.md), [Styling architecture](../02-architecture/13-STYLING-ARCHITECTURE.md), [Requirements](../01-requirements/07-THEMING-AND-STYLING-REQUIREMENTS.md) |
+
+## Change History
+
+| Version | Date | Author | Summary of Change | Approval Status |
+|---|---|---|---|---|
+| `1.0.0` | `2026-12-17` | Senior UI Infrastructure Engineer | Initial Phase 05 theme schema, pipeline contract, and `TSR-016`/`FR-041` decision packages (`eef0165`). | `IN_REVIEW` |
+| `1.1.0` | `2026-12-17` | Senior UI Infrastructure Engineer | Added Section `10` codifying the unified `colors.*` / `color.*` / `--evra-*` color naming grammar (`EVRA-DOC-050` reconciled), 145-primitive / 84-role Light & Dark emission rules, and Native `rgba` scrim contract. | `IN_REVIEW` |
 
 ## 1. Status and Scope
 
@@ -131,3 +138,21 @@ interface ThemeSchema {
 - [ ] Approve Web static CSS output contract.
 - [ ] Approve Native token mapping contract.
 - [ ] Confirm implementation remains deferred to M05.9 and separate authorization.
+
+---
+
+## 10. Reconciled Multi-Hue Color Naming & Platform Emission Rules (`PROPOSED`)
+
+### 10.1 Canonical Three-Layer Color Naming Grammar (`DES-PROP-008`)
+
+| Layer | TypeScript Object Accessor | Semantic Token Path | Web CSS Custom Property | Ownership |
+|---|---|---|---|---|
+| **Layer 1: Primitive** | `colors.<family>[<shade>]` / `colors.<family>.<shade>` (`colors.base.<white\|black>`) | `colors.violet.600`, `colors.red.500`, `colors.slate.900` | `--evra-palette-<family>-<shade>` *(Internal emission only)* | `@evra-ui/tokens` |
+| **Layer 2: Semantic** | `theme.tokens.color.<category>.<role>` | `color.surface.canvas`, `color.text.primary`, `color.action.primary.background`, `color.status.success.foreground` | `--evra-color-<kebab-category>-<kebab-role>` | `@evra-ui/tokens` + `@evra-ui/theme` |
+| **Layer 3: Component** | Local resolver `tokens.<slot>` | `button.background`, `button.backgroundHover`, `input.border`, `input.borderFocus` | `--evra-<component>-<kebab-slot>` inside `@layer evra` | `@evra-ui/react` & `@evra-ui/native` |
+
+### 10.2 Alignment with `EVRA-DOC-050` (`v1.2.1`)
+1. Plural `colors.*` (and `--evra-palette-*` in internal CSS) isolates the `145` Layer 1 primitives cleanly from singular Layer 2 `color.*` (`--evra-color-*`) semantic keys so public theming hooks never expose raw shades as default API.
+2. Full-word semantic identifiers (`background`, `backgroundHover`, `backgroundPressed`, `backgroundSolid`, `foreground`, `foregroundSolid`, `status.danger.*`) supersede `EVRA-DOC-050`'s summary shorthand (`bg`/`fg`/`error`) without shipping conflicting duplicate runtime aliases.
+3. Native modal overlays resolve `color.overlay.scrimBase` + `opacity.scrim` into pre-computed `StyleSheet`-safe strings (`rgba(2, 6, 24, 0.50)` Light / `rgba(0, 0, 0, 0.70)` Dark) without Web CSS expressions, preserving `EVRA-ADR-005`'s `serializeThemeKey()` cache-key contract across Light, Dark, and custom `createTheme()` overrides.
+

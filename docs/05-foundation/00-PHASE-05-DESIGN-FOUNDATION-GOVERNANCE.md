@@ -4,13 +4,20 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-587` |
 | **Title** | Phase 05 — Design Foundation Governance |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
-| **Purpose** | Govern Phase 05 design-system specification, decisions, validation, approval gates, and implementation boundaries. |
-| **Scope** | M05.1–M05.8 documentation and QA; M05.9 runtime implementation is excluded pending separate authorization. |
-| **Related Documents** | [Design-token architecture](../02-architecture/14-DESIGN-TOKEN-ARCHITECTURE.md), [Theme architecture](../02-architecture/15-THEME-ARCHITECTURE.md), [Accessibility architecture](../02-architecture/16-ACCESSIBILITY-ARCHITECTURE.md), [M2.3-D decision register](../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/20-M2-3D-DESIGN-DECISIONS-AND-PROPOSALS-REGISTER.md), [Global token coverage](../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/15-M2-3D-GLOBAL-TOKEN-COVERAGE-MATRIX.md) |
+| **Purpose** | Govern Phase 05 design-system specification, decisions, validation, approval gates, and implementation boundaries, updated for the 13-family Tailwind CSS v4.x multi-hue color architecture. |
+| **Scope** | M05.1–M05.8 documentation and QA (`EVRA-DOC-587`–`596`); M05.9 runtime implementation is excluded pending separate authorization. |
+| **Related Documents** | [Design-token architecture](../02-architecture/14-DESIGN-TOKEN-ARCHITECTURE.md), [Theme architecture](../02-architecture/15-THEME-ARCHITECTURE.md), [Accessibility architecture](../02-architecture/16-ACCESSIBILITY-ARCHITECTURE.md), [Color Palette & Semantic Tokens](./01-COLOR-PALETTE-AND-SEMANTIC-TOKENS.md), [Visual Color Swatches](./07-VISUAL-COLOR-SWATCH-REFERENCE.md), [WCAG Contrast Matrix](./08-WCAG-CONTRAST-VALIDATION-MATRIX.md), [Proposal & Traceability Register](./09-PHASE-05-PROPOSAL-AND-TRACEABILITY-REGISTER.md), [M2.3-D decision register](../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/20-M2-3D-DESIGN-DECISIONS-AND-PROPOSALS-REGISTER.md) |
+
+## Change History
+
+| Version | Date | Author | Summary of Change | Approval Status |
+|---|---|---|---|---|
+| `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial Phase 05 governance package (`eef0165`) covering M05.1–M05.8 bounds and `EVRA-DOC-587`–`593`. | `IN_REVIEW` |
+| `1.1.0` | `2026-12-17` | Principal Design Systems Architect | Reconciled deliverable register to incorporate Tailwind CSS v4.x 13-family multi-hue color system (`EVRA-DOC-588` `v1.1.0`, `591` `v1.1.0`, `592` `v1.1.0`, `593` `v1.1.0`) and supporting deliverables `EVRA-DOC-594`–`596` while preserving `EVRA-DOC-589` & `590` intact. | `IN_REVIEW` |
 
 ## 1. Maintainer Authorization
 
@@ -74,15 +81,18 @@ Never claim:
 
 ## 6. Phase 05 Deliverable Register
 
-| ID | Artifact | Status |
-|---|---|---|
-| EVRA-DOC-587 | Governance and execution boundary | IN_REVIEW |
-| EVRA-DOC-588 | Color palette and semantic token proposal | IN_REVIEW |
-| EVRA-DOC-589 | Typography, spacing, geometry and responsive scales | IN_REVIEW |
-| EVRA-DOC-590 | Elevation, motion and accessibility matrix | IN_REVIEW |
-| EVRA-DOC-591 | Layer 3 and component sub-scale proposals | IN_REVIEW |
-| EVRA-DOC-592 | Theme schema and token pipeline contract | IN_REVIEW |
-| EVRA-DOC-593 | Phase 05 QA and handover | IN_REVIEW |
+| ID | Artifact | Link | Version | Status |
+|---|---|---|---|---|
+| `EVRA-DOC-587` | Governance and execution boundary | [00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md](./00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md) | `1.1.0` | `IN_REVIEW` |
+| `EVRA-DOC-588` | Multi-hue color palette (`145` hexes) & Light/Dark semantics | [01-COLOR-PALETTE-AND-SEMANTIC-TOKENS.md](./01-COLOR-PALETTE-AND-SEMANTIC-TOKENS.md) | `1.1.0` | `IN_REVIEW` |
+| `EVRA-DOC-589` | Typography, spacing, geometry and responsive scales | [02-TYPOGRAPHY-SPACING-AND-LAYOUT-SCALES.md](./02-TYPOGRAPHY-SPACING-AND-LAYOUT-SCALES.md) | `1.0.0` | `IN_REVIEW` |
+| `EVRA-DOC-590` | Elevation, motion and accessibility matrix | [03-ELEVATION-MOTION-AND-ACCESSIBILITY-MATRIX.md](./03-ELEVATION-MOTION-AND-ACCESSIBILITY-MATRIX.md) | `1.0.0` | `IN_REVIEW` |
+| `EVRA-DOC-591` | Layer 3 (`19` families) and component sub-scale proposals | [04-LAYER-3-AND-COMPONENT-SUBSCALES.md](./04-LAYER-3-AND-COMPONENT-SUBSCALES.md) | `1.1.0` | `IN_REVIEW` |
+| `EVRA-DOC-592` | Theme schema, naming grammar & pipeline contract | [05-THEME-SCHEMA-AND-PIPELINE-CONTRACT.md](./05-THEME-SCHEMA-AND-PIPELINE-CONTRACT.md) | `1.1.0` | `IN_REVIEW` |
+| `EVRA-DOC-593` | Phase 05 QA and handover | [06-PHASE-05-QA-AND-HANDOVER-REPORT.md](./06-PHASE-05-QA-AND-HANDOVER-REPORT.md) | `1.1.0` | `IN_REVIEW` |
+| `EVRA-DOC-594` | Complete visual color reference & swatch grids | [07-VISUAL-COLOR-SWATCH-REFERENCE.md](./07-VISUAL-COLOR-SWATCH-REFERENCE.md) | `1.0.0` | `IN_REVIEW` |
+| `EVRA-DOC-595` | Reproducible WCAG 2.2 AA contrast validation matrix | [08-WCAG-CONTRAST-VALIDATION-MATRIX.md](./08-WCAG-CONTRAST-VALIDATION-MATRIX.md) | `1.0.0` | `IN_REVIEW` |
+| `EVRA-DOC-596` | Phase 05 proposal & traceability register | [09-PHASE-05-PROPOSAL-AND-TRACEABILITY-REGISTER.md](./09-PHASE-05-PROPOSAL-AND-TRACEABILITY-REGISTER.md) | `1.0.0` | `IN_REVIEW` |
 
 ## 7. Explicit Exclusions
 
