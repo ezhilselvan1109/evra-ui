@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-206` |
 | **Title** | Phase 03 M2.2.2 — Candidate Identification Methodology & Evidence Register |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Verification Engineer |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.2 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Document exact application of the 7-step methodology (`EVRA-DOC-180`), 26-field inventory dictionary (`EVRA-DOC-181`), scope/provenance honesty rules (`EVRA-DOC-182`), non-allocation rules (`EVRA-DOC-183`), and authoritative input evidence inspected during M2.2.2. |
 | **Scope** | Applies across `EVRA-DOC-205`–`219`; documents M2.2.2 execution fidelity before `M2.2.3` boundary resolution and `M2.2.4` ID assignment. |
 | **Related Documents** | [02-CANONICAL-COMPONENT-IDENTIFICATION-METHODOLOGY.md](../01-governance/02-CANONICAL-COMPONENT-IDENTIFICATION-METHODOLOGY.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](../01-governance/03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [04-SCOPE-AND-PROVENANCE-RULES.md](../01-governance/04-SCOPE-AND-PROVENANCE-RULES.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [14-REQUIREMENTS-TRACEABILITY-MATRIX.md](../../../../01-requirements/14-REQUIREMENTS-TRACEABILITY-MATRIX.md) |

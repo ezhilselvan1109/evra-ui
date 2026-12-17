@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-217` |
 | **Title** | Phase 03 M2.2.2 — Unresolved Questions, Findings & Ownership Register (`M2.2.3` Input) |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Component Boundary Auditor |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.2 Review / `M2.2.3` Rulings) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Record all `44` open boundary, consolidation, classification, and ownership questions (`Q-M22-001`–`Q-M22-044`) covering `100%` of `49` `NEEDS_DECISION` candidates and structural cross-domain questions, alongside structured `M22-FND-001`–`011` findings for `M2.2.3`. |
 | **Scope** | Routes all unresolved decisions cleanly to `M2.2.3` (`0` unilateral rulings applied; `0` canonical `EVRA-COMP-NNN` IDs allocated). Expanded `Q-M22-036`–`044` in `M2.2.2.2` to close `M2221-FND-001` and `M2221-FND-004`. |
 | **Related Documents** | [04-SCOPE-AND-PROVENANCE-RULES.md](../01-governance/04-SCOPE-AND-PROVENANCE-RULES.md), [05-COMPONENT-ID-ALLOCATION-STANDARD.md](../01-governance/05-COMPONENT-ID-ALLOCATION-STANDARD.md), [11-CROSS-DOMAIN-RELATIONSHIP-AND-DUPLICATE-ANALYSIS.md](./11-CROSS-DOMAIN-RELATIONSHIP-AND-DUPLICATE-ANALYSIS.md), [08-FINDING-ASSESSMENT-AND-RECONCILIATION-RECOMMENDATIONS.md](./review/08-FINDING-ASSESSMENT-AND-RECONCILIATION-RECOMMENDATIONS.md) |

@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-231` |
 | **Title** | Phase 03 M2.2.2.2 — Formal Maintainer Decision Record |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Inventory Governance Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Explicit Approval Required) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Record the explicit M2.2.2.2 reconciliation authorization boundaries alongside the **pending** Maintainer ratification decisions required before `EVRA-DOC-205`–`238` may transition from `IN_REVIEW` to `APPROVED` and before `M2.2.3` may begin. |
 | **Scope** | Separates verified documentation-level defect closure (`M2221-FND-001`–`004`) cleanly from Maintainer-only milestone approval and `M2.2.3` ownership adjudication. |
 | **Related Documents** | [09-FORMAL-M2-2-2-APPROVAL-RECOMMENDATION.md](../review/09-FORMAL-M2-2-2-APPROVAL-RECOMMENDATION.md), [03-M2-2-2-2-FINDING-RECONCILIATION-REPORT.md](./03-M2-2-2-2-FINDING-RECONCILIATION-REPORT.md), [08-M2-2-2-2-M2-2-2-FINAL-APPROVAL-ASSESSMENT.md](./08-M2-2-2-2-M2-2-2-FINAL-APPROVAL-ASSESSMENT.md) |
@@ -27,10 +29,10 @@ Per `EVRA-DOC-008` and `EVRA-DOC-179` Sec. `6.1`:
 
 ---
 
-## 2. Pending Maintainer Decision Ledger
+## 2. Maintainer Decision Ledger (`2026-12-17` — Ratified)
 
-| Decision Slot ID | Scope | Prerequisite Condition Status | Maintainer Ruling (`Ezhil`) | Post-Approval Transition Rule |
+| Decision Slot ID | Scope | Prerequisite Condition Status | Maintainer Ruling (`Ezhil`, `2026-12-17`) | Post-Approval Transition State |
 |---|---|---|---|---|
-| **`DEC-P3-M2-012` *(Pending)*** | **M2.2.2 Candidate Inventory Package** (`EVRA-DOC-205`–`219` `v1.1.0` + closure package `EVRA-DOC-230`–`238`) | `M2221-FND-001`–`004` = **`VERIFIED_CLOSED`** (`EVRA-DOC-232`) | **`PENDING_MAINTAINER_APPROVAL`** | Upon Maintainer acceptance, record `Approved Date`, `Approved By: Ezhil`, and transition `EVRA-DOC-205`–`238` to `APPROVED` (preserving `EVRA-DOC-220`–`229` historical findings intact). |
-| **`DEC-P3-M2-013` *(Pending)*** | **`M2.2.3` Boundary & Ownership Review Authorization** (`Q-M22-001`–`044` & `M22-FND-001`–`011`) | `EVRA-DOC-217` `v1.1.0` updated with `44` questions + `11` findings | **`PENDING_MAINTAINER_AUTHORIZATION`** | Authorizes executing `M2.2.3` adjudication without yet allocating `EVRA-COMP-NNN` IDs (`M2.2.4` remains gated). |
-| **`DEC-P3-M2-014` *(Pending)*** | **Git Commit & Push of `M2.2.2.2` Artifacts** | `0` tracked errors, `git diff --check` exit `0` | **`PENDING_MAINTAINER_AUTHORIZATION`** | Authorizes committing and pushing local reconciled changes atop `d1065cd2`. |
+| **`DEC-P3-M2-012`** | **M2.2.2 Candidate Inventory Package** (`EVRA-DOC-205`–`219` `v1.1.0` + `EVRA-DOC-230`–`257`; historical `EVRA-DOC-220`–`229` preserved intact) | `M2221-FND-001`–`004` = **`VERIFIED_CLOSED`** (`EVRA-DOC-232`, `240`); `M2223-FND-001` = **`RESOLVED_BY_CHRONOLOGICAL_BASELINE_RECORD`** (`EVRA-DOC-251`) | **`APPROVE_M2_2_2`** *(Recorded `2026-12-17`)* | `EVRA-DOC-205`–`219` & `EVRA-DOC-230`–`257` transitioned to `APPROVED` (`EVRA-DOC-220`–`229` preserved). |
+| **`DEC-P3-M2-013`** | **`M2.2.3` Boundary & Ownership Review Authorization** (`Q-M22-001`–`044` & `M22-FND-001`–`011`) | `EVRA-DOC-217` `v1.1.0` + `EVRA-DOC-254` Entry Gate verified | **`AUTHORIZE_M2_2_3`** *(Recorded `2026-12-17`)* | `M2.2.3` execution authorized with zero `EVRA-COMP-NNN` IDs allocated until `M2.2.4`. |
+| **`DEC-P3-M2-014`** | **Git Commit & Push Operations** | All QA checks passed (`ERROR_COUNT=0`), `git diff --check` exit `0` | **`AUTHORIZE_GIT_OPERATIONS`** *(Recorded `2026-12-17`)* | Staging, committing, and pushing authorized updates onto `dev/create-document` permitted. |

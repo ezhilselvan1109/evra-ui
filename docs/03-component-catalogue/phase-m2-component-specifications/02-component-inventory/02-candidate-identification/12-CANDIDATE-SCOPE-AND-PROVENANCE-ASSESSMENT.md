@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-216` |
 | **Title** | Phase 03 M2.2.2 — Candidate Scope, Provenance, Architecture & Platform Rollup |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Governance Auditor |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.2 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Provide machine-verified rollup statistics across all `207` candidate records (`CAND-001`–`CAND-207`) for Scope Status, Provenance (`EVRA-DOC-182` crosswalk), `ADR-003` tiering, Platform Coverage (`EVRA-DOC-151`), Composition Role, and `Q-021` priority decoupling. |
 | **Scope** | Aggregated statistical and compliance verification across `EVRA-DOC-207`–`214`; `0` canonical `EVRA-COMP-NNN` IDs allocated. |
 | **Related Documents** | [04-SCOPE-AND-PROVENANCE-RULES.md](../01-governance/04-SCOPE-AND-PROVENANCE-RULES.md), [04-ARCHITECTURE-CLASSIFICATION-STANDARD.md](../../01-governance/04-ARCHITECTURE-CLASSIFICATION-STANDARD.md), [05-PLATFORM-COVERAGE-STANDARD.md](../../01-governance/05-PLATFORM-COVERAGE-STANDARD.md), [04-M1-2-Q021-RESOLUTION.md](../../../phase-m1-2-ratification/04-M1-2-Q021-RESOLUTION.md) |

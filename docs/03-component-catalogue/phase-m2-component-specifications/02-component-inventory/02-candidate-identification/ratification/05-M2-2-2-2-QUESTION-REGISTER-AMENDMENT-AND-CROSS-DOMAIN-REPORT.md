@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-234` |
 | **Title** | Phase 03 M2.2.2.2 — Question Register Amendment & Cross-Domain Traceability Report |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Boundary Auditor |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Ratification) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Document the addition and fine-grained separation of `Q-M22-036`–`Q-M22-044` in `EVRA-DOC-217` (`v1.1.0`), upgrade of all `44` questions to full 9-column decision specifications, and synchronized cross-domain updates in `EVRA-DOC-215` (`v1.1.0`). |
 | **Scope** | Closes question-register and cross-reference gaps under `M2221-FND-001` and `M2221-FND-004` while deferring all final ownership rulings strictly to `M2.2.3`. |
 | **Related Documents** | [11-CROSS-DOMAIN-RELATIONSHIP-AND-DUPLICATE-ANALYSIS.md](../11-CROSS-DOMAIN-RELATIONSHIP-AND-DUPLICATE-ANALYSIS.md), [13-UNRESOLVED-QUESTIONS-AND-OWNERSHIP-REGISTER.md](../13-UNRESOLVED-QUESTIONS-AND-OWNERSHIP-REGISTER.md), [06-BOUNDARY-DUPLICATE-AND-COMPOSITION-REVIEW.md](../review/06-BOUNDARY-DUPLICATE-AND-COMPOSITION-REVIEW.md) |

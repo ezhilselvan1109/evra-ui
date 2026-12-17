@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-213` |
 | **Title** | Phase 03 M2.2.2 — Specialized Domain Candidate Inventory (`CAT-036`–`CAT-043`) |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Specialized Widgets Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.2 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Identify and document all candidate components (`CAND-150`–`CAND-178`), 26-field records, `Q-021` priority-decoupling notes, `SRC-003` L571 `"Navigation"` -> `CalendarHeaderControls` reconciliation, and subcomponent exclusions across all `8` Specialized categories (`CAT-036`–`CAT-043`). |
 | **Scope** | Specialized domain M2.2.2 candidate identification (`EVRA-DOC-128`); allocates `0` `EVRA-COMP-NNN` IDs and enforces `DEC-P3-M1-003` (`Q-021`) separation from Wave-1 commitment. |
 | **Related Documents** | [09-SPECIALIZED-CATEGORIES.md](../../../09-SPECIALIZED-CATEGORIES.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [04-M1-2-Q021-RESOLUTION.md](../../../phase-m1-2-ratification/04-M1-2-Q021-RESOLUTION.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](../01-governance/03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [04-SCOPE-AND-PROVENANCE-RULES.md](../01-governance/04-SCOPE-AND-PROVENANCE-RULES.md) |

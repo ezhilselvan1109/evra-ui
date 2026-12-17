@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-218` |
 | **Title** | Phase 03 M2.2.2 — Candidate Identification Validation & QA Report |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Quality Assurance Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Ratification) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Document automated and structural QA verification checks executed across all reconciled M2.2.2 deliverables (`EVRA-DOC-205`–`219` `v1.1.0`) and reconciliation deliverables (`EVRA-DOC-230`–`238`), verifying closure of `M2221-FND-001`–`004`, 100% category coverage, 26-field compliance, non-allocation of `EVRA-COMP-NNN`, and repository hygiene. |
 | **Scope** | Covers `EVRA-DOC-205`–`219` (`v1.1.0`) and `docs/` workspace integrity; preserves `EVRA-DOC-220`–`229` (`review/`) untouched. |
 | **Related Documents** | [01-M2-2-2-CANDIDATE-IDENTIFICATION-OVERVIEW.md](./01-M2-2-2-CANDIDATE-IDENTIFICATION-OVERVIEW.md), [07-M2-2-1-COMPLETION-AND-HANDOVER-REPORT.md](../01-governance/07-M2-2-1-COMPLETION-AND-HANDOVER-REPORT.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](../01-governance/03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [03-M2-2-2-2-FINDING-RECONCILIATION-REPORT.md](./ratification/03-M2-2-2-2-FINDING-RECONCILIATION-REPORT.md) |

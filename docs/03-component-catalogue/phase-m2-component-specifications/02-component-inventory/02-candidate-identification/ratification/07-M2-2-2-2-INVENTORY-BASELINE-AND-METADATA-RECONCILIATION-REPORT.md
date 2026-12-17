@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-236` |
 | **Title** | Phase 03 M2.2.2.2 — Inventory Baseline & Metadata Reconciliation Report |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Documentation Governance Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Ratification) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Certify completion of all metadata, source-header, identifier-normalization, status-enumeration, and Git-baseline reconciliations under `M2221-FND-003` across `EVRA-DOC-205`–`219` (`v1.1.0`). |
 | **Scope** | Covers header/reference hygiene and exact Git baseline synchronization across all `15` M2.2.2 deliverables without modifying `EVRA-DOC-220`–`229`. |
 | **Related Documents** | [07-DOCUMENTATION-GOVERNANCE.md](../../../../../00-overview/07-DOCUMENTATION-GOVERNANCE.md), [02-M2-2-2-METHODOLOGY-AND-EVIDENCE-REGISTER.md](../02-M2-2-2-METHODOLOGY-AND-EVIDENCE-REGISTER.md), [14-M2-2-2-VALIDATION-AND-QA-REPORT.md](../14-M2-2-2-VALIDATION-AND-QA-REPORT.md) |

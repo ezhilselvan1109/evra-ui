@@ -5,20 +5,22 @@
 | **Document ID** | `EVRA-DOC-253` |
 | **Title** | Phase 03 M2.2.2.4 — Formal M2.2.2 Maintainer Decision Record |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect, Governance Engineer & Repository Auditor |
-| **Reviewer** | Maintainer (`Ezhil` — Final Approval Authority) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Consolidate the complete evidence-backed M2.2.2 Maintainer approval package (`EVRA-DOC-205`–`256`) extending `EVRA-DOC-231` and `EVRA-DOC-246` with proposed decision `APPROVE_M2_2_2`, strict governance separations, and unsigned Maintainer ratification fields. |
 | **Scope** | Covers formal Maintainer decision slots for M2.2.2 approval, `M2223-FND-001` disposition acceptance, `M2.2.3` launch gate, `M2.2.4` canonical ID restriction, and Git staging/commit/push authorization. |
 | **Related Documents** | [02-M2-2-2-2-FORMAL-MAINTAINER-DECISION-RECORD.md](../ratification/02-M2-2-2-2-FORMAL-MAINTAINER-DECISION-RECORD.md), [08-FORMAL-M2-2-2-APPROVAL-RECOMMENDATION.md](../final-review/08-FORMAL-M2-2-2-APPROVAL-RECOMMENDATION.md), [04-M2223-FND-001-DISPOSITION-REPORT.md](./04-M2223-FND-001-DISPOSITION-REPORT.md), [07-M2-2-3-ENTRY-GATE-CHECKLIST.md](./07-M2-2-3-ENTRY-GATE-CHECKLIST.md) |
 
 ---
 
-## 1. Proposed Formal Maintainer Decision
+## 1. Recorded Formal Maintainer Decision
 
-> **Proposed Decision:** **`APPROVE_M2_2_2`** *(Pending explicit Maintainer `Ezhil` signature & approval date)*
+> **Recorded Maintainer Decision:** **`APPROVE_M2_2_2`** *(Explicitly ratified by Maintainer `Ezhil` on `2026-12-17`; covers `EVRA-DOC-205`–`257`, preserving historical `EVRA-DOC-220`–`229`)*
 
 ### Complete Evidence Package Covered by This Decision
 
@@ -40,17 +42,17 @@
 | Governance Layer | Current Status (`2026-12-17`) | Authority Holder |
 |---|---|---|
 | 1. **Technical Completion (`M2.2.2`–`M2.2.2.2`)** | Complete & committed (`f32ea751`) | Engineering / Architecture Lead |
-| 2. **Independent Verification (`M2.2.2.3`–`M2.2.2.4`)** | Complete (`b0d0d1bb` + local `approval/`) | Independent Governance Auditor |
-| 3. **Formal Milestone Approval (`APPROVE_M2_2_2`)** | **`PENDING_MAINTAINER_APPROVAL`** | **Maintainer (`Ezhil`) Only** |
-| 4. **Git Commit & Push Authorization (`approval/`)** | **`PENDING_MAINTAINER_AUTHORIZATION`** | **Maintainer (`Ezhil`) Only** |
-| 5. **Next Milestone Authorization (`M2.2.3` & `M2.2.4`)** | **`PENDING_MAINTAINER_AUTHORIZATION`** | **Maintainer (`Ezhil`) Only** |
+| 2. **Independent Verification (`M2.2.2.3`–`M2.2.2.5`)** | Complete & committed (`b0d0d1bb` -> `88c7a292`) | Independent Governance Auditor |
+| 3. **Formal Milestone Approval (`DEC-P3-M2-012`)** | **`APPROVED` (`APPROVE_M2_2_2`, `2026-12-17`)** | **Maintainer (`Ezhil`)** |
+| 4. **Git Commit & Push Authorization (`DEC-P3-M2-014`)** | **`AUTHORIZED` (`AUTHORIZE_GIT_OPERATIONS`, `2026-12-17`)** | **Maintainer (`Ezhil`)** |
+| 5. **Next Milestone Authorization (`DEC-P3-M2-013` / `M2.2.4`)** | **`M2.2.3 = AUTHORIZED` (`2026-12-17`) \| `M2.2.4 = NOT_STARTED / PENDING`** | **Maintainer (`Ezhil`)** |
 
 ---
 
-## 3. Pending Maintainer Decision & Signature Ledger (`EVRA-DOC-231` Sync)
+## 3. Formal Maintainer Decision & Signature Ledger (`EVRA-DOC-231` Sync)
 
-| Decision ID | Scope | Proposed Action | Maintainer Ruling | Maintainer Signature | Approval Date |
+| Decision ID | Scope | Proposed Action | Maintainer Ruling | Maintainer Identity | Approval Date |
 |---|---|---|---|---|---|
-| **`DEC-P3-M2-012`** *(Extended to cover `EVRA-DOC-205`–`256`)* | Approve M2.2.2 package (`EVRA-DOC-205`–`219` `v1.1.0`, `EVRA-DOC-230`–`256` -> `APPROVED`; preserve historical `EVRA-DOC-220`–`229` & accept `M2223-FND-001` chronological disposition) | **`APPROVE_M2_2_2`** | `[ ] APPROVE_M2_2_2` / `[ ] REJECT` *(Pending)* | `________________________` *(Pending `Ezhil`)* | `____-__-__` *(Pending)* |
-| **`DEC-P3-M2-013`** | Authorize Milestone **`M2.2.3` — Boundary, Duplicate & Ownership Adjudication** (`Q-M22-001`–`044` & `M22-FND-001`–`011`; `0` `EVRA-COMP-NNN` IDs yet) | Authorize `M2.2.3` start post-`M2.2.2` approval | `[ ] AUTHORIZE` / `[ ] HOLD` *(Pending)* | `________________________` *(Pending `Ezhil`)* | `____-__-__` *(Pending)* |
-| **`DEC-P3-M2-014`** *(New `approval/` Cycle)* | Authorize Git `add`, `commit`, and `push` of `approval/` (`EVRA-DOC-248`–`256`) & ratification status updates onto `dev/create-document` | Authorize Git operations | `[ ] AUTHORIZE` / `[ ] HOLD` *(Pending)* | `________________________` *(Pending `Ezhil`)* | `____-__-__` *(Pending)* |
+| **`DEC-P3-M2-012`** *(Covers `EVRA-DOC-205`–`257`)* | Approve M2.2.2 package (`EVRA-DOC-205`–`219` `v1.1.0`, `EVRA-DOC-230`–`257` -> `APPROVED`; preserve historical `EVRA-DOC-220`–`229` & accept `M2223-FND-001` chronological disposition) | **`APPROVE_M2_2_2`** | **`APPROVE_M2_2_2`** *(Explicit Maintainer Authorization Recorded)* | `Ezhil` | `2026-12-17` |
+| **`DEC-P3-M2-013`** | Authorize Milestone **`M2.2.3` — Boundary, Duplicate & Ownership Adjudication** (`Q-M22-001`–`044` & `M22-FND-001`–`011`; `0` `EVRA-COMP-NNN` IDs allocated until `M2.2.4`) | Authorize `M2.2.3` execution | **`AUTHORIZE_M2_2_3`** *(Explicit Maintainer Authorization Recorded)* | `Ezhil` | `2026-12-17` |
+| **`DEC-P3-M2-014`** | Authorize Git `add`, `commit`, and `push` on `dev/create-document` for authorized documentation updates after validation | Authorize Git operations | **`AUTHORIZE_GIT_OPERATIONS`** *(Explicit Maintainer Authorization Recorded)* | `Ezhil` | `2026-12-17` |

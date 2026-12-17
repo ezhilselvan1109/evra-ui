@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-210` |
 | **Title** | Phase 03 M2.2.2 — Data Display Domain Candidate Inventory (`CAT-018`–`CAT-023`) |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Data Display Systems Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.2 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Identify and document all candidate components (`CAND-082`–`CAND-109`), 26-field records, boundary evaluations, and explicit `OUT_OF_SCOPE` exclusion (`CAND-092` `ProductCard`) across the `6` Data Display categories (`CAT-018`–`CAT-023`). |
 | **Scope** | Data Display domain M2.2.2 candidate identification (`EVRA-DOC-125`); allocates `0` `EVRA-COMP-NNN` IDs. |
 | **Related Documents** | [06-DATA-DISPLAY-CATEGORIES.md](../../../06-DATA-DISPLAY-CATEGORIES.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](../01-governance/03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [04-SCOPE-AND-PROVENANCE-RULES.md](../01-governance/04-SCOPE-AND-PROVENANCE-RULES.md), [08-PROJECT-BOUNDARIES.md](../../../../00-overview/08-PROJECT-BOUNDARIES.md) |

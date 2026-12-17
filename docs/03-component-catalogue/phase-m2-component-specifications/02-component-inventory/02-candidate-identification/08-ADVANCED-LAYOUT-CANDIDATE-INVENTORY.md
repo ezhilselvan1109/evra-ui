@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-212` |
 | **Title** | Phase 03 M2.2.2 — Advanced Layout Domain Candidate Inventory (`CAT-030`–`CAT-035`) |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Spatial Layout Systems Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.2 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Identify and document all candidate components (`CAND-131`–`CAND-149`), 26-field records, boundary evaluations, and compound subcomponent exclusions across the `6` Advanced Layout categories (`CAT-030`–`CAT-035`). |
 | **Scope** | Advanced Layout domain M2.2.2 candidate identification (`EVRA-DOC-127`); allocates `0` `EVRA-COMP-NNN` IDs. |
 | **Related Documents** | [08-ADVANCED-LAYOUT-CATEGORIES.md](../../../08-ADVANCED-LAYOUT-CATEGORIES.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](../01-governance/03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [05-PLATFORM-COVERAGE-STANDARD.md](../../01-governance/05-PLATFORM-COVERAGE-STANDARD.md) |

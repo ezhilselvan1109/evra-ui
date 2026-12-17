@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-241` |
 | **Title** | Phase 03 M2.2.2.3 — Candidate Inventory Integrity & Allocation Safeguards Audit |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Independent Principal Software Architect & Schema Auditor |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Independently verify all `50` taxonomy categories (`CAT-001`–`050`), `207` candidate records (`CAND-001`–`207`) across `EVRA-DOC-207`–`214`, canonical ID non-allocation safeguards (`0` `EVRA-COMP-NNN`), `ProductCard` permanent exclusion, and `ADR-003` / `EVRA-DOC-151` classification rules. |
 | **Scope** | Full structural, schema, identity, tier, and platform integrity check across `EVRA-DOC-207`–`214`. |
 | **Related Documents** | [03-TAXONOMY-COVERAGE-AND-CANDIDATE-INTEGRITY-AUDIT.md](../review/03-TAXONOMY-COVERAGE-AND-CANDIDATE-INTEGRITY-AUDIT.md), [05-SCOPE-ARCHITECTURE-AND-PLATFORM-CLASSIFICATION-REVIEW.md](../review/05-SCOPE-ARCHITECTURE-AND-PLATFORM-CLASSIFICATION-REVIEW.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](../../01-governance/03-COMPONENT-INVENTORY-DATA-DICTIONARY.md) |

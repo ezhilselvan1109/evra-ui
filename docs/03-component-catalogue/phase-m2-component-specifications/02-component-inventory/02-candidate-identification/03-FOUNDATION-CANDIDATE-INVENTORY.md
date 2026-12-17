@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-207` |
 | **Title** | Phase 03 M2.2.2 — Foundation Domain Candidate Inventory (`CAT-001`–`CAT-006`) |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Foundation Systems Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.2 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Identify and document all candidate components (`CAND-001`–`CAND-029`), boundary evaluations, 26-field records, and non-component helper exclusions across the `6` Foundation categories (`CAT-001`–`CAT-006`). |
 | **Scope** | Foundation domain M2.2.2 candidate identification (`EVRA-DOC-122`); allocates `0` `EVRA-COMP-NNN` IDs. |
 | **Related Documents** | [03-FOUNDATION-CATEGORIES.md](../../../03-FOUNDATION-CATEGORIES.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](../01-governance/03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [04-ARCHITECTURE-CLASSIFICATION-STANDARD.md](../../01-governance/04-ARCHITECTURE-CLASSIFICATION-STANDARD.md) |

@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-205` |
 | **Title** | Phase 03 M2.2.2 — Component Candidate Identification Overview |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Component Inventory Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.2 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Summarize the scope, governance compliance, category-to-candidate derivation outcomes, scope/provenance counts, open boundary questions, and strict non-allocation guarantees across all `50` taxonomy categories (`CAT-001`–`CAT-050`) in Phase 03 Milestone M2.2.2. |
 | **Scope** | Covers all `15` M2.2.2 deliverables (`EVRA-DOC-205`–`219`) in `02-candidate-identification/`; allocates `0` canonical `EVRA-COMP-NNN` IDs and creates `0` runtime source files or `M2.3` specs. |
 | **Related Documents** | [01-M2-2-INVENTORY-GOVERNANCE-OVERVIEW.md](../01-governance/01-M2-2-INVENTORY-GOVERNANCE-OVERVIEW.md), [02-CANONICAL-COMPONENT-IDENTIFICATION-METHODOLOGY.md](../01-governance/02-CANONICAL-COMPONENT-IDENTIFICATION-METHODOLOGY.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](../01-governance/03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [04-SCOPE-AND-PROVENANCE-RULES.md](../01-governance/04-SCOPE-AND-PROVENANCE-RULES.md), [05-COMPONENT-ID-ALLOCATION-STANDARD.md](../01-governance/05-COMPONENT-ID-ALLOCATION-STANDARD.md) |

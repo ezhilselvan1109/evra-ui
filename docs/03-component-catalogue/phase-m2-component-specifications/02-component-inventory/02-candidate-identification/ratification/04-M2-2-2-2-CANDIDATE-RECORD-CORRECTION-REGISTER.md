@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-233` |
 | **Title** | Phase 03 M2.2.2.2 — Candidate Record Correction Register (`EVRA-DOC-207`–`214`) |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Data Schema Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Ratification) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Provide an auditable record-by-record change ledger documenting every substantive and editorial correction applied to candidate records (`CAND-001`–`207`) across `EVRA-DOC-207`–`214` during M2.2.2.2 while confirming `0` renumbered candidates and `0` allocated canonical IDs. |
 | **Scope** | Targeted M2.2.2.2 candidate record updates only; preserves all other candidate attributes verbatim. |
 | **Related Documents** | [03-M2-2-2-2-FINDING-RECONCILIATION-REPORT.md](./03-M2-2-2-2-FINDING-RECONCILIATION-REPORT.md), [05-M2-2-2-2-QUESTION-REGISTER-AMENDMENT-AND-CROSS-DOMAIN-REPORT.md](./05-M2-2-2-2-QUESTION-REGISTER-AMENDMENT-AND-CROSS-DOMAIN-REPORT.md), [06-M2-2-2-2-REQUIREMENT-PROVENANCE-AND-STATUS-ANNOTATION-AUDIT.md](./06-M2-2-2-2-REQUIREMENT-PROVENANCE-AND-STATUS-ANNOTATION-AUDIT.md) |

@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-230` |
 | **Title** | Phase 03 M2.2.2.2 — Candidate Inventory Reconciliation Overview |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Inventory Governance Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending Formal Ratification) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Summarize the authorized scope, reconciled deliverables (`EVRA-DOC-205`–`219` `v1.1.0`), historical preservation guarantees (`EVRA-DOC-220`–`229`), and `9` reconciliation records (`EVRA-DOC-230`–`238`) produced for Phase 03 M2.2.2.2. |
 | **Scope** | Targeted remediation of `M2221-FND-001`–`004` only; preserves all canonical IDs unallocated (`0` `EVRA-COMP-NNN`), preserves `CAND-001`–`207` numbering, preserves prior approved baselines, and defers all final ownership rulings to `M2.2.3`. |
 | **Related Documents** | [01-M2-2-2-CANDIDATE-IDENTIFICATION-OVERVIEW.md](../01-M2-2-2-CANDIDATE-IDENTIFICATION-OVERVIEW.md), [08-FINDING-ASSESSMENT-AND-RECONCILIATION-RECOMMENDATIONS.md](../review/08-FINDING-ASSESSMENT-AND-RECONCILIATION-RECOMMENDATIONS.md), [03-M2-2-2-2-FINDING-RECONCILIATION-REPORT.md](./03-M2-2-2-2-FINDING-RECONCILIATION-REPORT.md), [08-M2-2-2-2-M2-2-2-FINAL-APPROVAL-ASSESSMENT.md](./08-M2-2-2-2-M2-2-2-FINAL-APPROVAL-ASSESSMENT.md) |

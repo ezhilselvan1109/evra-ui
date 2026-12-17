@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-209` |
 | **Title** | Phase 03 M2.2.2 — Navigation Domain Candidate Inventory (`CAT-015`–`CAT-017`) |
 | **Version** | `1.1.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Navigation Patterns Lead |
-| **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.2 Review) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Identify and document all candidate components (`CAND-070`–`CAND-081`), 26-field records, boundary evaluations, and compound subcomponent exclusions across the `3` Navigation categories (`CAT-015`–`CAT-017`). |
 | **Scope** | Navigation domain M2.2.2 candidate identification (`EVRA-DOC-124`); allocates `0` `EVRA-COMP-NNN` IDs and creates no framework routing engines (`EVRA-DOC-009`). |
 | **Related Documents** | [05-NAVIGATION-CATEGORIES.md](../../../05-NAVIGATION-CATEGORIES.md), [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [03-COMPONENT-INVENTORY-DATA-DICTIONARY.md](../01-governance/03-COMPONENT-INVENTORY-DATA-DICTIONARY.md), [08-PROJECT-BOUNDARIES.md](../../../../00-overview/08-PROJECT-BOUNDARIES.md) |

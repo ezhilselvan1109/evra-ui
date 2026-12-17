@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-252` |
 | **Title** | Phase 03 M2.2.2.4 — Final Candidate Inventory & Governance Metrics |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Independent Inventory Auditor |
-| **Reviewer** | Maintainer (`Ezhil` — Final Ratification Authority) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Provide independently recalculated candidate inventory and governance metrics computed directly from `EVRA-DOC-207`–`214` and `EVRA-DOC-217` at live `HEAD` `b0d0d1bb` for Maintainer approval verification. |
 | **Scope** | Full programmatic recalculation across all `50` taxonomy categories (`CAT-001`–`050`), `207` candidate records (`CAND-001`–`207`), `44` questions (`Q-M22-001`–`044`), and `11` collision findings (`M22-FND-001`–`011`). |
 | **Related Documents** | [12-CANDIDATE-SCOPE-AND-PROVENANCE-ASSESSMENT.md](../12-CANDIDATE-SCOPE-AND-PROVENANCE-ASSESSMENT.md), [13-UNRESOLVED-QUESTIONS-AND-OWNERSHIP-REGISTER.md](../13-UNRESOLVED-QUESTIONS-AND-OWNERSHIP-REGISTER.md), [06-CROSS-DOCUMENT-CONSISTENCY-AND-METADATA-AUDIT.md](../final-review/06-CROSS-DOCUMENT-CONSISTENCY-AND-METADATA-AUDIT.md) |

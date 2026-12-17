@@ -5,11 +5,13 @@
 | **Document ID** | `EVRA-DOC-257` |
 | **Title** | Phase 03 M2.2.2.5 — Final Ratification Closure Summary & Maintainer Handover |
 | **Version** | `1.0.0` |
-| **Status** | `IN_REVIEW` |
+| **Status** | `APPROVED` |
+| **Approved Date** | `2026-12-17` |
+| **Approved By** | `Ezhil` *(Maintainer — `DEC-P3-M2-012` `APPROVE_M2_2_2`)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect, Documentation Governance Engineer & Git Repository Auditor |
-| **Reviewer** | Maintainer (`Ezhil` — Final Ratification Authority) |
+| **Reviewer** | Maintainer (`Ezhil` — Approved `2026-12-17`) |
 | **Purpose** | Reconcile the live synchronized remote commit (`43b57505`), confirm completeness of `EVRA-DOC-205`–`256`, and deliver the concise `10`-point final ratification closure summary ahead of explicit Maintainer (`Ezhil`) decisions `DEC-P3-M2-012`–`014`. |
 | **Scope** | Covers formal ratification closure preparation for Phase 03 Milestone `M2.2.2` (`EVRA-DOC-205`–`257`) without modifying committed documents, rewriting historical snapshots, approving `IN_REVIEW` documents, resolving `M2.2.3` questions, allocating `EVRA-COMP-NNN` IDs, or executing Git writes. |
 | **Related Documents** | [01-M2-2-2-4-APPROVAL-OVERVIEW.md](./01-M2-2-2-4-APPROVAL-OVERVIEW.md), [02-FINAL-REPOSITORY-BASELINE-AND-RECONCILIATION-REPORT.md](./02-FINAL-REPOSITORY-BASELINE-AND-RECONCILIATION-REPORT.md), [04-M2223-FND-001-DISPOSITION-REPORT.md](./04-M2223-FND-001-DISPOSITION-REPORT.md), [06-FORMAL-M2-2-2-MAINTAINER-DECISION-RECORD.md](./06-FORMAL-M2-2-2-MAINTAINER-DECISION-RECORD.md), [07-M2-2-3-ENTRY-GATE-CHECKLIST.md](./07-M2-2-3-ENTRY-GATE-CHECKLIST.md) |
@@ -54,3 +56,15 @@
     2. Upon `DEC-P3-M2-012` approval, transition eligible `M2.2.2` package documents to `Status: APPROVED` (preserving `EVRA-DOC-220`–`229` historical records cleanly).
     3. Upon `DEC-P3-M2-013` authorization, execute **`M2.2.3`** against [07-M2-2-3-ENTRY-GATE-CHECKLIST.md](./07-M2-2-3-ENTRY-GATE-CHECKLIST.md).
     4. Execute **`M2.2.4`** canonical component ID allocation (`EVRA-COMP-NNN`) strictly after `M2.2.3` completion.
+
+---
+
+## 3. Recorded Formal Maintainer Decisions (`2026-12-17`)
+
+Following commit `88c7a292`, Maintainer **`Ezhil`** explicitly confirmed and authorized recording all three decisions on **`2026-12-17`**:
+
+| Decision ID | Confirmed Maintainer Ruling | Decision Date | Maintainer | Outcome Applied |
+|---|---|---|---|---|
+| **`DEC-P3-M2-012`** | **`APPROVE_M2_2_2`** | `2026-12-17` | `Ezhil` | Eligible `M2.2.2` documents (`EVRA-DOC-205`–`219` & `EVRA-DOC-230`–`257`) promoted to `APPROVED`; historical `EVRA-DOC-220`–`229` preserved intact. |
+| **`DEC-P3-M2-013`** | **`AUTHORIZE_M2_2_3`** | `2026-12-17` | `Ezhil` | Phase 03 Milestone **`M2.2.3` (`Q-M22-001`–`044` & `M22-FND-001`–`011`)** authorized; `M2.2.4` canonical IDs remain locked at `0`. |
+| **`DEC-P3-M2-014`** | **`AUTHORIZE_GIT_OPERATIONS`** | `2026-12-17` | `Ezhil` | Controlled `git add`, `git commit`, and `git push` on `dev/create-document` authorized after full QA verification. |
