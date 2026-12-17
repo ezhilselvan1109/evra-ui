@@ -1,18 +1,18 @@
-# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`626`)
+# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`629`)
 
 | Field | Value |
 |---|---|
 | **Document ID** | `EVRA-DOC-554` |
-| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`626`) |
-| **Version** | `1.6.1` *(Promoted Phase 05 `EVRA-DOC-588`–`595`, `598`–`624` under `DEC-P5-M058-001`; `625`–`626` `IN_REVIEW`; verbatim Phase 05 titles synced)* |
+| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`629`) |
+| **Version** | `1.7.1` *(Relocated EVRA FLOWPILOT brief & plan into `docs/06-figma-design/` as `EVRA-DOC-628`–`629` on `dev/figma-design`)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Documentation Governance Engineer |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), and complete Phase 05 Design Foundation, Closure & Verification Package (`EVRA-DOC-587`–`626`), totaling `637` indexed `.md` artifacts. |
-| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `626` sequential `EVRA-DOC` documents). |
-| **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md](./22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md), [11-PHASE-05-FINAL-HANDOVER-REPORT.md](../../../../05-foundation/11-PHASE-05-FINAL-HANDOVER-REPORT.md), [12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md](../../../../05-foundation/12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md), [16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md](../../../../05-foundation/16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md), [17-PHASE-05-FINAL-PROMOTION-VERIFICATION-REPORT.md](../../../../05-foundation/17-PHASE-05-FINAL-PROMOTION-VERIFICATION-REPORT.md) |
+| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), Phase 05 Design Foundation (`EVRA-DOC-587`–`626`), and Figma Design / FLOWPILOT Planning Docs (`EVRA-DOC-627`–`629`), totaling `640` indexed `.md` artifacts. |
+| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `629` sequential `EVRA-DOC` documents). |
+| **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md](./22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md), [11-PHASE-05-FINAL-HANDOVER-REPORT.md](../../../../05-foundation/11-PHASE-05-FINAL-HANDOVER-REPORT.md), [12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md](../../../../05-foundation/12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md), [16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md](../../../../05-foundation/16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md), [17-PHASE-05-FINAL-PROMOTION-VERIFICATION-REPORT.md](../../../../05-foundation/17-PHASE-05-FINAL-PROMOTION-VERIFICATION-REPORT.md), [00-EVRA-FIGMA-ANTIGRAVITY-ANALYSIS.md](../../../../06-figma-design/00-EVRA-FIGMA-ANTIGRAVITY-ANALYSIS.md), [01-EVRA-UI-PROJECT-BRIEF.md](../../../../06-figma-design/01-EVRA-UI-PROJECT-BRIEF.md), [02-EVRA-FLOWPILOT-EXECUTION-PLAN.md](../../../../06-figma-design/02-EVRA-FLOWPILOT-EXECUTION-PLAN.md) |
 
 ## Change History
 
@@ -22,10 +22,12 @@
 | `1.5.0` | `2026-12-17` | Documentation Governance Engineer | Reconciled post Phase 05 M05.8 closure package (`EVRA-DOC-621`–`624`) and synced `587`/`596` -> `APPROVED`; Maintainer commit `e923e14` added `EVRA-DOC-625` (`636` `.md` artifacts). | `READY_FOR_REVIEW` |
 | `1.6.0` | `2026-12-17` | Senior Documentation Governance Engineer | Updated promoted Phase 05 row statuses (`EVRA-DOC-588`–`595`, `598`–`624` -> `APPROVED`) under Maintainer decision `DEC-P5-M058-001` (`EVRA-DOC-625`), preserved `EVRA-DOC-625` (`IN_REVIEW`) and registry status (`READY_FOR_REVIEW`), and indexed final verification report `EVRA-DOC-626` (`IN_REVIEW`; `637` `.md` artifacts total). | `READY_FOR_REVIEW` |
 | `1.6.1` | `2026-12-17` | Senior Documentation Governance Engineer | Synchronized `11` pre-existing Phase 05 registry titles (`EVRA-DOC-597`, `600`–`607`, `620`, `625`) verbatim with source file titles per Section `6.B` verification audit (`READY_FOR_REVIEW` preserved). | `READY_FOR_REVIEW` |
+| `1.7.0` | `2026-12-17` | Documentation Governance Engineer | Indexed `EVRA-DOC-627` (`06-figma-design/00-EVRA-FIGMA-ANTIGRAVITY-ANALYSIS.md`, `DRAFT`) on `dev/figma-design` (`638` `.md` artifacts total). | `READY_FOR_REVIEW` |
+| `1.7.1` | `2026-12-17` | Documentation Governance Engineer | Relocated `EVRA-DOC-628` (`01-EVRA-UI-PROJECT-BRIEF.md`) and `EVRA-DOC-629` (`02-EVRA-FLOWPILOT-EXECUTION-PLAN.md`) from `flowpilot` into `docs/06-figma-design/` (`640` `.md` artifacts total). | `READY_FOR_REVIEW` |
 
 ---
 
-## 1. Master Repository Document & ADR Registry (`637` Artifacts Total)
+## 1. Master Repository Document & ADR Registry (`640` Artifacts Total)
 
 | Identifier | Relative Path (`docs/`) | Title | Status |
 |---|---|---|---|
@@ -666,3 +668,6 @@
 | `EVRA-DOC-624` | `05-foundation/15-PHASE-05-FINAL-RISK-REGISTER.md` | Phase 05 — Final Risk & Open Technical Item Register | `APPROVED` |
 | `EVRA-DOC-625` | `05-foundation/16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md` | Phase 05 — Maintainer Final Decision Record | `IN_REVIEW` |
 | `EVRA-DOC-626` | `05-foundation/17-PHASE-05-FINAL-PROMOTION-VERIFICATION-REPORT.md` | Phase 05 — Final Promotion, Reconciliation & Closure Verification Report | `IN_REVIEW` |
+| `EVRA-DOC-627` | `06-figma-design/00-EVRA-FIGMA-ANTIGRAVITY-ANALYSIS.md` | EVRA UI Design Workflow Feasibility Analysis — FLOWPILOT, Antigravity & Figma Free | `DRAFT` |
+| `EVRA-DOC-628` | `06-figma-design/01-EVRA-UI-PROJECT-BRIEF.md` | EVRA UI Documentation Foundation — FlowPilot Project Brief | `DRAFT` |
+| `EVRA-DOC-629` | `06-figma-design/02-EVRA-FLOWPILOT-EXECUTION-PLAN.md` | EVRA UI Documentation Task Execution — FlowPilot Project Plan | `DRAFT` |
