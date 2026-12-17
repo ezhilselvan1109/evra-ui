@@ -1,18 +1,18 @@
-# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`633`)
+# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`635`)
 
 | Field | Value |
 |---|---|
 | **Document ID** | `EVRA-DOC-554` |
-| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`633`) |
-| **Version** | `1.8.1` *(Indexed `EVRA-DOC-633` FlowPilot Task Document Generation Report + `27` unnumbered `TASK-1000`–`1026` workflow specs on `dev/figma-design`)* |
+| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`635`) |
+| **Version** | `1.8.2` *(Indexed `EVRA-DOC-634` FlowPilot Maintainer Decision Package & `EVRA-DOC-635` Decision Readiness Report on `dev/figma-design`)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Documentation Governance Engineer |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), Phase 05 Design Foundation (`EVRA-DOC-587`–`626`), and Figma Design Planning, `TASK-1000` Baseline & FlowPilot Task Generation Report (`EVRA-DOC-627`–`633`), totaling `644` indexed `.md` artifacts. |
-| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `633` sequential `EVRA-DOC` documents; `TASK-1000`–`1026` under `docs/06-figma-design/tasks/` intentionally retain FlowPilot `TASK-10XX` IDs rather than `EVRA-DOC` sequence IDs). |
-| **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md](./22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md), [11-PHASE-05-FINAL-HANDOVER-REPORT.md](../../../../05-foundation/11-PHASE-05-FINAL-HANDOVER-REPORT.md), [12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md](../../../../05-foundation/12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md), [16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md](../../../../05-foundation/16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md), [17-PHASE-05-FINAL-PROMOTION-VERIFICATION-REPORT.md](../../../../05-foundation/17-PHASE-05-FINAL-PROMOTION-VERIFICATION-REPORT.md), [00-EVRA-FIGMA-ANTIGRAVITY-ANALYSIS.md](../../../../06-figma-design/00-EVRA-FIGMA-ANTIGRAVITY-ANALYSIS.md), [03-EVRA-FIGMA-DESIGN-PLAN-AND-TASK-ROADMAP.md](../../../../06-figma-design/03-EVRA-FIGMA-DESIGN-PLAN-AND-TASK-ROADMAP.md), [03-DESIGN-SOURCE-INVENTORY.md](../../../../06-figma-design/03-DESIGN-SOURCE-INVENTORY.md), [04-DESIGN-GAP-REGISTER.md](../../../../06-figma-design/04-DESIGN-GAP-REGISTER.md), [TASK-DOCUMENT-GENERATION-REPORT.md](../../../../06-figma-design/TASK-DOCUMENT-GENERATION-REPORT.md) |
+| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), Phase 05 Design Foundation (`EVRA-DOC-587`–`626`), and Figma Design Planning, `TASK-1000` Baseline, Task Generation & FlowPilot Decision Package (`EVRA-DOC-627`–`635`), totaling `646` indexed `.md` artifacts. |
+| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `635` sequential `EVRA-DOC` documents; `TASK-1000`–`1026` under `docs/06-figma-design/tasks/` intentionally retain FlowPilot `TASK-10XX` IDs rather than `EVRA-DOC` sequence IDs). |
+| **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md](./22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md), [11-PHASE-05-FINAL-HANDOVER-REPORT.md](../../../../05-foundation/11-PHASE-05-FINAL-HANDOVER-REPORT.md), [12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md](../../../../05-foundation/12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md), [16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md](../../../../05-foundation/16-PHASE-05-MAINTAINER-FINAL-DECISION-RECORD.md), [17-PHASE-05-FINAL-PROMOTION-VERIFICATION-REPORT.md](../../../../05-foundation/17-PHASE-05-FINAL-PROMOTION-VERIFICATION-REPORT.md), [00-EVRA-FIGMA-ANTIGRAVITY-ANALYSIS.md](../../../../06-figma-design/00-EVRA-FIGMA-ANTIGRAVITY-ANALYSIS.md), [03-EVRA-FIGMA-DESIGN-PLAN-AND-TASK-ROADMAP.md](../../../../06-figma-design/03-EVRA-FIGMA-DESIGN-PLAN-AND-TASK-ROADMAP.md), [03-DESIGN-SOURCE-INVENTORY.md](../../../../06-figma-design/03-DESIGN-SOURCE-INVENTORY.md), [04-DESIGN-GAP-REGISTER.md](../../../../06-figma-design/04-DESIGN-GAP-REGISTER.md), [TASK-DOCUMENT-GENERATION-REPORT.md](../../../../06-figma-design/TASK-DOCUMENT-GENERATION-REPORT.md), [05-FLOWPILOT-MAINTAINER-DECISION-PACKAGE.md](../../../../06-figma-design/05-FLOWPILOT-MAINTAINER-DECISION-PACKAGE.md), [FLOWPILOT-DECISION-READINESS-REPORT.md](../../../../06-figma-design/FLOWPILOT-DECISION-READINESS-REPORT.md) |
 
 ## Change History
 
@@ -26,10 +26,11 @@
 | `1.7.1` | `2026-12-17` | Documentation Governance Engineer | Relocated `EVRA-DOC-628` (`01-EVRA-UI-PROJECT-BRIEF.md`) and `EVRA-DOC-629` (`02-EVRA-FLOWPILOT-EXECUTION-PLAN.md`) from `flowpilot` into `docs/06-figma-design/` (`640` `.md` artifacts total). | `READY_FOR_REVIEW` |
 | `1.8.0` | `2026-12-17` | Documentation Governance Engineer | Indexed `EVRA-DOC-630` (`03-EVRA-FIGMA-DESIGN-PLAN-AND-TASK-ROADMAP.md`, `DRAFT`) and `TASK-1000` deliverables `EVRA-DOC-631` (`03-DESIGN-SOURCE-INVENTORY.md`, `IN_REVIEW`) & `EVRA-DOC-632` (`04-DESIGN-GAP-REGISTER.md`, `IN_REVIEW`; `643` `.md` artifacts total). | `READY_FOR_REVIEW` |
 | `1.8.1` | `2026-12-17` | FlowPilot Workflow Engineer | Indexed `EVRA-DOC-633` (`06-figma-design/TASK-DOCUMENT-GENERATION-REPORT.md`, `IN_REVIEW`) covering validated FlowPilot specs `TASK-1000`–`TASK-1026` (`644` `.md` artifacts total). | `READY_FOR_REVIEW` |
+| `1.8.2` | `2026-12-17` | FlowPilot Workflow Architect | Indexed `EVRA-DOC-634` (`06-figma-design/05-FLOWPILOT-MAINTAINER-DECISION-PACKAGE.md`, `IN_REVIEW`) & `EVRA-DOC-635` (`06-figma-design/FLOWPILOT-DECISION-READINESS-REPORT.md`, `IN_REVIEW`; `646` `.md` artifacts total). | `READY_FOR_REVIEW` |
 
 ---
 
-## 1. Master Repository Document & ADR Registry (`644` Artifacts Total)
+## 1. Master Repository Document & ADR Registry (`646` Artifacts Total)
 
 | Identifier | Relative Path (`docs/`) | Title | Status |
 |---|---|---|---|
@@ -677,3 +678,5 @@
 | `EVRA-DOC-631` | `06-figma-design/03-DESIGN-SOURCE-INVENTORY.md` | EVRA UI — Figma Design Source Inventory (`TASK-1000`) | `IN_REVIEW` |
 | `EVRA-DOC-632` | `06-figma-design/04-DESIGN-GAP-REGISTER.md` | EVRA UI — Figma Design Gap Register (`TASK-1000`) | `IN_REVIEW` |
 | `EVRA-DOC-633` | `06-figma-design/TASK-DOCUMENT-GENERATION-REPORT.md` | EVRA UI — FlowPilot Task Document Generation Report (`TASK-1000`–`TASK-1026`) | `IN_REVIEW` |
+| `EVRA-DOC-634` | `06-figma-design/05-FLOWPILOT-MAINTAINER-DECISION-PACKAGE.md` | EVRA UI — FlowPilot Governance Maintainer Decision Package (`DEC-FP-001`–`DEC-FP-005`) | `IN_REVIEW` |
+| `EVRA-DOC-635` | `06-figma-design/FLOWPILOT-DECISION-READINESS-REPORT.md` | EVRA UI — FlowPilot Decision Readiness Report | `IN_REVIEW` |
