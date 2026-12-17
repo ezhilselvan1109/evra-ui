@@ -1,0 +1,133 @@
+# Phase 05 — Theme Schema and Token Pipeline Contract
+
+| Field | Value |
+|---|---|
+| **Document ID** | `EVRA-DOC-592` |
+| **Title** | Phase 05 — Theme Schema and Token Pipeline Contract |
+| **Version** | `1.0.0` |
+| **Status** | `IN_REVIEW` |
+| **Created Date** | `2026-12-17` |
+| **Updated Date** | `2026-12-17` |
+| **Purpose** | Specify the proposed design-token schema, Web/Native delivery contracts and draft decisions for pending theme requirements. |
+| **Scope** | ThemeSchema alignment, token schema and emission, CSS variables, Native mapping, TSR-016 and FR-041 decision packages. |
+| **Related Documents** | [Governance](./00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md), [Token architecture](../02-architecture/14-DESIGN-TOKEN-ARCHITECTURE.md), [Theme architecture](../02-architecture/15-THEME-ARCHITECTURE.md), [Styling architecture](../02-architecture/13-STYLING-ARCHITECTURE.md), [Requirements](../01-requirements/07-THEMING-AND-STYLING-REQUIREMENTS.md) |
+
+## 1. Status and Scope
+
+This is a documentation contract only. It does not create TypeScript source, CSS output, token JSON files, package manifests, or runtime providers. Existing approved `ThemeSchema`, `createTheme()`, `defaultLightTheme`, `defaultDarkTheme`, Web SSR helpers, and Native cache-key contracts remain authoritative.
+
+## 2. Token Schema Contract
+
+The canonical model remains:
+- Layer 1: Primitive scales, owned by `@evra-ui/tokens`.
+- Layer 2: Semantic roles, owned by `@evra-ui/tokens`.
+- Layer 3: Component-local contracts, owned by `@evra-ui/react` and `@evra-ui/native`.
+
+Schema design requirements:
+1. Token keys are stable, typed and namespaced by domain.
+2. Semantic values reference primitives; component values reference semantic tokens.
+3. No raw hex, spacing or shadow literals inside component styles.
+4. Light and Dark themes provide complete required semantic role sets.
+5. Custom themes deep-merge without mutating defaults.
+6. Schema version is explicit and compatibility reviewed.
+7. CSS emitter output is deterministic and statically consumable.
+8. Native values map to platform-native units and style properties without importing Web CSS.
+
+## 3. Web Pipeline Contract
+
+Future implementation, only after separate authorization:
+- Emit static `tokens.css`.
+- Use `:root, [data-evra-theme="light"]` for Light defaults and `[data-evra-theme="dark"]` for Dark overrides, preserving EVRA-DOC-050.
+- CSS custom properties use `--evra-<domain>-<role>` with deterministic flattening and escaping.
+- Component styles remain CSS Modules and `@layer evra`.
+- Preserve zero runtime CSS-in-JS.
+- Keep reset CSS opt-in and separate from token output.
+- SSR and pre-hydration behavior must follow EVRA-DOC-051; do not invent a new provider wrapper strategy.
+
+## 4. Native Pipeline Contract
+
+Future implementation, only after separate authorization:
+- Consume typed token objects.
+- Resolve styles through React Native `StyleSheet.create`.
+- Use platform-aware shadow mapping for iOS and Android.
+- Preserve Native theme cache-key serialization rules in EVRA-DOC-051.
+- Keep visual size separate from hitSlop.
+- Respect `allowFontScaling` and safe-area/keyboard constraints.
+- No CSS custom properties or Web-only imports in Native modules.
+
+## 5. Draft Decision Package — TSR-016 Zero-Theme Fallback Safety
+
+Current status: `PROPOSED`.
+
+Problem: standalone component rendering without an explicit ThemeProvider needs deterministic, safe defaults while avoiding undefined token access.
+
+Draft recommendation:
+- Web and Native components resolve to immutable default Light theme when no provider exists, unless the approved API explicitly selects another mode.
+- No component may crash or read undefined semantic tokens because a provider is absent.
+- Provider presence must not be required for baseline rendering.
+- Explicit consumer theme always takes precedence over fallback.
+- Nested provider isolation remains as defined in EVRA-DOC-051.
+- System-mode SSR/hydration behavior remains governed by the existing seven-layer contract.
+
+Review risks:
+- avoid creating a second fallback source of truth;
+- ensure default theme/cache key are referentially stable;
+- verify no provider fallback masks invalid custom theme input;
+- reconcile Native fallback note already present in EVRA-DOC-051 with requirement status before changing lifecycle.
+
+Decision: recommendation only; Maintainer approval pending.
+
+## 6. Draft Decision Package — FR-041 TypeScript Theme Module Augmentation
+
+Current status: `PROPOSED`.
+
+Draft recommendation:
+- expose documented augmentation interfaces only if consumer extension use cases require compile-time custom semantic roles;
+- augmentation must not weaken required built-in tokens or permit invalid partial default themes;
+- keep the unaugmented default API strict;
+- distinguish consumer-defined optional extension keys from required built-in schema keys;
+- ensure Web and Native public package types resolve the same shared theme augmentation contract;
+- add type tests for augmentation, invalid keys, module resolution and declaration output when implementation is authorized.
+
+Risks:
+- global module augmentation can affect all consumers in a TypeScript compilation;
+- duplicate declarations across package entry points can drift;
+- augmentation should not become a runtime mutation mechanism.
+
+Decision: recommendation only; Maintainer approval pending.
+
+## 7. Pending Accessibility Requirement Decision Packages
+
+This authorization requested draft packages for `TSR-016` and `FR-041` only. Other proposed accessibility requirements remain unchanged:
+- `A11Y-011` forced-colors support — remains PROPOSED.
+- `A11Y-017` Native keyboard/switch navigation — remains PROPOSED.
+- `A11Y-019` Native reduce-motion change subscription — remains PROPOSED.
+
+Phase 05 may document their dependencies but must not promote their statuses.
+
+## 8. Theme Contract Type Illustration
+
+The following is illustrative documentation, not source code:
+
+```ts
+type ThemeMode = "light" | "dark";
+
+interface ThemeSchema {
+  mode: ThemeMode;
+  tokens: SemanticThemeTokens;
+  schemaVersion: string;
+}
+
+// Built-in required tokens remain strict.
+// Consumer augmentation is optional and separately governed.
+```
+
+## 9. Approval Checklist
+
+- [ ] Confirm no conflict with ADR-005 / ADR-006.
+- [ ] Approve or reject TSR-016 recommendation.
+- [ ] Approve or reject FR-041 recommendation.
+- [ ] Approve token schema and naming grammar.
+- [ ] Approve Web static CSS output contract.
+- [ ] Approve Native token mapping contract.
+- [ ] Confirm implementation remains deferred to M05.9 and separate authorization.
