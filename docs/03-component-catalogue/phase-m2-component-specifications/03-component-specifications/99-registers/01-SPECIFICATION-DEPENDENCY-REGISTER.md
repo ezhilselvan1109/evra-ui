@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-551` |
 | **Title** | Phase 04 M2.3 — Specification Dependency Register & Acyclic DAG (`EVRA-COMP-001`–`155`) |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` *(Reconciled post v0.2.0 Enhancement)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
