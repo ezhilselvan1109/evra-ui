@@ -4,14 +4,14 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-215` |
 | **Title** | Phase 03 M2.2.2 — Cross-Domain Relationship & Duplicate Candidate Analysis |
-| **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Version** | `1.1.0` |
+| **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Taxonomy Ownership Lead |
 | **Reviewer** | Maintainer (`Ezhil` — Pending M2.2.2 Review) |
 | **Purpose** | Consolidate all intra-category duplicate synonym clusters, cross-domain functional overlaps, and architectural composition dependency chains uncovered across `CAND-001`–`CAND-207` ahead of `M2.2.3` boundary resolution. |
-| **Scope** | Cross-domain analysis of all `207` candidates across `8` domains (`EVRA-DOC-207`–`214`); performs `0` unilateral merges (`Q-M22-001`–`035` routed to `M2.2.3`). |
+| **Scope** | Cross-domain analysis of all `207` candidates across `8` domains (`EVRA-DOC-207`–`214`); performs `0` unilateral merges (`Q-M22-001`–`044` routed to `M2.2.3`). |
 | **Related Documents** | [11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md](../../../11-COMPONENT-CATEGORY-OWNERSHIP-MATRIX.md), [02-CANONICAL-COMPONENT-IDENTIFICATION-METHODOLOGY.md](../01-governance/02-CANONICAL-COMPONENT-IDENTIFICATION-METHODOLOGY.md), [13-UNRESOLVED-QUESTIONS-AND-OWNERSHIP-REGISTER.md](./13-UNRESOLVED-QUESTIONS-AND-OWNERSHIP-REGISTER.md) |
 
 ---
@@ -47,11 +47,15 @@ Every synonym/duplicate pair surfaced across `EVRA-DOC-122`–`129` is preserved
 | `Tag`/`Chip` vs. `TagInput` | `CAND-086`/`087` (`CAT-018`) | `CAND-068` `TagInput` (`CAT-014`) | Display/filter metadata pills vs. editable multi-token text input (`EVRA-DOC-130`) | Resolve `Tag` vs. `Chip` (`Q-M22-016`) |
 | `Calendar` vs. `DatePicker` | `CAND-150` `Calendar` (`CAT-036`) | `CAND-057` `DatePicker` (`CAT-012`) | Embedded 2D calendar grid (`Specialized`) vs. form field + `Popover` trigger (`Forms`) (`EVRA-DOC-130`) | Resolve `RangeCalendar` & sub-views (`Q-M22-027`) |
 | `CalendarHeaderControls` (`SRC-003` L571) | `CAND-154` (`CAT-036`) | Excluded from `CAT-015`–`017` | Disambiguates `SRC-003` L571 `"Navigation"` into `Calendar` header controls (`EVRA-DOC-130` L56) | Confirm subcomponent vs. ID (`Q-M22-027`) |
-| `Tooltip` vs. `ChartTooltip` | `CAND-125` `Tooltip` (`CAT-028`) | `CAND-109` `ChartTooltip` (`CAT-023`) | General DOM hover/focus hint (`Feedback`) vs. data-series scrub readout (`Data Visualization`) (`EVRA-DOC-130`) | Confirm `ChartTooltip` ID eligibility |
+| `FormLabel`/`HelperText`/`ErrorMessage` vs. `FormField` | `CAND-033`–`035` (`CAT-007`) | `CAND-031` `FormField` (`CAT-007`) | Cross-category shared field primitives (`SRC-003` L568) vs. parent-owned compound children | Open `Q-M22-038` (`M2.2.3`) |
+| `TextField` vs. `FormField` + `Input` | `CAND-038` (`CAT-008`) | `CAND-031` + `CAND-037` (`CAT-007`/`008`) | Convenience composite (`SRC-003` L568) vs. lower-level composable field primitives | Open `Q-M22-039` (`M2.2.3`) |
+| `NavBar`/`NavRail` vs. `AppHeader`/`AppSidebar` | `CAND-071`, `CAND-072` (`CAT-015`) | `CAND-131` `AppShell` (`CAT-030`) | Navigation destination controls vs. persistent app layout shell slots | Open `Q-M22-040` (`M2.2.3`) |
+| `Tooltip` vs. `ChartTooltip` | `CAND-125` `Tooltip` (`CAT-028`) | `CAND-109` `ChartTooltip` (`CAT-023`) | General DOM hover/focus hint (`Feedback`) vs. data-series scrub readout (`Data Visualization`) (`EVRA-DOC-130`) | Open `Q-M22-036` (`M2.2.3`: standalone vs. `ChartContainer` child) |
 | `Menu` vs. `Select` vs. `Combobox` vs. `Autocomplete` | `CAND-078` `Menu` (`CAT-017`) | `CAND-052`/`054`/`055` (`CAT-011`) | Action commands (`role="menu"`) vs. value selection (`role="listbox"` / `combobox`) (`EVRA-DOC-130`) | Clarify `Autocomplete` vs. `Combobox` (`Q-M22-010`) |
 | `Dialog` vs. `Drawer` / `BottomSheet` | `CAND-123` `Dialog` (`CAT-027`) | `CAND-138`/`140` (`CAT-033`) | Centered modal dialogs (`Feedback`) vs. edge/snap-point transient sheets (`Advanced Layout`) | Clean — keep distinct |
-| `ErrorBoundary` vs. `ErrorFallback` | `CAND-201` `ErrorBoundary` (`CAT-049`) | `CAND-129` `ErrorFallback` (`CAT-029`) | React render-error catcher (`Infrastructure`) vs. visual recovery UI card (`Feedback`) (`EVRA-DOC-130`) | Clean — keep distinct |
-| `ToastProvider` vs. `EvraProvider` | `CAND-115` `ToastProvider` (`CAT-025`) | `CAND-180` `EvraProvider` (`CAT-044`) | Domain notification queue controller vs. optional root app-provider aggregator | Verify `CAT-025` ownership vs. `CAT-044` |
+| `ErrorBoundary` vs. `ErrorFallback` | `CAND-201` `ErrorBoundary` (`CAT-049`) | `CAND-129` `ErrorFallback` (`CAT-029`) | React render-error catcher (`Infrastructure`) vs. visual recovery UI card (`Feedback`) (`EVRA-DOC-130`) | Tier note tracked at `Q-M22-044` (`M2.2.3`) |
+| `ToastProvider` vs. `EvraProvider` & `ToastViewport` | `CAND-115`/`116` (`CAT-025`) | `CAND-180` `EvraProvider` (`CAT-044`) | Domain notification queue controller vs. optional root app-provider aggregator (`ToastViewport` child check) | Open `Q-M22-037` & `Q-M22-041` (`M2.2.3`) |
+| `SplitButton`, `Kbd` cross-platform/tier checks | `CAND-021` (`CAT-003`), `CAND-161` (`CAT-038`) | `CAT-017` (`Menu`), `EVRA-DOC-151` | Composition wrapper vs. headless tier (`SplitButton`); `WEB_ONLY` vs. Native decorative keycap (`Kbd`) | Open `Q-M22-042` & `Q-M22-043` (`M2.2.3`) |
 | `DismissableLayer` vs. `OutsidePressDetector` | `CAND-190` (`CAT-046`) | `CAND-207` (`CAT-050`) | Global stack-aware Escape+outside modal layer (`CAT-046`) vs. non-stacking observer (`CAT-050`) (`EVRA-DOC-130` L93) | Resolve overlap (`Q-M22-035`, `M22-FND-011`) |
 | `Container` vs. `BreakpointShow` | `CAND-146` (`CAT-035`) | `CAND-203` (`CAT-050`) | Max-width layout container vs. conditional breakpoint visibility helper (`EVRA-DOC-130` L93) | Clean — keep distinct |
 

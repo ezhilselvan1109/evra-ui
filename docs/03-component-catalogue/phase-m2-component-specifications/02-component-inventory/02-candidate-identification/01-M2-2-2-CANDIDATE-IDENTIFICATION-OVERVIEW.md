@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-205` |
 | **Title** | Phase 03 M2.2.2 — Component Candidate Identification Overview |
-| **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Version** | `1.1.0` |
+| **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Component Inventory Lead |
@@ -32,21 +32,21 @@ Milestone **M2.2.2 (Component Candidate Identification)** executes Steps 1–3 (
 
 | Seq | Document ID | Filename | Coverage / Responsibility | Status |
 |---:|---|---|---|---|
-| 1 | `EVRA-DOC-205` | [01-M2-2-2-CANDIDATE-IDENTIFICATION-OVERVIEW.md](./01-M2-2-2-CANDIDATE-IDENTIFICATION-OVERVIEW.md) | Executive summary, counts, and hard M2.2.2 boundaries | `READY_FOR_REVIEW` |
-| 2 | `EVRA-DOC-206` | [02-M2-2-2-METHODOLOGY-AND-EVIDENCE-REGISTER.md](./02-M2-2-2-METHODOLOGY-AND-EVIDENCE-REGISTER.md) | Execution trace of methodology Steps 1–3, source evidence, & audit criteria | `READY_FOR_REVIEW` |
-| 3 | `EVRA-DOC-207` | [03-FOUNDATION-CANDIDATE-INVENTORY.md](./03-FOUNDATION-CANDIDATE-INVENTORY.md) | Domain 1 (`CAT-001`–`CAT-006`): `CAND-001`–`CAND-029` (`29` records) | `READY_FOR_REVIEW` |
-| 4 | `EVRA-DOC-208` | [04-FORMS-CANDIDATE-INVENTORY.md](./04-FORMS-CANDIDATE-INVENTORY.md) | Domain 2 (`CAT-007`–`CAT-014`): `CAND-030`–`CAND-069` (`40` records) | `READY_FOR_REVIEW` |
-| 5 | `EVRA-DOC-209` | [05-NAVIGATION-CANDIDATE-INVENTORY.md](./05-NAVIGATION-CANDIDATE-INVENTORY.md) | Domain 3 (`CAT-015`–`CAT-017`): `CAND-070`–`CAND-081` (`12` records) | `READY_FOR_REVIEW` |
-| 6 | `EVRA-DOC-210` | [06-DATA-DISPLAY-CANDIDATE-INVENTORY.md](./06-DATA-DISPLAY-CANDIDATE-INVENTORY.md) | Domain 4 (`CAT-018`–`CAT-023`): `CAND-082`–`CAND-109` (`28` records incl. `ProductCard`) | `READY_FOR_REVIEW` |
-| 7 | `EVRA-DOC-211` | [07-FEEDBACK-CANDIDATE-INVENTORY.md](./07-FEEDBACK-CANDIDATE-INVENTORY.md) | Domain 5 (`CAT-024`–`CAT-029`): `CAND-110`–`CAND-130` (`21` records) | `READY_FOR_REVIEW` |
-| 8 | `EVRA-DOC-212` | [08-ADVANCED-LAYOUT-CANDIDATE-INVENTORY.md](./08-ADVANCED-LAYOUT-CANDIDATE-INVENTORY.md) | Domain 6 (`CAT-030`–`CAT-035`): `CAND-131`–`CAND-149` (`19` records) | `READY_FOR_REVIEW` |
-| 9 | `EVRA-DOC-213` | [09-SPECIALIZED-CANDIDATE-INVENTORY.md](./09-SPECIALIZED-CANDIDATE-INVENTORY.md) | Domain 7 (`CAT-036`–`CAT-043`): `CAND-150`–`CAND-178` (`29` records) | `READY_FOR_REVIEW` |
-| 10 | `EVRA-DOC-214` | [10-INFRASTRUCTURE-CANDIDATE-INVENTORY.md](./10-INFRASTRUCTURE-CANDIDATE-INVENTORY.md) | Domain 8 (`CAT-044`–`CAT-050`): `CAND-179`–`CAND-207` (`29` records) | `READY_FOR_REVIEW` |
-| 11 | `EVRA-DOC-215` | [11-CROSS-DOMAIN-RELATIONSHIP-AND-DUPLICATE-ANALYSIS.md](./11-CROSS-DOMAIN-RELATIONSHIP-AND-DUPLICATE-ANALYSIS.md) | Duplicate clusters, composition dependencies, & cross-domain collisions | `READY_FOR_REVIEW` |
-| 12 | `EVRA-DOC-216` | [12-CANDIDATE-SCOPE-AND-PROVENANCE-ASSESSMENT.md](./12-CANDIDATE-SCOPE-AND-PROVENANCE-ASSESSMENT.md) | Exact scope, provenance (`SOURCE_DERIVED` vs `SOURCE_ADAPTED` vs `PROPOSED`), tier, & platform rollups | `READY_FOR_REVIEW` |
-| 13 | `EVRA-DOC-217` | [13-UNRESOLVED-QUESTIONS-AND-OWNERSHIP-REGISTER.md](./13-UNRESOLVED-QUESTIONS-AND-OWNERSHIP-REGISTER.md) | `M22-FND-NNN` findings, duplicate merges, & open `M2.2.3` ownership questions | `READY_FOR_REVIEW` |
-| 14 | `EVRA-DOC-218` | [14-M2-2-2-VALIDATION-AND-QA-REPORT.md](./14-M2-2-2-VALIDATION-AND-QA-REPORT.md) | Automated + structural QA verification across all `15` M2.2.2 deliverables | `READY_FOR_REVIEW` |
-| 15 | `EVRA-DOC-219` | [15-M2-2-2-COMPLETION-AND-HANDOVER-REPORT.md](./15-M2-2-2-COMPLETION-AND-HANDOVER-REPORT.md) | Handover checklist & `M2.2.3` Boundary & Ownership Review entry gate | `READY_FOR_REVIEW` |
+| 1 | `EVRA-DOC-205` | [01-M2-2-2-CANDIDATE-IDENTIFICATION-OVERVIEW.md](./01-M2-2-2-CANDIDATE-IDENTIFICATION-OVERVIEW.md) | Executive summary, counts, and hard M2.2.2 boundaries | `IN_REVIEW` |
+| 2 | `EVRA-DOC-206` | [02-M2-2-2-METHODOLOGY-AND-EVIDENCE-REGISTER.md](./02-M2-2-2-METHODOLOGY-AND-EVIDENCE-REGISTER.md) | Execution trace of methodology Steps 1–3, source evidence, & audit criteria | `IN_REVIEW` |
+| 3 | `EVRA-DOC-207` | [03-FOUNDATION-CANDIDATE-INVENTORY.md](./03-FOUNDATION-CANDIDATE-INVENTORY.md) | Domain 1 (`CAT-001`–`CAT-006`): `CAND-001`–`CAND-029` (`29` records) | `IN_REVIEW` |
+| 4 | `EVRA-DOC-208` | [04-FORMS-CANDIDATE-INVENTORY.md](./04-FORMS-CANDIDATE-INVENTORY.md) | Domain 2 (`CAT-007`–`CAT-014`): `CAND-030`–`CAND-069` (`40` records) | `IN_REVIEW` |
+| 5 | `EVRA-DOC-209` | [05-NAVIGATION-CANDIDATE-INVENTORY.md](./05-NAVIGATION-CANDIDATE-INVENTORY.md) | Domain 3 (`CAT-015`–`CAT-017`): `CAND-070`–`CAND-081` (`12` records) | `IN_REVIEW` |
+| 6 | `EVRA-DOC-210` | [06-DATA-DISPLAY-CANDIDATE-INVENTORY.md](./06-DATA-DISPLAY-CANDIDATE-INVENTORY.md) | Domain 4 (`CAT-018`–`CAT-023`): `CAND-082`–`CAND-109` (`28` records incl. `ProductCard`) | `IN_REVIEW` |
+| 7 | `EVRA-DOC-211` | [07-FEEDBACK-CANDIDATE-INVENTORY.md](./07-FEEDBACK-CANDIDATE-INVENTORY.md) | Domain 5 (`CAT-024`–`CAT-029`): `CAND-110`–`CAND-130` (`21` records) | `IN_REVIEW` |
+| 8 | `EVRA-DOC-212` | [08-ADVANCED-LAYOUT-CANDIDATE-INVENTORY.md](./08-ADVANCED-LAYOUT-CANDIDATE-INVENTORY.md) | Domain 6 (`CAT-030`–`CAT-035`): `CAND-131`–`CAND-149` (`19` records) | `IN_REVIEW` |
+| 9 | `EVRA-DOC-213` | [09-SPECIALIZED-CANDIDATE-INVENTORY.md](./09-SPECIALIZED-CANDIDATE-INVENTORY.md) | Domain 7 (`CAT-036`–`CAT-043`): `CAND-150`–`CAND-178` (`29` records) | `IN_REVIEW` |
+| 10 | `EVRA-DOC-214` | [10-INFRASTRUCTURE-CANDIDATE-INVENTORY.md](./10-INFRASTRUCTURE-CANDIDATE-INVENTORY.md) | Domain 8 (`CAT-044`–`CAT-050`): `CAND-179`–`CAND-207` (`29` records) | `IN_REVIEW` |
+| 11 | `EVRA-DOC-215` | [11-CROSS-DOMAIN-RELATIONSHIP-AND-DUPLICATE-ANALYSIS.md](./11-CROSS-DOMAIN-RELATIONSHIP-AND-DUPLICATE-ANALYSIS.md) | Duplicate clusters, composition dependencies, & cross-domain collisions | `IN_REVIEW` |
+| 12 | `EVRA-DOC-216` | [12-CANDIDATE-SCOPE-AND-PROVENANCE-ASSESSMENT.md](./12-CANDIDATE-SCOPE-AND-PROVENANCE-ASSESSMENT.md) | Exact scope, provenance (`SOURCE_DERIVED` vs `SOURCE_ADAPTED` vs `PROPOSED`), tier, & platform rollups | `IN_REVIEW` |
+| 13 | `EVRA-DOC-217` | [13-UNRESOLVED-QUESTIONS-AND-OWNERSHIP-REGISTER.md](./13-UNRESOLVED-QUESTIONS-AND-OWNERSHIP-REGISTER.md) | `M22-FND-NNN` findings, duplicate merges, & `44` open `M2.2.3` ownership questions (`Q-M22-001`–`044`) | `IN_REVIEW` |
+| 14 | `EVRA-DOC-218` | [14-M2-2-2-VALIDATION-AND-QA-REPORT.md](./14-M2-2-2-VALIDATION-AND-QA-REPORT.md) | Automated + structural QA verification across all `15` M2.2.2 deliverables | `IN_REVIEW` |
+| 15 | `EVRA-DOC-219` | [15-M2-2-2-COMPLETION-AND-HANDOVER-REPORT.md](./15-M2-2-2-COMPLETION-AND-HANDOVER-REPORT.md) | Handover checklist & `M2.2.3` Boundary & Ownership Review entry gate | `IN_REVIEW` |
 
 ---
 

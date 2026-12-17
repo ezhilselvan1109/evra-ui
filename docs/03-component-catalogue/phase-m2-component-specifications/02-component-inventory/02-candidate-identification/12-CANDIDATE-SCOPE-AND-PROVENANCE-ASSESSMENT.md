@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-216` |
 | **Title** | Phase 03 M2.2.2 — Candidate Scope, Provenance, Architecture & Platform Rollup |
-| **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Version** | `1.1.0` |
+| **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Governance Auditor |
@@ -23,12 +23,12 @@
 | 1. Foundation | `CAT-001`–`CAT-006` (`6`) | `29` | `11` | `7` | `11` | `0` | `0` | `0` |
 | 2. Forms | `CAT-007`–`CAT-014` (`8`) | `40` | `20` | `13` | `7` | `0` | `0` | `0` |
 | 3. Navigation | `CAT-015`–`CAT-017` (`3`) | `12` | `6` | `5` | `1` | `0` | `0` | `0` |
-| 4. Data Display | `CAT-018`–`CAT-023` (`6`) | `28` | `10` | `13` | `4` | `0` | **`1`** (`ProductCard`) | `0` |
+| 4. Data Display | `CAT-018`–`CAT-023` (`6`) | `28` | `9` | `13` | `5` | `0` | **`1`** (`ProductCard`) | `0` |
 | 5. Feedback | `CAT-024`–`CAT-029` (`6`) | `21` | `12` | `2` | `7` | `0` | `0` | `0` |
 | 6. Advanced Layout | `CAT-030`–`CAT-035` (`6`) | `19` | `5` | `9` | `5` | `0` | `0` | `0` |
 | 7. Specialized | `CAT-036`–`CAT-043` (`8`) | `29` | `3` | `20` | `6` | `0` | `0` | `0` |
 | 8. Infrastructure | `CAT-044`–`CAT-050` (`7`) | `29` | `19` | `3` | `7` | `0` | `0` | `0` |
-| **Totals** | **`50` / `50` (`100%`)** | **`207`** | **`86`** | **`72`** | **`48`** | **`0`** | **`1`** | **`0`** |
+| **Totals** | **`50` / `50` (`100%`)** | **`207`** | **`85`** | **`72`** | **`49`** | **`0`** | **`1`** | **`0`** |
 
 ---
 
@@ -63,7 +63,7 @@
 
 ### 2.4 Composition Role & Public Export Rollup (`EVRA-DOC-181` Field `#12`–`#13`)
 * `Standalone Component`: **`90`** | `Compound Root`: **`79`** | `Compound Subcomponent` (explicitly surfaced for `M2.2.3` ruling): **`9`** | `Provider`: **`6`** | `Infrastructure Primitive`: **`23`** (`Total = 207`).
-* `Public Component`: `Yes` = **`86`** (`IN_SCOPE`), `Proposed` = **`120`** (`72` `PROPOSED` + `48` `NEEDS_DECISION`), `No` = **`1`** (`OUT_OF_SCOPE` `ProductCard`).
+* `Public Component`: `Yes` = **`85`** (`IN_SCOPE`), `Proposed` = **`121`** (`72` `PROPOSED` + `49` `NEEDS_DECISION`), `No` = **`1`** (`OUT_OF_SCOPE` `ProductCard`).
 
 ---
 

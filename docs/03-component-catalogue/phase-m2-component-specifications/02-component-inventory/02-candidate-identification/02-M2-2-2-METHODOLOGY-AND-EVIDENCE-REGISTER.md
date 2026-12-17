@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-206` |
 | **Title** | Phase 03 M2.2.2 — Candidate Identification Methodology & Evidence Register |
-| **Version** | `1.0.0` |
-| **Status** | `READY_FOR_REVIEW` |
+| **Version** | `1.1.0` |
+| **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Principal Software Architect & Verification Engineer |
@@ -22,7 +22,7 @@ All candidate identifications in `EVRA-DOC-207`–`214` trace directly to verifi
 
 | Baseline Document ID | Inspected File Path | Key Verified Baseline Constraints Applied |
 |---|---|---|
-| `EVRA-DOC-008` `v1.3.1` | [07-DOCUMENTATION-GOVERNANCE.md](../../../../00-overview/07-DOCUMENTATION-GOVERNANCE.md) | Unique sequential `EVRA-DOC-NNN` (`EVRA-DOC-205`–`219`); explicit `READY_FOR_REVIEW` governance |
+| `EVRA-DOC-008` `v1.3.1` | [07-DOCUMENTATION-GOVERNANCE.md](../../../../00-overview/07-DOCUMENTATION-GOVERNANCE.md) | Unique sequential `EVRA-DOC-NNN` (`EVRA-DOC-205`–`219`); authoritative `Status: IN_REVIEW` enumeration until Maintainer `APPROVED` (`M2.2.2.2` reconciled) |
 | `EVRA-DOC-009` `v1.2.1` | [08-PROJECT-BOUNDARIES.md](../../../../00-overview/08-PROJECT-BOUNDARIES.md) | Domain-agnostic library boundary; `ProductCard` permanently excluded (`OUT_OF_SCOPE`); zero app logic/API fetchers |
 | `EVRA-DOC-027` `v1.x` | [14-REQUIREMENTS-TRACEABILITY-MATRIX.md](../../../../01-requirements/14-REQUIREMENTS-TRACEABILITY-MATRIX.md) | `186` verified req IDs (`FR-001`–`048`, `CBR-001`–`016`, `TSR-001`–`016`, `NFR-001`–`030`, `PLR-001`–`018`, `A11Y-001`–`020`, `DXR-001`–`014`, `DTR-001`–`014`, `RCR-001`–`010`) with `[PROPOSED]`/`[DEFERRED]` markers intact |
 | `EVRA-ADR-001`–`011` | `docs/02-architecture/adr/` | 7-pkg `@evra-ui/*` acyclic graph (`ADR-001`), compatibility floors `Verified = NONE` (`ADR-002` `v1.4.1`), 3-tier hybrid (`ADR-003`), Web CSS Modules + `--evra-*` + `@layer evra` vs. RN `StyleSheet` + LRU (`ADR-004`, `005` `v1.5.0`, `006`), `WCAG 2.2 AA` + `A11Y` (`ADR-008`), `./server` vs `'use client'` (`ADR-009` `v1.5.0`) |
@@ -47,4 +47,5 @@ All candidate identifications in `EVRA-DOC-207`–`214` trace directly to verifi
 
 1. **All 26 `EVRA-DOC-181` Fields + `Candidate Reference ID` (`CAND-NNN`):** Every candidate entry in `EVRA-DOC-207`–`214` records the complete 26-field schema (`#1 Component ID`..`#26 Specification Status`), placing `UNASSIGNED` in Field `#1` (`NONE` for `ProductCard`) and `NOT_STARTED` in Field `#26`, paired with `Wave Classification: PROPOSED (...)` or `NOT_ASSIGNED`.
 2. **Non-Inheritance Provenance Rule (`EVRA-DOC-182` Sec. 2.2–2.3):** No component receives `SOURCE_DERIVED` merely because its category (`CAT-003`, `CAT-021`, `CAT-023`, `CAT-036`, `CAT-037`, `CAT-044`) is `SOURCE_DERIVED`. Only inspected `SRC-003` (`41` tracked symbols in `EVRA-DOC-130`) symbols receive `SOURCE_DERIVED`; disambiguated labels (`Portal`, `CalendarHeaderControls`) receive `SOURCE_ADAPTED`; category-authored extensions (`SplitButton`, `StatCard`, `TreeView`, `FocusScope`) receive `PROPOSED`.
-3. **Neutrality on Ambiguities:** `M2.2.2` records **`IN_SCOPE`** only where a symbol already holds unambiguous M1/`EVRA-DOC-130`/`EVRA-DOC-151` architectural consensus (`Box`, `Button`, `Input`, `Dialog`, `ThemeProvider`, `Portal`, `SkipLink`, `ClientOnly`, etc.), **`PROPOSED`** for valid architectural additions awaiting `M2.2.3` boundary ratification, **`NEEDS_DECISION`** for duplicates, synonym collisions, or parent-vs-standalone child splits, and **`OUT_OF_SCOPE`** for `ProductCard`.
+3. **Neutrality on Ambiguities:** `M2.2.2` records **`IN_SCOPE`** only where a symbol already holds unambiguous M1/`EVRA-DOC-130`/`EVRA-DOC-151` architectural consensus (`Box`, `Button`, `Input`, `Dialog`, `ThemeProvider`, `Portal`, `SkipLink`, `ClientOnly`, etc.), **`PROPOSED`** for valid architectural additions awaiting `M2.2.3` boundary ratification, **`NEEDS_DECISION`** for duplicates, synonym collisions, or parent-vs-standalone child splits (all mapped cleanly to `Q-M22-001`–`044` in `EVRA-DOC-217`), and **`OUT_OF_SCOPE`** for `ProductCard`.
+4. **Identifier Normalization Convention (`M2221-FND-003`):** Every cross-reference inside Field `#25` (`Decision Refs`) and `EVRA-DOC-207`–`214` metadata tables uses full machine-parseable prefixes (`EVRA-DOC-NNN`, `EVRA-ADR-NNN`, `DEC-*`, `REC-*`), eliminating ambiguous numeric shorthand.
