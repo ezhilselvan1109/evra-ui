@@ -1,22 +1,22 @@
-# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`597`)
+# Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`620`)
 
 | Field | Value |
 |---|---|
 | **Document ID** | `EVRA-DOC-554` |
-| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`597`) |
-| **Version** | `1.3.0` *(Reconciled post Phase 05 Multi-Hue Color System Foundation `EVRA-DOC-587`–`596`)* |
+| **Title** | Phase 04 M2.3 — Updated Repository Document & ADR Registry (`EVRA-DOC-001`–`620`) |
+| **Version** | `1.4.0` *(Reconciled post Phase 05 M05.6–M05.8 Completion `EVRA-DOC-598`–`620`)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Owner** | Documentation Governance Engineer |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, all Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), and Phase 05 Foundation (`EVRA-DOC-587`–`597`), totaling `608` indexed `.md` artifacts. |
-| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `597` sequential `EVRA-DOC` documents). |
-| **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md](./22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md), [06-PHASE-05-QA-AND-HANDOVER-REPORT.md](../../../../05-foundation/06-PHASE-05-QA-AND-HANDOVER-REPORT.md) |
+| **Purpose** | Maintain the authoritative live repository registry covering all frozen Phase 00–03 records, Phase 04 M2.3 & M2.3-D deliverables (`EVRA-DOC-387`–`586`), and complete Phase 05 Design Foundation (`EVRA-DOC-587`–`620`), totaling `631` indexed `.md` artifacts. |
+| **Scope** | Complete live documentation registry across `docs/` (`11` `EVRA-ADR` + `620` sequential `EVRA-DOC` documents). |
+| **Related Documents** | [21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md](../../02-component-inventory/05-frozen-inventory-baseline/21-M2-2-5-UPDATED-DOCUMENT-REGISTRY.md), [22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md](./22-M2-3D-COMPLETION-AND-HANDOVER-REPORT.md), [11-PHASE-05-FINAL-HANDOVER-REPORT.md](../../../../05-foundation/11-PHASE-05-FINAL-HANDOVER-REPORT.md) |
 
 ---
 
-## 1. Master Repository Document & ADR Registry (`608` Artifacts Total)
+## 1. Master Repository Document & ADR Registry (`631` Artifacts Total)
 
 | Identifier | Relative Path (`docs/`) | Title | Status |
 |---|---|---|---|
@@ -628,3 +628,26 @@
 | `EVRA-DOC-595` | `05-foundation/08-WCAG-CONTRAST-VALIDATION-MATRIX.md` | EVRA UI WCAG 2.2 AA Contrast Validation Matrix | `IN_REVIEW` |
 | `EVRA-DOC-596` | `05-foundation/09-PHASE-05-PROPOSAL-AND-TRACEABILITY-REGISTER.md` | Phase 05 Design Proposals & Traceability Register | `IN_REVIEW` |
 | `EVRA-DOC-597` | `05-foundation/10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md` | Phase 05 Maintainer Approval and Decision Record | `APPROVED` |
+| `EVRA-DOC-598` | `05-foundation/component-token-mapping/00-COMPONENT-TOKEN-MAPPING-GOVERNANCE.md` | M05.6 Component Token Mapping Governance | `IN_REVIEW` |
+| `EVRA-DOC-599` | `05-foundation/component-token-mapping/01-MASTER-155-COMPONENT-TOKEN-MAPPING-MATRIX.md` | Master 155-Component Token Mapping Matrix | `IN_REVIEW` |
+| `EVRA-DOC-600` | `05-foundation/component-token-mapping/02-DOMAIN-01-FOUNDATION-TOKEN-MAPPING.md` | M05.6 Token Mapping — Domain 01 Foundation (18 Components) | `IN_REVIEW` |
+| `EVRA-DOC-601` | `05-foundation/component-token-mapping/03-DOMAIN-02-FORMS-TOKEN-MAPPING.md` | M05.6 Token Mapping — Domain 02 Forms (34 Components) | `IN_REVIEW` |
+| `EVRA-DOC-602` | `05-foundation/component-token-mapping/04-DOMAIN-03-NAVIGATION-TOKEN-MAPPING.md` | M05.6 Token Mapping — Domain 03 Navigation (11 Components) | `IN_REVIEW` |
+| `EVRA-DOC-603` | `05-foundation/component-token-mapping/05-DOMAIN-04-DATA-DISPLAY-TOKEN-MAPPING.md` | M05.6 Token Mapping — Domain 04 Data Display (24 Components) | `IN_REVIEW` |
+| `EVRA-DOC-604` | `05-foundation/component-token-mapping/06-DOMAIN-05-FEEDBACK-TOKEN-MAPPING.md` | M05.6 Token Mapping — Domain 05 Feedback (14 Components) | `IN_REVIEW` |
+| `EVRA-DOC-605` | `05-foundation/component-token-mapping/07-DOMAIN-06-ADVANCED-LAYOUT-TOKEN-MAPPING.md` | M05.6 Token Mapping — Domain 06 Advanced Layout (13 Components) | `IN_REVIEW` |
+| `EVRA-DOC-606` | `05-foundation/component-token-mapping/08-DOMAIN-07-SPECIALIZED-TOKEN-MAPPING.md` | M05.6 Token Mapping — Domain 07 Specialized (18 Components) | `IN_REVIEW` |
+| `EVRA-DOC-607` | `05-foundation/component-token-mapping/09-DOMAIN-08-INFRASTRUCTURE-TOKEN-MAPPING.md` | M05.6 Token Mapping — Domain 08 Infrastructure (23 Components) | `IN_REVIEW` |
+| `EVRA-DOC-608` | `05-foundation/component-token-mapping/10-LAYER-2-SEMANTIC-DEPENDENCY-MATRIX.md` | Layer 2 Semantic Token Dependency Matrix | `IN_REVIEW` |
+| `EVRA-DOC-609` | `05-foundation/component-token-mapping/11-LAYER-3-COMPONENT-TOKEN-REGISTRY.md` | Layer 3 Component Token Registry | `IN_REVIEW` |
+| `EVRA-DOC-610` | `05-foundation/component-token-mapping/12-LIGHT-AND-DARK-MAPPING-MATRIX.md` | Light & Dark Component Theme Mapping Matrix | `IN_REVIEW` |
+| `EVRA-DOC-611` | `05-foundation/component-token-mapping/13-WEB-AND-NATIVE-ADAPTATION-MATRIX.md` | Web & React Native Token Adaptation Matrix | `IN_REVIEW` |
+| `EVRA-DOC-612` | `05-foundation/component-token-mapping/14-COMPONENT-STATE-COVERAGE-MATRIX.md` | Component Interaction-State Coverage Matrix | `IN_REVIEW` |
+| `EVRA-DOC-613` | `05-foundation/component-token-mapping/15-ACCESSIBILITY-AND-CONTRAST-TRACEABILITY-MATRIX.md` | Accessibility & Contrast Traceability Matrix (155 Components) | `IN_REVIEW` |
+| `EVRA-DOC-614` | `05-foundation/component-token-mapping/16-UNRESOLVED-MAPPING-REGISTER.md` | M05.6 Unresolved Mapping Register | `IN_REVIEW` |
+| `EVRA-DOC-615` | `05-foundation/component-token-mapping/17-MAPPING-VALIDATION-AND-M05-6-COMPLETION-REPORT.md` | M05.6 Component Token Mapping Validation & Completion Report | `IN_REVIEW` |
+| `EVRA-DOC-616` | `05-foundation/qa-m05-7/01-M05-7-INDEPENDENT-QA-STRATEGY.md` | M05.7 Independent Quality Assurance Strategy | `IN_REVIEW` |
+| `EVRA-DOC-617` | `05-foundation/qa-m05-7/02-M05-7-CONSISTENCY-NAMING-AND-TRACEABILITY-AUDIT.md` | M05.7 Mapping Consistency, Token Naming, Traceability & Accessibility Audit | `IN_REVIEW` |
+| `EVRA-DOC-618` | `05-foundation/qa-m05-7/03-M05-7-DEFECT-AND-RISK-REGISTER.md` | M05.7 Defect & Risk Register | `IN_REVIEW` |
+| `EVRA-DOC-619` | `05-foundation/qa-m05-7/04-M05-7-INDEPENDENT-QA-FINAL-REPORT.md` | M05.7 Independent Quality Assurance Final Report | `IN_REVIEW` |
+| `EVRA-DOC-620` | `05-foundation/11-PHASE-05-FINAL-HANDOVER-REPORT.md` | EVRA UI Phase 05 Final Handover Report (M05.8) | `IN_REVIEW` |
