@@ -4,13 +4,20 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-590` |
 | **Title** | Phase 05 — Elevation, Motion and Accessibility Matrix |
-| **Version** | `1.0.0` |
+| **Version** | `1.0.1` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Specify candidate elevation and motion scales and define the accessibility verification matrix required before design-token ratification. |
 | **Scope** | Web and Native shadows, dark-surface hierarchy, scrims, z-index, motion, reduced motion, contrast and interaction geometry. |
 | **Related Documents** | [Governance](./00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md), [Color proposal](./01-COLOR-PALETTE-AND-SEMANTIC-TOKENS.md), [Typography and geometry](./02-TYPOGRAPHY-SPACING-AND-LAYOUT-SCALES.md), [Accessibility architecture](../02-architecture/16-ACCESSIBILITY-ARCHITECTURE.md) |
+
+## Change History
+
+| Version | Date | Author | Summary of Change | Approval Status |
+|---|---|---|---|---|
+| `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial elevation, motion, and accessibility verification matrix (`eef0165`). | `IN_REVIEW` |
+| `1.0.1` | `2026-12-17` | Principal Design Systems Architect & Delivery Lead | Added dated historical reconciliation addendum linking `EVRA-DOC-595`, `597`, `613`, `617`, and `623`. | `IN_REVIEW` |
 
 ## 1. Status
 
@@ -108,3 +115,14 @@ For `DES-PROP-006`, use color plus redundant encodings such as marker shapes, li
 ## 9. Validation Limits
 
 This document is a specification proposal. No browser rendering, Native device rendering, VoiceOver, TalkBack, Playwright, axe, or automated runtime test has been executed as part of this documentation artifact. Contrast ratios in EVRA-DOC-588 are mathematical calculations for listed pairs only; full matrix coverage remains pending.
+
+---
+
+## Historical Reconciliation Addendum (`2026-12-17`)
+
+> [!NOTE]
+> Preserves the original `v1.0.0` authoring snapshot above intact while documenting subsequent contrast proof and accessibility traceability closure.
+
+1. **Design & Requirement Approval (`EVRA-DOC-597`):** Section `1` (`PROPOSED`) predates [`EVRA-DOC-597`](./10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md) (`APPROVED`, `2026-12-17`), which formally ratified baseline elevation/motion contracts (`DES-UNRES-001`), Dark-surface elevation hierarchy (`DES-PROP-009`), subtle-surface contrast boundaries (`DES-PROP-010`), and accessibility decisions `A11Y-011` (`forced-colors`), `A11Y-017` (RN hardware keyboard/switch navigation), and `A11Y-019` (RN reduced-motion listener).
+2. **Matrix Coverage & Audit Status:** Complete mathematical WCAG 2.2 AA Light/Dark contrast validation was subsequently authored in [`EVRA-DOC-595`](./08-WCAG-CONTRAST-VALIDATION-MATRIX.md) (`v1.0.0`), mapped across all `155 / 155` canonical components in [`EVRA-DOC-613`](./component-token-mapping/15-ACCESSIBILITY-AND-CONTRAST-TRACEABILITY-MATRIX.md), and audited under [`EVRA-DOC-617`](./qa-m05-7/02-M05-7-CONSISTENCY-NAMING-AND-TRACEABILITY-AUDIT.md) (closing `M057-DEF-001` across `46` subtle-surface component records). Exact `opacity.*` decimals, `emphasized` curve naming, and numeric `zIndex` integers remain carried M05.9 constants (`EVRA-DOC-614`).
+3. **Runtime Testing Unchanged:** Live browser rendering, Playwright/`axe-core`/`forced-colors` checks, and Native VoiceOver/TalkBack device runs remain **`NOT_TESTED`** ([`EVRA-DOC-623`](./14-RUNTIME-VERIFICATION-GATE-REGISTER.md), `M057-RUN-02..03`). This document stays `IN_REVIEW` pending Maintainer promotion via [`EVRA-DOC-621`](./12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md).

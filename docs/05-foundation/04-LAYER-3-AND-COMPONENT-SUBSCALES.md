@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-591` |
 | **Title** | Phase 05 — Layer 3 and Component Sub-Scale Proposals |
-| **Version** | `1.1.0` |
+| **Version** | `1.1.1` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
@@ -18,6 +18,7 @@
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-17` | Principal UI Library Architect | Initial evaluation of `DES-PROP-001`–`006` and `EVRA-DOC-579` sub-scale gaps (`eef0165`). | `IN_REVIEW` |
 | `1.1.0` | `2026-12-17` | Principal UI Library Architect | Added Section `10` defining normalized Layer 3 component-color contracts across all `19` core component families referencing `EVRA-DOC-588` `v1.1.0` Layer 2 semantic roles (`DES-PROP-001` + `DES-PROP-006`). | `IN_REVIEW` |
+| `1.1.1` | `2026-12-17` | Principal UI Library Architect | Added Historical Reconciliation Addendum aligning Section `1`/`9` pre-approval snapshot with `EVRA-DOC-597` (`APPROVED`) and `EVRA-DOC-609` (`80` deduplicated Layer 3 slots). | `IN_REVIEW` |
 
 ## 1. Decision Status
 
@@ -153,4 +154,15 @@ No Maintainer decision is inferred from authorization to evaluate these proposal
 | **Progress** | `progress.track` / `progress.indicator` | `--evra-progress-track` / `--evra-progress-indicator` | `color.surface.subtle`, `color.action.primary.background` *(or `status.*.border`)* | Indicator vs track clears `>= 5.13:1`. |
 | **Table** | `table.headerBackground` / `table.rowHover` / `table.rowSelected` / `table.divider` | `--evra-table-header-background` / `--evra-table-row-hover` / `--evra-table-row-selected` / `--evra-table-divider` | `color.surface.subtle`, `color.surface.subtle`, `color.selection.background`, `color.border.subtle` | Header text uses `color.text.secondary` (`6.92:1` Light). |
 | **Charts** | `chart.series1`..`8`, `chart.grid`, `chart.axis` | `--evra-chart-series-1`..`8`, `--evra-chart-grid`, `--evra-chart-axis` | `color.chart.1`..`8`, `color.chart.grid`, `color.chart.axis` | `1px–2px` `color.surface.default` slice gap + SVG patterns/markers enforced (`DES-PROP-006`). |
+
+---
+
+## Historical Reconciliation Addendum (`2026-12-17`)
+
+> [!NOTE]
+> Preserves Sections `1` and `9` above as the historical pre-decision record while reflecting formal Maintainer rulings and downstream `M05.6` Layer 3 consolidation.
+
+1. **Superseding Maintainer Decisions (`EVRA-DOC-597`):** While Section `1` (`None is ratified`) and Section `9` (`Pending / PROPOSED`) preserve the pre-decision evaluation state, [`EVRA-DOC-597`](./10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md) (`APPROVED`, `2026-12-17`) formally **APPROVED** `DES-PROP-001` through `DES-PROP-006` along with full-word CSS/TS role naming (`DES-PROP-008`: full words `background`/`foreground` rather than shorthand `bg`/`fg`).
+2. **Expansion to 155-Component Layer 3 Registry (`EVRA-DOC-609`):** Section `10`'s `19` core families were subsequently expanded and normalized into [`EVRA-DOC-609`](./component-token-mapping/11-LAYER-3-COMPONENT-TOKEN-REGISTRY.md) (`80` deduplicated unique Layer 3 tokens across `155` components, `0` cycles, `0` raw hex defaults, `0` `@evra-ui/tokens` Layer 3 leakage).
+3. **Lifecycle:** This file remains `IN_REVIEW` pending final Maintainer file-promotion under [`EVRA-DOC-621`](./12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md).
 

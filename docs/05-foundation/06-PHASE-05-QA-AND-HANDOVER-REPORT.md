@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-593` |
 | **Title** | Phase 05 — QA and Handover Report |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
@@ -18,6 +18,7 @@
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial Phase 05 QA and handover baseline (`eef0165`, `EVRA-DOC-587`–`593`). | `IN_REVIEW` |
 | `1.1.0` | `2026-12-17` | Independent QA Auditor | Updated deliverables & added Section `8` multi-hue color QA record (`13/13` checks passing across `607` repo `.md` artifacts including `EVRA-DOC-594`–`596`). | `IN_REVIEW` |
+| `1.2.0` | `2026-12-17` | Independent QA Auditor & Delivery Lead | Added Section `9` historical reconciliation addendum aligning pre-`EVRA-DOC-597`/pre-`M05.6` Sections `1`–`8` with `EVRA-DOC-597` (`APPROVED`), `EVRA-DOC-598`–`619`, and Closure Package `EVRA-DOC-620`–`624`. | `IN_REVIEW` |
 
 ## 1. Executive Status
 
@@ -119,4 +120,16 @@ Executed via Python Phase 05 validator (`qa_phase05.py` + `verify_evra_colors.py
 2. **Semantic Integrity & Contrast:** `84` Light == `84` Dark semantic keys, `0` dangling primitive refs, reproducible WCAG 2.2 AA math verified in `EVRA-DOC-595` (including explicit recording of `color.text.muted` on Light `color.surface.subtle` = `4.35:1` restriction and adjacent `< 3:1` chart slices requiring surface gaps/SVG patterns).
 3. **Layer 3 & Platform Isolation:** All `19` core component contracts in `EVRA-DOC-591` (`v1.1.0`) resolve strictly to normalized Layer 2 keys (`0` invalid `color.*` refs, `0` raw hexes in semantic defaults); Web (`tokens.css`, `@layer evra`, CSS Modules) and Native (`ThemeSchema`, `StyleSheet`, `serializeThemeKey()`) contracts stay separated in `EVRA-DOC-592` (`v1.1.0`).
 4. **Governance & Baseline:** `0` broken relative links, `0` `APPROVED` status labels in `docs/05-foundation/`, `0` diffs against frozen Phase 03 baseline (`dbf28327`), and `0` runtime source/package files emitted.
+
+---
+
+## 9. Historical Reconciliation Addendum (`2026-12-17`)
+
+> [!NOTE]
+> Preserves Sections `1`–`8` above as chronological Phase 05 authoring and early-QA records (`v1.0.0` / `v1.1.0`) while reconciling every superseded claim against verified post-`EVRA-DOC-597` repository state.
+
+1. **Sections `1`, `4`, `5`, & `7` (Design Decisions & Pending Proposals):** Statements asserting that design proposals remain `PROPOSED`, `DES-UNRES-001` remains open, or `TSR-016` / `FR-041` / `A11Y-011` / `A11Y-017` / `A11Y-019` / `DES-PROP-001`–`006` remain pending reflect the pre-approval snapshot (`eef0165` / `1.1.0`). All core Phase 05 design decisions were formally ratified in [`EVRA-DOC-597`](./10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md) (`APPROVED`, `2026-12-17`).
+2. **Section `2` & Section `8` Count / Status Drift:** Section `2` listed `EVRA-DOC-587` and `EVRA-DOC-596` as `IN_REVIEW` and Section `8` cited `607` repository `.md` artifacts with `0` `APPROVED` labels in `docs/05-foundation/` prior to `9beb869` and `M05.6`–`M05.8`. Current authoritative state holds **`EVRA-DOC-587`**, **`EVRA-DOC-596`**, and **`EVRA-DOC-597`** at `Status: APPROVED`, plus subsequent deliverables **`EVRA-DOC-598`–`615`** (`M05.6`), **`EVRA-DOC-616`–`619`** (`M05.7`), and **`EVRA-DOC-620`–`624`** (`M05.8` handover and closure package) at `Status: IN_REVIEW`, bringing total indexed repository documentation to **`635` `.md` artifacts** (`11` `EVRA-ADR` + `624` `EVRA-DOC`).
+3. **Sections `4.7` & `7` (155-Component Mapping & QA Completion):** Full `155`-component token mapping (`EVRA-DOC-598`–`615`) and independent QA verification (`EVRA-DOC-616`–`619`: `15` checks = `11 PASS`, `0 FAIL`, `0 BLOCKED`, `4 NOT_TESTED`; `M057-DEF-001` closed across `46` components) are now complete at specification level, superseded for final Maintainer acceptance review by [`EVRA-DOC-620`](./11-PHASE-05-FINAL-HANDOVER-REPORT.md)–[`EVRA-DOC-624`](./15-PHASE-05-FINAL-RISK-REGISTER.md).
+4. **Unchanged Runtime & Implementation Boundaries:** Section `3` (`Not performed` runtime tests) and Section `6` (`M05.9 is not authorized`) remain strictly **in effect**: `M057-RUN-01`–`04` remain **`NOT_TESTED`**, and runtime code / workspace creation remains **`NOT AUTHORIZED`**. This document stays `IN_REVIEW` pending final M05.8 Maintainer file-promotion under [`EVRA-DOC-621`](./12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md).
 

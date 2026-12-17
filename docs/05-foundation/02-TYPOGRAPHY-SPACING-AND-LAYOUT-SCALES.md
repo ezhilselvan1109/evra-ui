@@ -4,13 +4,20 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-589` |
 | **Title** | Phase 05 — Typography, Spacing and Layout Scales |
-| **Version** | `1.0.0` |
+| **Version** | `1.0.1` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
 | **Purpose** | Propose numeric typography, spacing, geometry, sizing and responsive scales for cross-platform design review. |
 | **Scope** | Font stacks, type scale, spacing, control dimensions, icon/avatar sizes, radius, border, breakpoints and layout constraints. |
 | **Related Documents** | [Governance](./00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md), [Color proposal](./01-COLOR-PALETTE-AND-SEMANTIC-TOKENS.md), [Token architecture](../02-architecture/14-DESIGN-TOKEN-ARCHITECTURE.md), [Global token coverage](../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/99-registers/15-M2-3D-GLOBAL-TOKEN-COVERAGE-MATRIX.md) |
+
+## Change History
+
+| Version | Date | Author | Summary of Change | Approval Status |
+|---|---|---|---|---|
+| `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial typography, spacing, geometry, sizing, and responsive layout scale proposals (`eef0165`). | `IN_REVIEW` |
+| `1.0.1` | `2026-12-17` | Principal Design Systems Architect & Delivery Lead | Added dated historical reconciliation addendum noting `EVRA-DOC-597` design approval and `EVRA-DOC-614` carried scalar gate (`M05.9`). | `IN_REVIEW` |
 
 ## 1. Status
 
@@ -158,3 +165,14 @@ Dialog/Drawer sizing must preserve viewport gutters, safe areas, scrollability, 
 - [ ] Validate font scaling without clipping fixed-height Native controls.
 
 No value in this document is an approved token.
+
+---
+
+## Historical Reconciliation Addendum (`2026-12-17`)
+
+> [!NOTE]
+> Preserves the original `v1.0.0` authoring snapshot above intact while recording downstream approval and verification status.
+
+1. **Design Decision Alignment (`EVRA-DOC-597`):** Section `1` (`All values are PROPOSED candidates`) and the closing `v1.0.0` sentence above reflect the pre-ratification M05.1 draft state. Subsequently, [`EVRA-DOC-597`](./10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md) (`APPROVED`, `2026-12-17`) formally approved `DES-UNRES-001` baseline typography/spacing/radius/breakpoint scales and `DES-PROP-002`–`003` (`icon.size.*`, `avatar.size.*`, `typography.badge.xs`, container widths, and BottomSheet detents).
+2. **Component Consumption & Carried Scalar Constants:** All Layer 2 typography, spacing, sizing, radius, and breakpoint roles derived from these scales are consumed across `155 / 155` canonical components (`EVRA-DOC-598`–`615`), while unresolved exact non-color numeric literals (such as `space.0_5` key syntax and RN `BottomSheet` engine spring constants) are tracked in [`EVRA-DOC-614`](./component-token-mapping/16-UNRESOLVED-MAPPING-REGISTER.md) and [`EVRA-DOC-624`](./15-PHASE-05-FINAL-RISK-REGISTER.md) (`RISK-P5-002`) for `M05.9` TypeScript lock.
+3. **Runtime & Lifecycle Boundary:** Native `allowFontScaling` reflow/clipping verification remains **`NOT_TESTED`** (`M057-RUN-03`, `RISK-P5-005`). This file stays `IN_REVIEW` pending final M05.8 Maintainer file-promotion under [`EVRA-DOC-621`](./12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md).

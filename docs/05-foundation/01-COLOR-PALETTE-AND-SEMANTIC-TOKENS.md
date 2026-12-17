@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-588` |
 | **Title** | EVRA UI Color Palette, Brand Identity & Semantic Tokens |
-| **Version** | `1.1.0` |
+| **Version** | `1.1.1` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
@@ -20,6 +20,7 @@
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-17` | Principal Design Systems Architect | Initial Phase 05 restrained Indigo + Slate color palette and semantic token candidate (`eef0165`). | `IN_REVIEW` |
 | `1.1.0` | `2026-12-17` | Principal Design Systems Architect | Replaced limited Indigo + Slate draft with complete multi-hue Tailwind v4.x architecture (`13` families × `11` shades + White/Black = `145` hexes), Brand Violet spec, Light/Dark `84`-key semantics, Status & `8`-color Chart system, and `EVRA-DOC-050` reconciliation. | `IN_REVIEW` |
+| `1.1.1` | `2026-12-17` | Principal Design Systems Architect & Delivery Lead | Added Section `7` historical reconciliation addendum referencing formal design-decision approval in `EVRA-DOC-597` and full 155-component mapping (`EVRA-DOC-598`–`615`). | `IN_REVIEW` |
 
 ---
 
@@ -425,3 +426,14 @@ To support categorical bar, line, area, pie, and scatter charts without simply d
 | **Layer 1 Accessor** | `color.<hue>.<step>` example | `colors.<family>[<shade>]` / `colors.<family>.<shade>` (`colors.base.white`, `colors.violet.600`) | Plural `colors` isolates Layer 1 primitives cleanly from singular Layer 2 `color.*` semantic roles; CSS uses `--evra-palette-*` internally. |
 | **Action / Status Property Words** | Shorthand `bg` / `fg` and `status.error.*` | Full words `background` / `foreground`, `backgroundHover`, `backgroundPressed`, and `status.danger.*` | Matches Prompt Sec. 9 & React Native `StyleSheet` naming ergonomics cleanly without maintaining duplicate alias keys in runtime bundles (`PROPOSED` non-breaking doc alignment for `EVRA-DOC-050` on Maintainer Phase 05 sign-off). |
 | **New Semantic Categories** | `surface`, `text`, `border`, `action`, `status`, `focus` | Adds explicit `selection.*`, `overlay.*`, and `chart.*` categories | Additive extension resolving `EVRA-DOC-579` & `DES-PROP-006` gaps cleanly. |
+
+---
+
+## 7. Historical Reconciliation Addendum (`2026-12-17`)
+
+> [!NOTE]
+> Preserves the original `v1.1.0` authoring snapshot above intact while aligning its governance scope against subsequent approved Phase 05 records.
+
+1. **Authoritative Design Decision Approval (`EVRA-DOC-597`):** Following initial `v1.1.0` authoring (`PROPOSED` / `IN_REVIEW` scope header above), Maintainer decisions `DES-UNRES-001` and `DES-PROP-006`–`010` — including the `145`-token Tailwind v4.x palette, Brand Violet (`violet.600` Light / `violet.400` + `slate.950` Dark), `84`-key Light/Dark semantic tokens, full-word `status.danger.*` / `background*` / `foreground*` grammar, Dark elevation ramp, and `DES-PROP-010` subtle-surface muted-text restriction (`4.35:1`) — were formally ratified in [`10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md`](./10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md) (`EVRA-DOC-597`, `APPROVED`, `2026-12-17`).
+2. **Downstream Consumption & Verification (`M05.6`–`M05.8`):** All `84` Layer 2 color roles defined here are mapped across `155 / 155` canonical components (`EVRA-DOC-598`–`615`), independently audited (`EVRA-DOC-616`–`619`, with `M057-DEF-001` closed), and summarized for final Maintainer acceptance in [`EVRA-DOC-621`](./12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md).
+3. **Document Lifecycle:** This document remains `IN_REVIEW` until explicit Maintainer file-promotion under `EVRA-DOC-621`. Runtime Tailwind v4 npm source checksum verification and live browser/device rendering remain `NOT_TESTED` (`M057-RUN-02..04`).

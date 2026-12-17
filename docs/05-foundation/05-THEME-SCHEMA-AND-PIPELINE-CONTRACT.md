@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-592` |
 | **Title** | Phase 05 — Theme Schema and Token Pipeline Contract |
-| **Version** | `1.1.0` |
+| **Version** | `1.1.1` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
@@ -18,6 +18,7 @@
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-17` | Senior UI Infrastructure Engineer | Initial Phase 05 theme schema, pipeline contract, and `TSR-016`/`FR-041` decision packages (`eef0165`). | `IN_REVIEW` |
 | `1.1.0` | `2026-12-17` | Senior UI Infrastructure Engineer | Added Section `10` codifying the unified `colors.*` / `color.*` / `--evra-*` color naming grammar (`EVRA-DOC-050` reconciled), 145-primitive / 84-role Light & Dark emission rules, and Native `rgba` scrim contract. | `IN_REVIEW` |
+| `1.1.1` | `2026-12-17` | Senior UI Infrastructure Engineer | Added Historical Reconciliation Addendum clarifying Section `9` historical checklist vs. `EVRA-DOC-597` (`APPROVED`) and preserving `M05.9` runtime exclusion. | `IN_REVIEW` |
 
 ## 1. Status and Scope
 
@@ -155,4 +156,14 @@ interface ThemeSchema {
 1. Plural `colors.*` (and `--evra-palette-*` in internal CSS) isolates the `145` Layer 1 primitives cleanly from singular Layer 2 `color.*` (`--evra-color-*`) semantic keys so public theming hooks never expose raw shades as default API.
 2. Full-word semantic identifiers (`background`, `backgroundHover`, `backgroundPressed`, `backgroundSolid`, `foreground`, `foregroundSolid`, `status.danger.*`) supersede `EVRA-DOC-050`'s summary shorthand (`bg`/`fg`/`error`) without shipping conflicting duplicate runtime aliases.
 3. Native modal overlays resolve `color.overlay.scrimBase` + `opacity.scrim` into pre-computed `StyleSheet`-safe strings (`rgba(2, 6, 24, 0.50)` Light / `rgba(0, 0, 0, 0.70)` Dark) without Web CSS expressions, preserving `EVRA-ADR-005`'s `serializeThemeKey()` cache-key contract across Light, Dark, and custom `createTheme()` overrides.
+
+---
+
+## Historical Reconciliation Addendum (`2026-12-17`)
+
+> [!NOTE]
+> Preserves Section `9` above as the historical pre-decision checklist while synchronizing it with Sections `5`–`7`, `10`, and [`EVRA-DOC-597`](./10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md).
+
+1. **Checklist Reconciliation (`TSR-016` & `FR-041`):** The unchecked `- [ ]` items in Section `9` (`v1.0.0` snapshot) predate Maintainer approval. As recorded in Sections `5`–`7` and [`EVRA-DOC-597`](./10-PHASE-05-MAINTAINER-APPROVAL-RECORD.md) (`APPROVED`, `2026-12-17`), `TSR-016` (Zero-Theme Fallback), `FR-041` (strict optional TS theme augmentation), the unified `colors.*` / `color.*` / `--evra-*` grammar, and separate Web CSS / Native `StyleSheet` output contracts are formally **APPROVED** at design-decision level (`ADR-005`/`ADR-006` compliant).
+2. **Runtime Pipeline Gate:** Unexecuted build/emission runtime checks (`tokens.css`, TypeScript compilation, CSS deduplication) remain **`NOT_TESTED`** under `M057-RUN-01..02` ([`EVRA-DOC-623`](./14-RUNTIME-VERIFICATION-GATE-REGISTER.md)), and **`M05.9` remains NOT AUTHORIZED**. This document stays `IN_REVIEW` pending final M05.8 Maintainer file-promotion under [`EVRA-DOC-621`](./12-M05-8-FINAL-MAINTAINER-ACCEPTANCE-REPORT.md).
 
