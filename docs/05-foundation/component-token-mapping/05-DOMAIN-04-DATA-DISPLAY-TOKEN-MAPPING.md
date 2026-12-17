@@ -214,7 +214,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light) |
+| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light); `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/04-data-display/EVRA-COMP-069-card.md) (`EVRA-DOC-463`, `v0.3.0`; subcomponents: `None` *(no frozen M2.2.5 standalone entry in `EVRA-DOC-370`)* — internal declarative sub-parts: `Card.Header` (`CardHeader`), `Card.Body` (`CardBody`), `Card.Footer` (`CardFooter`), `Card.Media` (`CardMedia`)) |
 | 27 | **Unresolved Issues** | None |
 | 28 | **Mapping Validation Status** | `VALIDATED` |
@@ -247,7 +247,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light) |
+| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light); `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/04-data-display/EVRA-COMP-070-stat-card.md) (`EVRA-DOC-464`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | None |
 | 28 | **Mapping Validation Status** | `VALIDATED` |
@@ -280,7 +280,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light) |
+| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light); `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/04-data-display/EVRA-COMP-071-accordion.md) (`EVRA-DOC-465`, `v0.3.0`; subcomponents: `None` *(no frozen M2.2.5 standalone entry in `EVRA-DOC-370`)* — internal declarative sub-parts: `Accordion.Item` (`AccordionItem`), `Accordion.Trigger` (`AccordionTrigger`), `Accordion.Content` (`AccordionContent`)) |
 | 27 | **Unresolved Issues** | None |
 | 28 | **Mapping Validation Status** | `VALIDATED` |
@@ -313,7 +313,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light) |
+| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light); `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/04-data-display/EVRA-COMP-072-collapsible.md) (`EVRA-DOC-466`, `v0.3.0`; subcomponents: `None` *(no frozen M2.2.5 standalone entry in `EVRA-DOC-370`)* — internal declarative sub-parts: `Collapsible.Trigger` (`CollapsibleTrigger`), `Collapsible.Content` (`CollapsibleContent`)) |
 | 27 | **Unresolved Issues** | None |
 | 28 | **Mapping Validation Status** | `VALIDATED` |
@@ -346,7 +346,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light) |
+| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light); `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/04-data-display/EVRA-COMP-073-list.md) (`EVRA-DOC-467`, `v0.3.0`; subcomponents: `None` *(no frozen M2.2.5 standalone entry in `EVRA-DOC-370`)* — internal declarative sub-parts: `List.Item` (`ListItem`)) |
 | 27 | **Unresolved Issues** | None |
 | 28 | **Mapping Validation Status** | `VALIDATED` |
@@ -379,7 +379,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light) |
+| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light); `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/04-data-display/EVRA-COMP-074-description-list.md) (`EVRA-DOC-468`, `v0.3.0`; subcomponents: `None` *(no frozen M2.2.5 standalone entry in `EVRA-DOC-370`)* — internal declarative sub-parts: `DescriptionList.Item` (`DescriptionListItem`)) |
 | 27 | **Unresolved Issues** | None |
 | 28 | **Mapping Validation Status** | `VALIDATED` |
@@ -412,7 +412,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light) |
+| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light); `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/04-data-display/EVRA-COMP-075-tree-view.md) (`EVRA-DOC-469`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | None |
 | 28 | **Mapping Validation Status** | `VALIDATED` |
@@ -445,7 +445,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light) |
+| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light); `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/04-data-display/EVRA-COMP-076-timeline.md) (`EVRA-DOC-470`, `v0.3.0`; subcomponents: `None` *(no frozen M2.2.5 standalone entry in `EVRA-DOC-370`)* — internal declarative sub-parts: `Timeline.Item` (`TimelineItem`)) |
 | 27 | **Unresolved Issues** | None |
 | 28 | **Mapping Validation Status** | `VALIDATED` |
@@ -478,7 +478,7 @@
 | 22 | **Web-Specific Mappings** | Web-primary CSS Modules (`@layer evra`, CSS custom properties, `@media(hover:hover)`) |
 | 23 | **React Native-Specific Mappings** | Mobile-adapted RN `StyleSheet.create` + `ThemeSchema` typed objects; strips Web hover/table-hover/scrollbars; adapts touch `hitSlop` & compact viewport layout |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light) |
+| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light); `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/04-data-display/EVRA-COMP-077-table.md) (`EVRA-DOC-471`, `v0.3.0`; subcomponents: `None` *(no frozen M2.2.5 standalone entry in `EVRA-DOC-370`)* — internal declarative sub-parts: `Table.Header` (`TableHeader`), `Table.Body` (`TableBody`), `Table.Row` (`TableRow`), `Table.Cell` (`TableCell`)) |
 | 27 | **Unresolved Issues** | None |
 | 28 | **Mapping Validation Status** | `VALIDATED` |
@@ -511,7 +511,7 @@
 | 22 | **Web-Specific Mappings** | Web-primary CSS Modules (`@layer evra`, CSS custom properties, `@media(hover:hover)`) |
 | 23 | **React Native-Specific Mappings** | Mobile-adapted RN `StyleSheet.create` + `ThemeSchema` typed objects; strips Web hover/table-hover/scrollbars; adapts touch `hitSlop` & compact viewport layout |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light) |
+| 25 | **Contrast Requirements** | Primary cell text `16.28:1`+; header text on `surface.subtle` uses `color.text.secondary` (`6.92:1` Light); `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/04-data-display/EVRA-COMP-078-data-table.md) (`EVRA-DOC-472`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | None |
 | 28 | **Mapping Validation Status** | `VALIDATED` |

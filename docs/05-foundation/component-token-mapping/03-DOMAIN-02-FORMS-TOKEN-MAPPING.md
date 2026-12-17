@@ -247,7 +247,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-025-input.md) (`EVRA-DOC-419`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -280,7 +280,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-026-text-field.md) (`EVRA-DOC-420`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -313,7 +313,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-027-textarea.md) (`EVRA-DOC-421`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -346,7 +346,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-028-password-input.md) (`EVRA-DOC-422`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -379,7 +379,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-029-search-input.md) (`EVRA-DOC-423`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -412,7 +412,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-030-masked-input.md) (`EVRA-DOC-424`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -445,7 +445,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-031-number-input.md) (`EVRA-DOC-425`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -709,7 +709,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1` |
+| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1`; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-039-select.md) (`EVRA-DOC-433`, `v0.3.0`; subcomponents: `None` *(no frozen M2.2.5 standalone entry in `EVRA-DOC-370`)* — internal declarative sub-parts: `Select.Trigger` (`SelectTrigger`), `Select.Content` (`SelectContent`), `Select.Option` (`SelectOption`), `Select.OptionGroup` (`SelectOptionGroup`)) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9; Numeric `zIndex` strata integers deferred to M05.9 CSS scale lock (`EVRA-DOC-590` Sec. 6) |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -742,7 +742,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1` |
+| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1`; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-040-option.md) (`EVRA-DOC-434`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9; Numeric `zIndex` strata integers deferred to M05.9 CSS scale lock (`EVRA-DOC-590` Sec. 6) |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -775,7 +775,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1` |
+| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1`; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-041-autocomplete.md) (`EVRA-DOC-435`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9; Numeric `zIndex` strata integers deferred to M05.9 CSS scale lock (`EVRA-DOC-590` Sec. 6) |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -808,7 +808,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1` |
+| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1`; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-042-combobox.md) (`EVRA-DOC-436`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9; Numeric `zIndex` strata integers deferred to M05.9 CSS scale lock (`EVRA-DOC-590` Sec. 6) |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -841,7 +841,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1` |
+| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1`; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-043-date-picker.md) (`EVRA-DOC-437`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9; Numeric `zIndex` strata integers deferred to M05.9 CSS scale lock (`EVRA-DOC-590` Sec. 6) |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -874,7 +874,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1` |
+| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1`; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-044-date-range-picker.md) (`EVRA-DOC-438`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9; Numeric `zIndex` strata integers deferred to M05.9 CSS scale lock (`EVRA-DOC-590` Sec. 6) |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -907,7 +907,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1` |
+| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1`; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-045-time-picker.md) (`EVRA-DOC-439`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9; Numeric `zIndex` strata integers deferred to M05.9 CSS scale lock (`EVRA-DOC-590` Sec. 6) |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -940,7 +940,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1` |
+| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1`; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-046-date-time-picker.md) (`EVRA-DOC-440`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9; Numeric `zIndex` strata integers deferred to M05.9 CSS scale lock (`EVRA-DOC-590` Sec. 6) |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -973,7 +973,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-047-date-field.md) (`EVRA-DOC-441`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -1006,7 +1006,7 @@
 | 22 | **Web-Specific Mappings** | Web-primary CSS Modules (`@layer evra`, CSS custom properties, `@media(hover:hover)`) |
 | 23 | **React Native-Specific Mappings** | Mobile-adapted RN `StyleSheet.create` + `ThemeSchema` typed objects; strips Web hover/table-hover/scrollbars; adapts touch `hitSlop` & compact viewport layout |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1` |
+| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1`; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-048-file-upload.md) (`EVRA-DOC-442`, `v0.3.0`; subcomponents: `FileUpload.FileAttachmentItem` (`FileUploadFileAttachmentItem`)) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -1039,7 +1039,7 @@
 | 22 | **Web-Specific Mappings** | Web-primary CSS Modules (`@layer evra`, CSS custom properties, `@media(hover:hover)`) |
 | 23 | **React Native-Specific Mappings** | Mobile-adapted RN `StyleSheet.create` + `ThemeSchema` typed objects; strips Web hover/table-hover/scrollbars; adapts touch `hitSlop` & compact viewport layout |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1` |
+| 25 | **Contrast Requirements** | Dropdown options `10.05:1` (L) / `10.98:1` (D) selected; trigger border `>= 3.0:1`; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-049-dropzone.md) (`EVRA-DOC-443`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -1072,7 +1072,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-050-pin-input.md) (`EVRA-DOC-444`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9 |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -1105,7 +1105,7 @@
 | 22 | **Web-Specific Mappings** | CSS Modules inside `@layer evra` consuming `--evra-color-*` & semantic typography/space CSS vars (`tokens.css`) |
 | 23 | **React Native-Specific Mappings** | RN `StyleSheet.create` consuming `ThemeSchema.tokens` via `serializeThemeKey()` LRU cache; unitless dp sizing, `allowFontScaling`, iOS `shadow*`/Android `elevation` (`0` CSS vars) |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-051-tag-input.md) (`EVRA-DOC-445`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9; Numeric `zIndex` strata integers deferred to M05.9 CSS scale lock (`EVRA-DOC-590` Sec. 6) |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
@@ -1138,7 +1138,7 @@
 | 22 | **Web-Specific Mappings** | Web-primary CSS Modules (`@layer evra`, CSS custom properties, `@media(hover:hover)`) |
 | 23 | **React Native-Specific Mappings** | Mobile-adapted RN `StyleSheet.create` + `ThemeSchema` typed objects; strips Web hover/table-hover/scrollbars; adapts touch `hitSlop` & compact viewport layout |
 | 24 | **Accessibility Dependencies** | `A11Y-001`, `A11Y-005`, `A11Y-009`, `A11Y-010`, `A11Y-012`, `A11Y-016`, `A11Y-018` |
-| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark |
+| 25 | **Contrast Requirements** | Input text `>= 17.04:1`; border `4.76:1` Light / `3.74:1` Dark; Danger border `4.77:1` Light / `6.17:1` Dark; `DES-PROP-010` enforced: Light `color.text.muted` (`4.35:1`) is prohibited atop `color.surface.subtle` (`#F1F5F9`); use `color.text.secondary` (`6.92:1`) on subtle fills |
 | 26 | **Source Specification References** | [EVRA-COMP Spec](../../03-component-catalogue/phase-m2-component-specifications/03-component-specifications/02-forms/EVRA-COMP-052-color-input.md) (`EVRA-DOC-446`, `v0.3.0`; subcomponents: `None` *(single monolithic component surface)*) |
 | 27 | **Unresolved Issues** | Exact scalar floats for `opacity.disabled` (`~0.50`) and `opacity.scrim` (`0.50` L / `0.70` D) require schema emission constant lock in M05.9; Numeric `zIndex` strata integers deferred to M05.9 CSS scale lock (`EVRA-DOC-590` Sec. 6) |
 | 28 | **Mapping Validation Status** | `VALIDATED_WITH_CARRIED_SCALE_NOTES` |
