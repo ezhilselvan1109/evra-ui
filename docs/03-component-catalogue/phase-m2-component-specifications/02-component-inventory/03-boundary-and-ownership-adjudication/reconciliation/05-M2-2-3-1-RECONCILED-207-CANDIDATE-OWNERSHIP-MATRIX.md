@@ -207,10 +207,10 @@
 | `CAND-184` | `PortalHost` | `IN_SCOPE` | `CAT-045` | `Provider` | Retain `IN_SCOPE` canonical owner in `CAT-045` | `Q-M22-030` |
 | `CAND-185` | `Overlay` | `IN_SCOPE` | `CAT-045` | `Infrastructure Primitive` | Retain `IN_SCOPE` canonical owner in `CAT-045` | `Q-M22-030` |
 | `CAND-186` | `Backdrop` | `NEEDS_DECISION` | `CAT-045` | `Pre-v1 Retired Alias (`CAND-185`)` | `DEPRECATE_ALIAS` -> `CAND-185` `Overlay` (`Q-M22-030` / `M22-FND-009`) | `Q-M22-030` |
-| `CAND-187` | `OverlayLayer` | `NEEDS_DECISION` | `CAT-045` | `Stack Coordinator (`CAND-190`)` | `COMPOUND_SUBCOMPONENT` -> `CAND-190` `DismissableLayer` (`Q-M22-030`, `M2231-FND-001`, `002`) | `Q-M22-030` |
+| `CAND-187` | `OverlayLayer` | `NEEDS_DECISION` | `CAT-046` | `Stack Coordinator (`CAND-190` — `M2232-FND-001` fixed from `CAT-045`)` | `COMPOUND_SUBCOMPONENT` -> `CAND-190` `DismissableLayer` (`Q-M22-030`, `M2231-FND-001`, `002`) | `Q-M22-030` |
 | `CAND-188` | `FocusScope` | `IN_SCOPE` | `CAT-046` | `Infrastructure Primitive` | Retain `IN_SCOPE` canonical owner in `CAT-046` | `NONE` |
 | `CAND-189` | `RovingFocusGroup` | `IN_SCOPE` | `CAT-046` | `Infrastructure Primitive` | Retain `IN_SCOPE` canonical owner in `CAT-046` | `NONE` |
-| `CAND-190` | `DismissableLayer` | `IN_SCOPE` | `CAT-046` | `Infrastructure Primitive` | Retain `IN_SCOPE` canonical owner in `CAT-046` | `Q-M22-035` |
+| `CAND-190` | `DismissableLayer` | `IN_SCOPE` | `CAT-046` | `Infrastructure Primitive` | Retain `IN_SCOPE` canonical owner in `CAT-046` (owns `CAND-187` stack) | `Q-M22-030`, `Q-M22-035` |
 | `CAND-191` | `ScrollLock` | `IN_SCOPE` | `CAT-046` | `Infrastructure Primitive` | Retain `IN_SCOPE` canonical owner in `CAT-046` | `NONE` |
 | `CAND-192` | `VisuallyHidden` | `IN_SCOPE` | `CAT-047` | `Infrastructure Primitive` | Retain `IN_SCOPE` canonical owner in `CAT-047` | `NONE` |
 | `CAND-193` | `LiveRegion` | `IN_SCOPE` | `CAT-047` | `Infrastructure Primitive` | Retain `IN_SCOPE` canonical owner in `CAT-047` | `Q-M22-031` |

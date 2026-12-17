@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-264` |
 | **Title** | Phase 03 M2.2.3 — Compound Subcomponent Ownership Register |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
@@ -27,7 +27,7 @@
 | `CAND-154` `CalendarHeaderControls` | `CAND-150` `Calendar` | `CAT-036` | `Q-M22-027` | Disambiguates `SRC-003` L571 `"Navigation"` as prev/next header buttons inside `Calendar`. | `PENDING_MAINTAINER_DECISION` |
 | `CAND-156` `WeekScheduleGrid` | `CAND-155` `EventCalendar` | `CAT-037` | `Q-M22-028` | Consumes `EventCalendar` time-slot grid store (`Q-021` Wave 3). | `PENDING_MAINTAINER_DECISION` |
 | `CAND-158` `AgendaView` | `CAND-155` `EventCalendar` | `CAT-037` | `Q-M22-028` | Chronological event-list subview controlled by `EventCalendar` store (`Q-021` Wave 3). | `PENDING_MAINTAINER_DECISION` |
-| `CAND-187` `OverlayLayer` | `CAND-190` `DismissableLayer` | `CAT-045` / `CAT-046` | `Q-M22-030` | Overlay z-stack order & active-layer coordination belong strictly inside `DismissableLayer` / `@evra-ui/core` stack; `PortalHost` owns mount target only (`M2231-FND-001` & `002`). | `PENDING_MAINTAINER_DECISION` |
+| `CAND-187` `OverlayLayer` | `CAND-190` `DismissableLayer` | `CAT-046` | `Q-M22-030` | Overlay z-stack order & active-layer coordination belong strictly inside `DismissableLayer` / `@evra-ui/core` stack; `PortalHost` owns mount target only (`M2231-FND-001` & `002`). | `PENDING_MAINTAINER_DECISION` |
 | `CAND-198` `FloatingArrow` | `CAND-197` `Positioner` | `CAT-048` | `Q-M22-032` | Reads middleware arrow coordinates directly from `Positioner` Context; `aria-hidden` pointer only. | `PENDING_MAINTAINER_DECISION` |
 
 ---
