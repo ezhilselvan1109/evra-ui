@@ -6,7 +6,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-514` |
 | **Title** | Component Specification: `Kbd` (`EVRA-COMP-120`) |
-| **Version** | `0.2.0` *(Deep-Engineering Enhanced Revision)* |
+| **Version** | `0.3.0` *(Deep Engineering + Deep Design Specification)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
@@ -22,6 +22,7 @@
 |---|---|---|---|---|
 | `0.1.0` | `2026-12-17` | M2.3 Specification Architect | Initial baseline M2.3 15-section component specification (`e2a51e59`). | `READY_FOR_REVIEW` |
 | `0.2.0` | `2026-12-17` | Principal UI Library Architect | Deep-engineering upgrade (`EVRA-DOC-557`): added `C1` complexity rating, `10`-col prop governance (`FROZEN_CONTRACT` vs `PROPOSED`), complete TS compound/generic contracts, controlled/uncontrolled mode matrix, platform adaptation table, bespoke edge cases, API self-review, and runnable TypeScript/Next.js/RN examples. | `READY_FOR_REVIEW` |
+| `0.3.0` | `2026-12-17` | Principal Design Systems Architect | Added Section 16 Deep Component Design Specification (`EVRA-DOC-564` M2.3-D: 14-col visual anatomy, layout/geometry tokens, variant/size matrices, 12-col states, motion, Web/RN visual specs & acceptance gates). | `READY_FOR_REVIEW` |
 
 ---
 
@@ -315,3 +316,111 @@ import { Kbd } from '@evra-ui/react/server';
 | `DTR-001` | Component Documentation Completeness | `APPROVED` | Sections 4, 13, 14 (test suite matrix, AST docgen, and cross-platform snapshots) | None |
 | `PLR-002` | Next.js | `APPROVED` | Sections 3, 4, 7, 14 (platform coverage, RSC boundary, and responsive Web/Native parity) | None |
 | `PLR-004` | DOM Behavior & Guarding | `APPROVED` | Sections 3, 4, 7, 14 (platform coverage, RSC boundary, and responsive Web/Native parity) | None |
+---
+
+## 16. Component Design Specification *(M2.3-D `v0.3.0` — `READY_FOR_REVIEW`)*
+
+### 16.1 Design Intent
+* **Visual Role & Representation:** `Kbd` establishes a clear visual boundary under the **Specialized Rich Widget** archetype (`C1` complexity), rendering consistent hierarchy and focus/touch affordances across Web and React Native.
+* **Problem Solved & When to Use:** Visual keyboard-keycap inline indicator formatting shortcut hints (`Ctrl`, `K`, `Enter`) using HTML `<kbd>`. Choose `Kbd` whenever users need the exact visual grammar defined in Sections `2` & `16.2`.
+* **When NOT to Use / Preferred Alternatives:** Evaluate simpler `01-foundation` primitives if formatting/state behaviors of `Kbd` are not needed, or higher composites in `Specialized` when richer workflow chrome is required.
+
+### 16.2 Visual Anatomy
+
+```text
+DESIGN SPECIFICATION DIAGRAM — NOT RUNTIME RENDER
+KbdRoot (PrimaryRegionContainer)
+├── ControlBarToolbar [Shown when header/toolbar enabled]
+└── InteractiveWorkspace [Always visible unless empty/collapsed]
+```
+
+| Part ID | Part Name | Responsibility | Parent | Content | Position | Alignment | Sizing | Spacing | Styling | Visibility | Interaction | Accessibility | Decision Class |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `P01` | `PrimaryRegionContainer` | Outer workspace shell, calendar frame, code/diff viewer panel, or sortable container | `None` | Header toolbar, main workspace, slots | Flex / Grid workspace | Full/bounded width | Explicit shell breakpoints or min/max ratios | `inset.*`, `layout.gap.*` | `surface.*`, `border.*`, `radius.container` | Always visible | Hosts interactive workspace triggers | Semantic landmarks / `role='grid'` / `listbox` / `region` | `EXISTING_APPROVED_TOKEN` |
+| `P02` | `ControlBarToolbar` | Optional top action/filter/mode bar (`HeaderControls`, `FilterBar`, formatting toolbar, `Copy` bar) | `P01` | Navigation buttons, tabs, copy trigger, facets | Top header region | Space-between wrap | Intrinsic row height (`control.height.*`) | `layout.gap.sm` | `surface.subtle`, hairline bottom border | Shown when header/toolbar enabled | Keyboard `Tab` / `RovingFocusGroup` | Labeled triggers (`FR-036`) & `role='toolbar'` | `EXISTING_APPROVED_CONTRACT` |
+| `P03` | `InteractiveWorkspace` | Core interactive grid, editor buffer, code listing (`tabular`), filterable facets, or draggable item track | `P01` | Gridcells, editable prose, diff lines, items | Fill remaining `flex: 1` zone | Aligned rows/columns | Scrollable (`ScrollArea`) or dynamic (`SplitPane`) | Consistent cell/row rhythm | `typography.code`/`body`, `border.subtle`, non-color status badges (`A11Y-002`) | Always visible unless empty/collapsed | Full keyboard arrow/drag/edit parity (`A11Y-013`) | `aria-sort`/`gridcell`/`roledescription` + `LiveRegion` | `EXISTING_APPROVED_TOKEN` |
+
+### 16.3 Layout and Geometry
+* **Root Box Model & Alignment:** Web uses CSS Flexbox/Grid inside `@layer evra`; React Native uses Yoga `View` flex rules keeping deterministic axis flow without margin collapse (`EXISTING_APPROVED_TOKEN`: `inset.*`, `layout.gap.*`).
+* **Dimensions, Overflow & Stacking:** Overflow uses explicit scroll/truncation rules without clipping `:focus-visible` focus rings (`SC 2.4.11`); overlay layers bind strictly to `EVRA-DOC-050` `zIndex` tokens (`base < sticky < dropdown < overlay < modal < toast`).
+* **Design-Token Gaps (`DESIGN_PROPOSAL`):** Any component-specific optical ratio (divider hairline thickness, checkbox tick stroke, or floating arrow sizing) absent from `EVRA-DOC-050` is logged explicitly as **`DESIGN_PROPOSAL`** awaiting Phase 05 visual token approval (`0` invented hex/pixel magic numbers).
+
+### 16.4 Variants
+| Variant (`variant`) | Classification & Purpose | Surface / Background | Foreground | Border & Elevation | Hover / Focus / Press | Web vs Native Adaptation |
+|---|---|---|---|---|---|---|
+| `raised` (`EXISTING_APPROVED_CONTRACT`) | Emphasizes `raised` visual hierarchy inside `Kbd` | `Kbd` background per `surface.*`/`action.*` | `text.*` >= `4.5:1` (`A11Y-009`) | Subtle or transparent border | Matches `focus.ring` + subtle hover/press opacity | Unified CSS Var + `StyleSheet` |
+| `flat` (`EXISTING_APPROVED_CONTRACT`) | Emphasizes `flat` visual hierarchy inside `Kbd` | `Kbd` background per `surface.*`/`action.*` | `text.*` >= `4.5:1` (`A11Y-009`) | Subtle or transparent border | Matches `focus.ring` + subtle hover/press opacity | Unified CSS Var + `StyleSheet` |
+
+### 16.5 Sizes and Density
+**Sizing Model Used:** `size` scale (`sm, md`) mapped to `EVRA-DOC-050` schema (`missing extended sub-scales labeled DESIGN_PROPOSAL`):
+
+| Tier Key | Applied Scale Dimension | Padding & Gaps (`EXISTING_APPROVED_TOKEN`) | Typography Step | Target Geometry (`EVRA-DOC-050`) | Touch / Reflow Guarantee |
+|---|---|---|---|---|---|
+| `sm` | `size=sm` | `inset.*` & `layout.gap.*` | `typography.*` matched step (`16.7`) | `kbd.size.sm` (`DESIGN_PROPOSAL` — extends `EVRA-DOC-050`) | Pads touch `hitSlop` to `>= 44x44pt` (`A11Y-016`) / `24px` (`SC 2.5.8`) |
+| `md` | `size=md` | `inset.*` & `layout.gap.*` | `typography.*` matched step (`16.7`) | `kbd.size.md` (`DESIGN_PROPOSAL` — extends `EVRA-DOC-050`) | Exceeds Web `24x24px` & Native `44pt` target bounds cleanly |
+
+### 16.6 Visual States
+
+| State | Entry Condition | Exit Condition | Visual Appearance | Geometry | Typography | Color Token | Border | Iconography | Motion | Accessibility | Platform Differences |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `Default / Rest` | Mounted cleanly outside interaction | Any pointer/focus/state trigger | Standard Layer 2 surface, border, & foreground contrast | Nominal box (`no jitter`) | `typography.*` baseline | `surface.*`, `text.primary` | `border.subtle` / solid | Standard icons visible | Idle | Readable semantic state | Identical resting tokens across Web CSS & RN StyleSheet |
+
+### 16.7 Typography and Content
+* **Token Family:** `typography.code` (`EXISTING_APPROVED_TOKEN`).
+* **Overflow, Wrapping & RTL:** Long localized labels wrap cleanly (`whitespace: normal`) unless `truncate`/`lineClamp` explicitly applied; text flows logically (`text-align: start`) mirroring under `DirectionProvider` RTL while honoring OS `allowFontScaling={true}` (`A11Y-018`).
+
+### 16.8 Iconography and Media
+* **Applicability (`N/A`):** `Kbd` defines no intrinsic icon or media framing slots cleanly (`any icons passed inside children remain consumer-governed`).
+
+### 16.9 Responsive Design
+* **Compact Mobile -> Desktop (`breakpoint.xs`–`xl`):** Reflows down to `320px` compact mobile screens without triggering horizontal scroll (`WCAG 1.4.10 Reflow`); multi-item tracks wrap or shrink proportional gaps cleanly using `EVRA-DOC-050` breakpoints.
+
+### 16.10 Theme and Color Behavior
+* **Semantic Light & Dark Surfaces (`EXISTING_APPROVED_TOKEN`):** Maps strictly to `EVRA-DOC-050` Layer 2 semantic roles (`surface.*`, `text.*`, `border.*`, `action.*`, `status.*`, `focus.ring`) paired cleanly via `@evra-ui/theme` `calculateContrastRatio` (`>= 4.5:1` text / `>= 3:1` borders & focus outlines).
+* **Component Layer 3 Variables (`DESIGN_PROPOSAL`):** `--evra-kbd-bg`, `--evra-kbd-fg`, `--evra-kbd-border`, `--evra-kbd-radius` default directly to Layer 2 semantic tokens (`EVRA-ADR-006`).
+* **High Contrast (`forced-colors`):** Preserves crisp system `1px solid CanvasText` / `Highlight` outline visibility so active and focus states never disappear.
+
+### 16.11 Motion and Transitions
+* **Motion Applicability (`None`):** Static structural/presentational render (`0` animated transition loops allocated cleanly).
+
+### 16.12 Composition and Customization
+
+```mermaid
+%% DESIGN SPECIFICATION DIAGRAM — NOT RUNTIME RENDER
+flowchart TB
+    Root["Kbd (EVRA-COMP-120)"]
+    Root -. uses .-> D1["EVRA-COMP-008: InlineCode"]
+```
+
+* **Customization Boundary:** Consumers extend styles safely via `className` + `--evra-kbd-*` CSS custom properties (Web) or `style` + `ThemeProvider` overrides (Native) cleanly preserving core state & accessibility invariants (`ADR-004`/`005`/`007`).
+
+### 16.13 Web Visual Specification
+* Renders semantic HTML elements cleanly inside CSS Modules scoped under `@layer evra`, isolating hover effects behind `@media (hover: hover)`, mirroring horizontal insets under `[dir="rtl"]`, and staying `100%` SSR-hydration identical (`PLR-004`).
+
+### 16.14 React Native Visual Specification
+* **Platform Exclusion (`WEB_ONLY`):** `N/A (WEB_ONLY)` — excluded completely from `@evra-ui/native` per `EVRA-DOC-151` & `EVRA-DOC-373` (`0` invented Native views or styles).
+
+### 16.15 Design Examples *(TypeScript — Consistent With Section 4 Contract)*
+
+```tsx
+// Visual & Token Customization Scenario (CSS Modules Layer 3 — Web)
+import { Kbd } from '@evra-ui/react/kbd';
+
+// Semantic variant + Layer 3 CSS variable customization without hardcoded colors
+export function KbdDesignShowcase() {
+  return (
+    <div style={{ '--evra-kbd-radius': 'var(--evra-radius-md)' } as React.CSSProperties}>
+      <Kbd size='md'>Theme Tokenized Kbd</Kbd>
+    </div>
+  );
+}
+
+// ANTI-PATTERN — Reject arbitrary inline styles or unregistered 'sx' overrides (ADR-007 / TSR-010)
+// <Kbd sx={{ backgroundColor: '#123456', padding: 13 }} />
+```
+
+### 16.16 Visual Acceptance Criteria
+1. **Anatomy Completeness:** Every visible part (`P01`–`P03`) renders strictly in documented parent-child hierarchy with conditionally hidden parts cleanly omitted.
+2. **Token Discipline:** Zero hardcoded color hex strings or arbitrary spacing literals appear in stylesheets — all values trace cleanly to `EVRA-DOC-050` semantic tokens or registered `DESIGN_PROPOSAL` `--evra-kbd-*` vars.
+3. **State & Focus Clarity:** `:focus-visible` indicator passes `>= 3:1` contrast without clipping (`SC 2.4.11`), and disabled/error states stay visually distinguishable without relying solely on color (`A11Y-002`).
+4. **Reflow & Platform Parity:** Layout maintains `0` unintended horizontal overflow at compact `breakpoint.xs` (`320px`) Web viewports (`N/A` on React Native per `WEB_ONLY`).

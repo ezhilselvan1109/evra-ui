@@ -6,7 +6,7 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-525` |
 | **Title** | Component Specification: `OnboardingChecklist` (`EVRA-COMP-131`) |
-| **Version** | `0.2.0` *(Deep-Engineering Enhanced Revision)* |
+| **Version** | `0.3.0` *(Deep Engineering + Deep Design Specification)* |
 | **Status** | `READY_FOR_REVIEW` |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-17` |
@@ -22,6 +22,7 @@
 |---|---|---|---|---|
 | `0.1.0` | `2026-12-17` | M2.3 Specification Architect | Initial baseline M2.3 15-section component specification (`e2a51e59`). | `READY_FOR_REVIEW` |
 | `0.2.0` | `2026-12-17` | Principal UI Library Architect | Deep-engineering upgrade (`EVRA-DOC-557`): added `C2` complexity rating, `10`-col prop governance (`FROZEN_CONTRACT` vs `PROPOSED`), complete TS compound/generic contracts, controlled/uncontrolled mode matrix, platform adaptation table, bespoke edge cases, API self-review, and runnable TypeScript/Next.js/RN examples. | `READY_FOR_REVIEW` |
+| `0.3.0` | `2026-12-17` | Principal Design Systems Architect | Added Section 16 Deep Component Design Specification (`EVRA-DOC-564` M2.3-D: 14-col visual anatomy, layout/geometry tokens, variant/size matrices, 12-col states, motion, Web/RN visual specs & acceptance gates). | `READY_FOR_REVIEW` |
 
 ---
 
@@ -332,3 +333,108 @@ export function OnboardingChecklistNativeExample() {
 | `DTR-001` | Component Documentation Completeness | `APPROVED` | Sections 4, 13, 14 (test suite matrix, AST docgen, and cross-platform snapshots) | None |
 | `PLR-001` | React (Web) | `APPROVED` | Sections 3, 4, 7, 14 (platform coverage, RSC boundary, and responsive Web/Native parity) | None |
 | `PLR-006` | Hydration Consistency | `APPROVED` | Sections 3, 4, 7, 14 (platform coverage, RSC boundary, and responsive Web/Native parity) | None |
+---
+
+## 16. Component Design Specification *(M2.3-D `v0.3.0` — `READY_FOR_REVIEW`)*
+
+### 16.1 Design Intent
+* **Visual Role & Representation:** `OnboardingChecklist` establishes a clear visual boundary under the **Specialized Rich Widget** archetype (`C2` complexity), rendering consistent hierarchy and focus/touch affordances across Web and React Native.
+* **Problem Solved & When to Use:** Trackable setup checklist displaying completion progress bar, completed/pending steps, and step activation callbacks (`Q-021`). Choose `OnboardingChecklist` whenever users need the exact visual grammar defined in Sections `2` & `16.2`.
+* **When NOT to Use / Preferred Alternatives:** Evaluate simpler `01-foundation` primitives if formatting/state behaviors of `OnboardingChecklist` are not needed, or higher composites in `Specialized` when richer workflow chrome is required.
+
+### 16.2 Visual Anatomy
+
+```text
+DESIGN SPECIFICATION DIAGRAM — NOT RUNTIME RENDER
+OnboardingChecklistRoot (PrimaryRegionContainer)
+├── ControlBarToolbar [Shown when header/toolbar enabled]
+└── InteractiveWorkspace [Always visible unless empty/collapsed]
+```
+
+| Part ID | Part Name | Responsibility | Parent | Content | Position | Alignment | Sizing | Spacing | Styling | Visibility | Interaction | Accessibility | Decision Class |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `P01` | `PrimaryRegionContainer` | Outer workspace shell, calendar frame, code/diff viewer panel, or sortable container | `None` | Header toolbar, main workspace, slots | Flex / Grid workspace | Full/bounded width | Explicit shell breakpoints or min/max ratios | `inset.*`, `layout.gap.*` | `surface.*`, `border.*`, `radius.container` | Always visible | Hosts interactive workspace triggers | Semantic landmarks / `role='grid'` / `listbox` / `region` | `EXISTING_APPROVED_TOKEN` |
+| `P02` | `ControlBarToolbar` | Optional top action/filter/mode bar (`HeaderControls`, `FilterBar`, formatting toolbar, `Copy` bar) | `P01` | Navigation buttons, tabs, copy trigger, facets | Top header region | Space-between wrap | Intrinsic row height (`control.height.*`) | `layout.gap.sm` | `surface.subtle`, hairline bottom border | Shown when header/toolbar enabled | Keyboard `Tab` / `RovingFocusGroup` | Labeled triggers (`FR-036`) & `role='toolbar'` | `EXISTING_APPROVED_CONTRACT` |
+| `P03` | `InteractiveWorkspace` | Core interactive grid, editor buffer, code listing (`tabular`), filterable facets, or draggable item track | `P01` | Gridcells, editable prose, diff lines, items | Fill remaining `flex: 1` zone | Aligned rows/columns | Scrollable (`ScrollArea`) or dynamic (`SplitPane`) | Consistent cell/row rhythm | `typography.code`/`body`, `border.subtle`, non-color status badges (`A11Y-002`) | Always visible unless empty/collapsed | Full keyboard arrow/drag/edit parity (`A11Y-013`) | `aria-sort`/`gridcell`/`roledescription` + `LiveRegion` | `EXISTING_APPROVED_TOKEN` |
+
+### 16.3 Layout and Geometry
+* **Root Box Model & Alignment:** Web uses CSS Flexbox/Grid inside `@layer evra`; React Native uses Yoga `View` flex rules keeping deterministic axis flow without margin collapse (`EXISTING_APPROVED_TOKEN`: `inset.*`, `layout.gap.*`).
+* **Dimensions, Overflow & Stacking:** Overflow uses explicit scroll/truncation rules without clipping `:focus-visible` focus rings (`SC 2.4.11`); overlay layers bind strictly to `EVRA-DOC-050` `zIndex` tokens (`base < sticky < dropdown < overlay < modal < toast`).
+* **Design-Token Gaps (`DESIGN_PROPOSAL`):** Any component-specific optical ratio (divider hairline thickness, checkbox tick stroke, or floating arrow sizing) absent from `EVRA-DOC-050` is logged explicitly as **`DESIGN_PROPOSAL`** awaiting Phase 05 visual token approval (`0` invented hex/pixel magic numbers).
+
+### 16.4 Variants
+**`0` Visual Variants (`None`):** `OnboardingChecklist` exposes a single canonical visual structural model by deliberate design (`EXISTING_APPROVED_CONTRACT`) — avoiding unnecessary variant fragmentation.
+
+### 16.5 Sizes and Density
+**Intrinsic / Container-Bound Sizing:** `OnboardingChecklist` derives dimensions cleanly from parent container constraints (`width: 100%` / `flex: 1`) and Layer 1 `space.*` padding scales rather than discrete `sm`/`md`/`lg` button height tiers (`EXISTING_APPROVED_CONTRACT`).
+
+### 16.6 Visual States
+
+| State | Entry Condition | Exit Condition | Visual Appearance | Geometry | Typography | Color Token | Border | Iconography | Motion | Accessibility | Platform Differences |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `Default / Rest` | Mounted cleanly outside interaction | Any pointer/focus/state trigger | Standard Layer 2 surface, border, & foreground contrast | Nominal box (`no jitter`) | `typography.*` baseline | `surface.*`, `text.primary` | `border.subtle` / solid | Standard icons visible | Idle | Readable semantic state | Identical resting tokens across Web CSS & RN StyleSheet |
+| `Focus-Visible` | Keyboard `Tab`/arrow moves focus inside component | `Blur` / Escape | Crisp non-obscured outer ring (`>= 3:1` contrast) | Zero layout shift (`outline` / shadow ring) | Unchanged | `focus.ring` | `focusRingWidth` offset border | Unchanged | Instant focus reveal (`16.11`) | `SC 2.4.11` Focus-Not-Obscured verified | Web `:focus-visible` CSS ring vs OS VoiceOver/TalkBack outline |
+| `Hover / Pressed` | Web pointer hover / touch `Pressable` press-in | Pointer leave / release | Tinted background shift + slight RN press opacity/ripple | Zero box shift | Unchanged | `action.*.hover` / `pressed` | Stronger subtle border tint | Unchanged | `motion.duration.fast` (`<= 150ms`) | State unchanged on hover alone | Web `@media (hover: hover)` vs Native `android_ripple` / iOS opacity (`no hover on touch`) |
+
+### 16.7 Typography and Content
+* **Token Family:** `typography.label.* / body.*` (`EXISTING_APPROVED_TOKEN`).
+* **Overflow, Wrapping & RTL:** Long localized labels wrap cleanly (`whitespace: normal`) unless `truncate`/`lineClamp` explicitly applied; text flows logically (`text-align: start`) mirroring under `DirectionProvider` RTL while honoring OS `allowFontScaling={true}` (`A11Y-018`).
+
+### 16.8 Iconography and Media
+* **Applicability (`N/A`):** `OnboardingChecklist` defines no intrinsic icon or media framing slots cleanly (`any icons passed inside children remain consumer-governed`).
+
+### 16.9 Responsive Design
+* **Compact Mobile -> Desktop (`breakpoint.xs`–`xl`):** Reflows down to `320px` compact mobile screens without triggering horizontal scroll (`WCAG 1.4.10 Reflow`); multi-item tracks wrap or shrink proportional gaps cleanly using `EVRA-DOC-050` breakpoints.
+
+### 16.10 Theme and Color Behavior
+* **Semantic Light & Dark Surfaces (`EXISTING_APPROVED_TOKEN`):** Maps strictly to `EVRA-DOC-050` Layer 2 semantic roles (`surface.*`, `text.*`, `border.*`, `action.*`, `status.*`, `focus.ring`) paired cleanly via `@evra-ui/theme` `calculateContrastRatio` (`>= 4.5:1` text / `>= 3:1` borders & focus outlines).
+* **Component Layer 3 Variables (`DESIGN_PROPOSAL`):** `--evra-onboarding-checklist-bg`, `--evra-onboarding-checklist-fg`, `--evra-onboarding-checklist-border`, `--evra-onboarding-checklist-radius` default directly to Layer 2 semantic tokens (`EVRA-ADR-006`).
+* **High Contrast (`forced-colors`):** Preserves crisp system `1px solid CanvasText` / `Highlight` outline visibility so active and focus states never disappear.
+
+### 16.11 Motion and Transitions
+* **Motion Applicability (`None`):** Static structural/presentational render (`0` animated transition loops allocated cleanly).
+
+### 16.12 Composition and Customization
+
+```mermaid
+%% DESIGN SPECIFICATION DIAGRAM — NOT RUNTIME RENDER
+flowchart TB
+    Root["OnboardingChecklist (EVRA-COMP-131)"]
+    Root -. uses .-> D1["EVRA-COMP-034: Checkbox"]
+    Root -. uses .-> D2["EVRA-COMP-069: Card"]
+    Root -. uses .-> D3["EVRA-COMP-073: List"]
+    Root -. uses .-> D4["EVRA-COMP-093: Progress"]
+```
+
+* **Customization Boundary:** Consumers extend styles safely via `className` + `--evra-onboarding-checklist-*` CSS custom properties (Web) or `style` + `ThemeProvider` overrides (Native) cleanly preserving core state & accessibility invariants (`ADR-004`/`005`/`007`).
+
+### 16.13 Web Visual Specification
+* Renders semantic HTML elements cleanly inside CSS Modules scoped under `@layer evra`, isolating hover effects behind `@media (hover: hover)`, mirroring horizontal insets under `[dir="rtl"]`, and staying `100%` SSR-hydration identical (`PLR-004`).
+
+### 16.14 React Native Visual Specification
+* **Native Visual Tree:** Builds clean React Native `View` / `Text` / `Pressable` / `Modal` primitives styled via cached static `StyleSheet.create` (`themeCacheKey` LRU `ADR-005`), distinguishing iOS subtle `shadow*` + press opacity from Android `elevation` + `android_ripple`, respecting `SafeAreaContainer` insets (`PLR-006`), `allowFontScaling` (`A11Y-018`), and `>= 44pt`/`48dp` touch bounds (`A11Y-016`).
+
+### 16.15 Design Examples *(TypeScript — Consistent With Section 4 Contract)*
+
+```tsx
+// Visual & Token Customization Scenario (CSS Modules Layer 3 — Web)
+import { OnboardingChecklist } from '@evra-ui/react/onboarding-checklist';
+
+// Semantic variant + Layer 3 CSS variable customization without hardcoded colors
+export function OnboardingChecklistDesignShowcase() {
+  return (
+    <div style={{ '--evra-onboarding-checklist-radius': 'var(--evra-radius-md)' } as React.CSSProperties}>
+      <OnboardingChecklist />
+    </div>
+  );
+}
+
+// ANTI-PATTERN — Reject arbitrary inline styles or unregistered 'sx' overrides (ADR-007 / TSR-010)
+// <OnboardingChecklist sx={{ backgroundColor: '#123456', padding: 13 }} />
+```
+
+### 16.16 Visual Acceptance Criteria
+1. **Anatomy Completeness:** Every visible part (`P01`–`P03`) renders strictly in documented parent-child hierarchy with conditionally hidden parts cleanly omitted.
+2. **Token Discipline:** Zero hardcoded color hex strings or arbitrary spacing literals appear in stylesheets — all values trace cleanly to `EVRA-DOC-050` semantic tokens or registered `DESIGN_PROPOSAL` `--evra-onboarding-checklist-*` vars.
+3. **State & Focus Clarity:** `:focus-visible` indicator passes `>= 3:1` contrast without clipping (`SC 2.4.11`), and disabled/error states stay visually distinguishable without relying solely on color (`A11Y-002`).
+4. **Reflow & Platform Parity:** Layout maintains `0` unintended horizontal overflow at compact `breakpoint.xs` (`320px`) Web viewports and preserves `>= 44pt`/`48dp` RN tap bounds + VoiceOver/TalkBack structure cleanly.
