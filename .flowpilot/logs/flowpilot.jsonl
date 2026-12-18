@@ -1,0 +1,1 @@
+{"timestamp":1797587683995,"level":"WARN","loggerName":"dev.flowpilot.engine.verification.CommandVerifier","mdc": {},"message":"Verification command '{}' failed with exit code {}","formattedMessage":"Verification command 'python scripts\/verify_figma_plan.py --source-inventory docs\/06-figma-design\/03-DESIGN-SOURCE-INVENTORY.md' failed with exit code 1","throwable":null}
