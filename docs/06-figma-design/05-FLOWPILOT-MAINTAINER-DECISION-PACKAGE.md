@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-634` |
 | **Title** | EVRA UI — FlowPilot Governance Maintainer Decision Package (`DEC-FP-001`–`DEC-FP-005`) |
-| **Version** | `0.2.0` |
-| **Status** | `IN_REVIEW` *(Maintainer rulings `DEC-FP-001`–`005` recorded from `2026-12-18` instruction; Scopes `1`–`4` authorized, Scopes `5`–`6` withheld)* |
+| **Version** | `0.3.0` |
+| **Status** | `IN_REVIEW` *(Maintainer rulings `DEC-FP-001`–`005` recorded; **`DEC-FP-006`** Figma-Free Local Visual UI/UX Workbench transition recorded from `2026-12-18` Maintainer direction)* |
 | **Created Date** | `2026-12-17` |
 | **Updated Date** | `2026-12-18` |
 | **Owner** | Principal Software Architect & FlowPilot Workflow Architect |
@@ -20,6 +20,7 @@
 |---|---|---|---|---|
 | `0.1.0` | `2026-12-17` | Principal Software Architect & FlowPilot Workflow Architect | Authored decision-ready Maintainer package for `DEC-FP-001`–`DEC-FP-005` based on live inspection of `flowpilot 1.0.1`, `agy 1.5.32`, `EVRA-DOC-627`–`633`, and all `27` generated tasks (`TASK-1000`–`1026`); all rulings left `PENDING_MAINTAINER`. | `IN_REVIEW` |
 | `0.2.0` | `2026-12-18` | Principal Software Architect *(Maintainer Instruction: Ezhil)* | Recorded explicit Maintainer rulings: `DEC-FP-001`–`004` `APPROVE OPTION A`, and `DEC-FP-005` `APPROVE SCOPES 1–4 ONLY` (Option 6A, `PHASE-05` explicit approval gate enforced; Scopes `5`–`6` `NOT AUTHORIZED`). | `IN_REVIEW` |
+| `0.3.0` | `2026-12-18` | Principal Software Architect *(Maintainer Instruction: Ezhil)* | Recorded `DEC-FP-006` (*Figma-Free Local Visual UI/UX Design Workbench*): transitions `TASK-1002`–`1026` from manual Figma Free GUI authoring to local SVG artboards + interactive HTML/CSS/JS showcase & clickable prototypes + browser-rendered PNG evidence (`M05.9` runtime `packages/` remains `NOT AUTHORIZED`). | `IN_REVIEW` |
 
 ---
 
@@ -519,6 +520,13 @@ Inspection confirms a naming split between **Prompt Section 8 / `EVRA-DOC-630` S
 | **`DEC-FP-005` Scope 4** | Authorize implementing deterministic `scripts/verify_*.py` suite | Option A *(after `001`–`004`)* | **APPROVED** | `APPROVED` | `2026-12-18` |
 | **`DEC-FP-005` Scope 5** | Authorize executing **`TASK-1001`** *(separate gate after `validate` passes)* | **Withheld (`NOT AUTHORIZED`)** | **NOT AUTHORIZED** | `DEFERRED` | `2026-12-18` |
 | **`DEC-FP-005` Scope 6** | Authorize downstream **`TASK-1002`–`TASK-1026`** progression | **Withheld (`NOT AUTHORIZED`)** | **NOT AUTHORIZED** | `DEFERRED` | `2026-12-18` |
+| **`DEC-FP-006`** | Figma-Free Local Visual UI/UX Design Workbench (`TASK-1002`–`1026` documentation & local SVG/HTML/PNG visual pipeline) | Option A (Local SVG/HTML Studio + Rendered PNGs) | **APPROVED (`"without figma... first change full doc"`)** | `APPROVED` | `2026-12-18` |
+
+### 10.1 `DEC-FP-006` — Figma-Free Local Visual UI/UX Design Workbench Binding
+Following Maintainer `Ezhil` direction on `2026-12-18` to build EVRA UI's visual UI/UX designs **without requiring manual Figma Free clicks**:
+1. **Primary Design Authoring Medium:** Standalone SVG visual artboards (`docs/06-figma-design/assets/`), W3C DTCG JSON token manifests, interactive browser-viewable HTML/CSS/JS showcase & clickable UX prototype flows (`docs/06-figma-design/showcase/`, `docs/06-figma-design/prototypes/`), and browser-rendered PNG visual evidence (`docs/06-figma-design/evidence/`).
+2. **Figma Compatibility Preserved:** Generated SVG artboards and W3C token JSON remain cleanly importable if Figma is ever used later, while zero `figma.com` URLs or `.fig` binaries are required for `TASK-1002`–`1026` completion.
+3. **Immutable Boundaries Preserved:** All `155` canonical IDs (`EVRA-COMP-001`–`155`), `8` domains, `8` Pilot anchors, `4` `WEB_ONLY` exclusions, `M057-RUN-01`–`04 = NOT_TESTED`, and **`M05.9` runtime `packages/` implementation = `NOT AUTHORIZED`** remain unchanged. Interactive HTML/CSS/JS showcase artifacts live strictly inside `docs/06-figma-design/` for visual design inspection only.
 
 **Authorization Record:** Supplied via direct Maintainer instruction (`Ezhil`) for workspace initialization run on `2026-12-18` *(no handwritten/invented signature artifact claimed)*.
 

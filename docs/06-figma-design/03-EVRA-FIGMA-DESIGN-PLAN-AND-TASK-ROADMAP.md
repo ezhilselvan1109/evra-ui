@@ -4,23 +4,26 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-630` |
 | **Title** | EVRA UI — Figma Design Phase Plan and Sequential Task Roadmap |
-| **Version** | `0.1.0` |
-| **Status** | `DRAFT` |
+| **Version** | `0.2.0` |
+| **Status** | `IN_REVIEW` *(Updated under `DEC-FP-006` for Figma-Free Local Visual UI/UX Workbench execution)* |
 | **Created Date** | `2026-12-17` |
-| **Updated Date** | `2026-12-17` |
+| **Updated Date** | `2026-12-18` |
 | **Owner** | Principal Design Systems Architect / FLOWPILOT Task Planner |
 | **Reviewer** | Project Maintainer |
-| **Purpose** | Define the staged Figma design programme and task-level roadmap for all 155 canonical EVRA UI components using Figma Free, Antigravity CLI and external FLOWPILOT orchestration. |
+| **Purpose** | Define the staged UI/UX design programme and task-level roadmap (`TASK-1000`–`1026`) for all 155 canonical EVRA UI components using a Figma-free Local Visual UI/UX Workbench (SVG artboards, interactive HTML/CSS/JS showcase & prototypes, browser-rendered PNGs), Antigravity CLI, and external FLOWPILOT orchestration. |
 | **Scope** | Design-only activity on `dev/figma-design`; all EVRA tasks, generated assets, evidence and project configuration remain in the EVRA UI repository. FLOWPILOT is an external executable. |
 | **Related Documents** | [Feasibility Analysis](./00-EVRA-FIGMA-ANTIGRAVITY-ANALYSIS.md), [Project Brief](./01-EVRA-UI-PROJECT-BRIEF.md), [Existing Execution Plan](./02-EVRA-FLOWPILOT-EXECUTION-PLAN.md), [Phase 05 Governance](../05-foundation/00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md), [Runtime Gates](../05-foundation/14-RUNTIME-VERIFICATION-GATE-REGISTER.md) |
 
+| `0.1.0` | `2026-12-17` | Principal Design Systems Architect | Authored initial Figma Free roadmap (`EVRA-DOC-630`). | `DRAFT` |
+| `0.2.0` | `2026-12-18` | Principal Design Systems Architect *(DEC-FP-006)* | Transitioned roadmap execution (`TASK-1002`–`1026`) from manual Figma Free GUI to Figma-Free Local Visual UI/UX Workbench (`SVG` artboards, interactive `HTML/CSS/JS` showcase & prototypes, `W3C` token JSON, browser-rendered `PNG` proofs) while preserving `TASK-1000`–`1026` IDs, `155` canonical components, `8` Pilots, and `M05.9 = NOT AUTHORIZED`. | `IN_REVIEW` |
+
 ## 1. Executive Summary
 
-This document defines the proposed Figma design execution programme for EVRA UI. Approved engineering and visual specifications remain the design inputs; Figma remains the visual source of truth.
+This document defines the staged UI/UX design execution programme for EVRA UI under **`DEC-FP-006`** (Figma-Free Local Visual UI/UX Design Workbench). Approved engineering and visual specifications remain the authoritative design inputs; the local SVG/HTML Visual Workbench serves as the visual design source of truth (with all generated SVG and token artifacts remaining clean and importable into Figma optionally in the future).
 
-The programme covers 155 canonical components across eight domains. Work is split into bounded tasks with a strict sequential DAG, automated artifact generation/verification where practical, and mandatory human checkpoints for native Figma editing and approval.
+The programme covers 155 canonical components across eight domains. Work is split into 27 bounded tasks (`TASK-1000`–`1026`) with a strict sequential DAG, automated SVG/HTML/JSON asset generation and verification, browser-rendered PNG visual evidence capture, and mandatory Maintainer review checkpoints before advancing gates.
 
-Figma MCP is excluded. Antigravity must not claim direct Figma editing. Figma Free entitlements must be checked against the actual account in TASK-1002.
+Figma Free GUI usage, Figma MCP, and live Figma account quotas are not required (`GAP-DES-009` superseded under `DEC-FP-006`). Runtime `M05.9` package code remains strictly `NOT AUTHORIZED`.
 
 ## 2. Repository and Tool Boundaries
 
@@ -45,30 +48,28 @@ Figma MCP is excluded. Antigravity must not claim direct Figma editing. Figma Fr
 
 1. Engineering specifications govern component structure, behaviour, accessibility and platform contract.
 2. Approved Phase 05 values govern visual design.
-3. Native Figma components, variants, properties, variables and prototypes must be authored/reviewed in Figma.
-4. Imported SVGs are references, not automatically native Figma components.
+3. Visual UI/UX boards (SVG artboards, Light/Dark interactive HTML showcase previews, variants, tokens, and prototype flows) are authored cleanly inside the `docs/06-figma-design/` local workbench and reviewed by the Maintainer in Chrome.
+4. Generated SVGs remain optional Figma-importable references, while interactive HTML/CSS/JS showcase artboards + browser-rendered PNGs provide full live visual and state fidelity locally.
 5. All 155 canonical IDs receive exactly one design disposition.
-6. Non-visual infrastructure items may receive justified `NOT_APPLICABLE`; do not fabricate UI.
+6. Non-visual infrastructure items may receive justified `NOT_APPLICABLE` or architectural schematic frames; do not fabricate UI.
 7. Only the Maintainer can approve.
-8. Figma inspection is not browser, React Native, TypeScript or runtime accessibility verification.
+8. Static visual workbench inspection (HTML/SVG/PNG) is not browser production runtime, React Native, TypeScript, or assistive-tech runtime verification (`M057-RUN-01`–`04 = NOT_TESTED`).
 
-## 5. Figma File and Page Structure
+## 5. Visual Design Workbench Structure (Logical Sections `00`–`14`)
 
-Use one primary Figma master file unless TASK-1002 establishes another viable layout. Proposed pages: 00 Cover & Governance; 01 Foundations; 02 Semantic Variables; 03 Core Components; 04 Forms & Navigation; 05 Data Display; 06 Feedback & Overlays; 07 Advanced Layout; 08 Specialized; 09 Infrastructure; 10 Web Adaptations; 11 React Native Adaptations; 12 Patterns & Templates; 13 Prototypes; 14 Design QA & Evidence.
-
-Reconcile this page structure with the actual Free-plan account. Do not assume quotas.
+Under `DEC-FP-006`, the `15` logical design sections (`00`–`14`) are structured as browsable sections inside the local Visual UI/UX Showcase (`docs/06-figma-design/showcase/`), paired with modular SVG artboards (`docs/06-figma-design/assets/`) and clickable prototypes (`docs/06-figma-design/prototypes/`): `00 Cover & Governance`, `01 Foundations`, `02 Semantic Variables`, `03 Core Components` (Pilot + Foundation), `04 Forms & Navigation`, `05 Data Display`, `06 Feedback & Overlays`, `07 Advanced Layout`, `08 Specialized`, `09 Infrastructure`, `10 Web Adaptations`, `11 React Native Adaptations`, `12 Patterns & Templates`, `13 Prototypes`, and `14 Design QA & Evidence`. Optional future `.fig` import remains compatible via generated SVG + JSON assets.
 
 ## 6. Phase Roadmap
 
 | Stage | Tasks | Focus | Gate |
 |---|---|---|---|
-| D00 — Intake/governance | TASK-1000–1002 | Sources, naming, Free audit | Maintainer review |
-| D01 — Foundations | TASK-1003–1005 | Approved visual foundation | Foundation sign-off |
-| D02 — Pilot | TASK-1006–1008 | Eight pilot components | Pilot sign-off |
-| D03 — Component domains | TASK-1009–1017 | All 155 components | Coverage sign-off |
-| D04 — Platform adaptations | TASK-1018–1019 | Web and React Native | Platform QA |
-| D05 — Patterns/prototypes | TASK-1020–1021 | Compositions and flows | Prototype review |
-| D06 — QA/closure | TASK-1022–1026 | Audit, evidence, approval | Maintainer decision |
+| D00 — Intake/governance | TASK-1000–1002 | Sources, naming, local workbench capability audit | Maintainer review |
+| D01 — Foundations | TASK-1003–1005 | Approved foundations, SVG/JSON/HTML studio, PNG proofs | Foundation sign-off |
+| D02 — Pilot | TASK-1006–1008 | Eight pilot visual UI/UX boards & convention lock | Pilot sign-off |
+| D03 — Component domains | TASK-1009–1017 | All 155 components (SVG + HTML + PNG evidence) | Coverage sign-off |
+| D04 — Platform adaptations | TASK-1018–1019 | Web and React Native visual adaptations | Platform QA |
+| D05 — Patterns/prototypes | TASK-1020–1021 | Application patterns & clickable UX prototypes | Prototype review |
+| D06 — QA/closure | TASK-1022–1026 | Audit, evidence, reconciliation, Maintainer approval | Maintainer decision |
 
 ## 7. FLOWPILOT Compatibility
 
@@ -174,21 +175,21 @@ flowchart TD
 - **Completion requirements:** Maintainer reviews governance and evidence template.
 - **Next task:** TASK-1002
 
-### TASK-1002 — Figma Free account and workspace capability audit
+### TASK-1002 — Local visual UI/UX workbench capability and rendering audit *(legacy audit path preserved)*
 
 - **Phase:** `PHASE-00`
 - **Dependencies:** `TASK-1001`
 - **Execution mode:** `MANUAL`
 - **Priority:** `HIGH`
-- **Objective:** Verify actual Figma Free capabilities and establish the design workspace structure.
-- **Instructions:** Maintainer manually checks account capabilities and limitations: file/page limits, variables and modes, component sets, properties, prototyping, history, export/import, publishing/collaboration. Record dated notes or screenshots. Create primary Figma file and page structure only after confirming feasibility. Do not assume quotas.
+- **Objective:** Empirically audit the local browser/SVG/PNG rendering environment and lock the Figma-free Light/Dark visual workbench topology (`DEC-FP-006`).
+- **Instructions:** Inspect local HTML/CSS/SVG rendering (Chromium/Edge/Python) and valid PNG screenshot export workflow; document Light/Dark theme switcher & Web/Native frame workspace topology (`showcase/`, `assets/`, `prototypes/`, `evidence/`) into `06-FIGMA-FREE-CAPABILITY-AUDIT.md` (preserving filename for validator continuity). Record notes/screenshots; zero Figma SaaS account limits required.
 - **Expected artifacts:**
   - `docs/06-figma-design/06-FIGMA-FREE-CAPABILITY-AUDIT.md`
   - `docs/06-figma-design/evidence/figma-free-capability-audit/README.md`
-- **Acceptance criteria:** Observed capabilities recorded; unknown plan limits remain UNVERIFIED; primary file/page structure recorded.
-- **Verification command:** `python scripts/verify_figma_plan.py --figma-audit docs/06-figma-design/06-FIGMA-FREE-CAPABILITY-AUDIT.md`
-- **Failure conditions:** Critical capability unavailable without approved alternative, or live account audit missing.
-- **Completion requirements:** Maintainer confirms audit and Figma file setup.
+- **Acceptance criteria:** Observed local rendering/export capabilities recorded; Light/Dark & Web/Native workbench topology locked; zero Figma SaaS dependencies assumed.
+- **Verification command:** `python scripts/verify_figma_plan.py --check-audit`
+- **Failure conditions:** Local rendering/PNG capture blocker unresolved or missing audit evidence.
+- **Completion requirements:** Maintainer confirms local workbench audit and visual studio structure.
 - **Next task:** TASK-1003
 
 ### TASK-1003 — Design foundation specification and source reconciliation
@@ -197,49 +198,48 @@ flowchart TD
 - **Dependencies:** `TASK-1002`
 - **Execution mode:** `MANUAL`
 - **Priority:** `CRITICAL`
-- **Objective:** Translate approved Phase 05 foundations into Figma construction instructions.
+- **Objective:** Translate approved Phase 05 foundations into visual workbench construction instructions.
 - **Instructions:** Extract approved primitives, Light/Dark semantic roles, typography, spacing, geometry, elevation, motion, focus and accessibility rules. Reconcile M05.6 mapping. Do not invent values or promote Layer 3 proposals.
 - **Expected artifacts:**
   - `docs/06-figma-design/foundations/01-DESIGN-FOUNDATION-SPECIFICATION.md`
   - `docs/06-figma-design/foundations/02-DESIGN-FOUNDATION-TRACEABILITY.csv`
 - **Acceptance criteria:** All values trace to approved sources; unresolved items remain flagged; semantic and component token layers distinct.
-- **Verification command:** `python scripts/verify_figma_plan.py --foundations docs/06-figma-design/foundations/01-DESIGN-FOUNDATION-SPECIFICATION.md`
+- **Verification command:** `python scripts/verify_foundation_spec.py`
 - **Failure conditions:** Untraceable or conflicting visual values.
 - **Completion requirements:** Maintainer approves foundation construction specification.
 - **Next task:** TASK-1004
 
-### TASK-1004 — Generate foundation reference assets
+### TASK-1004 — Generate foundation reference assets and interactive showcase
 
 - **Phase:** `PHASE-01`
 - **Dependencies:** `TASK-1003`
 - **Execution mode:** `AUTOMATIC`
 - **Priority:** `HIGH`
-- **Objective:** Generate importable reference assets and QA data for Figma foundations.
-- **Instructions:** Generate repository-side SVG swatches, typography specimens, spacing/geometry diagrams, semantic token JSON and CSV traceability from approved values. These are references, not native Figma variables or runtime source.
+- **Objective:** Generate SVG foundation artboards, W3C token JSON, interactive HTML Foundations Showcase, and QA manifest.
+- **Instructions:** Generate repository-side SVG swatches, typography specimens, spacing/geometry/elevation/focus/chart diagrams, W3C token JSON, CSV traceability, and interactive `showcase/foundations.html` preview from approved values. No runtime `packages/` source files (`M05.9` remains `NOT AUTHORIZED`).
 - **Expected artifacts:**
-  - `docs/06-figma-design/assets/foundations/`
+  - `docs/06-figma-design/assets/foundations/README.md`
   - `docs/06-figma-design/foundations/03-FOUNDATION-ASSET-MANIFEST.json`
 - **Acceptance criteria:** SVG parses; colours match approved palette; JSON matches semantic keys; manifest indexes all assets.
-- **Verification command:** `python scripts/verify_design_assets.py --manifest docs/06-figma-design/foundations/03-FOUNDATION-ASSET-MANIFEST.json`
+- **Verification command:** `python scripts/verify_assets.py --manifest docs/06-figma-design/foundations/03-FOUNDATION-ASSET-MANIFEST.json`
 - **Failure conditions:** Asset differs from approved source or unsafe SVG feature found.
 - **Completion requirements:** Deterministic asset QA passes.
 - **Next task:** TASK-1005
 
-### TASK-1005 — Manual Figma foundations construction and evidence
+### TASK-1005 — Foundation visual review boards and PNG evidence capture
 
 - **Phase:** `PHASE-01`
 - **Dependencies:** `TASK-1004`
 - **Execution mode:** `MANUAL`
 - **Priority:** `CRITICAL`
-- **Objective:** Build native Figma foundations from validated references.
-- **Instructions:** Manually create/recreate variables, styles, Light/Dark modes, typography, spacing, geometry and elevation in Figma Free. Capture screenshots and checklist. Do not claim imported SVGs are native variables.
+- **Objective:** Finalize and visually inspect the interactive Light/Dark Foundations boards and capture rendered PNG proofs.
+- **Instructions:** Verify interactive `showcase/` Light/Dark foundation pages and SVG artboards in browser, render compressed Light/Dark PNG proofs into `evidence/foundations/`, and complete `FOUNDATIONS-REVIEW.md`.
 - **Expected artifacts:**
   - `docs/06-figma-design/evidence/foundations/FOUNDATIONS-REVIEW.md`
-  - `docs/06-figma-design/evidence/foundations/`
-- **Acceptance criteria:** Evidence shows real Figma variables/styles and modes matching approved specs.
-- **Verification command:** `python scripts/verify_design_evidence.py --manifest docs/06-figma-design/evidence/foundations/FOUNDATIONS-REVIEW.md`
-- **Failure conditions:** Figma limitation blocks required foundation or evidence absent.
-- **Completion requirements:** Maintainer approves foundation visuals and records Figma file link/version.
+- **Acceptance criteria:** Evidence shows valid browser-rendered Light/Dark PNGs, interactive showcase routes, and 100% Phase 05 token parity.
+- **Verification command:** `python scripts/verify_figma_evidence.py --phase foundations`
+- **Failure conditions:** Visual defect, token mismatch, or missing rendered PNG proof.
+- **Completion requirements:** Maintainer visually reviews foundation studio boards and approves `FOUNDATIONS-REVIEW.md`.
 - **Next task:** TASK-1006
 
 ### TASK-1006 — Pilot component design specifications
@@ -259,21 +259,20 @@ flowchart TD
 - **Completion requirements:** All eight build specs pass review.
 - **Next task:** TASK-1007
 
-### TASK-1007 — Pilot Figma native component construction
+### TASK-1007 — Pilot visual UI/UX boards and interactive showcase
 
 - **Phase:** `PHASE-02`
 - **Dependencies:** `TASK-1006`
 - **Execution mode:** `MANUAL`
 - **Priority:** `CRITICAL`
-- **Objective:** Construct eight pilot components as native Figma components.
-- **Instructions:** Manually build Box, Button, Input, Select, Table, Dialog, Calendar and Portal with Auto Layout and native component properties/variants where available. Capture property/state screenshots and limitations.
+- **Objective:** Construct full visual SVG artboards, interactive Light/Dark HTML showcase previews, and PNG proofs for the eight pilot components.
+- **Instructions:** Build Box, Button, Input, Select, Table, Dialog, Calendar and Portal SVG artboards + interactive showcase states (`Default`, `Hover`, `FocusVisible`, `Active`, `Disabled`, `Error`, `Loading`, `Selected`) across Light/Dark and Web/Native, render PNG proofs, and record `PILOT-COMPONENT-REVIEW.md`.
 - **Expected artifacts:**
   - `docs/06-figma-design/evidence/pilot/PILOT-COMPONENT-REVIEW.md`
-  - `docs/06-figma-design/evidence/pilot/`
-- **Acceptance criteria:** Eight native Figma components exist; IDs, states, variants and screenshots evidenced.
-- **Verification command:** `python scripts/verify_design_evidence.py --manifest docs/06-figma-design/evidence/pilot/PILOT-COMPONENT-REVIEW.md`
-- **Failure conditions:** Flat SVG falsely claimed as native component or critical states missing.
-- **Completion requirements:** Maintainer signs off pilot design language and reusable conventions.
+- **Acceptance criteria:** Eight complete visual pilot components exist locally; IDs, states, variants, interactive previews, and rendered PNGs evidenced.
+- **Verification command:** `python scripts/verify_figma_evidence.py --phase pilot`
+- **Failure conditions:** Placeholder artboard without states/tokens or critical states missing.
+- **Completion requirements:** Maintainer signs off pilot design language and reusable workbench conventions.
 - **Next task:** TASK-1008
 
 ### TASK-1008 — Pilot design QA and reusable conventions lock
@@ -503,15 +502,15 @@ flowchart TD
 - **Dependencies:** `TASK-1020`
 - **Execution mode:** `MANUAL`
 - **Priority:** `HIGH`
-- **Objective:** Create representative Figma prototypes.
-- **Instructions:** Manually prototype Button/Input/Select/Dialog/Calendar/navigation and representative data display/feedback flows. Only model interactions supported by specifications; document limitations.
+- **Objective:** Build clickable local HTML/JS interactive UI/UX prototype flows (`DEC-FP-006`).
+- **Instructions:** Build browser-clickable prototype flows for Button/Input/Select/Dialog/Calendar/navigation and representative data display/feedback journeys under `docs/06-figma-design/prototypes/`, record `PROTOTYPE-INDEX.md` and PNG captures. Only model interactions supported by specifications; document limitations.
 - **Expected artifacts:**
   - `docs/06-figma-design/prototypes/PROTOTYPE-INDEX.md`
-  - `docs/06-figma-design/evidence/prototypes/`
-- **Acceptance criteria:** Prototype links, flow coverage, screenshots and limitations documented.
-- **Verification command:** `python scripts/verify_design_evidence.py --manifest docs/06-figma-design/prototypes/PROTOTYPE-INDEX.md`
+  - `docs/06-figma-design/evidence/prototypes/REVIEW.md`
+- **Acceptance criteria:** Local prototype routes, flow coverage, screenshots and limitations documented.
+- **Verification command:** `python scripts/verify_figma_evidence.py --phase prototypes`
 - **Failure conditions:** Unsupported behaviour or missing evidence.
-- **Completion requirements:** Maintainer approves representative flows.
+- **Completion requirements:** Maintainer approves representative interactive flows in browser.
 - **Next task:** TASK-1022
 
 ### TASK-1022 — Accessibility and visual consistency audit
@@ -602,29 +601,27 @@ flowchart TD
 | Activity | Antigravity / FLOWPILOT | Maintainer |
 |---|---|---|
 | Inspect engineering specs | Generate traceability/summaries | Review interpretation |
-| Generate SVG/JSON/CSV/Markdown references | Yes | Review/import |
+| Generate SVG/JSON/CSV/HTML UI/UX boards | Generate full visual assets & showcase | Review visually in browser |
 | Validate repository assets | Python validators via FLOWPILOT | Review report |
-| Create native Figma variables/components/variants | No direct editing assumed | Manual Figma authoring |
-| Configure Auto Layout and prototype wiring | Generate instructions | Manual Figma authoring |
-| Capture Figma evidence | Prepare manifest/checklist | Export screenshots and complete checklist |
+| Build Light/Dark & Web/Native visual matrices | Author HTML/SVG visual components & prototypes | Inspect & request UI/UX refinements |
+| Capture visual evidence | Render PNG snapshots & complete checklists | Verify visual fidelity |
 | Approve foundation, pilot and final design | Cannot self-approve | Explicit Maintainer approval |
 
 ## 11. Verification Strategy
 
-Use deterministic scripts in the EVRA workspace. Scripts referenced by this plan are proposed and must exist before tasks invoke them. Verify Markdown metadata/links, component IDs, SVG XML/safety/approved hexes, JSON semantic parity, CSV completeness, platform classifications, evidence manifests and PNG signatures. A file existence check alone is insufficient. Missing validators must be `NOT_RUN`, not `PASS`.
+Use deterministic Python validators in the EVRA workspace (`scripts/verify_*.py`). Verify Markdown metadata/links, component IDs, SVG XML/safety/approved hexes, JSON semantic parity, CSV completeness, platform classifications, evidence manifests, interactive showcase link integrity, and PNG signatures. Missing validators must be `NOT_RUN`, not `PASS`.
 
 ## 12. Risks and Controls
 
 | Risk | Control |
 |---|---|
-| Figma Free plan limits | Verify actual account in TASK-1002 |
-| No Figma MCP | Manual native Figma construction and evidence gates |
-| SVG mistaken for native component | Distinct evidence fields for import vs native component |
-| Token drift | Generate references from approved Phase 05 data and validate |
-| Lost Figma work | Periodic PNG evidence and recorded backup method |
-| 155 component inconsistency | Pilot gate and domain review |
-| Non-visual infrastructure | Justified NOT_APPLICABLE disposition |
-| False runtime/accessibility claims | Separate static design QA from runtime tests |
+| Broken SVG/CSS rendering in workbench | Verify local Chromium/Edge rendering & asset XML in `TASK-1002` and `TASK-1004` |
+| Static showcase mistaken for `M05.9` runtime package | Isolate HTML/CSS/SVG showcase strictly inside `docs/06-figma-design/`; `M05.9` stays `NOT AUTHORIZED` |
+| Token drift | Generate SVG/CSS/JSON directly from approved Phase 05 CSV data and validate |
+| Missing visual proof | Render deterministic compressed `.png` snapshots per board alongside interactive HTML/SVG |
+| 155 component inconsistency | Pilot gate (`TASK-1008`) and domain review (`TASK-1009`–`1017`) |
+| Non-visual infrastructure | Justified schematic annotation or `NOT_APPLICABLE` disposition |
+| False runtime/accessibility claims | Keep `M057-RUN-01`–`04 = NOT_TESTED` separately from visual static QA |
 
 ## 13. Approval Gates
 

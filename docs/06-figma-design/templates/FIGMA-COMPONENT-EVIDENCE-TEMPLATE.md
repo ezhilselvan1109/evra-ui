@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-639` |
 | **Title** | EVRA UI — Reusable Figma Component Evidence Contract Template |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-18` |
 | **Updated Date** | `2026-12-18` |
 | **Owner** | Principal Design Systems Architect (`TASK-1001`) |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Provide a single standardized, reusable evidence contract template accommodating all `155` canonical EVRA UI components (`EVRA-COMP-001`–`155`) across visual, layout/geometry schematic, non-visual, and `WEB_ONLY` dispositions without ad-hoc per-domain formats. |
+| **Purpose** | Provide a single standardized, reusable evidence contract template accommodating all `155` canonical EVRA UI components (`EVRA-COMP-001`–`155`) under the `DEC-FP-006` Figma-Free Local Visual UI/UX Workbench (plus optional Figma export compatibility) across visual, layout/geometry schematic, non-visual, and `WEB_ONLY` dispositions. |
 | **Scope** | Reusable template for Pilot (`TASK-1007`–`1008`), Domain design batches (`TASK-1009`–`1016`), Platform adaptations (`TASK-1018`–`1019`), and Phase 06 audits (`TASK-1022`–`1024`). Does not contain fabricated Figma URLs/PNGs or authorize `M05.9` runtime code. |
 | **Related Documents** | [05-FIGMA-DESIGN-GOVERNANCE.md](../05-FIGMA-DESIGN-GOVERNANCE.md), [03-EVRA-FIGMA-DESIGN-PLAN-AND-TASK-ROADMAP.md](../03-EVRA-FIGMA-DESIGN-PLAN-AND-TASK-ROADMAP.md), [03-DESIGN-SOURCE-INVENTORY.md](../03-DESIGN-SOURCE-INVENTORY.md), [04-DESIGN-GAP-REGISTER.md](../04-DESIGN-GAP-REGISTER.md), [01-MASTER-155-COMPONENT-TOKEN-MAPPING-MATRIX.md](../../05-foundation/component-token-mapping/01-MASTER-155-COMPONENT-TOKEN-MAPPING-MATRIX.md), [13-WEB-AND-NATIVE-ADAPTATION-MATRIX.md](../../05-foundation/component-token-mapping/13-WEB-AND-NATIVE-ADAPTATION-MATRIX.md), [14-COMPONENT-STATE-COVERAGE-MATRIX.md](../../05-foundation/component-token-mapping/14-COMPONENT-STATE-COVERAGE-MATRIX.md) |
 
@@ -19,6 +19,7 @@
 | Version | Date | Author | Summary of Change | Approval Status |
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-18` | Principal Design Systems Architect *(TASK-1001 FlowPilot Execution)* | Authored standardized component evidence contract template covering `EVRA-COMP-001`–`155` metadata, Layer 2/3 token tables, `EVRA-DOC-612` interaction states, Light/Dark & Web/Native PNG slots, `WEB_ONLY`/schematic rules, Figma URLs, and Maintainer sign-off. | `IN_REVIEW` |
+| `1.1.0` | `2026-12-18` | Principal Design Systems Architect *(DEC-FP-006 Transition)* | Updated Section B, C, and Usage Instructions for `DEC-FP-006` Figma-Free Local Visual UI/UX Workbench (local SVG artboard, interactive HTML showcase preview, prototype flow route, and browser-rendered PNG captures; external Figma URLs optional). | `IN_REVIEW` |
 
 ---
 
@@ -27,10 +28,10 @@
 1. **Instantiation Path:** Copy the contract block starting at `## Component Evidence Record` to `docs/06-figma-design/evidence/<domain>/EVRA-COMP-<NNN>-<slug>-EVIDENCE.md` (and link it from `docs/06-figma-design/evidence/<domain>/REVIEW.md`).
 2. **Complete All `<...>` Slots:** Replace every `<...>` slot with verified empirical values before setting `Lifecycle Status` to `EVIDENCE_CAPTURED`. Never leave unresolved markers (such as `TBD`, `TODO`, `FIXME`, or `PLACEHOLDER`) in instantiated evidence files (`scripts/verify_design_evidence.py` rejects unresolved markers).
 3. **Uniform Handling Across All `155` Components:**
-   - **Visual Components (`128` items — `VALIDATED` / `VALIDATED_WITH_CARRIED_SCALE_NOTES`):** Populate all sections (Figma native Component Set URLs, Layer 2/3 token mappings, `EVRA-DOC-612` mapped states, and Light/Dark Web + Native PNG proofs).
-   - **Layout / Geometry / Non-Visual Components (`27` items — `7` `VALIDATED_LAYOUT_ONLY`, `1` `VALIDATED_GEOMETRY_ONLY`, `19` `VALIDATED_NON_VISUAL`):** Set `Design Disposition` to `SCHEMATIC_ANNOTATION_ONLY` or `NOT_APPLICABLE`, mark unmapped visual rows `N/A (Non-Visual / Layout Schematic)`, and attach the schematic diagram PNG or justified `NOT_APPLICABLE` rationale (`GAP-DES-006`).
-   - **`WEB_ONLY` Components (`4` items — `120 Kbd`, `146 SkipLink`, `149 ClientOnly`, `151 ThemeInitScript`):** Populate Web fields normally and set all React Native URLs, states, and PNG slots strictly to `NOT_APPLICABLE (WEB_ONLY)` (`GAP-DES-007`).
-4. **Contingent Fields:** If `TASK-1002` establishes Figma Free Starter file/page/variable partitioning (`GAP-DES-009`), record the actual Starter File URL, Section/Page node URL, and Variable/Style binding mode without assuming Enterprise features.
+   - **Visual Components (`128` items — `VALIDATED` / `VALIDATED_WITH_CARRIED_SCALE_NOTES`):** Populate all sections (Local SVG artboard + HTML Showcase route, Layer 2/3 token mappings, `EVRA-DOC-612` mapped states, and Light/Dark Web + Native browser-rendered PNG proofs).
+   - **Layout / Geometry / Non-Visual Components (`27` items — `7` `VALIDATED_LAYOUT_ONLY`, `1` `VALIDATED_GEOMETRY_ONLY`, `19` `VALIDATED_NON_VISUAL`):** Set `Design Disposition` to `SCHEMATIC_ANNOTATION_ONLY` or `NOT_APPLICABLE`, mark unmapped visual rows `N/A (Non-Visual / Layout Schematic)`, and attach the schematic SVG/PNG diagram or justified `NOT_APPLICABLE` rationale (`GAP-DES-006`).
+   - **`WEB_ONLY` Components (`4` items — `120 Kbd`, `146 SkipLink`, `149 ClientOnly`, `151 ThemeInitScript`):** Populate Web fields normally and set all React Native artboard paths, states, and PNG slots strictly to `NOT_APPLICABLE (WEB_ONLY)` (`GAP-DES-007`).
+4. **Figma-Free Workbench & Optional Figma Export (`DEC-FP-006`):** Under `DEC-FP-006`, external `figma.com` URLs and `.fig` backups are **NOT required** (`N/A — Figma-Free Local Workbench`); record repo-relative paths inside `assets/`, `showcase/`, `prototypes/`, and `evidence/`.
 
 ---
 
@@ -56,19 +57,18 @@
 
 ---
 
-### Section B — Figma Locations, URLs, & Backup Provenance
+### Section B — Visual Workbench Artboards, Showcase Routes, & Optional Figma Export
 
-| Artifact / Target | Canonical Name / Path / URL | Verification Notes |
+| Artifact / Target | Canonical Name / Repo-Relative Path | Verification Notes |
 |---|---|---|
-| **Figma Slash Name** | `<Domain>/<Category>/<EVRA-COMP-NNN_Name>/<State>/<Mode>` | Must follow `EVRA-DOC-638` Sec. 5.1 |
-| **Figma File Name & URL** | `<EVRA-UI-FileName> — <https://www.figma.com/design/...>` | Contingent on `TASK-1002` Starter partition |
-| **Figma Page / Section Name** | `<00..14 Page or SEC-XX Section Name>` | Contingent on `TASK-1002` page quota |
-| **Master Component / Set URL** | `<https://www.figma.com/design/...?node-id=... \| N/A (Schematic / Non-Visual)>` | Distinguish native Component Set from `REF/` SVG |
-| **Web Board Frame URL** | `<https://www.figma.com/design/...?node-id=...>` | Light & Dark Web matrix node |
-| **Native Board Frame URL** | `<https://www.figma.com/design/...?node-id=... \| NOT_APPLICABLE (WEB_ONLY)>` | Must be `NOT_APPLICABLE (WEB_ONLY)` for `120, 146, 149, 151` |
-| **Interactive Prototype URL** | `<https://www.figma.com/proto/... \| N/A (Not in TASK-1021 prototype scope)>` | Populated in `TASK-1021` if prototyped |
-| **Figma Authoring Mode** | `<Native Component Set \| Native Frame \| Schematic Annotation Frame \| Not Applicable>` | Never count imported `REF/` SVGs as native components |
-| **External `.fig` Backup (`DEC-FP-003`)** | `<EVRA-UI-..._YYYY-MM-DD_TASK-10XX_vX.Y.Z.fig>` / `SHA-256: <64-hex>` | Stored outside Git; zero Git LFS |
+| **Hierarchical Design Name** | `<Domain>/<Category>/<EVRA-COMP-NNN_Name>/<State>/<Mode>` | Must follow `EVRA-DOC-638` Sec. 5.1 |
+| **Workbench Section (`00`–`14`)** | `<03..09 Logical Section Name>` | Mapped to `showcase/` section view |
+| **Vector SVG Artboard Path** | `<docs/06-figma-design/assets/components/<domain>/EVRA-COMP-NNN-slug.svg \| N/A (Non-Visual)>` | Valid XML, approved hexes, `0` `var(--*)` |
+| **Interactive HTML Showcase Route** | `<docs/06-figma-design/showcase/...#evra-comp-nnn>` | Interactive Light/Dark & state matrix preview |
+| **Native Adaptation Artboard** | `<docs/06-figma-design/assets/components/<domain>/EVRA-COMP-NNN-slug-native.svg \| NOT_APPLICABLE (WEB_ONLY)>` | Must be `NOT_APPLICABLE (WEB_ONLY)` for `120, 146, 149, 151` |
+| **Interactive Prototype Route** | `<docs/06-figma-design/prototypes/... \| N/A (Not in TASK-1021 prototype scope)>` | Populated in `TASK-1021` if prototyped |
+| **Authoring Mode (`DEC-FP-006`)** | `<Local SVG + HTML Showcase \| Schematic Annotation Frame \| Not Applicable>` | Figma-Free Workbench primary (`0` Figma clicks required) |
+| **Optional Figma Export (`DEC-FP-003`)** | `<N/A (Figma-Free Workbench) \| Optional external .fig SHA-256>` | Optional external storage; zero Git LFS |
 
 ---
 

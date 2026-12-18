@@ -4,13 +4,13 @@
 |---|---|
 | **Document ID** | `EVRA-DOC-638` |
 | **Title** | EVRA UI — Figma Design Governance, Naming, and Evidence Contract |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Status** | `IN_REVIEW` |
 | **Created Date** | `2026-12-18` |
 | **Updated Date** | `2026-12-18` |
 | **Owner** | Principal Design Systems Architect (`TASK-1001`) |
 | **Reviewer** | `Ezhil` *(Maintainer Review Gate)* |
-| **Purpose** | Define EVRA UI's authoritative Figma file topology, slash/component naming convention, Light/Dark and Web/Native organization standard, lifecycle statuses, change-control rules, and component evidence contract prior to the `TASK-1002` Figma Free capability audit. |
+| **Purpose** | Define EVRA UI's authoritative Figma-Free Local Visual UI/UX Workbench topology (`showcase/`, `assets/`, `prototypes/`, `evidence/`), slash/component naming convention, Light/Dark and Web/Native organization standard, lifecycle statuses, change-control rules, and component evidence contract across `TASK-1000`–`1026`. |
 | **Scope** | Design-only governance for `TASK-1000`–`TASK-1026` (`PHASE-00`–`PHASE-06`) across all `155` canonical components (`EVRA-COMP-001`–`155`) on `ezhilselvan1109/evra-ui` (`dev/figma-design`). Preserves frozen Phase 03 inventory (`dbf28327`), approved Phase 05 docs (`EVRA-DOC-587`–`624`), accepted ADRs (`EVRA-ADR-001`–`011`), `v0.3.0` component specs, `M057-RUN-01`–`04 = NOT_TESTED`, and `M05.9 = NOT AUTHORIZED`. |
 | **Related Documents** | [03-EVRA-FIGMA-DESIGN-PLAN-AND-TASK-ROADMAP.md](./03-EVRA-FIGMA-DESIGN-PLAN-AND-TASK-ROADMAP.md), [03-DESIGN-SOURCE-INVENTORY.md](./03-DESIGN-SOURCE-INVENTORY.md), [04-DESIGN-GAP-REGISTER.md](./04-DESIGN-GAP-REGISTER.md), [05-FLOWPILOT-MAINTAINER-DECISION-PACKAGE.md](./05-FLOWPILOT-MAINTAINER-DECISION-PACKAGE.md), [FIGMA-COMPONENT-EVIDENCE-TEMPLATE.md](./templates/FIGMA-COMPONENT-EVIDENCE-TEMPLATE.md), [07-DOCUMENTATION-GOVERNANCE.md](../00-overview/07-DOCUMENTATION-GOVERNANCE.md), [00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md](../05-foundation/00-PHASE-05-DESIGN-FOUNDATION-GOVERNANCE.md), [01-COLOR-PALETTE-AND-SEMANTIC-TOKENS.md](../05-foundation/01-COLOR-PALETTE-AND-SEMANTIC-TOKENS.md), [05-THEME-SCHEMA-AND-PIPELINE-CONTRACT.md](../05-foundation/05-THEME-SCHEMA-AND-PIPELINE-CONTRACT.md), [08-WCAG-CONTRAST-VALIDATION-MATRIX.md](../05-foundation/08-WCAG-CONTRAST-VALIDATION-MATRIX.md), [13-WEB-AND-NATIVE-ADAPTATION-MATRIX.md](../05-foundation/component-token-mapping/13-WEB-AND-NATIVE-ADAPTATION-MATRIX.md), [14-COMPONENT-STATE-COVERAGE-MATRIX.md](../05-foundation/component-token-mapping/14-COMPONENT-STATE-COVERAGE-MATRIX.md) |
 
@@ -19,6 +19,7 @@
 | Version | Date | Author | Summary of Change | Approval Status |
 |---|---|---|---|---|
 | `1.0.0` | `2026-12-18` | Principal Design Systems Architect *(TASK-1001 FlowPilot Execution)* | Authored authoritative Figma file topology, `Domain/Category/Component/State/Mode` naming convention, Light/Dark & Web/Native rules, `WEB_ONLY` and non-visual schematic exclusions, prefix collision governance (`GAP-DES-001`), contingent Starter rules (`GAP-DES-009`), and review/QA gates (`TASK-1000`–`1026`). | `IN_REVIEW` |
+| `1.1.0` | `2026-12-18` | Principal Design Systems Architect *(DEC-FP-006 Transition)* | Updated governance to **`DEC-FP-006` Figma-Free Local Visual UI/UX Workbench**: replaces manual Figma Starter authoring & Figma URL requirements with local interactive HTML/CSS/JS showcase (`showcase/`), SVG artboards (`assets/`), clickable prototypes (`prototypes/`), and browser-rendered PNG proofs (`evidence/`), resolving `GAP-DES-009` as `NOT_APPLICABLE`. | `IN_REVIEW` |
 
 ---
 
@@ -36,7 +37,7 @@ EVRA UI operates under a **specification-first, documentation-driven** model ([E
 ### 1.2 Hard Execution & Tool Boundaries
 - **No Runtime Implementation (`M05.9 = NOT AUTHORIZED`):** No TypeScript packages, React/React Native runtime code, CSS token emitters, or monorepo build configs may be authored during `TASK-1000`–`1026`.
 - **Runtime Verification Boundary (`M057-RUN-01`–`04 = NOT_TESTED`):** Visual inspection inside Figma (and static PNG/contrast checks) does **not** constitute browser DOM testing, React Native device rendering, TypeScript compilation, or VoiceOver/TalkBack verification.
-- **Figma Free / Starter Plan Discipline:** Manual UI authoring in Figma Starter files only. Figma MCP, experimental IDE UI adapters (`allow_experimental_adapters: false`), Enterprise REST Variables write/sync, paid branching/merging, and multi-team shared library publishing are **prohibited / unassumed**.
+- **Figma-Free Local Visual Authoring (`DEC-FP-006`):** Primary visual UI/UX authoring takes place in the local `docs/06-figma-design/` Visual Workbench (SVG artboards, HTML/CSS/JS interactive showcase & clickable UX prototypes, W3C token JSON, and browser-rendered PNG proofs). Figma Starter accounts, Figma MCP, experimental IDE UI adapters (`allow_experimental_adapters: false`), and live `figma.com` URLs are **not required**. All generated SVG/JSON files remain optionally Figma-importable.
 - **External Orchestrator Containment:** `ezhilselvan1109/flowpilot` (`dev`, `v1.0.1`) remains untouched. All EVRA UI tasks, rules, evidence, and verification scripts remain strictly inside `ezhilselvan1109/evra-ui` (`dev/figma-design`).
 
 ---
@@ -51,8 +52,8 @@ All governance rules below reflect Maintainer rulings recorded in [EVRA-DOC-634]
 | **`DEC-FP-002`** | `APPROVED` (`2026-12-18`) | Enforce `13 MANUAL / 11 HYBRID / 3 AUTOMATIC` split, `RESPECT_TASK_EXECUTION_MODE`, human pause on `HIGH`/`CRITICAL`, and explicit `PHASE-05` gate (`TASK-1020`). | None. |
 | **`DEC-FP-003`** | `APPROVED` (`2026-12-18`) | **Option A:** Commit compressed `.png` visual exports, `.svg` reference sheets, `.json`/`.csv` manifests, and `.md` checklists in Git. Keep `.fig` working backups **outside Git** (zero Git LFS / `.gitattributes`). | Backup filename/SHA logging verified per phase gate. |
 | **`DEC-FP-004`** | `APPROVED` (`2026-12-18`) | **Option A:** Standardize Phase 02 Pilot (`TASK-1006`–`1008`) on the **`8` Pilot anchors** (`001 Box`, `011 Button`, `025 Input`, `039 Select`, `077 Table`, `096 Dialog`, `115 Calendar`, `137 Portal`). | Reusable Auto Layout / Variant conventions locked post-Pilot in **`TASK-1008`** (`CONTINGENT`). |
-| **`DEC-FP-005`** | `APPROVED_WITH_CONDITIONS` (`2026-12-18`) | Scopes `1`–`4` initialized (Option 6A `docs/06-figma-design/tasks/phase-XX/`). Scopes `5` (`TASK-1001`) and `6` (`TASK-1002`–`1026`) require explicit Maintainer authorization. | Execution progression gated sequentially per task. |
-| **`GAP-DES-009` (`TASK-1002`)** | `UNVERIFIED` *(Pending `TASK-1002`)* | Live Figma Free Starter quotas: page count limit per file, Variable collections & Light/Dark mode limit, component-property depth, version history window, and export/sharing limits. | **All file-partition, page-split, and Figma Variable mode rules in Section 4 are `CONTINGENT` on `TASK-1002` empirical audit.** |
+| **`DEC-FP-005`** | `APPROVED_WITH_CONDITIONS` (`2026-12-18`) | Scopes `1`–`4` initialized (Option 6A `docs/06-figma-design/tasks/phase-XX/`). `TASK-1000`–`1001` completed; `TASK-1002`–`1026` follow `DEC-FP-006`. | Execution progression gated sequentially per task. |
+| **`DEC-FP-006`** | `APPROVED` (`2026-12-18`) | Transition execution (`TASK-1002`–`1026`) to **Figma-Free Local Visual UI/UX Workbench** (`showcase/`, `assets/`, `prototypes/`, `evidence/` rendered PNGs); `GAP-DES-009` superseded (`NOT_APPLICABLE`). | `TASK-1002` validates local rendering/export environment. |
 
 ---
 
@@ -70,25 +71,24 @@ Inspection during `TASK-1000` recorded three numeric filename-prefix collisions 
 
 ---
 
-## 4. Figma Workspace, File Topology, & Page/Frame Architecture
+## 4. Local Visual UI/UX Workbench Topology & Section Architecture (`DEC-FP-006`)
 
-> [!IMPORTANT]
-> **Starter Quota Contingency (`GAP-DES-009`):** Exact page counts per file and Figma Variable mode capacities are `UNVERIFIED` until `TASK-1002`. Do not assume Enterprise multi-file shared libraries, unlimited pages, or unlimited Variable modes.
+> [!NOTE]
+> **Figma-Free Execution (`DEC-FP-006`):** Section `00`–`14` visual boards live directly inside `docs/06-figma-design/` so the entire UI/UX system is inspectable in any modern browser and archived deterministically in Git—with zero Figma Free Starter file/page/mode ceiling blockers. Generated `.svg` artboards and W3C token JSON remain cleanly importable if Figma is ever used optionally later.
 
-### 4.1 Primary vs. Multi-File Starter Partition Topology
-1. **Default Topology (Single Master File — Pending `TASK-1002` Verification):**
-   - Figma Project / Draft Space: `EVRA UI Design System (dev/figma-design)`
-   - Primary Master File: `EVRA-UI-Master-Design-System`
-   - Rationale: On Figma Free Starter, keeping foundations, variables/styles, and components inside a single master file avoids paid Team Library cross-file publishing restrictions.
-2. **Contingent Multi-File Starter Partition (`CONTINGENT` on `TASK-1002` Quota Limits):**
-   If `TASK-1002` establishes that Figma Starter page caps, canvas memory, or Variable limits prevent hosting all `15` logical sections in one file, partition deterministically into **at most three bounded Starter files** with explicit local reference frames (never claiming cross-file live Team Library sync unless `TASK-1002` proves Starter supports it):
-   - **File 1 — Foundations & Core (`EVRA-UI-01-Foundations-and-Core`):** Logical Sections `00`–`03` (Cover & Governance, Foundations, Semantic Variables, Pilot & Domain `01-foundation` `18` components).
-   - **File 2 — Domain Components (`EVRA-UI-02-Domain-Components`):** Logical Sections `04`–`09` (Domains `02`–`08`, `137` remaining components).
-   - **File 3 — Adaptations, Patterns & QA (`EVRA-UI-03-Platform-Patterns-and-QA`):** Logical Sections `10`–`14` (Web Adaptations, React Native Adaptations, Patterns & Templates, Interactive Prototypes, Design QA & Evidence).
-   - *Cross-File Provenance Rule:* If File 2 or File 3 consumes local copies of Styles/Variables from File 1 due to Starter limits, each file's `00_Governance_Sync` header frame MUST record File 1's canonical URL, date, and SHA/version snapshot, and `TASK-1023` must verify token parity against `EVRA-DOC-588`–`615`.
+### 4.1 Local Workbench Directory Architecture
+1. **`docs/06-figma-design/showcase/` — Interactive UI/UX Visual Studio (`HTML + CSS + JS`):**
+   - Master index (`index.html`) linking all `15` logical sections (`00`–`14`), with live **Light / Dark theme toggle**, **Web vs. React Native frame toggle**, interactive `8`-state inspector, W3C token lookup, and WCAG contrast annotations.
+   - Strictly static design-studio documentation/preview HTML only (never imported into runtime `packages/`, `M05.9` remains `NOT AUTHORIZED`).
+2. **`docs/06-figma-design/assets/` — Deterministic Vector Artboards & Token JSON (`SVG + JSON`):**
+   - `assets/foundations/*.svg` (`TASK-1004`), `assets/components/<domain>/*.svg` (`TASK-1006`, `1009`–`1016`), and `foundations/*.json` / `assets/ASSET-MANIFEST.json` (`TASK-1023`).
+3. **`docs/06-figma-design/prototypes/` — Clickable Interactive UX Prototype Flows (`HTML + JS + MD`):**
+   - End-to-end clickable flows (`Button`/`Input`/`Select`/`Dialog`/`Calendar`/navigation/data-table/feedback flows) plus `PROTOTYPE-INDEX.md` (`TASK-1021`).
+4. **`docs/06-figma-design/evidence/` — Browser-Rendered Visual Proof PNGs & Review Records:**
+   - Genuine compressed PNG captures rendered directly from the local SVG/HTML artboards, paired with per-component evidence records (`EVRA-COMP-NNN-slug-EVIDENCE.md`) and `REVIEW.md`.
 
-### 4.2 Logical `15`-Page Structure (`00`–`14`) & Starter Page-Cap Fallback
-Proposed `EVRA-DOC-630` Sec. `5` logical organization (`CONTINGENT` on `TASK-1002`):
+### 4.2 Logical `15`-Section Structure (`00`–`14`)
+Applies uniformly across `showcase/`, SVG artboard suites, and `06-DESIGN-DELIVERABLE-REGISTER.md`:
 
 | Logical Index | Page / Section Name | Primary Content Scope | Canonical Component / Task Mapping |
 |---|---|---|---|
@@ -108,7 +108,7 @@ Proposed `EVRA-DOC-630` Sec. `5` logical organization (`CONTINGENT` on `TASK-100
 | `13` | `13 Prototypes` | Interactive Figma flows (`Button`/`Input`/`Select`/`Dialog`/`Calendar`/nav/data) + documented limitations | `TASK-1021` |
 | `14` | `14 Design QA & Evidence` | Contrast audit boards, defect pins, `155`-component visual sign-off checklist | `TASK-1022`–`1025` |
 
-- **Starter Page-Cap Fallback (`CONTINGENT`):** If `TASK-1002` reveals a hard Starter page limit per file (e.g., `3` pages/file), each logical item `00`–`14` becomes a **top-level Figma Section (`SEC-00` through `SEC-14`)** inside the permitted pages/files using the exact `00`–`14` titles above. Traceability URLs then target the specific `SEC-XX` node ID directly.
+- **Section Routing:** Each logical item `00`–`14` above corresponds to a dedicated showcase view (`showcase/sections/<slug>.html` or anchored board) and SVG folder so deep links stay 100% deterministic without external SaaS URLs.
 
 ### 4.3 Standard Component Board Frame Structure
 Every canonical component (`EVRA-COMP-001`–`155`) occupies one top-level Component Board frame arranged consistently left-to-right / top-to-bottom:
@@ -162,13 +162,14 @@ All repository-stored design artifacts live inside `docs/06-figma-design/` using
 - **Component Build Specs:** `docs/06-figma-design/components/<domain>/EVRA-COMP-<NNN>-<slug>.md` (and `README.md` index per domain).
 - **Component Evidence Records:** `docs/06-figma-design/evidence/<domain>/EVRA-COMP-<NNN>-<slug>-EVIDENCE.md` (instantiated from [FIGMA-COMPONENT-EVIDENCE-TEMPLATE.md](./templates/FIGMA-COMPONENT-EVIDENCE-TEMPLATE.md)) plus domain index `docs/06-figma-design/evidence/<domain>/REVIEW.md`.
 - **PNG Visual Proof Exports (Committed in Git):**
+  - Rendered directly from the local SVG/HTML visual artboards (no fabricated or manual Figma exports):
   - `docs/06-figma-design/evidence/<domain>/EVRA-COMP-<NNN>-<slug>-web-light-<board>.png`
   - `docs/06-figma-design/evidence/<domain>/EVRA-COMP-<NNN>-<slug>-web-dark-<board>.png`
   - `docs/06-figma-design/evidence/<domain>/EVRA-COMP-<NNN>-<slug>-native-light-<board>.png` *(omitted for `4` `WEB_ONLY` components)*
   - `docs/06-figma-design/evidence/<domain>/EVRA-COMP-<NNN>-<slug>-native-dark-<board>.png` *(omitted for `4` `WEB_ONLY` components)*
   - Allowed `<board>` suffixes: `states`, `variants`, `anatomy`, `responsive`, `schematic`.
   - **Size Hygiene (`DEC-FP-003` Option A):** Export compressed `@1x`/`@2x` PNGs targeted cleanly at review readability (~`50–300 KB` per board); never commit multi-megabyte raw dumps or `.fig` binaries.
-- **External `.fig` Working Backups (Outside Git):** `EVRA-UI-<FileTag>_<YYYY-MM-DD>_<TASK-10XX>_v<X.Y.Z>.fig` stored on Maintainer local/cloud drive, with filename, export date, and SHA-256 checksum recorded in the milestone `REVIEW.md`.
+- **Optional External `.fig` Exports (Outside Git, Not Required):** If the Maintainer ever imports SVGs into Figma manually later, `.fig` files stay outside Git (`EVRA-UI-<FileTag>_<YYYY-MM-DD>_<TASK-10XX>_v<X.Y.Z>.fig`).
 
 ---
 
@@ -229,12 +230,12 @@ Every canonical ID (`EVRA-COMP-001`–`155`) tracks exactly one lifecycle status
 - `RETURN_FOR_REWORK` — Returned by QA or Maintainer with logged defect ID (`EVRA-DOC-618` / `04-DESIGN-DEFECT-REGISTER.md`).
 
 ### 7.2 Sequential Stage Gates (`TASK-1000`–`TASK-1026`)
-1. **`PHASE-00` (`D00`, `TASK-1000`–`1002`):** Intake baseline -> Governance & Template (`TASK-1001`) -> Live Figma Starter Capability Audit (`TASK-1002`, resolves `GAP-DES-009` contingencies).
-2. **`PHASE-01` (`D01`, `TASK-1003`–`1005`):** Foundation spec -> Deterministic SVG/JSON/CSV generation -> Manual Figma Foundations & `FOUNDATIONS-REVIEW.md` (`MANUAL`, `CRITICAL` Maintainer sign-off).
-3. **`PHASE-02` (`D02`, `TASK-1006`–`1008`):** `8`-Pilot specs -> Manual Pilot Figma construction -> Pilot QA (`01-PILOT-DESIGN-QA-REPORT.md`) & conventions lock updating `EVRA-DOC-638` if Starter adjustments are required.
-4. **`PHASE-03` (`D03`, `TASK-1009`–`1017`):** Sequential `8` Domain batches (`18/34/11/24/14/13/18/23`) -> `155`-component completeness & CSV audit (`TASK-1017`, `CRITICAL`).
-5. **`PHASE-04` (`D04`, `TASK-1018`–`1019`):** Web adaptations (`155` comps) -> React Native adaptations (`151` eligible + `4/4` `WEB_ONLY` excluded).
-6. **`PHASE-05` (`D05`, `TASK-1020`–`1021`):** Application patterns (explicit `PHASE-05` human approval gate per `DEC-FP-002`) -> Interactive prototype flows (`MANUAL`).
+1. **`PHASE-00` (`D00`, `TASK-1000`–`1002`):** Intake baseline (`COMPLETED`) -> Governance & Template (`TASK-1001`, `COMPLETED`) -> Local Visual UI/UX Workbench Capability & Rendering Audit (`TASK-1002`, `DEC-FP-006`).
+2. **`PHASE-01` (`D01`, `TASK-1003`–`1005`):** Foundation spec -> Deterministic SVG/JSON/HTML Foundations Studio generation -> Browser-rendered Foundation PNG proofs & `FOUNDATIONS-REVIEW.md` (`MANUAL` Maintainer visual sign-off).
+3. **`PHASE-02` (`D02`, `TASK-1006`–`1008`):** `8`-Pilot specs -> Pilot SVG/HTML visual artboards & rendered PNG proofs -> Pilot QA (`01-PILOT-DESIGN-QA-REPORT.md`) & conventions lock updating `EVRA-DOC-638`.
+4. **`PHASE-03` (`D03`, `TASK-1009`–`1017`):** Sequential `8` Domain visual batches (`18/34/11/24/14/13/18/23`) -> `155`-component completeness & CSV audit (`TASK-1017`, `CRITICAL`).
+5. **`PHASE-04` (`D04`, `TASK-1018`–`1019`):** Web adaptations showcase (`155` comps) -> React Native adaptations showcase (`151` eligible + `4/4` `WEB_ONLY` excluded).
+6. **`PHASE-05` (`D05`, `TASK-1020`–`1021`):** Application patterns (`MANUAL`/`HYBRID` explicit `PHASE-05` human approval gate per `DEC-FP-002`) -> Clickable interactive HTML/JS UX prototype flows (`TASK-1021`).
 7. **`PHASE-06` (`D06`, `TASK-1022`–`1026`):** Visual Accessibility QA (`M057-RUN-01`–`04` preserved `NOT_TESTED`) -> Automated Asset/Evidence SHA-256 & PNG validation (`TASK-1023`) -> Documentation Reconciliation (`TASK-1024`) -> Maintainer Approval (`TASK-1025`, `Ezhil` only) -> Design Closure (`TASK-1026`, `M05.9 = NOT AUTHORIZED`).
 
 ### 7.3 Change-Control & Verification Rules

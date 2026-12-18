@@ -22,6 +22,9 @@
 
 ---
 
+> [!NOTE]
+> **Historical Feasibility Record (`DEC-FP-006` Update, `2026-12-18`):** This analysis originally evaluated manual Figma Free authoring (`TASK-1000`–`1026`). Per Maintainer decision **`DEC-FP-006`** ([05-FLOWPILOT-MAINTAINER-DECISION-PACKAGE.md](./05-FLOWPILOT-MAINTAINER-DECISION-PACKAGE.md)), active design execution (`TASK-1002`–`1026`) now uses the **Figma-Free Local Visual UI/UX Workbench** (SVG artboards, interactive HTML/CSS/JS showcase & prototypes, W3C token JSON, and browser-rendered PNG evidence) inside `docs/06-figma-design/`, while preserving this document intact for provenance.
+
 ## 1. Executive Summary
 
 EVRA UI's design-system orchestration lives **entirely inside the `evra-ui` repository** (`d:\learning\evra-ui`, branch `dev/figma-design`), while **`flowpilot` (`d:\learning\flowpilot`, `v1.0.1` @ `e88c2bb`) serves solely as the external orchestrator tool** invoked with `--workspace d:\learning\evra-ui`. Zero EVRA design tasks, design assets, or project configs belong inside the `flowpilot` framework repository.
