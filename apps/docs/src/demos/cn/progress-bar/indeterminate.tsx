@@ -1,4 +1,4 @@
-import {Label, ProgressBar} from "@heroui/react";
+import {Label, ProgressBar} from "@evraui/react";
 
 export function Indeterminate() {
   return (

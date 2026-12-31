@@ -1,6 +1,6 @@
 "use client";
 
-import {ColorField, Description, Label} from "@heroui/react";
+import {ColorField, Description, Label} from "@evraui/react";
 
 export function Disabled() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import {ColorSwatch} from "@heroui/react";
+import {ColorSwatch} from "@evraui/react";
 
 export function RenderFunction() {
   return (

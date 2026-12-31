@@ -1,6 +1,6 @@
 "use client";
 
-import {Label, TimeField} from "@heroui/react";
+import {Label, TimeField} from "@evraui/react";
 
 export function RenderFunction() {
   return (

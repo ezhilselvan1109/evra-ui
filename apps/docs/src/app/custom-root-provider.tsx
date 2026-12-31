@@ -4,12 +4,12 @@ import type {Dictionary} from "@/lib/dictionaries";
 import type {ProSearchItem} from "@/lib/pro-components";
 import type {ReactNode} from "react";
 
-import {Toast} from "@heroui/react";
+import {Toast} from "@evraui/react";
 import {i18nProvider} from "fumadocs-ui/i18n";
 import {RootProvider} from "fumadocs-ui/provider/next";
 import dynamic from "next/dynamic";
 
-import {HeroUIDocsAgent} from "@/components/ai/heroui-docs-agent";
+import {EvraUIDocsAgent} from "@/components/ai/evraui-docs-agent";
 import {WebMCPProvider} from "@/components/ai/webmcp-provider";
 import {LocaleLink} from "@/components/locale-link";
 import {ProComponentsProvider} from "@/components/pro-components-provider";
@@ -49,7 +49,7 @@ export function CustomRootProvider({
           <Toast.Provider />
 
           <WebMCPProvider />
-          {lang === "en" && agentAvailable ? <HeroUIDocsAgent /> : null}
+          {lang === "en" && agentAvailable ? <EvraUIDocsAgent /> : null}
         </RootProvider>
       </ProComponentsProvider>
     </DictionaryProvider>

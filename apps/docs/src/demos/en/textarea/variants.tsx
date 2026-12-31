@@ -1,4 +1,4 @@
-import {TextArea} from "@heroui/react";
+import {TextArea} from "@evraui/react";
 
 export function Variants() {
   return (

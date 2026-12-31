@@ -1,11 +1,11 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@evraui/testing/browser";
 import {page, userEvent} from "vitest/browser";
 
 import {animatedProperties, stretchAnimation} from "../../helpers/overlay-motion";
 
 import {PopoverFixture} from "./fixtures";
 
-// Deliberately omit the full HeroUI stylesheet: base + theme + a single component.
+// Deliberately omit the full EvraUI stylesheet: base + theme + a single component.
 import "./selective-imports.css";
 
 describe("Popover (browser)", () => {
@@ -18,7 +18,7 @@ describe("Popover (browser)", () => {
     const popover = document.querySelector<HTMLElement>(".popover")!;
     const enter = animatedProperties(popover);
 
-    expect(enter.animation?.animationName).toMatch(/^heroui-overlay-enter-90/);
+    expect(enter.animation?.animationName).toMatch(/^evraui-overlay-enter-90/);
     expect(enter.properties).toEqual(["opacity", "transform"]);
     enter.animation!.finish();
     await expect.poll(() => popover.hasAttribute("data-entering")).toBe(false);
@@ -28,7 +28,7 @@ describe("Popover (browser)", () => {
     expect(popover).toHaveAttribute("data-exiting", "true");
     const exit = animatedProperties(popover);
 
-    expect(exit.animation?.animationName).toBe("heroui-overlay-exit");
+    expect(exit.animation?.animationName).toBe("evraui-overlay-exit");
     expect(exit.properties).toEqual(["opacity", "transform"]);
     exit.animation!.finish();
     await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();

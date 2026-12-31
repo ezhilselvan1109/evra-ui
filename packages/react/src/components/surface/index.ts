@@ -29,6 +29,6 @@ export {SurfaceContext} from "./surface";
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {surfaceVariants} from "@heroui/styles";
+export {surfaceVariants} from "@evraui/styles";
 
-export type {SurfaceVariants} from "@heroui/styles";
+export type {SurfaceVariants} from "@evraui/styles";

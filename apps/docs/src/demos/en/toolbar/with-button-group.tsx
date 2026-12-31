@@ -15,7 +15,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Toolbar,
-} from "@heroui/react";
+} from "@evraui/react";
 
 export function WithButtonGroup() {
   return (

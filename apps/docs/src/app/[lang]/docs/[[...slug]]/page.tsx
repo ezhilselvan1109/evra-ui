@@ -83,8 +83,8 @@ export default async function Page(props: {params: Promise<{lang: string; slug?:
 
   // TODO: add github last edit
   // const lastEditTime = await getGithubLastEdit({
-  //   owner: "heroui-inc",
-  //   repo: "heroui",
+  //   owner: "ezhilselvan1109",
+  //   repo: "evraui",
   //   path: `apps/docs/content/docs/${page.path}`,
   // });
 
@@ -238,7 +238,7 @@ export async function generateMetadata(props: {
       card: "summary_large_image",
       description,
       images: imageUrl,
-      site: "@hero_ui",
+      site: "@evra_ui",
       title,
     },
   };

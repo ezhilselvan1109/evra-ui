@@ -1,7 +1,7 @@
 "use client";
 
 import {QrCode} from "@gravity-ui/icons";
-import {Button, Disclosure} from "@heroui/react";
+import {Button, Disclosure} from "@evraui/react";
 import {Icon} from "@iconify/react";
 import React from "react";
 
@@ -14,14 +14,14 @@ export function Basic() {
         <Disclosure.Heading>
           <Button slot="trigger" variant="secondary">
             <QrCode />
-            Preview HeroUI Native
+            Preview EvraUI Native
             <Disclosure.Indicator />
           </Button>
         </Disclosure.Heading>
         <Disclosure.Content>
           <Disclosure.Body className="flex flex-col items-center rounded-3xl bg-surface p-4 text-center shadow-surface">
             <p className="text-sm text-muted">
-              Scan this QR code with your camera app to preview the HeroUI native components.
+              Scan this QR code with your camera app to preview the EvraUI native components.
             </p>
             <img
               alt="Expo Go QR Code"

@@ -1,38 +1,38 @@
 ---
 title: AGENTS.md
-description: 将 HeroUI Native 文档下载到项目中，供 AI 编程助手引用
+description: 将 EvraUI Native 文档下载到项目中，供 AI 编程助手引用
 icon: preview
 ---
 
-可将 HeroUI Native 文档直接下载到项目内，供 AI 助手本地引用。
+可将 EvraUI Native 文档直接下载到项目内，供 AI 助手本地引用。
 
 <Callout>
-  使用 `agents-md --native` 下载 HeroUI Native 文档。[CLI](/docs/react/getting-started/cli) 也支持为 HeroUI React 初始化项目，以及安装、升级和卸载 v3 包。若要安装可复用的智能体技能，请参阅[智能体技能指南](/docs/native/getting-started/agent-skills)。
+  使用 `agents-md --native` 下载 EvraUI Native 文档。[CLI](/docs/react/getting-started/cli) 也支持为 EvraUI React 初始化项目，以及安装、升级和卸载 v3 包。若要安装可复用的智能体技能，请参阅[智能体技能指南](/docs/native/getting-started/agent-skills)。
 </Callout>
 
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/agents-md-native.jpg"
   darkSrc="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/agents-md-native-dark.jpg"
-  alt="HeroUI Native AGENTS.md"
+  alt="EvraUI Native AGENTS.md"
 />
 
 ### 用法
 
 ```bash
-npx heroui-cli@latest agents-md --native
+npx evraui-cli@latest agents-md --native
 ```
 
 指定输出文件：
 
 ```bash
-npx heroui-cli@latest agents-md --native --output AGENTS.md
+npx evraui-cli@latest agents-md --native --output AGENTS.md
 ```
 
 ### 作用
 
-- 将最新 HeroUI Native 文档下载到 `.heroui-docs/native/`
+- 将最新 EvraUI Native 文档下载到 `.evraui-docs/native/`
 - 在 `AGENTS.md` 或 `CLAUDE.md` 中生成索引
-- 自动将 `.heroui-docs/` 加入 `.gitignore`
+- 自动将 `.evraui-docs/` 加入 `.gitignore`
 
 ### 选项
 

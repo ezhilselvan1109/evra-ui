@@ -1,8 +1,8 @@
 "use client";
 
-import type {TimeValue} from "@heroui/react";
+import type {TimeValue} from "@evraui/react";
 
-import {Button, Description, Label, TimeField} from "@heroui/react";
+import {Button, Description, Label, TimeField} from "@evraui/react";
 import {Time, getLocalTimeZone, now} from "@internationalized/date";
 import {useState} from "react";
 

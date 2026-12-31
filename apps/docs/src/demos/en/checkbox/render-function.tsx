@@ -1,6 +1,6 @@
 "use client";
 
-import {Checkbox} from "@heroui/react";
+import {Checkbox} from "@evraui/react";
 
 export function RenderFunction() {
   return (

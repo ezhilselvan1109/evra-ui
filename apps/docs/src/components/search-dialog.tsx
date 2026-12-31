@@ -8,7 +8,7 @@ import type {ComponentProps, ReactNode} from "react";
 import {useTranslations} from "@fuma-translate/react";
 import {Cube, FileText, Hashtag, Magnifier, Sparkles} from "@gravity-ui/icons";
 import {useAgent} from "@heroui/agent/next";
-import {Kbd, Tabs} from "@heroui/react";
+import {Kbd, Tabs} from "@evraui/react";
 import {useDocsSearch} from "fumadocs-core/search/client";
 import {
   SearchDialog,
@@ -26,7 +26,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {useProComponents} from "@/components/pro-components-provider";
 import {useDictionary} from "@/hooks/use-dictionary";
 import {useDocsAgentAvailable} from "@/hooks/use-docs-agent-available";
-import {HEROUI_DOCS_AGENT_ID} from "@/lib/heroui-agent";
+import {EVRAUI_DOCS_AGENT_ID} from "@/lib/evraui-agent";
 import {readsAsQuestion} from "@/lib/search-question";
 import {cn} from "@/utils/cn";
 import {currentVersion} from "@/utils/version";
@@ -196,7 +196,7 @@ const ROW_CLASSES: Record<RowKind, string> = {
 };
 
 export default function CustomSearchDialog(props: SharedProps) {
-  const agent = useAgent(HEROUI_DOCS_AGENT_ID);
+  const agent = useAgent(EVRAUI_DOCS_AGENT_ID);
   const dict = useDictionary();
   const searchDict = dict.searchDialog;
   const pathname = usePathname();

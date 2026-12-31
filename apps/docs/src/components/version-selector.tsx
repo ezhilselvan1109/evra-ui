@@ -1,7 +1,7 @@
 "use client";
 
 import {ChevronDown} from "@gravity-ui/icons";
-import {Popover} from "@heroui/react";
+import {Popover} from "@evraui/react";
 import {useState} from "react";
 
 import {useCurrentFramework} from "@/hooks/use-current-framework";
@@ -35,7 +35,7 @@ export function VersionSelector({className}: {className?: string}) {
           </div>
           <a
             className="flex h-9 items-center justify-between rounded-xl px-3 text-[13px] text-(--docs-fg-muted) transition-colors hover:bg-(--docs-item-hover) hover:text-foreground"
-            href="https://v2.heroui.com?utm_source=v3.heroui.com"
+            href="https://v2.evraui.com?utm_source=v3.evraui.com"
             rel="noopener noreferrer"
             target="_blank"
           >

@@ -39,6 +39,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {alertVariants} from "@heroui/styles";
+export {alertVariants} from "@evraui/styles";
 
-export type {AlertVariants} from "@heroui/styles";
+export type {AlertVariants} from "@evraui/styles";

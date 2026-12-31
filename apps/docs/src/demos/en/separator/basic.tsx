@@ -1,10 +1,10 @@
-import {Separator} from "@heroui/react";
+import {Separator} from "@evraui/react";
 
 export function Basic() {
   return (
     <div className="max-w-md">
       <div className="space-y-1">
-        <h4 className="text-base font-medium">HeroUI v3 Components</h4>
+        <h4 className="text-base font-medium">EvraUI v3 Components</h4>
         <p className="text-sm text-muted">Beautiful, fast and modern React UI library.</p>
       </div>
       <Separator className="my-4" />

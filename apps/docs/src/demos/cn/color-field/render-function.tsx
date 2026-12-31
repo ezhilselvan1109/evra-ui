@@ -1,8 +1,8 @@
 "use client";
 
-import type {Color} from "@heroui/react";
+import type {Color} from "@evraui/react";
 
-import {ColorField, ColorSwatch, Label, parseColor} from "@heroui/react";
+import {ColorField, ColorSwatch, Label, parseColor} from "@evraui/react";
 import {useState} from "react";
 
 export function RenderFunction() {

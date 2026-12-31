@@ -24,6 +24,6 @@ export type {SkeletonRootProps, SkeletonRootProps as SkeletonProps} from "./skel
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {skeletonVariants} from "@heroui/styles";
+export {skeletonVariants} from "@evraui/styles";
 
-export type {SkeletonVariants} from "@heroui/styles";
+export type {SkeletonVariants} from "@evraui/styles";

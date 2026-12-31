@@ -1,4 +1,4 @@
-import {ProgressCircle} from "@heroui/react";
+import {ProgressCircle} from "@evraui/react";
 
 export function Indeterminate() {
   return (

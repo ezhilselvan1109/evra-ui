@@ -1,6 +1,6 @@
 "use client";
 
-import {AlertDialog, Button} from "@heroui/react";
+import {AlertDialog, Button} from "@evraui/react";
 import {useCallback, useRef, useState} from "react";
 
 export function CustomPortal() {

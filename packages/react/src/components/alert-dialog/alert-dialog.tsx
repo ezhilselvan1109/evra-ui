@@ -1,12 +1,12 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {AlertDialogVariants} from "@heroui/styles";
+import type {AlertDialogVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef, HTMLAttributes, ReactNode} from "react";
 import type {ButtonProps as ButtonPrimitiveProps} from "react-aria-components/Button";
 import type {DialogProps as DialogPrimitiveProps} from "react-aria-components/Dialog";
 
-import {alertDialogVariants} from "@heroui/styles";
+import {alertDialogVariants} from "@evraui/styles";
 import {createContext, use, useMemo} from "react";
 import {
   DialogTrigger as AlertDialogTriggerPrimitive,
@@ -60,7 +60,7 @@ const AlertDialogRoot = ({children, ...props}: AlertDialogRootProps) => {
   );
 };
 
-AlertDialogRoot.displayName = "HeroUI.AlertDialog";
+AlertDialogRoot.displayName = "EvraUI.AlertDialog";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Trigger
@@ -84,7 +84,7 @@ const AlertDialogTrigger = ({children, className, ...props}: AlertDialogTriggerP
   );
 };
 
-AlertDialogTrigger.displayName = "HeroUI.AlertDialog.Trigger";
+AlertDialogTrigger.displayName = "EvraUI.AlertDialog.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Backdrop
@@ -157,7 +157,7 @@ const AlertDialogBackdrop = ({
   );
 };
 
-AlertDialogBackdrop.displayName = "HeroUI.AlertDialog.Backdrop";
+AlertDialogBackdrop.displayName = "EvraUI.AlertDialog.Backdrop";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Container
@@ -206,7 +206,7 @@ const AlertDialogContainer = ({
   );
 };
 
-AlertDialogContainer.displayName = "HeroUI.AlertDialog.Container";
+AlertDialogContainer.displayName = "EvraUI.AlertDialog.Container";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Dialog
@@ -229,7 +229,7 @@ const AlertDialogDialog = ({children, className, ...props}: AlertDialogDialogPro
   );
 };
 
-AlertDialogDialog.displayName = "HeroUI.AlertDialog.Dialog";
+AlertDialogDialog.displayName = "EvraUI.AlertDialog.Dialog";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Header
@@ -250,7 +250,7 @@ const AlertDialogHeader = ({children, className, ...props}: AlertDialogHeaderPro
   );
 };
 
-AlertDialogHeader.displayName = "HeroUI.AlertDialog.Header";
+AlertDialogHeader.displayName = "EvraUI.AlertDialog.Header";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Heading
@@ -272,7 +272,7 @@ const AlertDialogHeading = ({children, className, ...props}: AlertDialogHeadingP
   );
 };
 
-AlertDialogHeading.displayName = "HeroUI.AlertDialog.Heading";
+AlertDialogHeading.displayName = "EvraUI.AlertDialog.Heading";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Body
@@ -293,7 +293,7 @@ const AlertDialogBody = ({children, className, ...props}: AlertDialogBodyProps) 
   );
 };
 
-AlertDialogBody.displayName = "HeroUI.AlertDialog.Body";
+AlertDialogBody.displayName = "EvraUI.AlertDialog.Body";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Footer
@@ -314,7 +314,7 @@ const AlertDialogFooter = ({children, className, ...props}: AlertDialogFooterPro
   );
 };
 
-AlertDialogFooter.displayName = "HeroUI.AlertDialog.Footer";
+AlertDialogFooter.displayName = "EvraUI.AlertDialog.Footer";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Icon
@@ -364,7 +364,7 @@ const AlertDialogIcon = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-AlertDialogIcon.displayName = "HeroUI.AlertDialog.Icon";
+AlertDialogIcon.displayName = "EvraUI.AlertDialog.Icon";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Close Trigger
@@ -384,7 +384,7 @@ const AlertDialogCloseTrigger = ({className, ...rest}: AlertDialogCloseTriggerPr
   );
 };
 
-AlertDialogCloseTrigger.displayName = "HeroUI.AlertDialog.CloseTrigger";
+AlertDialogCloseTrigger.displayName = "EvraUI.AlertDialog.CloseTrigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

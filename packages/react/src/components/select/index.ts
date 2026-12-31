@@ -49,6 +49,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {selectVariants} from "@heroui/styles";
+export {selectVariants} from "@evraui/styles";
 
-export type {SelectVariants} from "@heroui/styles";
+export type {SelectVariants} from "@evraui/styles";

@@ -1,4 +1,4 @@
-import {Table} from "@heroui/react";
+import {Table} from "@evraui/react";
 
 const headerCell =
   "text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400";

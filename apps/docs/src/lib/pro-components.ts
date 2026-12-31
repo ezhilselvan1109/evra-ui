@@ -31,7 +31,7 @@ export interface ProCatalogCategory {
 
 type ProCatalog = Record<ComponentsPlatform, ProCatalogCategory[]>;
 
-export const PRO_URL = env.NEXT_PUBLIC_PRO_URL ?? "https://heroui.pro";
+export const PRO_URL = env.NEXT_PUBLIC_PRO_URL ?? "https://evraui.pro";
 
 const EMPTY_CATALOG: ProCatalog = {native: [], react: []};
 
@@ -80,7 +80,7 @@ export function getProComponentUrl(
 ) {
   const url = new URL(href, PRO_URL);
 
-  url.searchParams.set("utm_source", "heroui_docs");
+  url.searchParams.set("utm_source", "evraui_docs");
   url.searchParams.set("utm_medium", medium);
   url.searchParams.set("utm_campaign", "pro_components");
 

@@ -56,6 +56,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {dateInputGroupVariants} from "@heroui/styles";
+export {dateInputGroupVariants} from "@evraui/styles";
 
-export type {DateInputGroupVariants} from "@heroui/styles";
+export type {DateInputGroupVariants} from "@evraui/styles";

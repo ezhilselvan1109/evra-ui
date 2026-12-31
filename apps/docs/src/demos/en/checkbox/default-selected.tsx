@@ -1,4 +1,4 @@
-import {Checkbox} from "@heroui/react";
+import {Checkbox} from "@evraui/react";
 
 export function DefaultSelected() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import {Description, Label, TimeField} from "@heroui/react";
+import {Description, Label, TimeField} from "@evraui/react";
 
 export function CustomStyles() {
   return (

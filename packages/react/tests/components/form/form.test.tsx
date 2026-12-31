@@ -1,6 +1,6 @@
 import type {FormEvent} from "react";
 
-import {render, screen, setupUser} from "@heroui/testing/helpers";
+import {render, screen, setupUser} from "@evraui/testing/helpers";
 
 import {Button} from "@/components/button";
 import {FieldError} from "@/components/field-error";

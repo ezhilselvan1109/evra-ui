@@ -11,7 +11,7 @@ import {
   FieldError,
   Form,
   Label,
-} from "@heroui/react";
+} from "@evraui/react";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 

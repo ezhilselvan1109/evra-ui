@@ -1,4 +1,4 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@evraui/testing/browser";
 import {CalendarDate} from "@internationalized/date";
 import {page} from "vitest/browser";
 

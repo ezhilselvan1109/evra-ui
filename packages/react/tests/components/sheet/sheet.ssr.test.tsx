@@ -1,4 +1,4 @@
-import {ssrSmoke} from "@heroui/testing/helpers";
+import {ssrSmoke} from "@evraui/testing/helpers";
 
 import {SheetFixture} from "./fixtures";
 import {setupSheetJsdom} from "./setup";

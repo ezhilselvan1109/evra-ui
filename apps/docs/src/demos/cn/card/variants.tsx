@@ -1,4 +1,4 @@
-import {Card} from "@heroui/react";
+import {Card} from "@evraui/react";
 
 export function Variants() {
   return (

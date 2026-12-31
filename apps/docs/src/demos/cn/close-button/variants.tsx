@@ -1,4 +1,4 @@
-import {CloseButton} from "@heroui/react";
+import {CloseButton} from "@evraui/react";
 
 export function Variants() {
   return (

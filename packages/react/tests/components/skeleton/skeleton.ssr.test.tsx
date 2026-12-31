@@ -1,4 +1,4 @@
-import {ssrSmoke} from "@heroui/testing/helpers";
+import {ssrSmoke} from "@evraui/testing/helpers";
 
 import {Skeleton} from "@/components/skeleton";
 

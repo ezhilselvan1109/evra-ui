@@ -1,10 +1,10 @@
 "use client";
 
-import type {TagVariants} from "@heroui/styles";
+import type {TagVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {Button as ButtonPrimitive} from "react-aria-components/Button";
 
-import {tagVariants} from "@heroui/styles";
+import {tagVariants} from "@evraui/styles";
 import React, {Children, createContext, use, useMemo} from "react";
 import {Tag as TagPrimitive} from "react-aria-components/TagGroup";
 
@@ -85,7 +85,7 @@ const TagRoot = ({children, className, ...restProps}: TagRootProps) => {
   );
 };
 
-TagRoot.displayName = "HeroUI.Tag";
+TagRoot.displayName = "EvraUI.Tag";
 
 /* -------------------------------------------------------------------------------------------------
  * Tag Remove Button
@@ -110,7 +110,7 @@ const TagRemoveButton = ({children, className, ...restProps}: TagRemoveButtonPro
   );
 };
 
-TagRemoveButton.displayName = "HeroUI.Tag.RemoveButton";
+TagRemoveButton.displayName = "EvraUI.Tag.RemoveButton";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

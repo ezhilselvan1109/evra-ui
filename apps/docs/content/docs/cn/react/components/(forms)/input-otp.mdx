@@ -15,7 +15,7 @@ links:
 ## 组件结构
 
 ```tsx
-import { InputOTP } from '@heroui/react';
+import { InputOTP } from '@evraui/react';
 
 export default () => (
   <InputOTP maxLength={6}>
@@ -80,7 +80,7 @@ InputOTP 组件支持两种视觉变体：
 
 ### 限定格式
 
-使用 `pattern` prop 限制输入字符。HeroUI 导出 `REGEXP_ONLY_CHARS`、`REGEXP_ONLY_DIGITS` 等常用模式。
+使用 `pattern` prop 限制输入字符。EvraUI 导出 `REGEXP_ONLY_CHARS`、`REGEXP_ONLY_DIGITS` 等常用模式。
 
 <ComponentPreview name="input-otp-with-pattern" />
 
@@ -123,11 +123,11 @@ InputOTP 组件支持两种视觉变体：
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+EvraUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
-InputOTP 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/input-otp.css)）：
+InputOTP 组件使用以下 CSS 类（[查看源码样式](https://github.com/ezhilselvan1109/evraui/blob/v3/packages/styles/components/input-otp.css)）：
 
 #### 基础类 [!toc]
 - `.input-otp` - 基础容器
@@ -220,10 +220,10 @@ InputOTP 基于 [input-otp](https://github.com/guilhermerodz/input-otp) 库构�
 
 ### Exported Patterns
 
-HeroUI 重新导出 input-otp 的常用正则模式以便使用：
+EvraUI 重新导出 input-otp 的常用正则模式以便使用：
 
 ```tsx
-import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS_AND_CHARS } from '@heroui/react';
+import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS_AND_CHARS } from '@evraui/react';
 
 // Use with pattern prop
 <InputOTP pattern={REGEXP_ONLY_DIGITS} maxLength={6}>

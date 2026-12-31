@@ -1,6 +1,6 @@
 "use client";
 
-import {Table, TableLayout, Virtualizer} from "@heroui/react";
+import {Table, TableLayout, Virtualizer} from "@evraui/react";
 
 interface User {
   id: number;

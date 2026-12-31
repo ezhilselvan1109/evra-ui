@@ -1,10 +1,10 @@
 ---
 title: Code
-description: Code 从 HeroUI v2 到 v3 的迁移指南。
+description: Code 从 EvraUI v2 到 v3 的迁移指南。
 ---
 
 <Callout type="info">
-  Code 组件在 HeroUI v3 中已重命名为 `Typography.Code`。完整的 API 参考与样式指南请参阅 [v3 Typography 文档](/docs/react/components/typography)。
+  Code 组件在 EvraUI v3 中已重命名为 `Typography.Code`。完整的 API 参考与样式指南请参阅 [v3 Typography 文档](/docs/react/components/typography)。
 </Callout>
 
 ## 结构变化
@@ -12,20 +12,20 @@ description: Code 从 HeroUI v2 到 v3 的迁移指南。
 在 v2 中，`Code` 是独立组件：
 
 ```tsx
-import { Code } from "@heroui/react";
+import { Code } from "@evraui/react";
 
 export default function App() {
-  return <Code>npm install @heroui/react</Code>;
+  return <Code>npm install @evraui/react</Code>;
 }
 ```
 
 在 v3 中，请使用 `Typography.Code`，它同样渲染原生 `<code>` 元素：
 
 ```tsx
-import { Typography } from "@heroui/react";
+import { Typography } from "@evraui/react";
 
 export default function App() {
-  return <Typography.Code>npm install @heroui/react</Typography.Code>;
+  return <Typography.Code>npm install @evraui/react</Typography.Code>;
 }
 ```
 
@@ -90,14 +90,14 @@ v2 默认应用 `whitespace-nowrap`。v3 允许较长的代码换行；若要保
   <Tab value="v2">
     ```tsx
     <Code color="primary" size="md" radius="lg">
-      npm install @heroui/react
+      npm install @evraui/react
     </Code>
     ```
   </Tab>
   <Tab value="v3">
     ```tsx
     <Typography.Code className="rounded-lg bg-accent-soft text-accent-soft-foreground text-base">
-      npm install @heroui/react
+      npm install @evraui/react
     </Typography.Code>
     ```
   </Tab>
@@ -109,14 +109,14 @@ v2 默认应用 `whitespace-nowrap`。v3 允许较长的代码换行；若要保
   <Tab value="v2">
     ```tsx
     <p>
-      Install HeroUI with <Code>npm install @heroui/react</Code>
+      Install EvraUI with <Code>npm install @evraui/react</Code>
     </p>
     ```
   </Tab>
   <Tab value="v3">
     ```tsx
     <Typography.Paragraph>
-      Install HeroUI with <Typography.Code>npm install @heroui/react</Typography.Code>
+      Install EvraUI with <Typography.Code>npm install @evraui/react</Typography.Code>
     </Typography.Paragraph>
     ```
   </Tab>
@@ -125,7 +125,7 @@ v2 默认应用 `whitespace-nowrap`。v3 允许较长的代码换行；若要保
 ## 总结
 
 1. **组件重命名**：`Code` → `Typography.Code`
-2. **导入调整**：从 `@heroui/react` 导入 `Typography`，而非 `Code`
+2. **导入调整**：从 `@evraui/react` 导入 `Typography`，而非 `Code`
 3. **color prop 变化**：仅保留 `default` 与 `muted`，其他颜色使用 soft 颜色类
 4. **移除 size 与 radius prop**：改用 Tailwind CSS 类
 5. **颜色映射**：v3 中 `primary` 对应 `accent`

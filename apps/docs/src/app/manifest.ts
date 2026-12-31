@@ -21,8 +21,8 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/png",
       },
     ],
-    name: "HeroUI",
-    short_name: "HeroUI",
+    name: "EvraUI",
+    short_name: "EvraUI",
     start_url: "/",
     theme_color: "#000000",
   };

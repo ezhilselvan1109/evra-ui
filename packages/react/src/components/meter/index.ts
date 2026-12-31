@@ -36,6 +36,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {meterVariants} from "@heroui/styles";
+export {meterVariants} from "@evraui/styles";
 
-export type {MeterVariants} from "@heroui/styles";
+export type {MeterVariants} from "@evraui/styles";

@@ -1,4 +1,4 @@
-import {Avatar, Card} from "@heroui/react";
+import {Avatar, Card} from "@evraui/react";
 import React from "react";
 import {tv} from "tailwind-variants";
 

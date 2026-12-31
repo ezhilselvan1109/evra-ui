@@ -1,4 +1,4 @@
-import {ssrSmoke} from "@heroui/testing/helpers";
+import {ssrSmoke} from "@evraui/testing/helpers";
 
 import {Label} from "@/components/label";
 import {Slider} from "@/components/slider";

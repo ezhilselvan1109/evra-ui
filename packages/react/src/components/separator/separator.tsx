@@ -1,9 +1,9 @@
 "use client";
 
-import type {SeparatorVariants} from "@heroui/styles";
+import type {SeparatorVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {separatorVariants} from "@heroui/styles";
+import {separatorVariants} from "@evraui/styles";
 import React, {useMemo} from "react";
 import {SeparatorContext, Separator as SeparatorPrimitive} from "react-aria-components/Separator";
 import {useSlottedContext} from "react-aria-components/slots";
@@ -74,7 +74,7 @@ const SeparatorRoot = ({
   );
 };
 
-SeparatorRoot.displayName = "HeroUI.Separator";
+SeparatorRoot.displayName = "EvraUI.Separator";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

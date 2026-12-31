@@ -15,7 +15,7 @@ import {GET as getMarkdown} from "@/app/agent-markdown/route";
 import {GET as getUnknownAgentEndpoint} from "@/app/api/agent/[...path]/route";
 import {GET as getAgentPage} from "@/app/api/agent/page/route";
 import {GET as searchAgentDocs} from "@/app/api/agent/search/route";
-import {POST as getAgentAuthToken} from "@/app/api/heroui-agent/auth-token/route";
+import {POST as getAgentAuthToken} from "@/app/api/evraui-agent/auth-token/route";
 import {GET as getOpenApi} from "@/app/openapi.json/route";
 import {getAgentThemeOptions} from "@/components/ai/docs-agent-theme";
 import {
@@ -28,7 +28,7 @@ import {
   sliceMarkdownResult,
 } from "@/components/ai/docs-agent-tools";
 import {searchAgentDocs as searchDocs} from "@/lib/agent-api";
-import {HEROUI_DOCS_AGENT_ID} from "@/lib/heroui-agent";
+import {EVRAUI_DOCS_AGENT_ID} from "@/lib/evraui-agent";
 import {getOrganizationJsonLd} from "@/lib/json-ld";
 import {generateIndexHeader, generatePlatformIndexHeader} from "@/lib/llms-utils";
 
@@ -88,18 +88,18 @@ function collectHeadingLevels(node: ReactNode): number[] {
   return [...(level === null ? [] : [level]), ...collectHeadingLevels(element.props.children)];
 }
 
-describe("HeroUI agent readiness", () => {
+describe("EvraUI agent readiness", () => {
   it("keeps the docs Agent token exchange on the server", async () => {
     createAuthToken.mockClear();
-    const previousApiKey = process.env["HEROUI_AGENT_API_KEY"];
+    const previousApiKey = process.env["EVRAUI_AGENT_API_KEY"];
 
-    process.env["HEROUI_AGENT_API_KEY"] = "test-server-key";
+    process.env["EVRAUI_AGENT_API_KEY"] = "test-server-key";
     createAuthToken.mockResolvedValue({expiresAt: 123, token: "short-lived-token"});
 
     try {
       const response = await getAgentAuthToken(
-        new Request("https://heroui.com/api/heroui-agent/auth-token", {
-          body: JSON.stringify({agentId: HEROUI_DOCS_AGENT_ID, anonymousId: "visitor-1"}),
+        new Request("https://evraui.com/api/evraui-agent/auth-token", {
+          body: JSON.stringify({agentId: EVRAUI_DOCS_AGENT_ID, anonymousId: "visitor-1"}),
           headers: {"Content-Type": "application/json"},
           method: "POST",
         }),
@@ -109,22 +109,22 @@ describe("HeroUI agent readiness", () => {
       expect(response.headers.get("cache-control")).toBe("no-store");
       expect(await response.json()).toEqual({expiresAt: 123, token: "short-lived-token"});
       expect(createAuthToken).toHaveBeenCalledWith({
-        agentId: HEROUI_DOCS_AGENT_ID,
+        agentId: EVRAUI_DOCS_AGENT_ID,
         anonymousId: "visitor-1",
         apiKey: "test-server-key",
         identity: {id: "visitor-1", type: "anonymous"},
-        metadata: {surface: "heroui-docs"},
+        metadata: {surface: "evraui-docs"},
       });
     } finally {
-      if (previousApiKey === undefined) delete process.env["HEROUI_AGENT_API_KEY"];
-      else process.env["HEROUI_AGENT_API_KEY"] = previousApiKey;
+      if (previousApiKey === undefined) delete process.env["EVRAUI_AGENT_API_KEY"];
+      else process.env["EVRAUI_AGENT_API_KEY"] = previousApiKey;
     }
   });
 
   it("rejects token requests for another Agent", async () => {
     createAuthToken.mockClear();
     const response = await getAgentAuthToken(
-      new Request("https://heroui.com/api/heroui-agent/auth-token", {
+      new Request("https://evraui.com/api/evraui-agent/auth-token", {
         body: JSON.stringify({agentId: "another-agent", anonymousId: "visitor-1"}),
         headers: {"Content-Type": "application/json"},
         method: "POST",
@@ -140,8 +140,8 @@ describe("HeroUI agent readiness", () => {
 
     for (const anonymousId of ["   ", "x".repeat(201)]) {
       const response = await getAgentAuthToken(
-        new Request("https://heroui.com/api/heroui-agent/auth-token", {
-          body: JSON.stringify({agentId: HEROUI_DOCS_AGENT_ID, anonymousId}),
+        new Request("https://evraui.com/api/evraui-agent/auth-token", {
+          body: JSON.stringify({agentId: EVRAUI_DOCS_AGENT_ID, anonymousId}),
           headers: {"Content-Type": "application/json"},
           method: "POST",
         }),
@@ -155,15 +155,15 @@ describe("HeroUI agent readiness", () => {
 
   it("preserves SDK validation errors from the Agent token exchange", async () => {
     createAuthToken.mockClear();
-    const previousApiKey = process.env["HEROUI_AGENT_API_KEY"];
+    const previousApiKey = process.env["EVRAUI_AGENT_API_KEY"];
 
-    process.env["HEROUI_AGENT_API_KEY"] = "test-server-key";
+    process.env["EVRAUI_AGENT_API_KEY"] = "test-server-key";
     createAuthToken.mockRejectedValue(new HeroUIAgentAuthError("reserved identity", 400));
 
     try {
       const response = await getAgentAuthToken(
-        new Request("https://heroui.com/api/heroui-agent/auth-token", {
-          body: JSON.stringify({agentId: HEROUI_DOCS_AGENT_ID, anonymousId: "anonymous"}),
+        new Request("https://evraui.com/api/evraui-agent/auth-token", {
+          body: JSON.stringify({agentId: EVRAUI_DOCS_AGENT_ID, anonymousId: "anonymous"}),
           headers: {"Content-Type": "application/json"},
           method: "POST",
         }),
@@ -172,30 +172,30 @@ describe("HeroUI agent readiness", () => {
       expect(response.status).toBe(400);
       expect(await response.json()).toEqual({error: "Agent authentication failed"});
     } finally {
-      if (previousApiKey === undefined) delete process.env["HEROUI_AGENT_API_KEY"];
-      else process.env["HEROUI_AGENT_API_KEY"] = previousApiKey;
+      if (previousApiKey === undefined) delete process.env["EVRAUI_AGENT_API_KEY"];
+      else process.env["EVRAUI_AGENT_API_KEY"] = previousApiKey;
     }
   });
 
   it("exposes bounded docs tools and only approval-gates explicit navigation", () => {
     expect(docsAgentTools.map((tool) => tool.name)).toEqual([
-      "search_heroui_docs",
-      "get_heroui_doc",
-      "navigate_heroui",
-      "list_heroui_components",
-      "get_heroui_theme",
-      "set_heroui_theme",
+      "search_evraui_docs",
+      "get_evraui_doc",
+      "navigate_evraui",
+      "list_evraui_components",
+      "get_evraui_theme",
+      "set_evraui_theme",
     ]);
-    expect(docsAgentTools.find((tool) => tool.name === "navigate_heroui")?.needsApproval).toBe(
+    expect(docsAgentTools.find((tool) => tool.name === "navigate_evraui")?.needsApproval).toBe(
       true,
     );
-    expect(docsAgentTools.find((tool) => tool.name === "set_heroui_theme")?.needsApproval).toBe(
+    expect(docsAgentTools.find((tool) => tool.name === "set_evraui_theme")?.needsApproval).toBe(
       false,
     );
-    expect(resolveSameOriginPath("/en/docs/react/releases", "https://heroui.com")).toBe(
+    expect(resolveSameOriginPath("/en/docs/react/releases", "https://evraui.com")).toBe(
       "/en/docs/react/releases",
     );
-    expect(resolveSameOriginPath("https://example.com/docs", "https://heroui.com")).toBeNull();
+    expect(resolveSameOriginPath("https://example.com/docs", "https://evraui.com")).toBeNull();
     expect(
       docsAgentTools.every((tool) => !JSON.stringify(tool.parameters).includes('"locale"')),
     ).toBe(true);
@@ -235,7 +235,7 @@ describe("HeroUI agent readiness", () => {
   });
 
   it("enriches only the top three docs search results and leaves authorization failures bounded", async () => {
-    const search = docsAgentTools.find((tool) => tool.name === "search_heroui_docs")!;
+    const search = docsAgentTools.find((tool) => tool.name === "search_evraui_docs")!;
     const previousWindow = globalThis.window;
     const fetchMock = vi.fn(async (input: string) => {
       if (input.startsWith("/api/agent/search")) {
@@ -251,7 +251,7 @@ describe("HeroUI agent readiness", () => {
       return Response.json({markdown: `# Button\n\nUse isDisabled to disable the button.`});
     });
 
-    vi.stubGlobal("window", {location: {origin: "https://heroui.com"}});
+    vi.stubGlobal("window", {location: {origin: "https://evraui.com"}});
     vi.stubGlobal("fetch", fetchMock);
 
     try {
@@ -274,7 +274,7 @@ describe("HeroUI agent readiness", () => {
   });
 
   it("skips page requests when docs search content is disabled", async () => {
-    const search = docsAgentTools.find((tool) => tool.name === "search_heroui_docs")!;
+    const search = docsAgentTools.find((tool) => tool.name === "search_evraui_docs")!;
     const fetchMock = vi.fn(async () =>
       Response.json({results: [{url: "/docs/react/components/button"}]}),
     );
@@ -312,15 +312,15 @@ describe("HeroUI agent readiness", () => {
         description: "Button component documentation",
         hash: "#usage",
         heading: "Button",
-        href: "https://heroui.com/en/docs/react/components/button?tab=usage",
-        title: "Button | HeroUI",
+        href: "https://evraui.com/en/docs/react/components/button?tab=usage",
+        title: "Button | EvraUI",
       }),
     ).toEqual({
       locale: "en",
       page: {
         description: "Button component documentation",
         heading: "Button",
-        title: "Button | HeroUI",
+        title: "Button | EvraUI",
       },
       platform: "react",
       route: {
@@ -331,10 +331,10 @@ describe("HeroUI agent readiness", () => {
     });
   });
 
-  it("reads and updates shareable HeroUI theme builder state", () => {
+  it("reads and updates shareable EvraUI theme builder state", () => {
     expect(
       getThemeBuilderState(
-        "https://heroui.com/en/themes?lightness=0.72&chroma=0.18&hue=210&vibrantPalette=true",
+        "https://evraui.com/en/themes?lightness=0.72&chroma=0.18&hue=210&vibrantPalette=true",
         "dark",
       ),
     ).toMatchObject({
@@ -352,9 +352,9 @@ describe("HeroUI agent readiness", () => {
     const updated = new URL(
       createThemeBuilderUrl(
         {preset: "mint", radius: "large", vibrantPalette: true},
-        "https://heroui.com/en/docs/react/getting-started?tab=install",
+        "https://evraui.com/en/docs/react/getting-started?tab=install",
       ),
-      "https://heroui.com",
+      "https://evraui.com",
     );
 
     expect(updated.pathname).toBe("/en/themes");
@@ -368,11 +368,11 @@ describe("HeroUI agent readiness", () => {
   });
 
   it("rejects unsafe theme builder values", () => {
-    expect(() => createThemeBuilderUrl({hue: 900}, "https://heroui.com/en/themes")).toThrow(
+    expect(() => createThemeBuilderUrl({hue: 900}, "https://evraui.com/en/themes")).toThrow(
       "hue must be a number between 0 and 360",
     );
     expect(() =>
-      createThemeBuilderUrl({fontFamily: "javascript:alert(1)"}, "https://heroui.com/en/themes"),
+      createThemeBuilderUrl({fontFamily: "javascript:alert(1)"}, "https://evraui.com/en/themes"),
     ).toThrow("fontFamily must be one of");
   });
 
@@ -389,7 +389,7 @@ describe("HeroUI agent readiness", () => {
   });
 
   it("publishes a typed OpenAPI alias with unique documented operations", async () => {
-    const response = getOpenApi(new Request("https://heroui.com/openapi.json"));
+    const response = getOpenApi(new Request("https://evraui.com/openapi.json"));
     const document = (await response.json()) as {
       info: {title: string};
       openapi: string;
@@ -399,18 +399,18 @@ describe("HeroUI agent readiness", () => {
     const operationIds = operations.map((operation) => operation.operationId);
 
     expect(response.headers.get("content-type")).toContain("application/vnd.oai.openapi+json");
-    expect(document.info.title).toBe("HeroUI Docs Agent API");
+    expect(document.info.title).toBe("EvraUI Docs Agent API");
     expect(document.openapi).toBe("3.1.0");
     expect(operations.every((operation) => Boolean(operation.description))).toBe(true);
     expect(new Set(operationIds).size).toBe(operationIds.length);
   });
 
   it.each([
-    {appEnv: "production", host: "heroui-heroui.vercel.app", origin: "https://heroui.com"},
+    {appEnv: "production", host: "evraui-evraui.vercel.app", origin: "https://evraui.com"},
     {
       appEnv: "preview",
-      host: "heroui-docs-preview.vercel.app",
-      origin: "https://heroui-docs-preview.vercel.app",
+      host: "evraui-docs-preview.vercel.app",
+      origin: "https://evraui-docs-preview.vercel.app",
     },
   ])("publishes $appEnv discovery URLs on $origin", async ({appEnv, host, origin}) => {
     vi.stubEnv("NEXT_PUBLIC_APP_ENV", appEnv);
@@ -427,7 +427,7 @@ describe("HeroUI agent readiness", () => {
 
       expect(document.servers).toEqual([{url: `${origin}/api/agent`}]);
       expect(response.headers.get("link")).toContain(
-        `<${origin}/.well-known/openapi/heroui-agent-api.json>`,
+        `<${origin}/.well-known/openapi/evraui-agent-api.json>`,
       );
     } finally {
       vi.unstubAllEnvs();
@@ -437,8 +437,8 @@ describe("HeroUI agent readiness", () => {
 
   it("returns structured JSON errors from agent API routes", async () => {
     const responses = [
-      await searchAgentDocs(new NextRequest("https://heroui.com/api/agent/search")),
-      await getAgentPage(new NextRequest("https://heroui.com/api/agent/page")),
+      await searchAgentDocs(new NextRequest("https://evraui.com/api/agent/search")),
+      await getAgentPage(new NextRequest("https://evraui.com/api/agent/page")),
       getUnknownAgentEndpoint(),
     ];
 
@@ -459,10 +459,10 @@ describe("HeroUI agent readiness", () => {
   it("rejects unsupported docs API locales", async () => {
     const responses = [
       await searchAgentDocs(
-        new NextRequest("https://heroui.com/api/agent/search?q=button&locale=fr"),
+        new NextRequest("https://evraui.com/api/agent/search?q=button&locale=fr"),
       ),
       await getAgentPage(
-        new NextRequest("https://heroui.com/api/agent/page?url=/docs/react&locale=fr"),
+        new NextRequest("https://evraui.com/api/agent/page?url=/docs/react&locale=fr"),
       ),
     ];
 
@@ -473,39 +473,39 @@ describe("HeroUI agent readiness", () => {
   });
 
   it("varies negotiated markdown by Accept and Accept-Encoding", async () => {
-    const request = new NextRequest("https://heroui.com/agent-markdown?path=/", {
+    const request = new NextRequest("https://evraui.com/agent-markdown?path=/", {
       headers: {
         accept: "text/markdown",
-        "x-heroui-markdown-path": "/",
+        "x-evraui-markdown-path": "/",
       },
     });
     const response = await getMarkdown(request);
 
     expect(response.headers.get("content-type")).toContain("text/markdown");
     expect(response.headers.get("vary")).toBe("Accept, Accept-Encoding");
-    expect(await response.text()).toContain("# HeroUI");
+    expect(await response.text()).toContain("# EvraUI");
   });
 
-  it("serves the existing HeroUI MCP packages from the well-known handshake", async () => {
-    const response = getMcpHandshake(new Request("https://heroui.com/.well-known/mcp"));
+  it("serves the existing EvraUI MCP packages from the well-known handshake", async () => {
+    const response = getMcpHandshake(new Request("https://evraui.com/.well-known/mcp"));
     const card = (await response.json()) as {
       endpoint: string;
       transports: {package: string; type: string}[];
     };
 
-    expect(card.endpoint).toBe("https://heroui.com/.well-known/mcp/server-card.json");
+    expect(card.endpoint).toBe("https://evraui.com/.well-known/mcp/server-card.json");
     expect(card.transports).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({package: "@heroui/react-mcp", type: "stdio"}),
-        expect.objectContaining({package: "@heroui/native-mcp", type: "stdio"}),
+        expect.objectContaining({package: "@evraui/react-mcp", type: "stdio"}),
+        expect.objectContaining({package: "@evraui/native-mcp", type: "stdio"}),
       ]),
     );
   });
 
-  it("lists predictable HeroUI developer resources in llms.txt", () => {
+  it("lists predictable EvraUI developer resources in llms.txt", () => {
     const header = generateIndexHeader().join("\n");
 
-    expect(header).toContain("HeroUI OpenAPI specification");
+    expect(header).toContain("EvraUI OpenAPI specification");
     expect(header).toContain("/openapi.json");
     expect(header).toContain("/.well-known/mcp");
     expect(header).toContain("/react/DESIGN.md");
@@ -518,13 +518,13 @@ describe("HeroUI agent readiness", () => {
     expect(generatePlatformIndexHeader("native").join("\n")).toContain("/native/DESIGN.md");
   });
 
-  it("adds a verified HeroUI support contact without fabricating an address", () => {
+  it("adds a verified EvraUI support contact without fabricating an address", () => {
     const organization = getOrganizationJsonLd();
 
     expect(organization.contactPoint).toEqual({
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "sales@heroui.com",
+      email: "sales@evraui.com",
     });
     expect(organization).not.toHaveProperty("address");
   });
@@ -538,11 +538,11 @@ describe("HeroUI agent readiness", () => {
     const contactText = extractText(ContactPage());
     const privacyText = extractText(PrivacyPage());
 
-    expect(contactText).toContain("sales@heroui.com");
-    expect(contactText).toContain("junior@heroui.com");
+    expect(contactText).toContain("sales@evraui.com");
+    expect(contactText).toContain("junior@evraui.com");
     expect(contactText).not.toContain("jrgarciadev@gmail.com");
-    expect(privacyText).toContain("sales@heroui.com");
-    expect(privacyText).toContain("junior@heroui.com");
+    expect(privacyText).toContain("sales@evraui.com");
+    expect(privacyText).toContain("junior@evraui.com");
     expect(privacyText).not.toContain("jrgarciadev@gmail.com");
     expect(privacyText).toContain("Vercel Analytics");
     expect(privacyText).toContain("PostHog");

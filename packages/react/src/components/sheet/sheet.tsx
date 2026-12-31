@@ -1,11 +1,11 @@
 "use client";
 
 import type {SheetPlacement} from "./types";
-import type {SheetVariants} from "@heroui/styles";
+import type {SheetVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef, ReactElement, ReactNode} from "react";
 import type {SheetRenderProps} from "react-aria-components/Sheet";
 
-import {sheetVariants} from "@heroui/styles";
+import {sheetVariants} from "@evraui/styles";
 import React, {Suspense, isValidElement, useCallback, useMemo, useRef, useState} from "react";
 import {mergeProps} from "react-aria/mergeProps";
 import {mergeRefs} from "react-aria/mergeRefs";
@@ -26,8 +26,8 @@ import {SheetContext, SheetSwipeDirectionContext, useSheetContext} from "./conte
 import {SheetLifecycle} from "./sheet-lifecycle";
 import {useSheetHandleDrag} from "./use-sheet-handle-drag";
 
-const STACK_ANIMATION = "heroui-sheet-scale-back";
-const BACKDROP_ANIMATION = "heroui-sheet-backdrop";
+const STACK_ANIMATION = "evraui-sheet-scale-back";
+const BACKDROP_ANIMATION = "evraui-sheet-backdrop";
 
 /* -------------------------------------------------------------------------------------------------
  * Types
@@ -545,16 +545,16 @@ export type {
   SheetCloseTriggerProps,
 };
 
-SheetRoot.displayName = "HeroUI.Sheet";
-SheetTrigger.displayName = "HeroUI.Sheet.Trigger";
-SheetClose.displayName = "HeroUI.Sheet.Close";
-SheetBackdrop.displayName = "HeroUI.Sheet.Backdrop";
-SheetContent.displayName = "HeroUI.Sheet.Content";
-SheetDialog.displayName = "HeroUI.Sheet.Dialog";
-SheetHeader.displayName = "HeroUI.Sheet.Header";
-SheetHeading.displayName = "HeroUI.Sheet.Heading";
-SheetBody.displayName = "HeroUI.Sheet.Body";
-SheetFooter.displayName = "HeroUI.Sheet.Footer";
-SheetHandle.displayName = "HeroUI.Sheet.Handle";
-SheetCloseTrigger.displayName = "HeroUI.Sheet.CloseTrigger";
-SheetNestedRoot.displayName = "HeroUI.Sheet.NestedRoot";
+SheetRoot.displayName = "EvraUI.Sheet";
+SheetTrigger.displayName = "EvraUI.Sheet.Trigger";
+SheetClose.displayName = "EvraUI.Sheet.Close";
+SheetBackdrop.displayName = "EvraUI.Sheet.Backdrop";
+SheetContent.displayName = "EvraUI.Sheet.Content";
+SheetDialog.displayName = "EvraUI.Sheet.Dialog";
+SheetHeader.displayName = "EvraUI.Sheet.Header";
+SheetHeading.displayName = "EvraUI.Sheet.Heading";
+SheetBody.displayName = "EvraUI.Sheet.Body";
+SheetFooter.displayName = "EvraUI.Sheet.Footer";
+SheetHandle.displayName = "EvraUI.Sheet.Handle";
+SheetCloseTrigger.displayName = "EvraUI.Sheet.CloseTrigger";
+SheetNestedRoot.displayName = "EvraUI.Sheet.NestedRoot";

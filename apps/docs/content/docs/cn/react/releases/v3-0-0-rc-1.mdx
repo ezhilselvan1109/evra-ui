@@ -14,7 +14,7 @@ github:
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/versions/rc-1-light@2x.jpg"
   darkSrc="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/versions/rc-1-dark@2x.jpg"
-  alt="HeroUI v3 RC 1"
+  alt="EvraUI v3 RC 1"
   href="/docs/changelog/v3-0-0-rc-1"
 />
 
@@ -25,28 +25,28 @@ github:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm i @heroui/styles@rc @heroui/react@rc
+    npm i @evraui/styles@rc @evraui/react@rc
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm add @heroui/styles@rc @heroui/react@rc
+    pnpm add @evraui/styles@rc @evraui/react@rc
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn add @heroui/styles@rc @heroui/react@rc
+    yarn add @evraui/styles@rc @evraui/react@rc
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun add @heroui/styles@rc @heroui/react@rc
+    bun add @evraui/styles@rc @evraui/react@rc
     ```
   </Tab>
 </Tabs>
 
 <Callout type="info">
-  **正在使用 AI 助手？** 只需对它说一句「Hey Cursor，把 HeroUI 升级到最新版本」，AI 助手就会自动对比版本并应用必要的变更。了解更多请参阅 [HeroUI MCP 服务器](/docs/ui-for-agents/mcp-server)。
+  **正在使用 AI 助手？** 只需对它说一句「Hey Cursor，把 EvraUI 升级到最新版本」，AI 助手就会自动对比版本并应用必要的变更。了解更多请参阅 [EvraUI MCP 服务器](/docs/ui-for-agents/mcp-server)。
 </Callout>
 
 ## 新增功能
@@ -183,7 +183,7 @@ github:
 
 ### Table 与 ListBox 的虚拟化
 
-Table 与 ListBox 现在可以借助 React Aria 的 `Virtualizer` 来支持大数据集的虚拟化渲染。`Virtualizer`、`TableLayout` 和 `ListLayout` 都已从 `@heroui/react` 重新导出。
+Table 与 ListBox 现在可以借助 React Aria 的 `Virtualizer` 来支持大数据集的虚拟化渲染。`Virtualizer`、`TableLayout` 和 `ListLayout` 都已从 `@evraui/react` 重新导出。
 
 <ComponentPreview
   name="table-virtualization"
@@ -203,14 +203,14 @@ Table 与 ListBox 现在可以借助 React Aria 的 `Virtualizer` 来支持大�
 
 ### 细粒度的组件引入
 
-`@heroui/react` 现在支持按组件的子路径入口，方便更明确地按需引入（[#6301](https://github.com/heroui-inc/heroui/pull/6301)）：
+`@evraui/react` 现在支持按组件的子路径入口，方便更明确地按需引入（[#6301](https://github.com/ezhilselvan1109/evraui/pull/6301)）：
 
 ```tsx
 // Before: root entrypoint
-import { Button } from "@heroui/react";
+import { Button } from "@evraui/react";
 
 // After: granular subpath import
-import { Button } from "@heroui/react/button";
+import { Button } from "@evraui/react/button";
 ```
 
 ## 依赖更新
@@ -229,17 +229,17 @@ import { Button } from "@heroui/react/button";
 
 ## Bug 修复
 
-- **InputGroup**：聚焦样式现在仅在实际的 input / textarea 获得焦点时（`:has([data-slot]:focus)`）才会触发，不再因 `:focus-within` 而被任意可聚焦的子元素触发（[#6274](https://github.com/heroui-inc/heroui/pull/6274)）
-- **Avatar**：fallback 元素现在会从父级继承 `border-radius`，而不再硬编码为 `rounded-full`，因此 `className` 覆盖能够正确生效（[#6300](https://github.com/heroui-inc/heroui/pull/6300)）
-- **Modal 与 AlertDialog**：背景遮罩的点击事件不会再透过 portal 传播到父级元素（[#6297](https://github.com/heroui-inc/heroui/pull/6297)）
-- **Table**：修复了 Firefox 中表头圆角与背景色溢出的问题（[#6298](https://github.com/heroui-inc/heroui/pull/6298)）
+- **InputGroup**：聚焦样式现在仅在实际的 input / textarea 获得焦点时（`:has([data-slot]:focus)`）才会触发，不再因 `:focus-within` 而被任意可聚焦的子元素触发（[#6274](https://github.com/ezhilselvan1109/evraui/pull/6274)）
+- **Avatar**：fallback 元素现在会从父级继承 `border-radius`，而不再硬编码为 `rounded-full`，因此 `className` 覆盖能够正确生效（[#6300](https://github.com/ezhilselvan1109/evraui/pull/6300)）
+- **Modal 与 AlertDialog**：背景遮罩的点击事件不会再透过 portal 传播到父级元素（[#6297](https://github.com/ezhilselvan1109/evraui/pull/6297)）
+- **Table**：修复了 Firefox 中表头圆角与背景色溢出的问题（[#6298](https://github.com/ezhilselvan1109/evraui/pull/6298)）
 
 ## 链接
 
 - [组件文档](/docs/react/components)
-- [Figma Kit v3](https://www.figma.com/community/file/1546526812159103429/heroui-figma-kit-v3)
-- [GitHub 仓库](https://github.com/heroui-inc/heroui)
-- [GitHub PR #6285](https://github.com/heroui-inc/heroui/pull/6285)
+- [Figma Kit v3](https://www.figma.com/community/file/1546526812159103429/evraui-figma-kit-v3)
+- [GitHub 仓库](https://github.com/ezhilselvan1109/evraui)
+- [GitHub PR #6285](https://github.com/ezhilselvan1109/evraui/pull/6285)
 
 ## 贡献者
 

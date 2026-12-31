@@ -1,8 +1,8 @@
 "use client";
 
-import type {Selection, SortDescriptor} from "@heroui/react";
+import type {Selection, SortDescriptor} from "@evraui/react";
 
-import {Avatar, Button, Checkbox, Chip, Table} from "@heroui/react";
+import {Avatar, Button, Checkbox, Chip, Table} from "@evraui/react";
 import {Icon} from "@iconify/react";
 import {useMemo, useState} from "react";
 

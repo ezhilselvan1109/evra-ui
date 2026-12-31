@@ -1,4 +1,4 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@evraui/testing/browser";
 import {page, userEvent} from "vitest/browser";
 
 import {animatedProperties, stretchAnimation} from "../../helpers/overlay-motion";
@@ -37,7 +37,7 @@ describe("Popover (browser)", () => {
     const popover = document.querySelector<HTMLElement>(".popover")!;
     const {animation, properties} = animatedProperties(popover);
 
-    expect(animation?.animationName).toMatch(/^heroui-overlay-enter-90/);
+    expect(animation?.animationName).toMatch(/^evraui-overlay-enter-90/);
     expect(properties).toEqual(["opacity", "transform"]);
   });
 
@@ -69,7 +69,7 @@ describe("Popover (browser)", () => {
       ?.getAnimations()
       .find((item): item is CSSAnimation => item instanceof CSSAnimation);
 
-    expect(animation?.animationName).toBe("heroui-overlay-exit");
+    expect(animation?.animationName).toBe("evraui-overlay-exit");
     // `forwards` / `both` make WebKit skip the close animation.
     expect(getComputedStyle(popover!).animationFillMode).toBe("none");
     expect(animatedProperties(popover!).properties).toEqual(["opacity", "transform"]);

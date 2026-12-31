@@ -7,7 +7,7 @@ import {
   runAllTimers,
   screen,
   setupUser,
-} from "@heroui/testing/helpers";
+} from "@evraui/testing/helpers";
 
 import {SelectFixture} from "./fixtures";
 

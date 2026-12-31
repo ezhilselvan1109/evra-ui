@@ -1,4 +1,4 @@
-import {User, cleanup, render, runAllTimers, screen, setupUser} from "@heroui/testing/helpers";
+import {User, cleanup, render, runAllTimers, screen, setupUser} from "@evraui/testing/helpers";
 
 import {AlertDialogFixture} from "./fixtures";
 

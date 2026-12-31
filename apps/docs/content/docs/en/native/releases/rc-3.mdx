@@ -18,28 +18,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i evraui-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add evraui-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add evraui-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add evraui-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update EvraUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [EvraUI Native MCP Server](/docs/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -82,7 +82,7 @@ The TagGroup component provides a compound component pattern for rendering selec
 **Usage:**
 
 ```tsx
-import { TagGroup } from "heroui-native";
+import { TagGroup } from "evraui-native";
 
 export function BasicTagGroup() {
   return (
@@ -122,7 +122,7 @@ export function RemovableTagGroup() {
 
 For complete documentation and examples, see the [TagGroup component page](/docs/native/components/tag-group).
 
-**Related PR:** [#309](https://github.com/heroui-inc/heroui-native/pull/309)
+**Related PR:** [#309](https://github.com/ezhilselvan1109/evraui-native/pull/309)
 
 #### Menu
 
@@ -149,7 +149,7 @@ The Menu component provides a dropdown menu system built on a compound component
 **Usage:**
 
 ```tsx
-import { Menu } from "heroui-native";
+import { Menu } from "evraui-native";
 
 export function BasicMenu() {
   return (
@@ -204,7 +204,7 @@ export function MenuWithSections() {
 
 For complete documentation and examples, see the [Menu component page](/docs/native/components/menu).
 
-**Related PR:** [#312](https://github.com/heroui-inc/heroui-native/pull/312)
+**Related PR:** [#312](https://github.com/ezhilselvan1109/evraui-native/pull/312)
 
 #### InputGroup
 
@@ -228,7 +228,7 @@ The InputGroup component provides a decorated text input with absolutely-positio
 **Usage:**
 
 ```tsx
-import { InputGroup } from "heroui-native";
+import { InputGroup } from "evraui-native";
 
 export function SearchInput() {
   return (
@@ -258,7 +258,7 @@ export function DisabledInput() {
 
 For complete documentation and examples, see the [InputGroup component page](/docs/native/components/input-group).
 
-**Related PR:** [#313](https://github.com/heroui-inc/heroui-native/pull/313)
+**Related PR:** [#313](https://github.com/ezhilselvan1109/evraui-native/pull/313)
 
 ## Component Improvements
 
@@ -274,7 +274,7 @@ The [Bottom Sheet](/docs/native/components/bottom-sheet) shared container now ha
 
 The fix uses React Native's `BackHandler` API which is a no-op on iOS, so no platform-specific handling is needed.
 
-**Related PR:** [#308](https://github.com/heroui-inc/heroui-native/pull/308)
+**Related PR:** [#308](https://github.com/ezhilselvan1109/evraui-native/pull/308)
 
 ### Slot `combineStyles` Fix
 
@@ -286,7 +286,7 @@ The Slot primitive's `combineStyles` function now returns style arrays instead o
 - React Native handles nested style arrays natively, so consumer behavior is unchanged
 - Fixes animation breakages across components that compose via the Slot primitive
 
-**Related PR:** [#314](https://github.com/heroui-inc/heroui-native/pull/314)
+**Related PR:** [#314](https://github.com/ezhilselvan1109/evraui-native/pull/314)
 
 ## Dependencies
 
@@ -299,20 +299,20 @@ Dependency versions have been updated for Expo SDK 55 compatibility:
 
 The `combineStyles` fix described above is the primary code change enabling Expo 55 support, as the previous `StyleSheet.flatten` approach broke Reanimated style bindings in the new SDK.
 
-**Related PR:** [#314](https://github.com/heroui-inc/heroui-native/pull/314)
+**Related PR:** [#314](https://github.com/ezhilselvan1109/evraui-native/pull/314)
 
 ## Bug Fixes
 
 This release includes fixes for the following issues:
 
-- **[Issue #272](https://github.com/heroui-inc/heroui-native/issues/272)**: Resolved `FullWindowOverlay` interfering with the React Native element inspector.
+- **[Issue #272](https://github.com/ezhilselvan1109/evraui-native/issues/272)**: Resolved `FullWindowOverlay` interfering with the React Native element inspector.
 
-- **[Issue #280](https://github.com/heroui-inc/heroui-native/issues/280)**: Fixed Avatar component and other Reanimated-dependent components breaking under Expo 55. The `combineStyles` function was destroying Reanimated animated style bindings via `StyleSheet.flatten`; it now returns style arrays to preserve `SharedValue` and `useAnimatedStyle` bindings.
+- **[Issue #280](https://github.com/ezhilselvan1109/evraui-native/issues/280)**: Fixed Avatar component and other Reanimated-dependent components breaking under Expo 55. The `combineStyles` function was destroying Reanimated animated style bindings via `StyleSheet.flatten`; it now returns style arrays to preserve `SharedValue` and `useAnimatedStyle` bindings.
 
 **Related PRs:**
 
-- [#308](https://github.com/heroui-inc/heroui-native/pull/308)
-- [#314](https://github.com/heroui-inc/heroui-native/pull/314)
+- [#308](https://github.com/ezhilselvan1109/evraui-native/pull/308)
+- [#314](https://github.com/ezhilselvan1109/evraui-native/pull/314)
 
 ## Updated Documentation
 
@@ -325,7 +325,7 @@ The following documentation pages have been updated to reflect the changes in th
 ## Links
 
 - [Component Documentation](../components)
-- [GitHub Repository](https://github.com/heroui-inc/heroui-native)
+- [GitHub Repository](https://github.com/ezhilselvan1109/evraui-native)
 
 ## Contributors
 

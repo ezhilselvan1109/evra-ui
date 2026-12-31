@@ -1,43 +1,43 @@
 ---
-name: HeroUI Native Default Theme
-library: heroui-native
-styles: heroui-native/styles
+name: EvraUI Native Default Theme
+library: evraui-native
+styles: evraui-native/styles
 platforms:
   - ios
   - android
 modes:
   - light
   - dark
-source: "https://github.com/heroui-inc/heroui-native/blob/main/src/styles/variables.css"
+source: "https://github.com/ezhilselvan1109/evraui-native/blob/main/src/styles/variables.css"
 ---
 
-# HeroUI Native Default Theme
+# EvraUI Native Default Theme
 
-Use this file as the visual implementation contract when building a mobile product with HeroUI Native. It describes the default theme for designers and coding agents. The installed HeroUI Native styles remain the source of truth.
+Use this file as the visual implementation contract when building a mobile product with EvraUI Native. It describes the default theme for designers and coding agents. The installed EvraUI Native styles remain the source of truth.
 
 ## Setup
 
-HeroUI Native uses Tailwind CSS v4 through Uniwind. Import the library styles in the app's CSS entry:
+EvraUI Native uses Tailwind CSS v4 through Uniwind. Import the library styles in the app's CSS entry:
 
 ```css
 @import "tailwindcss";
 @import "uniwind";
-@import "heroui-native/styles";
+@import "evraui-native/styles";
 ```
 
 Wrap the app so gesture-driven components, portals, safe areas, animation settings, and toasts work correctly:
 
 ```tsx
-import {HeroUINativeProvider} from "heroui-native";
+import {EvraUINativeProvider} from "evraui-native";
 import {View} from "react-native";
 import {GestureHandlerRootView} from "react-native-gesture-handler";
 
 export default function App() {
   return (
     <GestureHandlerRootView style={{flex: 1}}>
-      <HeroUINativeProvider>
+      <EvraUINativeProvider>
         <View className="flex-1 bg-background">{/* App content */}</View>
-      </HeroUINativeProvider>
+      </EvraUINativeProvider>
     </GestureHandlerRootView>
   );
 }
@@ -50,13 +50,13 @@ Uniwind selects light or dark mode from the system preference and supports manua
 - Build calm, focused mobile interfaces with a clear content hierarchy.
 - Prefer spacing, typography, and surface levels over decoration.
 - Use one strong accent for primary actions and reserve status colors for meaning.
-- Compose interfaces from HeroUI Native components before creating custom primitives.
+- Compose interfaces from EvraUI Native components before creating custom primitives.
 - Design for touch, safe areas, the on-screen keyboard, and platform accessibility.
 - Let semantic tokens adapt the same component code between light and dark modes.
 
 ## Colors
 
-Use semantic HeroUI Native tokens and Uniwind utilities in product code. Raw values are included for design handoff and visual QA only. Do not branch component code by color mode.
+Use semantic EvraUI Native tokens and Uniwind utilities in product code. Raw values are included for design handoff and visual QA only. Do not branch component code by color mode.
 
 | Role | Uniwind utilities | CSS variables | Light | Dark | Purpose |
 | --- | --- | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ Hover, focus, soft, inverse, and secondary or tertiary border colors are derived
 
 ## Typography
 
-HeroUI Native text is rendered through React Native text primitives and respects the provider's font-scaling configuration.
+EvraUI Native text is rendered through React Native text primitives and respects the provider's font-scaling configuration.
 
 - React Native text styles do not inherit from `View` or `Pressable`. Apply typography and text-color utilities directly to text-based parts such as `Button.Label`, `Card.Title`, and `Card.Description`.
 - Style a component's root for layout, background, border, and spacing; style its text slot separately for color, font family, weight, size, line height, and alignment.
@@ -91,7 +91,7 @@ HeroUI Native text is rendered through React Native text primitives and respects
 
 ## Layout
 
-HeroUI Native uses Tailwind spacing utilities through Uniwind rather than a HeroUI-specific spacing token.
+EvraUI Native uses Tailwind spacing utilities through Uniwind rather than a EvraUI-specific spacing token.
 
 - Design the unprefixed layout for narrow phone screens. Add Uniwind breakpoint variants only when adapting for tablets, foldables, landscape layouts, or other wide windows; phone-only screens may not need breakpoints.
 - Respect safe-area insets for screen edges, floating controls, sheets, and toasts.
@@ -123,17 +123,17 @@ Use the scale consistently. Inner media and nested surfaces should have a visibl
 - Use `shadow-overlay` for floating layers such as dialogs, menus, popovers, and sheets.
 - Use `shadow-field` when the field component applies it.
 - Dark mode intentionally removes surface and field shadows and gives overlays a subtle inset edge.
-- Do not stack custom shadows on HeroUI Native components that already provide elevation.
+- Do not stack custom shadows on EvraUI Native components that already provide elevation.
 
 ## Components
 
 - **Buttons:** Use semantic variants. `primary` is the main action, `secondary` is an alternative, `tertiary` is dismissive or low emphasis, `outline` is a bordered low-emphasis action, `ghost` is an unbordered low-emphasis action, `danger` is destructive, and `danger-soft` is a quieter destructive action. Put label styling on `Button.Label`, prefer one primary action per context, and reach for an existing variant instead of restyling a button.
 - **Cards and surfaces:** Use `Card`, `Surface`, and semantic surface utilities. Create hierarchy with surface levels and spacing before adding borders.
-- **Forms:** Use HeroUI Native field components so input, label, placeholder, validation, disabled, and keyboard behavior stay consistent.
+- **Forms:** Use EvraUI Native field components so input, label, placeholder, validation, disabled, and keyboard behavior stay consistent.
 - **Status:** Use success, warning, and danger only for their semantic meanings. Pair color with text or an accessibility label.
 - **Overlays:** Use the compound `Dialog`, `Popover`, `Menu`, `Select`, and `BottomSheet` APIs. Keep overlay content inside its portal and preserve the overlay, content, trigger, and close parts.
-- **Compound components:** Compose dot-notation parts such as `Accordion.Item`, `Tabs.Trigger`, and `Button.Label`. Use `asChild` when a HeroUI part must delegate to another pressable without an extra wrapper.
-- **Custom components:** Reuse exported `classNames` functions when custom primitives should visually match HeroUI Native.
+- **Compound components:** Compose dot-notation parts such as `Accordion.Item`, `Tabs.Trigger`, and `Button.Label`. Use `asChild` when a EvraUI part must delegate to another pressable without an extra wrapper.
+- **Custom components:** Reuse exported `classNames` functions when custom primitives should visually match EvraUI Native.
 
 ## Interaction and Accessibility
 
@@ -147,7 +147,7 @@ Use the scale consistently. Inner media and nested surfaces should have a visibl
 
 ## Motion
 
-HeroUI Native motion is implemented with React Native Reanimated and React Native Gesture Handler.
+EvraUI Native motion is implemented with React Native Reanimated and React Native Gesture Handler.
 
 - Customize built-in motion through a component's `animation` prop instead of overriding animated styles.
 - Animated styles and the React Native `style` prop take precedence over `className`.
@@ -157,7 +157,7 @@ HeroUI Native motion is implemented with React Native Reanimated and React Nativ
 
 ## Do
 
-- Use HeroUI Native components and documented variants before writing custom primitives.
+- Use EvraUI Native components and documented variants before writing custom primitives.
 - Use semantic tokens as implementation handles and raw values only for reference or migration.
 - Use the same token in light and dark modes and let Uniwind resolve the current value.
 - Design from a mobile-first baseline and verify both iOS and Android behavior.
@@ -167,7 +167,7 @@ HeroUI Native motion is implemented with React Native Reanimated and React Nativ
 
 ## Don't
 
-- Don't hardcode colors, shadows, or radii when a HeroUI Native token or Uniwind utility exists.
+- Don't hardcode colors, shadows, or radii when a EvraUI Native token or Uniwind utility exists.
 - Don't use raw neutral palette classes such as `gray-*` where a semantic surface or content token applies.
 - Don't place text styles only on a compound component's non-text root.
 - Don't replace `onPress`, gesture handling, portals, or accessibility behavior with web-oriented patterns.
@@ -178,12 +178,12 @@ HeroUI Native motion is implemented with React Native Reanimated and React Nativ
 
 ## Source of Truth
 
-- Default theme variables: https://github.com/heroui-inc/heroui-native/blob/main/src/styles/variables.css
-- Uniwind token mappings: https://github.com/heroui-inc/heroui-native/blob/main/src/styles/theme.css
-- Component documentation: https://heroui.com/docs/native/components
-- Quick start: https://heroui.com/docs/native/getting-started/quick-start
-- Colors: https://heroui.com/docs/native/getting-started/colors
-- Theming: https://heroui.com/docs/native/getting-started/theming
-- Design principles: https://heroui.com/docs/native/getting-started/design-principles
+- Default theme variables: https://github.com/ezhilselvan1109/evraui-native/blob/main/src/styles/variables.css
+- Uniwind token mappings: https://github.com/ezhilselvan1109/evraui-native/blob/main/src/styles/theme.css
+- Component documentation: https://evraui.com/docs/native/components
+- Quick start: https://evraui.com/docs/native/getting-started/quick-start
+- Colors: https://evraui.com/docs/native/getting-started/colors
+- Theming: https://evraui.com/docs/native/getting-started/theming
+- Design principles: https://evraui.com/docs/native/getting-started/design-principles
 
-When this file and the installed package disagree, follow the installed HeroUI Native version and its styles.
+When this file and the installed package disagree, follow the installed EvraUI Native version and its styles.

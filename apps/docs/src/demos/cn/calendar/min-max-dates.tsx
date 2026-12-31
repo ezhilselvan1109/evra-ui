@@ -1,6 +1,6 @@
 "use client";
 
-import {Calendar, Description} from "@heroui/react";
+import {Calendar, Description} from "@evraui/react";
 import {getLocalTimeZone, today} from "@internationalized/date";
 
 export function MinMaxDates() {

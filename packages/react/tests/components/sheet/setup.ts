@@ -1,4 +1,4 @@
-import {cleanup} from "@heroui/testing/helpers";
+import {cleanup} from "@evraui/testing/helpers";
 
 // Only missing browser APIs are stubbed here. Gesture geometry belongs in browser tests.
 export function setupSheetJsdom() {

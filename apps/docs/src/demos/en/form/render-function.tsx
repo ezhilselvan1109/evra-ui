@@ -1,7 +1,7 @@
 "use client";
 
 import {Check} from "@gravity-ui/icons";
-import {Button, Description, FieldError, Form, Input, Label, TextField} from "@heroui/react";
+import {Button, Description, FieldError, Form, Input, Label, TextField} from "@evraui/react";
 
 export function RenderFunction() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {

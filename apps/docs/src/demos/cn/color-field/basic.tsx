@@ -1,8 +1,8 @@
 "use client";
 
-import type {Color, ColorFieldProps} from "@heroui/react";
+import type {Color, ColorFieldProps} from "@evraui/react";
 
-import {ColorField, ColorSwatch, Label, parseColor} from "@heroui/react";
+import {ColorField, ColorSwatch, Label, parseColor} from "@evraui/react";
 import {useState} from "react";
 
 export function Basic(props: ColorFieldProps) {

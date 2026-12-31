@@ -1,8 +1,8 @@
 "use client";
 
-import type {CalendarProps} from "@heroui/react";
+import type {CalendarProps} from "@evraui/react";
 
-import {Calendar} from "@heroui/react";
+import {Calendar} from "@evraui/react";
 
 export function Basic(props: CalendarProps) {
   return (

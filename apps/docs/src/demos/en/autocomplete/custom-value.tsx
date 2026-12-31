@@ -8,7 +8,7 @@ import {
   ListBox,
   SearchField,
   useFilter,
-} from "@heroui/react";
+} from "@evraui/react";
 
 export function CustomValue() {
   const {contains} = useFilter({sensitivity: "base"});

@@ -40,6 +40,6 @@ export {AVATAR_GROUP_CHILD};
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {avatarVariants} from "@heroui/styles";
+export {avatarVariants} from "@evraui/styles";
 
-export type {AvatarVariants} from "@heroui/styles";
+export type {AvatarVariants} from "@evraui/styles";

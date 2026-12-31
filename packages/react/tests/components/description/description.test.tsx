@@ -1,4 +1,4 @@
-import {render, screen} from "@heroui/testing/helpers";
+import {render, screen} from "@evraui/testing/helpers";
 
 import {Description} from "@/components/description";
 import {Input} from "@/components/input";

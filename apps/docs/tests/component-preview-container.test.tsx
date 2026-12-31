@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import type {Root} from "react-dom/client";
 
-import {ColorField, Label} from "@heroui/react";
+import {ColorField, Label} from "@evraui/react";
 import {act, useState} from "react";
 import {createRoot} from "react-dom/client";
 import {afterEach, beforeEach, describe, expect, it} from "vitest";

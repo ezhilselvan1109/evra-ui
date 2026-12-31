@@ -1,6 +1,6 @@
-import type {SwitchProps} from "@heroui/react";
+import type {SwitchProps} from "@evraui/react";
 
-import {Switch} from "@heroui/react";
+import {Switch} from "@evraui/react";
 
 export function Basic(props: SwitchProps) {
   return (

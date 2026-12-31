@@ -1,4 +1,4 @@
-import {Alert, Button, CloseButton} from "@heroui/react";
+import {Alert, Button, CloseButton} from "@evraui/react";
 
 export function CustomStyles() {
   return (

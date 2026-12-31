@@ -1,9 +1,9 @@
 "use client";
 
-import type {Selection} from "@heroui/react";
+import type {Selection} from "@evraui/react";
 
 import {Check} from "@gravity-ui/icons";
-import {Avatar, Description, Label, ListBox, Surface} from "@heroui/react";
+import {Avatar, Description, Label, ListBox, Surface} from "@evraui/react";
 import {useState} from "react";
 
 export function Controlled() {
@@ -30,7 +30,7 @@ export function Controlled() {
             </Avatar>
             <div className="flex flex-col">
               <Label>Bob</Label>
-              <Description>bob@heroui.com</Description>
+              <Description>bob@evraui.com</Description>
             </div>
             <ListBox.ItemIndicator>
               {({isSelected}) =>
@@ -48,7 +48,7 @@ export function Controlled() {
             </Avatar>
             <div className="flex flex-col">
               <Label>Fred</Label>
-              <Description>fred@heroui.com</Description>
+              <Description>fred@evraui.com</Description>
             </div>
             <ListBox.ItemIndicator>
               {({isSelected}) =>
@@ -66,7 +66,7 @@ export function Controlled() {
             </Avatar>
             <div className="flex flex-col">
               <Label>Martha</Label>
-              <Description>martha@heroui.com</Description>
+              <Description>martha@evraui.com</Description>
             </div>
             <ListBox.ItemIndicator>
               {({isSelected}) =>

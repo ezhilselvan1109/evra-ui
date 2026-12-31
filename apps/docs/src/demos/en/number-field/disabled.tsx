@@ -1,4 +1,4 @@
-import {Description, Label, NumberField} from "@heroui/react";
+import {Description, Label, NumberField} from "@evraui/react";
 
 export function Disabled() {
   return (

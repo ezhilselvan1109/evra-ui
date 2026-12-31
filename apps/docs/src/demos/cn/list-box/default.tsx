@@ -1,4 +1,4 @@
-import {Avatar, Description, Label, ListBox} from "@heroui/react";
+import {Avatar, Description, Label, ListBox} from "@evraui/react";
 
 export function Default() {
   return (
@@ -13,7 +13,7 @@ export function Default() {
         </Avatar>
         <div className="flex flex-col">
           <Label>Bob</Label>
-          <Description>bob@heroui.com</Description>
+          <Description>bob@evraui.com</Description>
         </div>
         <ListBox.ItemIndicator />
       </ListBox.Item>
@@ -27,7 +27,7 @@ export function Default() {
         </Avatar>
         <div className="flex flex-col">
           <Label>Fred</Label>
-          <Description>fred@heroui.com</Description>
+          <Description>fred@evraui.com</Description>
         </div>
         <ListBox.ItemIndicator />
       </ListBox.Item>
@@ -41,7 +41,7 @@ export function Default() {
         </Avatar>
         <div className="flex flex-col">
           <Label>Martha</Label>
-          <Description>martha@heroui.com</Description>
+          <Description>martha@evraui.com</Description>
         </div>
         <ListBox.ItemIndicator />
       </ListBox.Item>

@@ -1,4 +1,4 @@
-import {Spinner} from "@heroui/react";
+import {Spinner} from "@evraui/react";
 
 export function CustomStyles() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import {Pagination} from "@heroui/react";
+import {Pagination} from "@evraui/react";
 import {Icon} from "@iconify/react";
 import {useState} from "react";
 

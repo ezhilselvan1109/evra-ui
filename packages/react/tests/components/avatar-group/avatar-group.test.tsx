@@ -1,4 +1,4 @@
-import {render, screen} from "@heroui/testing/helpers";
+import {render, screen} from "@evraui/testing/helpers";
 
 import {Avatar} from "@/components/avatar";
 import {AvatarGroup} from "@/components/avatar-group";

@@ -18,28 +18,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i evraui-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add evraui-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add evraui-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add evraui-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update EvraUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [EvraUI Native MCP Server](/docs/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -82,7 +82,7 @@ The Slider component supports single-value and range (multi-thumb) modes, horizo
 **Usage:**
 
 ```tsx
-import { Slider } from "heroui-native";
+import { Slider } from "evraui-native";
 
 export function BasicSlider() {
   return (
@@ -117,7 +117,7 @@ export function RangeSlider() {
 
 For complete documentation and examples, see the [Slider component page](/docs/native/components/slider).
 
-**Related PR:** [#305](https://github.com/heroui-inc/heroui-native/pull/305)
+**Related PR:** [#305](https://github.com/ezhilselvan1109/evraui-native/pull/305)
 
 #### ListGroup
 
@@ -141,7 +141,7 @@ The ListGroup component renders grouped list items inside a Surface container, p
 **Usage:**
 
 ```tsx
-import { ListGroup } from "heroui-native";
+import { ListGroup } from "evraui-native";
 
 export function Example() {
   return (
@@ -167,7 +167,7 @@ export function Example() {
 
 For complete documentation and examples, see the [ListGroup component page](/docs/native/components/list-group).
 
-**Related PR:** [#302](https://github.com/heroui-inc/heroui-native/pull/302)
+**Related PR:** [#302](https://github.com/ezhilselvan1109/evraui-native/pull/302)
 
 #### SearchField
 
@@ -192,7 +192,7 @@ The SearchField component provides a dedicated input for search and filtering sc
 **Usage:**
 
 ```tsx
-import { Label, SearchField } from "heroui-native";
+import { Label, SearchField } from "evraui-native";
 
 export function Example() {
   return (
@@ -210,7 +210,7 @@ export function Example() {
 
 For complete documentation and examples, see the [SearchField component page](/docs/native/components/search-field).
 
-**Related PR:** [#299](https://github.com/heroui-inc/heroui-native/pull/299)
+**Related PR:** [#299](https://github.com/ezhilselvan1109/evraui-native/pull/299)
 
 ### Select Multi-Selection Mode
 
@@ -226,7 +226,7 @@ The [Select](/docs/native/components/select) component now supports multi-item s
 **Usage:**
 
 ```tsx
-import { Select } from "heroui-native";
+import { Select } from "evraui-native";
 
 export function MultiSelect() {
   return (
@@ -247,7 +247,7 @@ export function MultiSelect() {
 }
 ```
 
-**Related PR:** [#298](https://github.com/heroui-inc/heroui-native/pull/298)
+**Related PR:** [#298](https://github.com/ezhilselvan1109/evraui-native/pull/298)
 
 ### New Subcomponents
 
@@ -258,7 +258,7 @@ A new compound sub-component for opt-in scale animation composability. `Pressabl
 **Usage:**
 
 ```tsx
-import { PressableFeedback } from "heroui-native";
+import { PressableFeedback } from "evraui-native";
 
 <PressableFeedback.Scale>
   <ListGroup.Item onPress={handlePress}>
@@ -267,7 +267,7 @@ import { PressableFeedback } from "heroui-native";
 </PressableFeedback.Scale>
 ```
 
-**Related PR:** [#302](https://github.com/heroui-inc/heroui-native/pull/302)
+**Related PR:** [#302](https://github.com/ezhilselvan1109/evraui-native/pull/302)
 
 ## Component Improvements
 
@@ -282,13 +282,13 @@ The [Select](/docs/native/components/select) component has been improved with se
 - Trigger measures position via `onLayout` to properly support `isDefaultOpen`
 - Updated trigger styles to use `gap-3`, `py-3.5` padding, and `flex-1` on the value text for improved layout
 
-**Related PR:** [#298](https://github.com/heroui-inc/heroui-native/pull/298)
+**Related PR:** [#298](https://github.com/ezhilselvan1109/evraui-native/pull/298)
 
 ### Avatar asChild Image Fix
 
 The [Avatar](/docs/native/components/avatar) component's `AvatarImage` now correctly separates `source`, `style`, and `asChild` from rest props when forwarding to the underlying primitive, fixing an issue where all props were incorrectly spread to the image component when using `asChild`.
 
-**Related PR:** [#298](https://github.com/heroui-inc/heroui-native/pull/298)
+**Related PR:** [#298](https://github.com/ezhilselvan1109/evraui-native/pull/298)
 
 ## API Enhancements
 
@@ -299,7 +299,7 @@ The [Button](/docs/native/components/button) component's pressable feedback API 
 **New Capability:**
 
 ```tsx
-import { Button } from "heroui-native";
+import { Button } from "evraui-native";
 
 // Scale + highlight (default)
 <Button feedbackVariant="scale-highlight">Press me</Button>
@@ -323,7 +323,7 @@ The `animation` prop is a discriminated union typed per variant, providing full 
 
 New utility helpers `resolveAnimationObject` and `isAnimationDisabled` in `button.utils.ts` centralise animation prop resolution.
 
-**Related PR:** [#302](https://github.com/heroui-inc/heroui-native/pull/302)
+**Related PR:** [#302](https://github.com/ezhilselvan1109/evraui-native/pull/302)
 
 ## Dependencies
 
@@ -340,7 +340,7 @@ Peer dependency version constraints have been relaxed to use caret (`^`) and ran
 
 No runtime code changes are included: existing projects with previously valid versions continue to work without modification.
 
-**Related PR:** [#306](https://github.com/heroui-inc/heroui-native/pull/306)
+**Related PR:** [#306](https://github.com/ezhilselvan1109/evraui-native/pull/306)
 
 ## Breaking Changes
 
@@ -383,20 +383,20 @@ Update all Button feedback prop usages:
 - `"scale"` - Scale down only
 - `"none"` - No feedback animation
 
-**Related PR:** [#302](https://github.com/heroui-inc/heroui-native/pull/302)
+**Related PR:** [#302](https://github.com/ezhilselvan1109/evraui-native/pull/302)
 
 ## Bug Fixes
 
 This release includes fixes for the following issues:
 
-- **[Issue #291](https://github.com/heroui-inc/heroui-native/issues/291)**: Fixed `Select.Trigger` variant prop being overwritten by `className`. Custom class names passed to the trigger are now correctly forwarded to the style computation instead of being silently dropped.
+- **[Issue #291](https://github.com/ezhilselvan1109/evraui-native/issues/291)**: Fixed `Select.Trigger` variant prop being overwritten by `className`. Custom class names passed to the trigger are now correctly forwarded to the style computation instead of being silently dropped.
 
-- **[Issue #294](https://github.com/heroui-inc/heroui-native/issues/294)**: Resolved compatibility with `react-native-worklets` 0.7.x and `react-native-reanimated` 4.2.x (Expo SDK 55). Peer dependency constraints have been relaxed to accept these newer versions without producing resolution warnings.
+- **[Issue #294](https://github.com/ezhilselvan1109/evraui-native/issues/294)**: Resolved compatibility with `react-native-worklets` 0.7.x and `react-native-reanimated` 4.2.x (Expo SDK 55). Peer dependency constraints have been relaxed to accept these newer versions without producing resolution warnings.
 
 **Related PRs:**
 
-- [#298](https://github.com/heroui-inc/heroui-native/pull/298)
-- [#306](https://github.com/heroui-inc/heroui-native/pull/306)
+- [#298](https://github.com/ezhilselvan1109/evraui-native/pull/298)
+- [#306](https://github.com/ezhilselvan1109/evraui-native/pull/306)
 
 ## Updated Documentation
 
@@ -413,7 +413,7 @@ The following documentation pages have been updated to reflect the changes in th
 ## Links
 
 - [Component Documentation](../components)
-- [GitHub Repository](https://github.com/heroui-inc/heroui-native)
+- [GitHub Repository](https://github.com/ezhilselvan1109/evraui-native)
 
 ## Contributors
 

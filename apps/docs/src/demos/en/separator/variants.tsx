@@ -1,4 +1,4 @@
-import {Separator} from "@heroui/react";
+import {Separator} from "@evraui/react";
 
 export function Variants() {
   return (

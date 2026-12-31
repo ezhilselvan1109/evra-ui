@@ -63,18 +63,18 @@ export function estimateMarkdownTokens(markdown: string): number {
 export function getHomepageMarkdown(origin: string): string {
   const baseUrl = origin.replace(/\/$/, "");
 
-  return `# HeroUI
+  return `# EvraUI
 
 Beautiful, accessible React UI components built on React Aria and Tailwind CSS v4. The modern alternative to MUI, Chakra UI, and shadcn/ui for building production-ready applications.
 
-HeroUI is the modern UI library for web and mobile, built to help teams move fast, stay consistent, and deliver delightful user experiences.
+EvraUI is the modern UI library for web and mobile, built to help teams move fast, stay consistent, and deliver delightful user experiences.
 
 ## Start here
 
 - [Get started](${baseUrl}/docs/react/getting-started)
 - [React components](${baseUrl}/docs/react/components)
 - [Native components](${baseUrl}/docs/native/components)
-- [GitHub repository](https://github.com/heroui-inc/heroui)
+- [GitHub repository](https://github.com/ezhilselvan1109/evraui)
 
 ## Agent resources
 
@@ -82,10 +82,10 @@ HeroUI is the modern UI library for web and mobile, built to help teams move fas
 - [Full LLM documentation](${baseUrl}/llms-full.txt)
 - [React LLM documentation](${baseUrl}/react/llms-full.txt)
 - [Native LLM documentation](${baseUrl}/native/llms-full.txt)
-- [HeroUI React default theme DESIGN.md](${baseUrl}/react/DESIGN.md)
-- [HeroUI Native default theme DESIGN.md](${baseUrl}/native/DESIGN.md)
-- [HeroUI OpenAPI specification](${baseUrl}/openapi.json)
-- [HeroUI Docs Agent API](${baseUrl}/api/agent)
+- [EvraUI React default theme DESIGN.md](${baseUrl}/react/DESIGN.md)
+- [EvraUI Native default theme DESIGN.md](${baseUrl}/native/DESIGN.md)
+- [EvraUI OpenAPI specification](${baseUrl}/openapi.json)
+- [EvraUI Docs Agent API](${baseUrl}/api/agent)
 - [API catalog](${baseUrl}/.well-known/api-catalog)
 - [MCP discovery handshake](${baseUrl}/.well-known/mcp)
 - [MCP server card](${baseUrl}/.well-known/mcp/server-card.json)
@@ -93,17 +93,17 @@ HeroUI is the modern UI library for web and mobile, built to help teams move fas
 
 ## MCP and skills
 
-- [HeroUI React MCP server](${baseUrl}/docs/react/getting-started/mcp-server)
-- [HeroUI Native MCP server](${baseUrl}/docs/native/getting-started/mcp-server)
-- [HeroUI React Agent Skills](${baseUrl}/docs/react/getting-started/agent-skills)
-- [HeroUI Native Agent Skills](${baseUrl}/docs/native/getting-started/agent-skills)
-- [HeroUI CLI](${baseUrl}/docs/react/getting-started/cli)
+- [EvraUI React MCP server](${baseUrl}/docs/react/getting-started/mcp-server)
+- [EvraUI Native MCP server](${baseUrl}/docs/native/getting-started/mcp-server)
+- [EvraUI React Agent Skills](${baseUrl}/docs/react/getting-started/agent-skills)
+- [EvraUI Native Agent Skills](${baseUrl}/docs/native/getting-started/agent-skills)
+- [EvraUI CLI](${baseUrl}/docs/react/getting-started/cli)
 
-## About HeroUI
+## About EvraUI
 
-- [About HeroUI](${baseUrl}/about)
-- [Contact HeroUI](${baseUrl}/contact)
-- [HeroUI privacy information](${baseUrl}/privacy)
+- [About EvraUI](${baseUrl}/about)
+- [Contact EvraUI](${baseUrl}/contact)
+- [EvraUI privacy information](${baseUrl}/privacy)
 `;
 }
 

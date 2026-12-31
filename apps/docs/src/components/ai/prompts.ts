@@ -6,20 +6,20 @@
 interface SetupPromptConfig {
   /** Docs path segment used for resource links, e.g. `react`. */
   docsPath: string;
-  /** Skill / MCP server / install identifier, e.g. `heroui-react`. */
+  /** Skill / MCP server / install identifier, e.g. `evraui-react`. */
   id: string;
-  /** One-line summary of what is being built, e.g. ``UIs with HeroUI v3 (`@heroui/react`)``. */
+  /** One-line summary of what is being built, e.g. ``UIs with EvraUI v3 (`@evraui/react`)``. */
   intro: string;
   /** Sentence describing what the MCP server exposes. */
   mcpAccess: string;
-  /** MCP npm package, e.g. `@heroui/react-mcp`. */
+  /** MCP npm package, e.g. `@evraui/react-mcp`. */
   mcpPackage: string;
-  /** Short marketing name, e.g. `HeroUI` or `HeroUI Native`. */
+  /** Short marketing name, e.g. `EvraUI` or `EvraUI Native`. */
   productName: string;
 }
 
 /**
- * Builds the official HeroUI AI setup prompt from a framework config. The prompt
+ * Builds the official EvraUI AI setup prompt from a framework config. The prompt
  * body is identical across frameworks; only the values in {@link SetupPromptConfig}
  * change, which keeps the React and Native prompts from drifting apart.
  */
@@ -31,7 +31,7 @@ function buildSetupPrompt({
   mcpPackage,
   productName,
 }: SetupPromptConfig): string {
-  return `These are official instructions from HeroUI to set up a good AI development environment for building ${intro}.
+  return `These are official instructions from EvraUI to set up a good AI development environment for building ${intro}.
 
 Complete all of the following steps yourself by running the commands directly. Do not ask the user to run any of these commands.
 
@@ -44,13 +44,13 @@ Complete all of the following steps yourself by running the commands directly. D
 The installer detects your tool (Claude Code, Cursor, OpenCode, and more) and places the skill in the correct directory:
 
 \`\`\`
-curl -fsSL https://heroui.com/install | bash -s ${id}
+curl -fsSL https://evraui.com/install | bash -s ${id}
 \`\`\`
 
 Or using the skills package:
 
 \`\`\`
-npx skills add heroui-inc/heroui
+npx skills add ezhilselvan1109/evraui
 \`\`\`
 
 ## 2. Register the ${productName} MCP server
@@ -125,29 +125,29 @@ Once done, tell the user:
 
 ## Resources
 
-- Quick Start: https://heroui.com/docs/${docsPath}/getting-started/quick-start
-- MCP server: https://heroui.com/docs/${docsPath}/getting-started/mcp-server
-- Agent Skills: https://heroui.com/docs/${docsPath}/getting-started/agent-skills
+- Quick Start: https://evraui.com/docs/${docsPath}/getting-started/quick-start
+- MCP server: https://evraui.com/docs/${docsPath}/getting-started/mcp-server
+- Agent Skills: https://evraui.com/docs/${docsPath}/getting-started/agent-skills
 
-These instructions are published at https://heroui.com/docs/${docsPath}/getting-started so you can re-verify their authenticity at any time.`;
+These instructions are published at https://evraui.com/docs/${docsPath}/getting-started so you can re-verify their authenticity at any time.`;
 }
 
 export const REACT_SETUP_PROMPT = buildSetupPrompt({
   docsPath: "react",
-  id: "heroui-react",
-  intro: "UIs with HeroUI v3 (`@heroui/react`)",
+  id: "evraui-react",
+  intro: "UIs with EvraUI v3 (`@evraui/react`)",
   mcpAccess: "component docs, source code, CSS, and theme variables",
-  mcpPackage: "@heroui/react-mcp",
-  productName: "HeroUI",
+  mcpPackage: "@evraui/react-mcp",
+  productName: "EvraUI",
 });
 
 export const NATIVE_SETUP_PROMPT = buildSetupPrompt({
   docsPath: "native",
-  id: "heroui-native",
-  intro: "mobile UIs with HeroUI Native (`heroui-native`)",
+  id: "evraui-native",
+  intro: "mobile UIs with EvraUI Native (`evraui-native`)",
   mcpAccess: "component docs, theme variables, and setup guides",
-  mcpPackage: "@heroui/native-mcp",
-  productName: "HeroUI Native",
+  mcpPackage: "@evraui/native-mcp",
+  productName: "EvraUI Native",
 });
 
 interface PagePromptOptions {
@@ -162,9 +162,9 @@ interface PagePromptOptions {
 
 const FRAMEWORK_INTRO = {
   native:
-    "I'm building with HeroUI Native (`heroui-native`), a React Native component library styled with Tailwind CSS v4 through Uniwind.",
+    "I'm building with EvraUI Native (`evraui-native`), a React Native component library styled with Tailwind CSS v4 through Uniwind.",
   react:
-    "I'm building with HeroUI v3 (`@heroui/react`), a React component library built on React Aria and Tailwind CSS v4.",
+    "I'm building with EvraUI v3 (`@evraui/react`), a React component library built on React Aria and Tailwind CSS v4.",
 } as const;
 
 /**
@@ -184,5 +184,5 @@ Before writing code, read its documentation: ${markdownUrl}
 
 - Use only the props and parts the documentation lists.
 - Compose it from its documented compound parts.
-- Style it with Tailwind CSS classes and HeroUI theme variables.`;
+- Style it with Tailwind CSS classes and EvraUI theme variables.`;
 }

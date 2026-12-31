@@ -7,12 +7,12 @@ export function getOrganizationJsonLd() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "sales@heroui.com",
+      email: "sales@evraui.com",
     },
-    logo: "https://heroui.com/icons/favicon.svg",
-    name: "HeroUI",
+    logo: "https://evraui.com/icons/favicon.svg",
+    name: "EvraUI",
     sameAs: [siteConfig.links.github, siteConfig.links.twitter, siteConfig.links.discord],
-    url: "https://heroui.com",
+    url: "https://evraui.com",
   };
 }
 
@@ -21,12 +21,12 @@ export function getWebSiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     description: siteConfig.description,
-    name: "HeroUI",
+    name: "EvraUI",
     publisher: {
       "@type": "Organization",
-      name: "HeroUI",
+      name: "EvraUI",
     },
-    url: "https://heroui.com",
+    url: "https://evraui.com",
   };
 }
 
@@ -36,15 +36,15 @@ export function getSoftwareApplicationJsonLd() {
     "@type": "SoftwareApplication",
     applicationCategory: "DeveloperApplication",
     description: siteConfig.description,
-    downloadUrl: "https://www.npmjs.com/package/@heroui/react",
-    name: "HeroUI",
+    downloadUrl: "https://www.npmjs.com/package/@evraui/react",
+    name: "EvraUI",
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
     },
     operatingSystem: "Any",
-    url: "https://heroui.com",
+    url: "https://evraui.com",
   };
 }
 
@@ -82,7 +82,7 @@ export function getTechArticleJsonLd(params: {
         }
       : {
           "@type": "Organization",
-          name: "HeroUI",
+          name: "EvraUI",
         },
     description: params.description,
     headline: params.title,
@@ -94,9 +94,9 @@ export function getTechArticleJsonLd(params: {
       "@type": "Organization",
       logo: {
         "@type": "ImageObject",
-        url: "https://heroui.com/icons/favicon.svg",
+        url: "https://evraui.com/icons/favicon.svg",
       },
-      name: "HeroUI",
+      name: "EvraUI",
     },
     url: params.url,
     ...(params.datePublished && {datePublished: params.datePublished}),

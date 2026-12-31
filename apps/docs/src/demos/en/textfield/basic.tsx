@@ -1,6 +1,6 @@
-import type {TextFieldProps} from "@heroui/react";
+import type {TextFieldProps} from "@evraui/react";
 
-import {Input, Label, TextField} from "@heroui/react";
+import {Input, Label, TextField} from "@evraui/react";
 
 export function Basic(props: TextFieldProps) {
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {CalendarVariants} from "@heroui/styles";
+import type {CalendarVariants} from "@evraui/styles";
 import type {CalendarIdentifier} from "@internationalized/date";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {
@@ -10,7 +10,7 @@ import type {
   CalendarProps as RACCalendarProps,
 } from "react-aria-components/Calendar";
 
-import {calendarVariants} from "@heroui/styles";
+import {calendarVariants} from "@evraui/styles";
 import {CalendarDate, DateFormatter, createCalendar} from "@internationalized/date";
 import React, {createContext, use} from "react";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
@@ -190,7 +190,7 @@ function CalendarRoot<T extends DateValue = DateValue, M extends CalendarSelecti
   );
 }
 
-CalendarRoot.displayName = "HeroUI.Calendar";
+CalendarRoot.displayName = "EvraUI.Calendar";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Header
@@ -220,7 +220,7 @@ const CalendarHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CalendarHeader.displayName = "HeroUI.Calendar.Header";
+CalendarHeader.displayName = "EvraUI.Calendar.Header";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Heading
@@ -239,7 +239,7 @@ const CalendarHeading = ({className, ...props}: CalendarHeadingProps) => {
   );
 };
 
-CalendarHeading.displayName = "HeroUI.Calendar.Heading";
+CalendarHeading.displayName = "EvraUI.Calendar.Heading";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Nav Button
@@ -274,7 +274,7 @@ const CalendarNavButton = ({children, className, slot, ...props}: CalendarNavBut
   );
 };
 
-CalendarNavButton.displayName = "HeroUI.Calendar.NavButton";
+CalendarNavButton.displayName = "EvraUI.Calendar.NavButton";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Grid
@@ -311,7 +311,7 @@ const CalendarGrid = ({
   );
 };
 
-CalendarGrid.displayName = "HeroUI.Calendar.Grid";
+CalendarGrid.displayName = "EvraUI.Calendar.Grid";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Grid Header
@@ -349,7 +349,7 @@ const CalendarGridHeader = ({children, className, ...props}: CalendarGridHeaderP
   );
 };
 
-CalendarGridHeader.displayName = "HeroUI.Calendar.GridHeader";
+CalendarGridHeader.displayName = "EvraUI.Calendar.GridHeader";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Grid Body
@@ -383,7 +383,7 @@ const CalendarGridBody = ({children, className, ...props}: CalendarGridBodyProps
   );
 };
 
-CalendarGridBody.displayName = "HeroUI.Calendar.GridBody";
+CalendarGridBody.displayName = "EvraUI.Calendar.GridBody";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Header Cell
@@ -404,7 +404,7 @@ const CalendarHeaderCell = ({className, ...props}: CalendarHeaderCellProps) => {
   );
 };
 
-CalendarHeaderCell.displayName = "HeroUI.Calendar.HeaderCell";
+CalendarHeaderCell.displayName = "EvraUI.Calendar.HeaderCell";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Cell
@@ -429,7 +429,7 @@ const CalendarCell = ({children, className, ...props}: CalendarCellProps) => {
   );
 };
 
-CalendarCell.displayName = "HeroUI.Calendar.Cell";
+CalendarCell.displayName = "EvraUI.Calendar.Cell";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Cell Indicator
@@ -458,7 +458,7 @@ const CalendarCellIndicator = <E extends keyof React.JSX.IntrinsicElements = "sp
   );
 };
 
-CalendarCellIndicator.displayName = "HeroUI.Calendar.CellIndicator";
+CalendarCellIndicator.displayName = "EvraUI.Calendar.CellIndicator";
 
 /* -------------------------------------------------------------------------------------------------
 | * Exports

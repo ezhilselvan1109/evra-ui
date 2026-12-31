@@ -158,10 +158,10 @@ export function generateMinimalCssVariables(
     : "";
 
   return `/*
- * HeroUI Theme Customization
- * Add this to your global.css after importing @heroui/styles
+ * EvraUI Theme Customization
+ * Add this to your global.css after importing @evraui/styles
  * Only includes variables users need to customize
- * @see https://heroui.com/docs/react/getting-started/theming
+ * @see https://evraui.com/docs/react/getting-started/theming
  */
 ${vibrantComment}
 :root,

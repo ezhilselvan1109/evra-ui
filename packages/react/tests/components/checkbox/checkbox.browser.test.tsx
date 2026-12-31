@@ -1,6 +1,6 @@
 import type {ComponentProps} from "react";
 
-import {render} from "@heroui/testing/browser";
+import {render} from "@evraui/testing/browser";
 
 import {Checkbox} from "@/components/checkbox";
 import {Label} from "@/components/label";

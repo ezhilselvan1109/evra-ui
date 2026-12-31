@@ -1,4 +1,4 @@
-import {InputOTP, Label} from "@heroui/react";
+import {InputOTP, Label} from "@evraui/react";
 
 export function Variants() {
   return (

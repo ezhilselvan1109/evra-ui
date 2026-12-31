@@ -1,4 +1,4 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@evraui/testing/browser";
 import {useFilter} from "react-aria-components/Autocomplete";
 import {page, userEvent} from "vitest/browser";
 
@@ -78,7 +78,7 @@ describe("Autocomplete (browser)", () => {
       const popover = document.querySelector<HTMLElement>(".autocomplete__popover")!;
       const {animation, properties} = animatedProperties(popover);
 
-      expect(animation?.animationName).toMatch(/^heroui-overlay-enter-95/);
+      expect(animation?.animationName).toMatch(/^evraui-overlay-enter-95/);
       expect(properties).toEqual(["opacity", "transform"]);
     });
 
@@ -99,7 +99,7 @@ describe("Autocomplete (browser)", () => {
 
       const {animation, properties} = animatedProperties(popover);
 
-      expect(animation?.animationName).toBe("heroui-overlay-exit");
+      expect(animation?.animationName).toBe("evraui-overlay-exit");
       expect(getComputedStyle(popover).animationFillMode).toBe("none");
       expect(properties).toEqual(["opacity", "transform"]);
     });

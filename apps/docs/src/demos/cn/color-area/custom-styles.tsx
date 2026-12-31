@@ -1,4 +1,4 @@
-import {ColorArea} from "@heroui/react";
+import {ColorArea} from "@evraui/react";
 
 export function CustomStyles() {
   return (

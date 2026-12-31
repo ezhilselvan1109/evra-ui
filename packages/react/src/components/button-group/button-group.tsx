@@ -2,10 +2,10 @@
 
 import type {DOMRenderProps} from "../../utils/dom";
 import type {ButtonProps} from "../button";
-import type {ButtonGroupVariants} from "@heroui/styles";
+import type {ButtonGroupVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 
-import {buttonGroupVariants} from "@heroui/styles";
+import {buttonGroupVariants} from "@evraui/styles";
 import React, {Children, createContext, isValidElement, use} from "react";
 import {Group} from "react-aria-components/Group";
 import {useSlottedContext} from "react-aria-components/slots";
@@ -95,7 +95,7 @@ const ButtonGroupRoot = ({
   );
 };
 
-ButtonGroupRoot.displayName = "HeroUI.ButtonGroup";
+ButtonGroupRoot.displayName = "EvraUI.ButtonGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * ButtonGroup Separator
@@ -124,7 +124,7 @@ const ButtonGroupSeparator = <E extends keyof React.JSX.IntrinsicElements = "spa
   );
 };
 
-ButtonGroupSeparator.displayName = "HeroUI.ButtonGroup.Separator";
+ButtonGroupSeparator.displayName = "EvraUI.ButtonGroup.Separator";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

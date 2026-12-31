@@ -1,6 +1,6 @@
 "use client";
 
-import {Calendar, Description} from "@heroui/react";
+import {Calendar, Description} from "@evraui/react";
 
 export function WeeksInMonth() {
   return (

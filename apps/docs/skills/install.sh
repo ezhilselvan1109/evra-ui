@@ -1,19 +1,19 @@
 #!/bin/bash
-# HeroUI Skill Installer
-# Usage: curl -sSL https://heroui.com/install | bash -s [skill-name]
-# Default: heroui-react
-# Available skills: heroui-react, heroui-native, heroui-migration, heroui-theming
-# Scope: HEROUI_SKILL_SCOPE=global (default, installs for every project) or
-#        HEROUI_SKILL_SCOPE=project (installs into the current directory only)
-# https://heroui.com
+# EvraUI Skill Installer
+# Usage: curl -sSL https://evraui.com/install | bash -s [skill-name]
+# Default: evraui-react
+# Available skills: evraui-react, evraui-native, evraui-migration, evraui-theming
+# Scope: EVRAUI_SKILL_SCOPE=global (default, installs for every project) or
+#        EVRAUI_SKILL_SCOPE=project (installs into the current directory only)
+# https://evraui.com
 
 set -e
 
-# Skill selection (default: heroui-react)
-SKILL_NAME="${1:-heroui-react}"
+# Skill selection (default: evraui-react)
+SKILL_NAME="${1:-evraui-react}"
 
 # Install scope (default: global)
-SKILL_SCOPE="${HEROUI_SKILL_SCOPE:-global}"
+SKILL_SCOPE="${EVRAUI_SKILL_SCOPE:-global}"
 PROJECT_ROOT="$(pwd)"
 
 # URLs
@@ -24,12 +24,12 @@ SKILL_URL="${BASE_URL}/skills/${SKILL_NAME}.tar.gz"
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 
 if [ "$SKILL_SCOPE" != "global" ] && [ "$SKILL_SCOPE" != "project" ]; then
-  echo "Error: HEROUI_SKILL_SCOPE must be 'global' or 'project' (got '${SKILL_SCOPE}')."
+  echo "Error: EVRAUI_SKILL_SCOPE must be 'global' or 'project' (got '${SKILL_SCOPE}')."
   exit 1
 fi
 
 if [ "$SKILL_SCOPE" = "project" ] && [ "$PROJECT_ROOT" = "$HOME" ]; then
-  echo "Error: HEROUI_SKILL_SCOPE=project cannot run from your home directory."
+  echo "Error: EVRAUI_SKILL_SCOPE=project cannot run from your home directory."
   echo ""
   echo "Change into your project directory first, or use the default global scope."
   exit 1
@@ -70,13 +70,13 @@ install_for_tool() {
   fi
 }
 
-# Remove the old heroui skill (and its /heroui command) from a tool's home
+# Remove the old evraui skill (and its /evraui command) from a tool's home
 # directory. Only for global installs: a project install must not delete the
 # skills a user relies on everywhere else.
 cleanup_legacy_skill() {
   local legacy_skill_dir="$1" legacy_command_file="$2"
 
-  if [ "$SKILL_SCOPE" != "global" ] || [ "$SKILL_NAME" != "heroui-react" ]; then
+  if [ "$SKILL_SCOPE" != "global" ] || [ "$SKILL_NAME" != "evraui-react" ]; then
     return 0
   fi
 
@@ -85,18 +85,18 @@ cleanup_legacy_skill() {
   fi
 
   rm -rf "$legacy_skill_dir"
-  echo "✓ Removed old heroui skill"
+  echo "✓ Removed old evraui skill"
 
   if [ -n "$legacy_command_file" ] && [ -f "$legacy_command_file" ]; then
     rm -f "$legacy_command_file"
-    echo "✓ Removed old /heroui command"
+    echo "✓ Removed old /evraui command"
   fi
 }
 
 if [ "$SKILL_SCOPE" = "project" ]; then
-  echo "Installing HeroUI skill: ${SKILL_NAME} into ${PROJECT_ROOT}..."
+  echo "Installing EvraUI skill: ${SKILL_NAME} into ${PROJECT_ROOT}..."
 else
-  echo "Installing HeroUI skill: ${SKILL_NAME}..."
+  echo "Installing EvraUI skill: ${SKILL_NAME}..."
 fi
 echo ""
 
@@ -105,7 +105,7 @@ if [ -d "$HOME/.claude" ]; then
   install_for_tool "Claude Code" \
     "$HOME/.claude/skills/${SKILL_NAME}" \
     "$PROJECT_ROOT/.claude/skills/${SKILL_NAME}"
-  cleanup_legacy_skill "$HOME/.claude/skills/heroui" ""
+  cleanup_legacy_skill "$HOME/.claude/skills/evraui" ""
 fi
 
 # Cursor - Install skill
@@ -113,7 +113,7 @@ if [ -d "$HOME/.cursor" ]; then
   install_for_tool "Cursor" \
     "$HOME/.cursor/skills/${SKILL_NAME}" \
     "$PROJECT_ROOT/.cursor/skills/${SKILL_NAME}"
-  cleanup_legacy_skill "$HOME/.cursor/skills/heroui" "$HOME/.cursor/commands/heroui.md"
+  cleanup_legacy_skill "$HOME/.cursor/skills/evraui" "$HOME/.cursor/commands/evraui.md"
 fi
 
 # OpenCode - Install skill
@@ -121,7 +121,7 @@ if command -v opencode &> /dev/null || [ -d "$HOME/.config/opencode" ]; then
   install_for_tool "OpenCode" \
     "$HOME/.config/opencode/skill/${SKILL_NAME}" \
     "$PROJECT_ROOT/.opencode/skills/${SKILL_NAME}"
-  cleanup_legacy_skill "$HOME/.config/opencode/skill/heroui" "$HOME/.config/opencode/command/heroui.md"
+  cleanup_legacy_skill "$HOME/.config/opencode/skill/evraui" "$HOME/.config/opencode/command/evraui.md"
 fi
 
 # Codex CLI - Install skill
@@ -129,7 +129,7 @@ if command -v codex &> /dev/null || [ -d "$CODEX_HOME" ]; then
   install_for_tool "Codex" \
     "$CODEX_HOME/skills/${SKILL_NAME}" \
     "$PROJECT_ROOT/.agents/skills/${SKILL_NAME}"
-  cleanup_legacy_skill "$CODEX_HOME/skills/heroui" "$CODEX_HOME/prompts/heroui.md"
+  cleanup_legacy_skill "$CODEX_HOME/skills/evraui" "$CODEX_HOME/prompts/evraui.md"
 fi
 
 # Antigravity (Gemini CLI) - Install skill
@@ -137,8 +137,8 @@ if [ -d "$HOME/.gemini" ]; then
   install_for_tool "Antigravity" \
     "$HOME/.gemini/antigravity/skills/${SKILL_NAME}" \
     "$PROJECT_ROOT/.agents/skills/${SKILL_NAME}"
-  cleanup_legacy_skill "$HOME/.gemini/antigravity/skills/heroui" \
-    "$HOME/.gemini/antigravity/global_workflows/heroui.md"
+  cleanup_legacy_skill "$HOME/.gemini/antigravity/skills/evraui" \
+    "$HOME/.gemini/antigravity/global_workflows/evraui.md"
 fi
 
 echo ""
@@ -160,8 +160,8 @@ echo "Done! The ${SKILL_NAME} skill is now available."
 echo ""
 if [ "$SKILL_SCOPE" = "project" ]; then
   echo "Your AI agent will use it automatically when working in this project."
-  echo "To install it for every project instead, rerun without HEROUI_SKILL_SCOPE=project."
+  echo "To install it for every project instead, rerun without EVRAUI_SKILL_SCOPE=project."
 else
   echo "Your AI agent will use it automatically when relevant."
-  echo "To install it into a single project instead, rerun from that project with HEROUI_SKILL_SCOPE=project."
+  echo "To install it into a single project instead, rerun from that project with EVRAUI_SKILL_SCOPE=project."
 fi

@@ -1,6 +1,6 @@
 "use client";
 
-import type {ToastContentValue} from "@heroui/react";
+import type {ToastContentValue} from "@evraui/react";
 
 import {
   Button,
@@ -10,7 +10,7 @@ import {
   ToastIndicator,
   ToastQueue,
   ToastTitle,
-} from "@heroui/react";
+} from "@evraui/react";
 
 export function CustomStyles() {
   const queue = new ToastQueue();

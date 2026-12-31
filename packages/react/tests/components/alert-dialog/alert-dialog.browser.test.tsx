@@ -1,5 +1,5 @@
-import {render} from "@heroui/testing/browser";
-import {isDocumentScrollLocked} from "@heroui/testing/helpers";
+import {render} from "@evraui/testing/browser";
+import {isDocumentScrollLocked} from "@evraui/testing/helpers";
 import {page, userEvent} from "vitest/browser";
 
 import {AlertDialog} from "@/components/alert-dialog";
@@ -97,9 +97,9 @@ describe("AlertDialog (browser)", () => {
     const containerMotion = animatedProperties(container);
     const backdropMotion = animatedProperties(backdrop);
 
-    expect(containerMotion.animation?.animationName).toMatch(/^heroui-overlay-enter-105/);
+    expect(containerMotion.animation?.animationName).toMatch(/^evraui-overlay-enter-105/);
     expect(containerMotion.properties).toEqual(["opacity", "transform"]);
-    expect(backdropMotion.animation?.animationName).toBe("heroui-overlay-fade-in");
+    expect(backdropMotion.animation?.animationName).toBe("evraui-overlay-fade-in");
     expect(backdropMotion.properties).toEqual(["opacity"]);
   });
 
@@ -125,7 +125,7 @@ describe("AlertDialog (browser)", () => {
 
     const {animation, properties} = animatedProperties(container);
 
-    expect(animation?.animationName).toBe("heroui-overlay-exit");
+    expect(animation?.animationName).toBe("evraui-overlay-exit");
     expect(getComputedStyle(container).animationFillMode).toBe("none");
     expect(properties).toEqual(["opacity", "transform"]);
   });

@@ -1,13 +1,13 @@
 {
   "title": "Getting Started",
-  "description": "Get started with HeroUI Native",
+  "description": "Get started with EvraUI Native",
   "root": true,
   "icon": "book-open",
   "pages": [
     "index",
     "(overview)/quick-start",
     "(overview)/design-principles",
-    "[route][Roadmap](https://herouinative.featurebase.app/roadmap)",
+    "[route][Roadmap](https://evrauinative.featurebase.app/roadmap)",
     "---Handbook---",
     "(handbook)/provider",
     "(handbook)/portal",

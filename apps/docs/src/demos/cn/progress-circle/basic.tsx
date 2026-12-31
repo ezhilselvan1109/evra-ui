@@ -1,6 +1,6 @@
-import type {ProgressCircleProps} from "@heroui/react";
+import type {ProgressCircleProps} from "@evraui/react";
 
-import {ProgressCircle} from "@heroui/react";
+import {ProgressCircle} from "@evraui/react";
 
 export function Basic(props: ProgressCircleProps) {
   return (

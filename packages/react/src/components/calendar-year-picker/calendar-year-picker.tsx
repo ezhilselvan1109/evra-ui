@@ -1,11 +1,11 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {CalendarYearPickerVariants} from "@heroui/styles";
+import type {CalendarYearPickerVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {CalendarHeadingProps, CalendarYearPickerProps} from "react-aria/useCalendar";
 
-import {calendarYearPickerVariants} from "@heroui/styles";
+import {calendarYearPickerVariants} from "@evraui/styles";
 import React from "react";
 import {useCalendarHeading, useCalendarYearPicker} from "react-aria/useCalendar";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
@@ -146,7 +146,7 @@ const CalendarYearPickerTrigger = ({
   );
 };
 
-CalendarYearPickerTrigger.displayName = "HeroUI.CalendarYearPicker.Trigger";
+CalendarYearPickerTrigger.displayName = "EvraUI.CalendarYearPicker.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerTriggerHeading
@@ -174,7 +174,7 @@ const CalendarYearPickerTriggerHeading = <E extends keyof React.JSX.IntrinsicEle
   );
 };
 
-CalendarYearPickerTriggerHeading.displayName = "HeroUI.CalendarYearPicker.TriggerHeading";
+CalendarYearPickerTriggerHeading.displayName = "EvraUI.CalendarYearPicker.TriggerHeading";
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerTriggerIndicator
@@ -201,7 +201,7 @@ const CalendarYearPickerTriggerIndicator = <E extends keyof React.JSX.IntrinsicE
   );
 };
 
-CalendarYearPickerTriggerIndicator.displayName = "HeroUI.CalendarYearPicker.TriggerIndicator";
+CalendarYearPickerTriggerIndicator.displayName = "EvraUI.CalendarYearPicker.TriggerIndicator";
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerGrid
@@ -510,7 +510,7 @@ const CalendarYearPickerGrid = <E extends keyof React.JSX.IntrinsicElements = "d
   );
 };
 
-CalendarYearPickerGrid.displayName = "HeroUI.CalendarYearPicker.Grid";
+CalendarYearPickerGrid.displayName = "EvraUI.CalendarYearPicker.Grid";
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerGridBody
@@ -547,7 +547,7 @@ const CalendarYearPickerGridBody = ({children}: CalendarYearPickerGridBodyProps)
   );
 };
 
-CalendarYearPickerGridBody.displayName = "HeroUI.CalendarYearPicker.GridBody";
+CalendarYearPickerGridBody.displayName = "EvraUI.CalendarYearPicker.GridBody";
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerCell
@@ -608,7 +608,7 @@ const CalendarYearPickerCell = ({
   );
 };
 
-CalendarYearPickerCell.displayName = "HeroUI.CalendarYearPicker.Cell";
+CalendarYearPickerCell.displayName = "EvraUI.CalendarYearPicker.Cell";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

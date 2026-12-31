@@ -1,6 +1,6 @@
 "use client";
 
-import {Typography} from "@heroui/react";
+import {Typography} from "@evraui/react";
 
 export const RenderProps = () => {
   return (
@@ -22,7 +22,7 @@ export const RenderProps = () => {
           </p>
         )}
       >
-        The render prop can add attributes or behavior to the element while preserving HeroUI props
+        The render prop can add attributes or behavior to the element while preserving EvraUI props
         and styles. Return the element that matches the type, such as h1 for type=&quot;h1&quot; and
         p for body text.
       </Typography>

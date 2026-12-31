@@ -96,7 +96,7 @@ export const metadata: Metadata = {
     types: {
       "application/rss+xml": [
         {
-          title: "HeroUI RSS Feed",
+          title: "EvraUI RSS Feed",
           url: "/rss.xml",
         },
       ],
@@ -122,7 +122,7 @@ export const metadata: Metadata = {
     "Next.js",
     "NextUI",
     "Tailwind CSS",
-    "HeroUI",
+    "EvraUI",
     "React Aria",
     "Server Components",
     "React Components",
@@ -166,10 +166,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@hero_ui",
+    creator: "@evra_ui",
     description: siteConfig.description,
     images: [siteConfig.ogImage],
-    site: "@hero_ui",
+    site: "@evra_ui",
     title: siteConfig.fullName,
   },
 };

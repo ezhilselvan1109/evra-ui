@@ -1,6 +1,6 @@
-import type {RadioGroupProps} from "@heroui/react";
+import type {RadioGroupProps} from "@evraui/react";
 
-import {Description, Label, Radio, RadioGroup} from "@heroui/react";
+import {Description, Label, Radio, RadioGroup} from "@evraui/react";
 
 export function Basic(props: RadioGroupProps) {
   return (

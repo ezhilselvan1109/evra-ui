@@ -1,10 +1,10 @@
 ---
 title: Code
-description: Migration guide for Code from HeroUI v2 to v3
+description: Migration guide for Code from EvraUI v2 to v3
 ---
 
 <Callout type="info">
-  The Code component has been renamed to `Typography.Code` in HeroUI v3. Refer to the [v3 Typography documentation](/docs/react/components/typography) for the complete API reference and styling guide.
+  The Code component has been renamed to `Typography.Code` in EvraUI v3. Refer to the [v3 Typography documentation](/docs/react/components/typography) for the complete API reference and styling guide.
 </Callout>
 
 ## Structure Changes
@@ -12,20 +12,20 @@ description: Migration guide for Code from HeroUI v2 to v3
 In v2, `Code` was a standalone component:
 
 ```tsx
-import { Code } from "@heroui/react";
+import { Code } from "@evraui/react";
 
 export default function App() {
-  return <Code>npm install @heroui/react</Code>;
+  return <Code>npm install @evraui/react</Code>;
 }
 ```
 
 In v3, use `Typography.Code`. It also renders a native `<code>` element:
 
 ```tsx
-import { Typography } from "@heroui/react";
+import { Typography } from "@evraui/react";
 
 export default function App() {
-  return <Typography.Code>npm install @heroui/react</Typography.Code>;
+  return <Typography.Code>npm install @evraui/react</Typography.Code>;
 }
 ```
 
@@ -90,14 +90,14 @@ v2 applied `whitespace-nowrap` by default. v3 lets long code wrap; add `whitespa
   <Tab value="v2">
     ```tsx
     <Code color="primary" size="md" radius="lg">
-      npm install @heroui/react
+      npm install @evraui/react
     </Code>
     ```
   </Tab>
   <Tab value="v3">
     ```tsx
     <Typography.Code className="rounded-lg bg-accent-soft text-accent-soft-foreground text-base">
-      npm install @heroui/react
+      npm install @evraui/react
     </Typography.Code>
     ```
   </Tab>
@@ -109,14 +109,14 @@ v2 applied `whitespace-nowrap` by default. v3 lets long code wrap; add `whitespa
   <Tab value="v2">
     ```tsx
     <p>
-      Install HeroUI with <Code>npm install @heroui/react</Code>
+      Install EvraUI with <Code>npm install @evraui/react</Code>
     </p>
     ```
   </Tab>
   <Tab value="v3">
     ```tsx
     <Typography.Paragraph>
-      Install HeroUI with <Typography.Code>npm install @heroui/react</Typography.Code>
+      Install EvraUI with <Typography.Code>npm install @evraui/react</Typography.Code>
     </Typography.Paragraph>
     ```
   </Tab>
@@ -125,7 +125,7 @@ v2 applied `whitespace-nowrap` by default. v3 lets long code wrap; add `whitespa
 ## Summary
 
 1. **Component Renamed**: `Code` → `Typography.Code`
-2. **Import Change**: Import `Typography` instead of `Code` from `@heroui/react`
+2. **Import Change**: Import `Typography` instead of `Code` from `@evraui/react`
 3. **Color Prop Changed**: Only `default` and `muted` remain; use soft color classes for the rest
 4. **Size and Radius Props Removed**: Use Tailwind CSS classes
 5. **Color Mapping**: `primary` → `accent` in v3

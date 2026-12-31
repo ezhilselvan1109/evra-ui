@@ -3,12 +3,12 @@
 import type {UseOverlayStateProps, UseOverlayStateReturn} from "../../hooks/use-overlay-state";
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
-import type {DrawerVariants} from "@heroui/styles";
+import type {DrawerVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {ButtonProps as ButtonPrimitiveProps} from "react-aria-components/Button";
 import type {DialogProps as DialogPrimitiveProps} from "react-aria-components/Dialog";
 
-import {drawerVariants} from "@heroui/styles";
+import {drawerVariants} from "@evraui/styles";
 import React, {createContext, use, useCallback, useMemo, useRef} from "react";
 import {mergeProps} from "react-aria/mergeProps";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
@@ -296,7 +296,7 @@ const DrawerRoot = ({children, state, ...props}: DrawerRootProps) => {
   );
 };
 
-DrawerRoot.displayName = "HeroUI.Drawer";
+DrawerRoot.displayName = "EvraUI.Drawer";
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Trigger
@@ -317,7 +317,7 @@ const DrawerTrigger = ({children, className, ...props}: DrawerTriggerProps) => {
   );
 };
 
-DrawerTrigger.displayName = "HeroUI.Drawer.Trigger";
+DrawerTrigger.displayName = "EvraUI.Drawer.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Backdrop
@@ -363,7 +363,7 @@ const DrawerBackdrop = ({
   );
 };
 
-DrawerBackdrop.displayName = "HeroUI.Drawer.Backdrop";
+DrawerBackdrop.displayName = "EvraUI.Drawer.Backdrop";
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Content
@@ -406,7 +406,7 @@ const DrawerContent = ({
   );
 };
 
-DrawerContent.displayName = "HeroUI.Drawer.Content";
+DrawerContent.displayName = "EvraUI.Drawer.Content";
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Dialog
@@ -434,7 +434,7 @@ const DrawerDialog = ({children, className, style, ...props}: DrawerDialogProps)
   );
 };
 
-DrawerDialog.displayName = "HeroUI.Drawer.Dialog";
+DrawerDialog.displayName = "EvraUI.Drawer.Dialog";
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Header
@@ -464,7 +464,7 @@ const DrawerHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-DrawerHeader.displayName = "HeroUI.Drawer.Header";
+DrawerHeader.displayName = "EvraUI.Drawer.Header";
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Body
@@ -495,7 +495,7 @@ const DrawerBody = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-DrawerBody.displayName = "HeroUI.Drawer.Body";
+DrawerBody.displayName = "EvraUI.Drawer.Body";
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Footer
@@ -525,7 +525,7 @@ const DrawerFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-DrawerFooter.displayName = "HeroUI.Drawer.Footer";
+DrawerFooter.displayName = "EvraUI.Drawer.Footer";
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Heading
@@ -547,7 +547,7 @@ const DrawerHeading = ({children, className, ...props}: DrawerHeadingProps) => {
   );
 };
 
-DrawerHeading.displayName = "HeroUI.Drawer.Heading";
+DrawerHeading.displayName = "EvraUI.Drawer.Heading";
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Handle
@@ -577,7 +577,7 @@ const DrawerHandle = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-DrawerHandle.displayName = "HeroUI.Drawer.Handle";
+DrawerHandle.displayName = "EvraUI.Drawer.Handle";
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Close Trigger
@@ -600,7 +600,7 @@ const DrawerCloseTrigger = ({className, ...rest}: DrawerCloseTriggerProps) => {
   );
 };
 
-DrawerCloseTrigger.displayName = "HeroUI.Drawer.CloseTrigger";
+DrawerCloseTrigger.displayName = "EvraUI.Drawer.CloseTrigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

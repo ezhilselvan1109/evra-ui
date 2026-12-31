@@ -1,8 +1,8 @@
 "use client";
 
-import type {Selection} from "@heroui/react";
+import type {Selection} from "@evraui/react";
 
-import {Checkbox, Table} from "@heroui/react";
+import {Checkbox, Table} from "@evraui/react";
 import {useState} from "react";
 
 const users = [

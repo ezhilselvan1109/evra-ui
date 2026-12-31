@@ -1,13 +1,13 @@
 {
   "title": "快速开始",
-  "description": "快速开始使用 HeroUI Native",
+  "description": "快速开始使用 EvraUI Native",
   "root": true,
   "icon": "book-open",
   "pages": [
     "index",
     "(overview)/quick-start",
     "(overview)/design-principles",
-    "[route][路线图](https://herouinative.featurebase.app/roadmap)",
+    "[route][路线图](https://evrauinative.featurebase.app/roadmap)",
     "---手册---",
     "(handbook)/provider",
     "(handbook)/portal",

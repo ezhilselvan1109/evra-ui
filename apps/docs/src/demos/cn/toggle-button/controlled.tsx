@@ -1,7 +1,7 @@
 "use client";
 
 import {Heart, HeartFill} from "@gravity-ui/icons";
-import {ToggleButton} from "@heroui/react";
+import {ToggleButton} from "@evraui/react";
 import {useState} from "react";
 
 export function Controlled() {

@@ -8,14 +8,14 @@ import {renderToString} from "react-dom/server";
 import {afterEach, describe, expect, it, vi} from "vitest";
 
 import {CustomRootProvider} from "@/app/custom-root-provider";
-import {HeroUIDocsAgentTrigger} from "@/components/ai/heroui-docs-agent-trigger";
+import {EvraUIDocsAgentTrigger} from "@/components/ai/evraui-docs-agent-trigger";
 import {getDictionary} from "@/lib/dictionaries";
 
 vi.mock("fumadocs-ui/provider/next", () => ({
   RootProvider: ({children}: {children: ReactNode}) => children,
 }));
-vi.mock("@/components/ai/heroui-docs-agent", () => ({
-  HeroUIDocsAgent: () => <div data-agent="" />,
+vi.mock("@/components/ai/evraui-docs-agent", () => ({
+  EvraUIDocsAgent: () => <div data-agent="" />,
 }));
 
 describe("Docs agent availability", () => {
@@ -45,7 +45,7 @@ describe("Docs agent availability", () => {
       const page = (
         <CustomRootProvider dict={dict} lang="en" proComponents={[]}>
           <h1>Introduction</h1>
-          <HeroUIDocsAgentTrigger />
+          <EvraUIDocsAgentTrigger />
         </CustomRootProvider>
       );
       const container = document.createElement("div");

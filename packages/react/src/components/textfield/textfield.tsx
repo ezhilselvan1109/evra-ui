@@ -1,9 +1,9 @@
 "use client";
 
-import type {TextFieldVariants} from "@heroui/styles";
+import type {TextFieldVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {textFieldVariants} from "@heroui/styles";
+import {textFieldVariants} from "@evraui/styles";
 import React, {createContext} from "react";
 import {TextField as TextFieldPrimitive} from "react-aria-components/TextField";
 
@@ -45,7 +45,7 @@ const TextFieldRoot = ({children, className, fullWidth, variant, ...props}: Text
   );
 };
 
-TextFieldRoot.displayName = "HeroUI.TextField";
+TextFieldRoot.displayName = "EvraUI.TextField";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

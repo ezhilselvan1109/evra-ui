@@ -10,7 +10,7 @@ github:
   <span className="text-sm text-muted">August 31, 2026</span>
 </div>
 
-HeroUI Native v1.0.9 reworks how font weights resolve in component styles, fixes SearchField padding when optional slots are omitted, corrects Toast auto-dismiss for zero-duration toasts, and restores Select/Dialog swipe-to-dismiss on Android under react-native-gesture-handler 3.
+EvraUI Native v1.0.9 reworks how font weights resolve in component styles, fixes SearchField padding when optional slots are omitted, corrects Toast auto-dismiss for zero-duration toasts, and restores Select/Dialog swipe-to-dismiss on Android under react-native-gesture-handler 3.
 
 ## Installation
 
@@ -19,28 +19,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i evraui-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add evraui-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add evraui-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add evraui-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update EvraUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [EvraUI Native MCP Server](/docs/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -72,7 +72,7 @@ toast.show({ label: 'Sticky', duration: 'persistent' });
 
 **Migration:** Replace `duration: 0` with `duration: 'persistent'` if you relied on the old behavior.
 
-**Related PR:** [#471](https://github.com/heroui-inc/heroui-native/pull/471)
+**Related PR:** [#471](https://github.com/ezhilselvan1109/evraui-native/pull/471)
 
 ### Custom Font Apps Must Define `--font-bold`
 
@@ -101,27 +101,27 @@ Component styles now apply font weight through Uniwind `font-normal`, `font-medi
 
 **Migration:** Add the missing `--font-bold` variable pointing at the bold face of your font family. System-font apps require no changes: numeric weights are restored automatically when no `--font-*` variables are defined.
 
-**Related PR:** [#473](https://github.com/heroui-inc/heroui-native/pull/473)
+**Related PR:** [#473](https://github.com/ezhilselvan1109/evraui-native/pull/473)
 
 ## Bug Fixes
 
 This release includes fixes for the following issues:
 
-- **[Issue #465](https://github.com/heroui-inc/heroui-native/issues/465)**: SearchField.Input reserved leading and trailing padding for SearchIcon and ClearButton even when those parts were omitted. Padding is now applied only when the matching compound part is composed.
-- **[Issue #444](https://github.com/heroui-inc/heroui-native/issues/444)**: Opening a Select or Dialog with swipe-to-dismiss on Android under react-native-gesture-handler 3 threw because the portal content had no gesture root in its native ancestor chain. An internal `PortalGestureRoot` now wraps portal dialog content so swipe-to-dismiss works on RNGH 3 Android.
+- **[Issue #465](https://github.com/ezhilselvan1109/evraui-native/issues/465)**: SearchField.Input reserved leading and trailing padding for SearchIcon and ClearButton even when those parts were omitted. Padding is now applied only when the matching compound part is composed.
+- **[Issue #444](https://github.com/ezhilselvan1109/evraui-native/issues/444)**: Opening a Select or Dialog with swipe-to-dismiss on Android under react-native-gesture-handler 3 threw because the portal content had no gesture root in its native ancestor chain. An internal `PortalGestureRoot` now wraps portal dialog content so swipe-to-dismiss works on RNGH 3 Android.
 - **LinkButton** no longer applies a default border radius (`rounded-none`), which previously clipped text at the edges.
-- **[Issue #476](https://github.com/heroui-inc/heroui-native/issues/476)**: `RadioGroup.Item` with a nested `Radio` exposed two `role="radio"` nodes to assistive technology. The nested trigger is now hidden from AT when inside a group item, so each option presents a single radio node.
-- **[Issue #467](https://github.com/heroui-inc/heroui-native/issues/467)**: Select trigger and item labels collapsed when using `content-fit` or compact sizing. Default flex styles are replaced with `flex-shrink: 1` so labels contribute intrinsic width while still shrinking when constrained.
-- **[Issue #461](https://github.com/heroui-inc/heroui-native/issues/461)**: System-font apps lost numeric font weights after the custom-font resolution rework. Weights now fall back to numeric `font-weight` values when no `--font-*` variables are defined.
+- **[Issue #476](https://github.com/ezhilselvan1109/evraui-native/issues/476)**: `RadioGroup.Item` with a nested `Radio` exposed two `role="radio"` nodes to assistive technology. The nested trigger is now hidden from AT when inside a group item, so each option presents a single radio node.
+- **[Issue #467](https://github.com/ezhilselvan1109/evraui-native/issues/467)**: Select trigger and item labels collapsed when using `content-fit` or compact sizing. Default flex styles are replaced with `flex-shrink: 1` so labels contribute intrinsic width while still shrinking when constrained.
+- **[Issue #461](https://github.com/ezhilselvan1109/evraui-native/issues/461)**: System-font apps lost numeric font weights after the custom-font resolution rework. Weights now fall back to numeric `font-weight` values when no `--font-*` variables are defined.
 
 **Related PRs:**
 
-- [#481](https://github.com/heroui-inc/heroui-native/pull/481)
-- [#480](https://github.com/heroui-inc/heroui-native/pull/480)
-- [#474](https://github.com/heroui-inc/heroui-native/pull/474)
-- [#477](https://github.com/heroui-inc/heroui-native/pull/477)
-- [#468](https://github.com/heroui-inc/heroui-native/pull/468)
-- [#473](https://github.com/heroui-inc/heroui-native/pull/473)
+- [#481](https://github.com/ezhilselvan1109/evraui-native/pull/481)
+- [#480](https://github.com/ezhilselvan1109/evraui-native/pull/480)
+- [#474](https://github.com/ezhilselvan1109/evraui-native/pull/474)
+- [#477](https://github.com/ezhilselvan1109/evraui-native/pull/477)
+- [#468](https://github.com/ezhilselvan1109/evraui-native/pull/468)
+- [#473](https://github.com/ezhilselvan1109/evraui-native/pull/473)
 
 ## Updated Documentation
 
@@ -135,7 +135,7 @@ The following documentation pages have been updated to reflect the changes in th
 ## Links
 
 - [Component Documentation](../components)
-- [GitHub Repository](https://github.com/heroui-inc/heroui-native)
+- [GitHub Repository](https://github.com/ezhilselvan1109/evraui-native)
 
 ## Contributors
 

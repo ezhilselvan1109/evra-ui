@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {ToggleButtonGroupVariants, ToggleButtonVariants} from "@heroui/styles";
+import type {ToggleButtonGroupVariants, ToggleButtonVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {toggleButtonGroupVariants} from "@heroui/styles";
+import {toggleButtonGroupVariants} from "@evraui/styles";
 import React, {createContext, use} from "react";
 import {useSlottedContext} from "react-aria-components/slots";
 import {
@@ -89,7 +89,7 @@ const ToggleButtonGroupRoot = ({
   );
 };
 
-ToggleButtonGroupRoot.displayName = "HeroUI.ToggleButtonGroup";
+ToggleButtonGroupRoot.displayName = "EvraUI.ToggleButtonGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * ToggleButtonGroup Separator
@@ -117,7 +117,7 @@ const ToggleButtonGroupSeparator = <E extends keyof React.JSX.IntrinsicElements 
   );
 };
 
-ToggleButtonGroupSeparator.displayName = "HeroUI.ToggleButtonGroup.Separator";
+ToggleButtonGroupSeparator.displayName = "EvraUI.ToggleButtonGroup.Separator";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

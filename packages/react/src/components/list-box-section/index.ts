@@ -24,6 +24,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {listboxSectionVariants} from "@heroui/styles";
+export {listboxSectionVariants} from "@evraui/styles";
 
-export type {ListBoxSectionVariants} from "@heroui/styles";
+export type {ListBoxSectionVariants} from "@evraui/styles";

@@ -1,7 +1,7 @@
 "use client";
 
 import {ChevronDown, Clock} from "@gravity-ui/icons";
-import {Label, TimeField} from "@heroui/react";
+import {Label, TimeField} from "@evraui/react";
 
 export function FullWidth() {
   return (

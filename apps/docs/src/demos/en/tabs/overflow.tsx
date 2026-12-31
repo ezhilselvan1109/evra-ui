@@ -1,4 +1,4 @@
-import {Tabs} from "@heroui/react";
+import {Tabs} from "@evraui/react";
 
 const items = [
   {id: "overview", label: "Overview"},

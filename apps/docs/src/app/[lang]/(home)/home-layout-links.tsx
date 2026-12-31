@@ -73,7 +73,7 @@ export function getHomeLayoutLinks(dict: Dictionary): LinkItemType[] {
           external: true,
           icon: <Iconify icon="route" />,
           text: nav.roadmap,
-          url: "https://herouiv3.featurebase.app/roadmap",
+          url: "https://evrauiv3.featurebase.app/roadmap",
         },
       ],
       on: "menu",
@@ -125,7 +125,7 @@ export function getHomeLayoutLinks(dict: Dictionary): LinkItemType[] {
     },
     {
       children: (
-        <ExternalLink href="https://herouiv3.featurebase.app/roadmap">{nav.roadmap}</ExternalLink>
+        <ExternalLink href="https://evrauiv3.featurebase.app/roadmap">{nav.roadmap}</ExternalLink>
       ),
       on: "nav",
       type: "custom",

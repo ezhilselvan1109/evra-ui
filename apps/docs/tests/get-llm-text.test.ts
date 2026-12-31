@@ -16,7 +16,7 @@ describe("remarkMdxIcons", () => {
       "| Code | <StatusCross>Removed</StatusCross> |",
       "| Offline | <StatusCheck /> |",
       "",
-      '- **<InlineIcon icon="globe" /> HeroUI v3** (web)',
+      '- **<InlineIcon icon="globe" /> EvraUI v3** (web)',
     ].join("\n");
     const file = await remark().use(remarkMdx).use(remarkMdxIcons).use(remarkGfm).process(content);
 
@@ -27,7 +27,7 @@ describe("remarkMdxIcons", () => {
         "| Code    | ❌ Removed |",
         "| Offline | ✅         |",
         "",
-        "* **HeroUI v3** (web)",
+        "* **EvraUI v3** (web)",
         "",
       ].join("\n"),
     );
@@ -55,11 +55,11 @@ describe("replaceMdxIcons", () => {
 
   it("drops decorative inline icons", () => {
     const content =
-      '- **<InlineIcon icon="globe" /> HeroUI v3** (web)\n' +
+      '- **<InlineIcon icon="globe" /> EvraUI v3** (web)\n' +
       '**[<InlineIcon icon="smartphone" className="text-current" /> Open Demo App](https://example.com)**';
 
     expect(replaceMdxIcons(content)).toBe(
-      "- **HeroUI v3** (web)\n**[Open Demo App](https://example.com)**",
+      "- **EvraUI v3** (web)\n**[Open Demo App](https://example.com)**",
     );
   });
 
@@ -89,7 +89,7 @@ describe("replaceComponentsIndex", () => {
           },
           {
             description: "",
-            href: "https://heroui.pro/docs/native/components/fab",
+            href: "https://evraui.pro/docs/native/components/fab",
             media: {dark: "", light: "", type: "video"},
             name: "fab",
             pro: true,
@@ -115,7 +115,7 @@ describe("replaceComponentsIndex", () => {
     ).resolves.toBe(
       "Intro\n\n## Buttons\n\n" +
         "- [Button](/docs/native/components/button): Triggers an action\n" +
-        "- [FAB](https://heroui.pro/docs/native/components/fab) (Pro)",
+        "- [FAB](https://evraui.pro/docs/native/components/fab) (Pro)",
     );
     expect(platforms).toEqual(["native"]);
   });

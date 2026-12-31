@@ -1,7 +1,7 @@
-import type {ButtonProps} from "@heroui/react";
+import type {ButtonProps} from "@evraui/react";
 import type {VariantProps} from "tailwind-variants";
 
-import {Button} from "@heroui/react";
+import {Button} from "@evraui/react";
 import {tv} from "tailwind-variants";
 
 const myButtonVariants = tv({

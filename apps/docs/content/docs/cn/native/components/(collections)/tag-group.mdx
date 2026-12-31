@@ -15,7 +15,7 @@ links:
 ## 导入
 
 ```tsx
-import { TagGroup } from 'heroui-native';
+import { TagGroup } from 'evraui-native';
 ```
 
 ## 结构
@@ -87,7 +87,7 @@ import { TagGroup } from 'heroui-native';
 通过 `selectedKeys` 与 `onSelectionChange` 控制选中状态。
 
 ```tsx
-import type { TagKey } from 'heroui-native';
+import type { TagKey } from 'evraui-native';
 
 const [selected, setSelected] = useState<Set<TagKey>>(new Set(['news']));
 
@@ -246,7 +246,7 @@ import {
   Description,
   FieldError,
   type TagKey,
-} from 'heroui-native';
+} from 'evraui-native';
 import { useState, useMemo } from 'react';
 import { View } from 'react-native';
 
@@ -283,7 +283,7 @@ export default function TagGroupExample() {
 }
 ```
 
-更多示例见 [GitHub 仓库](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/tag-group.tsx>)。
+更多示例见 [GitHub 仓库](<https://github.com/ezhilselvan1109/evraui-native/blob/main/example/src/app/(home)/components/tag-group.tsx>)。
 
 ## API 参考
 
@@ -387,7 +387,7 @@ export default function TagGroupExample() {
 访问标签组根上下文，必须在 `TagGroup` 内使用。
 
 ```tsx
-import { useTagGroup } from 'heroui-native';
+import { useTagGroup } from 'evraui-native';
 
 const {
   selectedKeys,
@@ -419,7 +419,7 @@ const {
 访问单个标签上下文，必须在 `TagGroup.Item` 内使用。
 
 ```tsx
-import { useTagGroupItem } from 'heroui-native';
+import { useTagGroupItem } from 'evraui-native';
 
 const { id, isSelected, isDisabled, allowsRemoving } = useTagGroupItem();
 ```

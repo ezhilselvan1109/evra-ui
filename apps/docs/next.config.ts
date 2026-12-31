@@ -31,7 +31,7 @@ const machineOnlyPaths = [
 const noindexHeaders = [{key: "X-Robots-Tag", value: "noindex, nofollow"}];
 
 /**
- * heroui.com is served by the website app, which routes every path it doesn't own to this app
+ * evraui.com is served by the website app, which routes every path it doesn't own to this app
  * (Next.js multi-zones). Both apps would answer `/_next/*`, so this one serves its assets, and its
  * image optimizer, under its own prefix; Next rewrites `/docs-static/_next/*` back to `/_next/*`.
  * Keep it in sync with the matcher in `src/proxy.ts`.
@@ -44,7 +44,7 @@ const config: NextConfig = {
   experimental: {
     agentUpgrade: "latest",
     optimizePackageImports: [
-      "@heroui/react",
+      "@evraui/react",
       "@gravity-ui/icons",
       "@iconify/react",
       "motion",
@@ -138,7 +138,7 @@ const config: NextConfig = {
     ];
   },
   trailingSlash: false,
-  transpilePackages: ["@heroui/react", "@heroui/styles"],
+  transpilePackages: ["@evraui/react", "@evraui/styles"],
   typedRoutes: true,
   typescript: {
     ignoreBuildErrors: true,

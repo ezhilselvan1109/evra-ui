@@ -10,7 +10,7 @@ github:
   <span className="text-sm text-muted">2026 年 8 月 31 日</span>
 </div>
 
-HeroUI Native v1.0.9 重构了组件样式中字重的解析方式，修复了省略可选部件时 SearchField 的内边距问题，纠正了时长为零的 Toast 未自动关闭的行为，并恢复了 react-native-gesture-handler 3 下 Android 上 Select 与 Dialog 的滑动关闭。
+EvraUI Native v1.0.9 重构了组件样式中字重的解析方式，修复了省略可选部件时 SearchField 的内边距问题，纠正了时长为零的 Toast 未自动关闭的行为，并恢复了 react-native-gesture-handler 3 下 Android 上 Select 与 Dialog 的滑动关闭。
 
 ## 安装
 
@@ -19,28 +19,28 @@ HeroUI Native v1.0.9 重构了组件样式中字重的解析方式，修复了�
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i evraui-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add evraui-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add evraui-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add evraui-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **使用 AI 助手？** 直接提示「Hey Cursor，把 HeroUI Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [HeroUI Native MCP 服务器](/docs/native/getting-started/mcp-server)。
+  **使用 AI 助手？** 直接提示「Hey Cursor，把 EvraUI Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [EvraUI Native MCP 服务器](/docs/native/getting-started/mcp-server)。
 </Callout>
 
 ## 真机体验
@@ -72,7 +72,7 @@ toast.show({ label: 'Sticky', duration: 'persistent' });
 
 **迁移：** 如果你依赖旧行为，请将 `duration: 0` 替换为 `duration: 'persistent'`。
 
-**相关 PR：** [#471](https://github.com/heroui-inc/heroui-native/pull/471)
+**相关 PR：** [#471](https://github.com/ezhilselvan1109/evraui-native/pull/471)
 
 ### 使用自定义字体的应用必须定义 `--font-bold`
 
@@ -101,27 +101,27 @@ toast.show({ label: 'Sticky', duration: 'persistent' });
 
 **迁移：** 补上缺失的 `--font-bold` 变量，指向该字体族的 bold 字面。使用系统字体的应用无需任何修改，未定义任何 `--font-*` 变量时会自动恢复数值化字重。
 
-**相关 PR：** [#473](https://github.com/heroui-inc/heroui-native/pull/473)
+**相关 PR：** [#473](https://github.com/ezhilselvan1109/evraui-native/pull/473)
 
 ## 问题修复
 
 本版本包含以下问题的修复：
 
-- **[Issue #465](https://github.com/heroui-inc/heroui-native/issues/465)**：即使省略了 SearchIcon 与 ClearButton，`SearchField.Input` 仍会为它们预留左右内边距。现在只有在组合了对应复合部件时才会应用内边距。
-- **[Issue #444](https://github.com/heroui-inc/heroui-native/issues/444)**：在 react-native-gesture-handler 3 下的 Android 上，打开带滑动关闭的 Select 或 Dialog 会抛出异常，因为 Portal 内容在其原生祖先链中没有手势根节点。新增的内部 `PortalGestureRoot` 现在会包裹 Portal 对话框内容，使滑动关闭在 RNGH 3 的 Android 上正常工作。
+- **[Issue #465](https://github.com/ezhilselvan1109/evraui-native/issues/465)**：即使省略了 SearchIcon 与 ClearButton，`SearchField.Input` 仍会为它们预留左右内边距。现在只有在组合了对应复合部件时才会应用内边距。
+- **[Issue #444](https://github.com/ezhilselvan1109/evraui-native/issues/444)**：在 react-native-gesture-handler 3 下的 Android 上，打开带滑动关闭的 Select 或 Dialog 会抛出异常，因为 Portal 内容在其原生祖先链中没有手势根节点。新增的内部 `PortalGestureRoot` 现在会包裹 Portal 对话框内容，使滑动关闭在 RNGH 3 的 Android 上正常工作。
 - **LinkButton** 不再应用默认圆角（`rounded-none`），此前该圆角会在边缘裁切文本。
-- **[Issue #476](https://github.com/heroui-inc/heroui-native/issues/476)**：嵌套了 `Radio` 的 `RadioGroup.Item` 会向辅助技术暴露两个 `role="radio"` 节点。位于分组项内部时，嵌套的触发器现在会对辅助技术隐藏，因此每个选项只呈现单个 radio 节点。
-- **[Issue #467](https://github.com/heroui-inc/heroui-native/issues/467)**：使用 `content-fit` 或紧凑尺寸时，Select 触发器与选项的文本会被压缩。默认的 flex 样式改为 `flex-shrink: 1`，使文本既能贡献其固有宽度，又能在空间受限时收缩。
-- **[Issue #461](https://github.com/heroui-inc/heroui-native/issues/461)**：自定义字体解析重构后，使用系统字体的应用丢失了数值化字重。未定义任何 `--font-*` 变量时，字重现在会回退到数值化的 `font-weight`。
+- **[Issue #476](https://github.com/ezhilselvan1109/evraui-native/issues/476)**：嵌套了 `Radio` 的 `RadioGroup.Item` 会向辅助技术暴露两个 `role="radio"` 节点。位于分组项内部时，嵌套的触发器现在会对辅助技术隐藏，因此每个选项只呈现单个 radio 节点。
+- **[Issue #467](https://github.com/ezhilselvan1109/evraui-native/issues/467)**：使用 `content-fit` 或紧凑尺寸时，Select 触发器与选项的文本会被压缩。默认的 flex 样式改为 `flex-shrink: 1`，使文本既能贡献其固有宽度，又能在空间受限时收缩。
+- **[Issue #461](https://github.com/ezhilselvan1109/evraui-native/issues/461)**：自定义字体解析重构后，使用系统字体的应用丢失了数值化字重。未定义任何 `--font-*` 变量时，字重现在会回退到数值化的 `font-weight`。
 
 **相关 PR：**
 
-- [#481](https://github.com/heroui-inc/heroui-native/pull/481)
-- [#480](https://github.com/heroui-inc/heroui-native/pull/480)
-- [#474](https://github.com/heroui-inc/heroui-native/pull/474)
-- [#477](https://github.com/heroui-inc/heroui-native/pull/477)
-- [#468](https://github.com/heroui-inc/heroui-native/pull/468)
-- [#473](https://github.com/heroui-inc/heroui-native/pull/473)
+- [#481](https://github.com/ezhilselvan1109/evraui-native/pull/481)
+- [#480](https://github.com/ezhilselvan1109/evraui-native/pull/480)
+- [#474](https://github.com/ezhilselvan1109/evraui-native/pull/474)
+- [#477](https://github.com/ezhilselvan1109/evraui-native/pull/477)
+- [#468](https://github.com/ezhilselvan1109/evraui-native/pull/468)
+- [#473](https://github.com/ezhilselvan1109/evraui-native/pull/473)
 
 ## 更新的文档
 
@@ -135,7 +135,7 @@ toast.show({ label: 'Sticky', duration: 'persistent' });
 ## 链接
 
 - [组件文档](../components)
-- [GitHub 仓库](https://github.com/heroui-inc/heroui-native)
+- [GitHub 仓库](https://github.com/ezhilselvan1109/evraui-native)
 
 ## 贡献者
 

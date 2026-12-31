@@ -64,9 +64,9 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {toastVariants} from "@heroui/styles";
+export {toastVariants} from "@evraui/styles";
 
-export type {ToastVariants} from "@heroui/styles";
+export type {ToastVariants} from "@evraui/styles";
 
 /* -------------------------------------------------------------------------------------------------
  * Utilities
@@ -85,7 +85,7 @@ export {
 } from "./constants";
 
 export type {
-  HeroUIToastOptions,
+  EvraUIToastOptions,
   ToastContentValue,
   ToastPromiseOptions,
   ToastQueueOptions,

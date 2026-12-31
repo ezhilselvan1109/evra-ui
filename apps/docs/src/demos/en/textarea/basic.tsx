@@ -1,6 +1,6 @@
-import type {TextAreaProps} from "@heroui/react";
+import type {TextAreaProps} from "@evraui/react";
 
-import {TextArea} from "@heroui/react";
+import {TextArea} from "@evraui/react";
 
 export function Basic(props: TextAreaProps) {
   return (

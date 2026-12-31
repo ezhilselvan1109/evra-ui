@@ -16,7 +16,7 @@ links:
 ## 导入
 
 ```tsx
-import { Select } from 'heroui-native';
+import { Select } from 'evraui-native';
 ```
 
 ## 结构
@@ -380,7 +380,7 @@ const [isOpen, setIsOpen] = useState(false);
 ## 示例
 
 ```tsx
-import { Select, Separator } from 'heroui-native';
+import { Select, Separator } from 'evraui-native';
 import React, { useState } from 'react';
 
 type SelectOption = {
@@ -421,7 +421,7 @@ export default function SelectExample() {
 }
 ```
 
-更多示例见 [GitHub 仓库](https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/select.tsx)。
+更多示例见 [GitHub 仓库](https://github.com/ezhilselvan1109/evraui-native/blob/main/example/src/app/(home)/components/select.tsx)。
 
 ## API 参考
 
@@ -725,7 +725,7 @@ Select 打开时呈现弹层，关闭时收起弹层。以原生方式关闭弹�
 用于读取 Select 根上下文，返回状态与控制方法。
 
 ```tsx
-import { useSelect } from 'heroui-native';
+import { useSelect } from 'evraui-native';
 
 const {
   isOpen,
@@ -767,7 +767,7 @@ const {
 用于在自定义或复合子组件中读取 Select 动画相关共享值。
 
 ```tsx
-import { useSelectAnimation } from 'heroui-native';
+import { useSelectAnimation } from 'evraui-native';
 
 const { progress, isDragging, isGestureReleaseAnimationRunning } =
   useSelectAnimation();
@@ -795,7 +795,7 @@ const { progress, isDragging, isGestureReleaseAnimationRunning } =
 用于读取 Select Item 上下文，返回当前项的值与标签。
 
 ```tsx
-import { useSelectItem } from 'heroui-native';
+import { useSelectItem } from 'evraui-native';
 
 const { itemValue, label } = useSelectItem();
 ```

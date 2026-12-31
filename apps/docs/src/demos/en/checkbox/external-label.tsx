@@ -1,4 +1,4 @@
-import {Checkbox, Label} from "@heroui/react";
+import {Checkbox, Label} from "@evraui/react";
 
 export function ExternalLabel() {
   return (

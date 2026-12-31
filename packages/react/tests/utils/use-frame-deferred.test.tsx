@@ -1,4 +1,4 @@
-import {advanceTimersByTime, cleanup, render, screen} from "@heroui/testing/helpers";
+import {advanceTimersByTime, cleanup, render, screen} from "@evraui/testing/helpers";
 
 import {useFrameDeferred} from "@/utils/use-frame-deferred";
 

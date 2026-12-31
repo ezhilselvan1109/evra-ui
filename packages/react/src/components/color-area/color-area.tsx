@@ -1,9 +1,9 @@
 "use client";
 
-import type {ColorAreaVariants} from "@heroui/styles";
+import type {ColorAreaVariants} from "@evraui/styles";
 import type {CSSProperties, ComponentPropsWithRef} from "react";
 
-import {colorAreaVariants} from "@heroui/styles";
+import {colorAreaVariants} from "@evraui/styles";
 import React, {createContext, use} from "react";
 import {
   ColorArea as ColorAreaPrimitive,
@@ -52,7 +52,7 @@ const ColorAreaRoot = ({children, className, showDots, style, ...props}: ColorAr
   );
 };
 
-ColorAreaRoot.displayName = "HeroUI.ColorArea";
+ColorAreaRoot.displayName = "EvraUI.ColorArea";
 
 /* -------------------------------------------------------------------------------------------------
  * ColorArea Thumb
@@ -79,7 +79,7 @@ const ColorAreaThumb = ({className, style, ...props}: ColorAreaThumbProps) => {
   );
 };
 
-ColorAreaThumb.displayName = "HeroUI.ColorArea.Thumb";
+ColorAreaThumb.displayName = "EvraUI.ColorArea.Thumb";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

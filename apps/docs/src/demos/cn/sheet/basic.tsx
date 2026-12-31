@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Sheet} from "@heroui/react";
+import {Button, Sheet} from "@evraui/react";
 
 export function Basic() {
   return (

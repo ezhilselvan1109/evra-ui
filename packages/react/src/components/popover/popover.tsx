@@ -2,10 +2,10 @@
 
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
-import type {PopoverVariants} from "@heroui/styles";
+import type {PopoverVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 
-import {popoverVariants} from "@heroui/styles";
+import {popoverVariants} from "@evraui/styles";
 import React, {createContext, use} from "react";
 import {
   Dialog as DialogPrimitive,
@@ -57,7 +57,7 @@ const PopoverRoot = ({
   );
 };
 
-PopoverRoot.displayName = "HeroUI.Popover";
+PopoverRoot.displayName = "EvraUI.Popover";
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Content
@@ -114,7 +114,7 @@ const PopoverContent = ({
   );
 };
 
-PopoverContent.displayName = "HeroUI.Popover.Content";
+PopoverContent.displayName = "EvraUI.Popover.Content";
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Arrow
@@ -156,7 +156,7 @@ const PopoverArrow = ({children, className, ...props}: PopoverArrowProps) => {
   );
 };
 
-PopoverArrow.displayName = "HeroUI.Popover.Arrow";
+PopoverArrow.displayName = "EvraUI.Popover.Arrow";
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Dialog
@@ -179,7 +179,7 @@ const PopoverDialog = ({children, className, ...props}: PopoverDialogProps) => {
   );
 };
 
-PopoverDialog.displayName = "HeroUI.Popover.Dialog";
+PopoverDialog.displayName = "EvraUI.Popover.Dialog";
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Trigger
@@ -212,7 +212,7 @@ const PopoverTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-PopoverTrigger.displayName = "HeroUI.Popover.Trigger";
+PopoverTrigger.displayName = "EvraUI.Popover.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Heading
@@ -233,7 +233,7 @@ const PopoverHeading = ({children, className, ...props}: PopoverHeadingProps) =>
   );
 };
 
-PopoverHeading.displayName = "HeroUI.Popover.Heading";
+PopoverHeading.displayName = "EvraUI.Popover.Heading";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

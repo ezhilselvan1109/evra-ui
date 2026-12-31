@@ -1,6 +1,6 @@
 import type {ReactNode} from "react";
 
-import {ssrSmoke} from "@heroui/testing/helpers";
+import {ssrSmoke} from "@evraui/testing/helpers";
 import {CalendarDate} from "@internationalized/date";
 
 import {Calendar} from "@/components/calendar";

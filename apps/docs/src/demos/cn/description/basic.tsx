@@ -1,4 +1,4 @@
-import {Description, Input, Label} from "@heroui/react";
+import {Description, Input, Label} from "@evraui/react";
 
 export function Basic() {
   return (

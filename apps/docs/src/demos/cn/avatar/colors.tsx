@@ -1,4 +1,4 @@
-import {Avatar} from "@heroui/react";
+import {Avatar} from "@evraui/react";
 
 export function Colors() {
   return (

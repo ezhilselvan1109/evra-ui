@@ -9,7 +9,7 @@ import {
   SearchField,
   Sheet,
   Virtualizer,
-} from "@heroui/react";
+} from "@evraui/react";
 import {Icon} from "@iconify/react";
 import {useMemo, useState} from "react";
 

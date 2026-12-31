@@ -27,6 +27,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {errorMessageVariants} from "@heroui/styles";
+export {errorMessageVariants} from "@evraui/styles";
 
-export type {ErrorMessageVariants} from "@heroui/styles";
+export type {ErrorMessageVariants} from "@evraui/styles";

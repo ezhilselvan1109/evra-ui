@@ -16,7 +16,7 @@ links:
 ## Import
 
 ```tsx
-import { Select } from 'heroui-native';
+import { Select } from 'evraui-native';
 ```
 
 ## Anatomy
@@ -380,7 +380,7 @@ const [isOpen, setIsOpen] = useState(false);
 ## Example
 
 ```tsx
-import { Select, Separator } from 'heroui-native';
+import { Select, Separator } from 'evraui-native';
 import React, { useState } from 'react';
 
 type SelectOption = {
@@ -421,7 +421,7 @@ export default function SelectExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/select.tsx).
+You can find more examples in the [GitHub repository](https://github.com/ezhilselvan1109/evraui-native/blob/main/example/src/app/(home)/components/select.tsx).
 
 ## API Reference
 
@@ -725,7 +725,7 @@ When using a render function for `children`, the following props are provided:
 Hook to access the Select root context. Returns the select state and control functions.
 
 ```tsx
-import { useSelect } from 'heroui-native';
+import { useSelect } from 'evraui-native';
 
 const {
   isOpen,
@@ -767,7 +767,7 @@ const {
 Hook to access the Select animation state values within custom components or compound components.
 
 ```tsx
-import { useSelectAnimation } from 'heroui-native';
+import { useSelectAnimation } from 'evraui-native';
 
 const { progress, isDragging, isGestureReleaseAnimationRunning } =
   useSelectAnimation();
@@ -795,7 +795,7 @@ const { progress, isDragging, isGestureReleaseAnimationRunning } =
 Hook to access the Select Item context. Returns the item's value and label.
 
 ```tsx
-import { useSelectItem } from 'heroui-native';
+import { useSelectItem } from 'evraui-native';
 
 const { itemValue, label } = useSelectItem();
 ```

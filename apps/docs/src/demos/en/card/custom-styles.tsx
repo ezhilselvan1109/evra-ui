@@ -1,5 +1,5 @@
 import {Check, Star} from "@gravity-ui/icons";
-import {Button, Card} from "@heroui/react";
+import {Button, Card} from "@evraui/react";
 
 const PRO_FEATURES = [
   "Unlimited projects and collaborators",

@@ -1,4 +1,4 @@
-import {Label, ListBox, Select} from "@heroui/react";
+import {Label, ListBox, Select} from "@evraui/react";
 import React from "react";
 
 export function SelectDemo() {

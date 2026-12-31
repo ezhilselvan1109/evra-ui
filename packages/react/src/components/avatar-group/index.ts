@@ -35,6 +35,6 @@ export {AvatarGroupContext, AVATAR_GROUP_CHILD} from "./avatar-group";
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {avatarGroupVariants} from "@heroui/styles";
+export {avatarGroupVariants} from "@evraui/styles";
 
-export type {AvatarGroupVariants} from "@heroui/styles";
+export type {AvatarGroupVariants} from "@evraui/styles";

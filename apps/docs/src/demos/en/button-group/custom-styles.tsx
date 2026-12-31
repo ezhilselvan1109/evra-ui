@@ -1,5 +1,5 @@
 import {ChevronDown} from "@gravity-ui/icons";
-import {Button, ButtonGroup, Description, Dropdown, Label} from "@heroui/react";
+import {Button, ButtonGroup, Description, Dropdown, Label} from "@evraui/react";
 
 export function CustomStyles() {
   return (

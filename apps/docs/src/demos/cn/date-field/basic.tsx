@@ -1,8 +1,8 @@
 "use client";
 
-import type {DateFieldProps, DateValue} from "@heroui/react";
+import type {DateFieldProps, DateValue} from "@evraui/react";
 
-import {DateField, Label} from "@heroui/react";
+import {DateField, Label} from "@evraui/react";
 
 export function Basic(props: DateFieldProps<DateValue>) {
   return (

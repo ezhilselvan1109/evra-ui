@@ -18,7 +18,7 @@ This release adds 4 new components: [Calendar](/docs/components/calendar), [Rang
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/versions/beta-7-light@2x.jpg"
   darkSrc="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/versions/beta-7-dark@2x.jpg"
-  alt="HeroUI v3 Beta 7"
+  alt="EvraUI v3 Beta 7"
   href="/docs/changelog/v3-0-0-beta-7"
 />
 
@@ -29,28 +29,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm i @heroui/styles@beta @heroui/react@beta
+    npm i @evraui/styles@beta @evraui/react@beta
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm add @heroui/styles@beta @heroui/react@beta
+    pnpm add @evraui/styles@beta @evraui/react@beta
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn add @heroui/styles@beta @heroui/react@beta
+    yarn add @evraui/styles@beta @evraui/react@beta
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun add @heroui/styles@beta @heroui/react@beta
+    bun add @evraui/styles@beta @evraui/react@beta
     ```
   </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI MCP Server](/docs/ui-for-agents/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update EvraUI to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [EvraUI MCP Server](/docs/ui-for-agents/mcp-server).
 </Callout>
 
 ## What's New
@@ -136,11 +136,11 @@ Two date fields + popover range calendar.
 
 ### Switch.Content
 
-`Switch.Content` groups label and description next to the switch control ([#6240](https://github.com/heroui-inc/heroui/pull/6240)).
+`Switch.Content` groups label and description next to the switch control ([#6240](https://github.com/ezhilselvan1109/evraui/pull/6240)).
 
 **Before:**
 ```tsx
-import { Switch, Label, Description } from '@heroui/react';
+import { Switch, Label, Description } from '@evraui/react';
 
 <Switch>
   <Switch.Control>
@@ -155,7 +155,7 @@ import { Switch, Label, Description } from '@heroui/react';
 
 ### Tabs.Separator
 
-The [Tabs](/docs/components/tabs) component now includes an explicit `Tabs.Separator` sub-component for adding visual separator lines between tabs. This replaces the previous automatic CSS pseudo-element separator and the `hideSeparator` prop ([#6243](https://github.com/heroui-inc/heroui/pull/6243)).
+The [Tabs](/docs/components/tabs) component now includes an explicit `Tabs.Separator` sub-component for adding visual separator lines between tabs. This replaces the previous automatic CSS pseudo-element separator and the `hideSeparator` prop ([#6243](https://github.com/ezhilselvan1109/evraui/pull/6243)).
 
 Separators are now **opt-in**: add `<Tabs.Separator />` inside each `<Tabs.Tab>` where you want a separator line.
 
@@ -170,7 +170,7 @@ Separators are now **opt-in**: add `<Tabs.Separator />` inside each `<Tabs.Tab>`
 
 ### Breadcrumbs Fix
 
-Props passed to `Breadcrumbs.Item` are now forwarded to the underlying `Link` ([#6233](https://github.com/heroui-inc/heroui/pull/6233)).
+Props passed to `Breadcrumbs.Item` are now forwarded to the underlying `Link` ([#6233](https://github.com/ezhilselvan1109/evraui/pull/6233)).
 
 ## Style Fixes
 
@@ -190,7 +190,7 @@ Props passed to `Breadcrumbs.Item` are now forwarded to the underlying `Link` ([
 
 ### Tabs: `hideSeparator` Prop Removed
 
-The `hideSeparator` prop has been removed from the Tabs component. Separators are now **opt-in** using the new `<Tabs.Separator />` sub-component instead of being automatically generated via CSS pseudo-elements ([#6243](https://github.com/heroui-inc/heroui/pull/6243)).
+The `hideSeparator` prop has been removed from the Tabs component. Separators are now **opt-in** using the new `<Tabs.Separator />` sub-component instead of being automatically generated via CSS pseudo-elements ([#6243](https://github.com/ezhilselvan1109/evraui/pull/6243)).
 
 **Before:**
 ```tsx
@@ -220,13 +220,13 @@ The `hideSeparator` prop has been removed from the Tabs component. Separators ar
 
 ### Field Sub-Component API Changes
 
-`DateInputGroup` and `ColorInputGroup` are no longer exported directly from `@heroui/react`. Their sub-components have been consolidated under their respective field components (`DateField`, `TimeField`, `ColorField`).
+`DateInputGroup` and `ColorInputGroup` are no longer exported directly from `@evraui/react`. Their sub-components have been consolidated under their respective field components (`DateField`, `TimeField`, `ColorField`).
 
 #### DateField Changes
 
 **Before:**
 ```tsx
-import {DateField, Label, DateInputGroup, Description} from '@heroui/react';
+import {DateField, Label, DateInputGroup, Description} from '@evraui/react';
 
 <DateField>
   <Label>Date</Label>
@@ -243,7 +243,7 @@ import {DateField, Label, DateInputGroup, Description} from '@heroui/react';
 
 **After:**
 ```tsx
-import {DateField, Label, Description} from '@heroui/react';
+import {DateField, Label, Description} from '@evraui/react';
 
 <DateField>
   <Label>Date</Label>
@@ -282,7 +282,7 @@ Same pattern as DateField:
 **Usage:**
 
 ```tsx
-import {ColorField, Label, ColorInputGroup, ColorSwatch} from '@heroui/react';
+import {ColorField, Label, ColorInputGroup, ColorSwatch} from '@evraui/react';
 
 <ColorField>
   <Label>Color</Label>
@@ -297,7 +297,7 @@ import {ColorField, Label, ColorInputGroup, ColorSwatch} from '@heroui/react';
 
 **After:**
 ```tsx
-import {ColorField, Label, ColorSwatch} from '@heroui/react';
+import {ColorField, Label, ColorSwatch} from '@evraui/react';
 
 <ColorField>
   <Label>Color</Label>
@@ -315,9 +315,9 @@ import {ColorField, Label, ColorSwatch} from '@heroui/react';
 ## Links
 
 - [Component Documentation](/docs/react/components)
-- [Design System - Figma Kit V3](https://www.figma.com/community/file/1546526812159103429/heroui-figma-kit-v3)
-- [GitHub Repository](https://github.com/heroui-inc/heroui)
-- [GitHub PR #6237](https://github.com/heroui-inc/heroui/pull/6237)
+- [Design System - Figma Kit V3](https://www.figma.com/community/file/1546526812159103429/evraui-figma-kit-v3)
+- [GitHub Repository](https://github.com/ezhilselvan1109/evraui)
+- [GitHub PR #6237](https://github.com/ezhilselvan1109/evraui/pull/6237)
 
 ## Contributors
 

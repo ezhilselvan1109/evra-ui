@@ -1,6 +1,6 @@
 "use client";
 
-import {Typography} from "@heroui/react";
+import {Typography} from "@evraui/react";
 
 export const RenderProps = () => {
   return (
@@ -22,7 +22,7 @@ export const RenderProps = () => {
           </p>
         )}
       >
-        render prop 可为元素添加属性或行为，同时保留 HeroUI 的 props 与样式。请返回与 type
+        render prop 可为元素添加属性或行为，同时保留 EvraUI 的 props 与样式。请返回与 type
         相匹配的元素，例如 type=&quot;h1&quot; 对应 h1，正文对应 p。
       </Typography>
     </div>

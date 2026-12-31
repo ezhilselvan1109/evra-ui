@@ -30,6 +30,6 @@ export type {
   TypographyRootProps as TypographyProps,
 } from "./typography";
 
-export {typographyVariants} from "@heroui/styles";
+export {typographyVariants} from "@evraui/styles";
 
-export type {TypographyVariants} from "@heroui/styles";
+export type {TypographyVariants} from "@evraui/styles";

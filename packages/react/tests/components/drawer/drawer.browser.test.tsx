@@ -1,5 +1,5 @@
-import {render} from "@heroui/testing/browser";
-import {isDocumentScrollLocked} from "@heroui/testing/helpers";
+import {render} from "@evraui/testing/browser";
+import {isDocumentScrollLocked} from "@evraui/testing/helpers";
 import {page, userEvent} from "vitest/browser";
 
 import {DrawerFixture} from "./fixtures";
@@ -38,7 +38,7 @@ describe("Drawer (browser)", () => {
     await page.getByRole("button", {name: "Open Drawer"}).click();
     await new Promise((resolve) => setTimeout(resolve, 300));
 
-    expect(names).toContain("heroui-drawer-enter-bottom");
+    expect(names).toContain("evraui-drawer-enter-bottom");
 
     const dialog = page.getByRole("dialog").element() as HTMLElement;
 

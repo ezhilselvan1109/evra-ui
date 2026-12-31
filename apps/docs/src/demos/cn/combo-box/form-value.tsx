@@ -9,7 +9,7 @@ import {
   Input,
   Label,
   ListBox,
-} from "@heroui/react";
+} from "@evraui/react";
 import {useState} from "react";
 
 const animals = [

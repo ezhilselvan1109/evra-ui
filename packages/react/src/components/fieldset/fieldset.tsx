@@ -3,7 +3,7 @@
 import type {DOMRenderProps} from "../../utils/dom";
 import type {ReactNode} from "react";
 
-import {fieldsetVariants} from "@heroui/styles";
+import {fieldsetVariants} from "@evraui/styles";
 import React, {createContext, use} from "react";
 import {
   ButtonContext,
@@ -96,7 +96,7 @@ const FieldsetRoot = <E extends keyof React.JSX.IntrinsicElements = "fieldset">(
   );
 };
 
-FieldsetRoot.displayName = "HeroUI.Fieldset";
+FieldsetRoot.displayName = "EvraUI.Fieldset";
 
 /* -------------------------------------------------------------------------------------------------
  * Fieldset Legend
@@ -123,7 +123,7 @@ const FieldsetLegend = <E extends keyof React.JSX.IntrinsicElements = "legend">(
   );
 };
 
-FieldsetLegend.displayName = "HeroUI.Fieldset.Legend";
+FieldsetLegend.displayName = "EvraUI.Fieldset.Legend";
 
 /* -------------------------------------------------------------------------------------------------
  * Field Group
@@ -150,7 +150,7 @@ const FieldGroup = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-FieldGroup.displayName = "HeroUI.Fieldset.Group";
+FieldGroup.displayName = "EvraUI.Fieldset.Group";
 
 /* -------------------------------------------------------------------------------------------------
  * Field Actions
@@ -181,7 +181,7 @@ const FieldsetActions = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-FieldsetActions.displayName = "HeroUI.Fieldset.Actions";
+FieldsetActions.displayName = "EvraUI.Fieldset.Actions";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

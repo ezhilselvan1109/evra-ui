@@ -1,39 +1,39 @@
-# @heroui/styles
+# @evraui/styles
 
-The core HeroUI styles package containing CSS files for components, themes, and utilities. This package provides the foundation for HeroUI's design system using Tailwind CSS v4 and is framework-agnostic.
+The core EvraUI styles package containing CSS files for components, themes, and utilities. This package provides the foundation for EvraUI's design system using Tailwind CSS v4 and is framework-agnostic.
 
 ## Documentation
 
-It's the [heroui.com](https://heroui.com) website for the latest version of HeroUI.
+It's the [evraui.com](https://evraui.com) website for the latest version of EvraUI.
 
-- **Latest (v3)**: [https://heroui.com](https://heroui.com)
-- **v2**: [https://v2.heroui.com](https://v2.heroui.com)
+- **Latest (v3)**: [https://evraui.com](https://evraui.com)
+- **v2**: [https://v2.evraui.com](https://v2.evraui.com)
 
 ## Installation
 
 ```bash
-npm install @heroui/styles
+npm install @evraui/styles
 # or
-pnpm add @heroui/styles
+pnpm add @evraui/styles
 # or
-yarn add @heroui/styles
+yarn add @evraui/styles
 ```
 
 ## Usage
 
 ### Basic Setup
 
-Import the HeroUI styles in your main CSS file:
+Import the EvraUI styles in your main CSS file:
 
 ```css
-@import "@heroui/styles";
+@import "@evraui/styles";
 ```
 
 This will import:
 
 - Tailwind CSS base styles
-- HeroUI component styles
-- HeroUI utilities
+- EvraUI component styles
+- EvraUI utilities
 - Default theme variables
 - Animation utilities from tw-animate-css
 
@@ -42,7 +42,7 @@ This will import:
 The package exports CSS files organized into:
 
 ```
-@heroui/styles/
+@evraui/styles/
 ├── index.css          # Main entry point
 ├── base/              # Base styles and CSS variables
 │   ├── base.css       # Layout tokens, typography
@@ -74,13 +74,13 @@ alongside the theme, then add only the components you need:
 @import "tailwindcss";
 
 /* Required prelude — component CSS depends on these */
-@import "@heroui/styles/utilities";
-@import "@heroui/styles/variants";
-@import "@heroui/styles/themes/default" layer(theme);
+@import "@evraui/styles/utilities";
+@import "@evraui/styles/variants";
+@import "@evraui/styles/themes/default" layer(theme);
 
 /* Only the components you use */
-@import "@heroui/styles/components/button.css" layer(components);
-@import "@heroui/styles/components/chip.css" layer(components);
+@import "@evraui/styles/components/button.css" layer(components);
+@import "@evraui/styles/components/chip.css" layer(components);
 ```
 
 ### Component Classes
@@ -254,11 +254,11 @@ The theme also provides calculated variables for hover states, soft colors, and 
 The package provides:
 
 - `index.css`: Main unminified CSS file
-- `heroui.min.css`: Minified production-ready CSS (generated during build)
+- `evraui.min.css`: Minified production-ready CSS (generated during build)
 
 ## Framework Integration
 
-This package is designed to work with any framework. For React-specific components, use `@heroui/react` which builds on top of these core styles.
+This package is designed to work with any framework. For React-specific components, use `@evraui/react` which builds on top of these core styles.
 
 ## License
 

@@ -1,4 +1,4 @@
-import {Typography} from "@heroui/react";
+import {Typography} from "@evraui/react";
 
 export const Primitives = () => {
   return (

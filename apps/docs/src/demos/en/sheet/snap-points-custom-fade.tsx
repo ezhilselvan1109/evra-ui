@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Sheet} from "@heroui/react";
+import {Button, Sheet} from "@evraui/react";
 
 const fadeSnapPoints = ["150px", "300px", "450px"];
 

@@ -2,7 +2,7 @@
 
 import type {CalendarDate} from "@internationalized/date";
 
-import {Button, ButtonGroup, Calendar, Description} from "@heroui/react";
+import {Button, ButtonGroup, Calendar, Description} from "@evraui/react";
 import {
   getLocalTimeZone,
   parseDate,

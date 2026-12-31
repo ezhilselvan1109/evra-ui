@@ -1,5 +1,5 @@
 import {CircleDollar} from "@gravity-ui/icons";
-import {Card, Link} from "@heroui/react";
+import {Card, Link} from "@evraui/react";
 
 export function Default() {
   return (
@@ -16,7 +16,7 @@ export function Default() {
         <Link
           aria-label="Go to Acme Creator Hub (opens in new tab)"
           className="text-sm"
-          href="https://heroui.com"
+          href="https://evraui.com"
           rel="noopener noreferrer"
           target="_blank"
         >

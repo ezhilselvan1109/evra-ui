@@ -1,6 +1,6 @@
 "use client";
 
-import {ComboBox, Input, Label, ListBox} from "@heroui/react";
+import {ComboBox, Input, Label, ListBox} from "@evraui/react";
 
 const animals = [
   {id: "aardvark", name: "土豚"},

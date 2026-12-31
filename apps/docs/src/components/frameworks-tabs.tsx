@@ -1,11 +1,11 @@
 "use client";
 
 import type {Framework} from "@/hooks/use-current-framework";
-import type {Key} from "@heroui/react";
+import type {Key} from "@evraui/react";
 import type {Route} from "next";
 
 import {Globe, Smartphone} from "@gravity-ui/icons";
-import {Tabs} from "@heroui/react";
+import {Tabs} from "@evraui/react";
 import {useTreeContext} from "fumadocs-ui/contexts/tree";
 import {usePathname, useRouter} from "next/navigation";
 import {useCallback, useEffect, useRef, useState} from "react";

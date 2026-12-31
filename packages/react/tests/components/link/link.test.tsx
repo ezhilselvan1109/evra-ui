@@ -1,4 +1,4 @@
-import {render, screen, setupUser} from "@heroui/testing/helpers";
+import {render, screen, setupUser} from "@evraui/testing/helpers";
 
 import {Link} from "@/components/link";
 
@@ -10,12 +10,12 @@ describe("Link", () => {
   });
 
   it("renders with role, accessible name, and href", () => {
-    render(<Link href="https://heroui.com">HeroUI</Link>);
+    render(<Link href="https://evraui.com">EvraUI</Link>);
 
-    const link = screen.getByRole("link", {name: "HeroUI"});
+    const link = screen.getByRole("link", {name: "EvraUI"});
 
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute("href", "https://heroui.com");
+    expect(link).toHaveAttribute("href", "https://evraui.com");
   });
 
   it("exposes BEM block and data-slot", () => {
@@ -103,8 +103,8 @@ describe("Link", () => {
   describe("Link.Icon", () => {
     it("exposes data-slot when composed", () => {
       render(
-        <Link href="https://heroui.com">
-          HeroUI
+        <Link href="https://evraui.com">
+          EvraUI
           <Link.Icon />
         </Link>,
       );
@@ -118,8 +118,8 @@ describe("Link", () => {
 
     it("supports custom icon children without default icon marker", () => {
       render(
-        <Link href="https://heroui.com">
-          HeroUI
+        <Link href="https://evraui.com">
+          EvraUI
           <Link.Icon>
             <span data-testid="custom-icon">→</span>
           </Link.Icon>

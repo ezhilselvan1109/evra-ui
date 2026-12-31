@@ -1,8 +1,8 @@
 "use client";
 
-import type {ScrollShadowVisibility} from "@heroui/react";
+import type {ScrollShadowVisibility} from "@evraui/react";
 
-import {Card, ScrollShadow} from "@heroui/react";
+import {Card, ScrollShadow} from "@evraui/react";
 import {useState} from "react";
 
 const images = [

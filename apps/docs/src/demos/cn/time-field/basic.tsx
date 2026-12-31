@@ -1,8 +1,8 @@
 "use client";
 
-import type {TimeFieldProps, TimeValue} from "@heroui/react";
+import type {TimeFieldProps, TimeValue} from "@evraui/react";
 
-import {Label, TimeField} from "@heroui/react";
+import {Label, TimeField} from "@evraui/react";
 
 export function Basic(props: TimeFieldProps<TimeValue>) {
   return (

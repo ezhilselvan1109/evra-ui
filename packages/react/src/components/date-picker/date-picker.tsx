@@ -2,11 +2,11 @@
 
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
-import type {DatePickerVariants} from "@heroui/styles";
+import type {DatePickerVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {DateValue} from "react-aria-components/Calendar";
 
-import {datePickerVariants} from "@heroui/styles";
+import {datePickerVariants} from "@evraui/styles";
 import React, {createContext, use, useEffect, useRef} from "react";
 import {mergeRefs} from "react-aria/mergeRefs";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
@@ -100,7 +100,7 @@ const DatePickerRoot = <T extends DateValue>({
   );
 };
 
-DatePickerRoot.displayName = "HeroUI.DatePicker";
+DatePickerRoot.displayName = "EvraUI.DatePicker";
 
 /* -------------------------------------------------------------------------------------------------
  * DatePicker Trigger
@@ -133,7 +133,7 @@ const DatePickerTrigger = ({children, className, ref, ...props}: DatePickerTrigg
   );
 };
 
-DatePickerTrigger.displayName = "HeroUI.DatePicker.Trigger";
+DatePickerTrigger.displayName = "EvraUI.DatePicker.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * DatePicker Trigger Indicator
@@ -165,7 +165,7 @@ const DatePickerTriggerIndicator = <E extends keyof React.JSX.IntrinsicElements 
   );
 };
 
-DatePickerTriggerIndicator.displayName = "HeroUI.DatePicker.TriggerIndicator";
+DatePickerTriggerIndicator.displayName = "EvraUI.DatePicker.TriggerIndicator";
 
 /* -------------------------------------------------------------------------------------------------
  * DatePicker Popover
@@ -231,7 +231,7 @@ const DatePickerPopover = ({
   );
 };
 
-DatePickerPopover.displayName = "HeroUI.DatePicker.Popover";
+DatePickerPopover.displayName = "EvraUI.DatePicker.Popover";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

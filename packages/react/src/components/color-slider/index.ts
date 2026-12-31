@@ -48,6 +48,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {colorSliderVariants} from "@heroui/styles";
+export {colorSliderVariants} from "@evraui/styles";
 
-export type {ColorSliderVariants} from "@heroui/styles";
+export type {ColorSliderVariants} from "@evraui/styles";

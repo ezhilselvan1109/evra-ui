@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /* eslint-disable no-console */
 /**
- * Builds `docs/`: the Markdown docs that ship inside `@heroui/react`.
+ * Builds `docs/`: the Markdown docs that ship inside `@evraui/react`.
  *
- * Coding agents read them from `node_modules/@heroui/react/docs/`, so what they read always
+ * Coding agents read them from `node_modules/@evraui/react/docs/`, so what they read always
  * matches the installed version. The content comes from the docs site's MDX (English, React),
  * with each live demo replaced by its source code.
  */
@@ -19,7 +19,7 @@ const contentDir = path.join(docsAppDir, "content/docs/en/react");
 const demosDir = path.join(docsAppDir, "src/demos");
 const outDir = path.join(rootDir, "docs");
 
-const SITE_URL = "https://heroui.com";
+const SITE_URL = "https://evraui.com";
 
 /** Docs-site widgets that carry no information in Markdown. */
 const WIDGET_TAGS =
@@ -290,7 +290,7 @@ async function renderPage(page, context) {
   const hold = (block) => {
     blocks.push(block);
 
-    return `@@HEROUI_BLOCK_${blocks.length - 1}@@`;
+    return `@@EVRAUI_BLOCK_${blocks.length - 1}@@`;
   };
 
   let content = body
@@ -334,7 +334,7 @@ async function renderPage(page, context) {
   });
 
   content = toMarkdown(content, createLinkRewriter(context.pages, page.kind));
-  content = content.replace(/@@HEROUI_BLOCK_(\d+)@@/g, (_match, index) => blocks[Number(index)]);
+  content = content.replace(/@@EVRAUI_BLOCK_(\d+)@@/g, (_match, index) => blocks[Number(index)]);
   content = content.replace(CODE_ANNOTATIONS, "");
   content = content.replace(/\n{3,}/g, "\n\n").trim();
 
@@ -344,11 +344,11 @@ async function renderPage(page, context) {
 
   if (data.links?.source) {
     facts.push(
-      `Source: https://github.com/heroui-inc/heroui/blob/v${context.version}/packages/react/src/components/${data.links.source}`,
+      `Source: https://github.com/ezhilselvan1109/evraui/blob/v${context.version}/packages/react/src/components/${data.links.source}`,
     );
   }
   if (data.links?.styles) {
-    facts.push(`Styles: \`@heroui/styles/components/${data.links.styles}\``);
+    facts.push(`Styles: \`@evraui/styles/components/${data.links.styles}\``);
   }
   if (data.links?.rac) {
     facts.push(`React Aria: https://react-spectrum.adobe.com/react-aria/${data.links.rac}.html`);
@@ -379,21 +379,21 @@ function renderIndex(pages, version) {
   };
 
   const lines = [
-    "# HeroUI v3 (React)",
+    "# EvraUI v3 (React)",
     "",
-    `> Docs for @heroui/react ${version}. These files ship inside the package, so they match the version installed in this project. Paths are relative to this file. Read the page for a component before you use it; do not rely on HeroUI v2 knowledge.`,
+    `> Docs for @evraui/react ${version}. These files ship inside the package, so they match the version installed in this project. Paths are relative to this file. Read the page for a component before you use it; do not rely on EvraUI v2 knowledge.`,
     "",
     "## Rules that always apply",
     "",
-    "- v3 has no provider. Do not add `HeroUIProvider`, `framer-motion`, or `@heroui/theme`.",
+    "- v3 has no provider. Do not add `EvraUIProvider`, `framer-motion`, or `@evraui/theme`.",
     "- Components are compound: `<Card><Card.Header>…</Card.Header></Card>`, not flat props.",
-    '- Styles come from `@heroui/styles`. In the app\'s CSS, `@import "tailwindcss";` goes first, then `@import "@heroui/styles";`.',
+    '- Styles come from `@evraui/styles`. In the app\'s CSS, `@import "tailwindcss";` goes first, then `@import "@evraui/styles";`.',
     "- Labels, descriptions, and errors are shared parts: `Label`, `Description`, `FieldError`.",
     "- Style with Tailwind classes on `className`, or globally through the component's BEM classes and CSS variables. Never patch `node_modules`.",
     "",
     "## Where to go",
     "",
-    route("Set up HeroUI in a project", "guides", ["quick-start", "frameworks", "cli"]),
+    route("Set up EvraUI in a project", "guides", ["quick-start", "frameworks", "cli"]),
     route("Build a screen", "guides", ["composition", "styling"]),
     route("Change colors, radius, fonts, or build a whole theme", "guides", [
       "theming-for-agents",
@@ -403,7 +403,7 @@ function renderIndex(pages, version) {
     ]),
     route("Restyle one component everywhere", "guides", ["theming-for-agents", "styling"]),
     route("Add motion", "guides", ["animation"]),
-    route("Give a coding agent more HeroUI context", "guides", [
+    route("Give a coding agent more EvraUI context", "guides", [
       "agent-skills",
       "mcp-server",
       "agents-md",

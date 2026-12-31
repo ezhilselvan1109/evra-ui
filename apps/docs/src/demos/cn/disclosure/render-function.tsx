@@ -1,7 +1,7 @@
 "use client";
 
 import {QrCode} from "@gravity-ui/icons";
-import {Button, Disclosure} from "@heroui/react";
+import {Button, Disclosure} from "@evraui/react";
 import {Icon} from "@iconify/react";
 import React from "react";
 
@@ -18,14 +18,14 @@ export function RenderFunction() {
         <Disclosure.Heading>
           <Button slot="trigger" variant="secondary">
             <QrCode />
-            预览 HeroUI Native
+            预览 EvraUI Native
             <Disclosure.Indicator />
           </Button>
         </Disclosure.Heading>
         <Disclosure.Content render={(props) => <div data-custom="bar" {...props} />}>
           <Disclosure.Body className="flex flex-col items-center rounded-3xl bg-surface p-4 text-center shadow-surface">
             <p className="text-sm text-muted">
-              使用手机相机扫描此二维码，即可预览 HeroUI Native 组件。
+              使用手机相机扫描此二维码，即可预览 EvraUI Native 组件。
             </p>
             <img
               alt="Expo Go 二维码"

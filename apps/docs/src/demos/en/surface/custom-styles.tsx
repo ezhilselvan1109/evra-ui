@@ -1,4 +1,4 @@
-import {Surface} from "@heroui/react";
+import {Surface} from "@evraui/react";
 
 export function CustomStyles() {
   return (

@@ -14,7 +14,7 @@ Seven new components: [Drawer](/docs/components/drawer), [ToggleButton](/docs/co
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/versions/rc-1-light@2x.jpg"
   darkSrc="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/versions/rc-1-dark@2x.jpg"
-  alt="HeroUI v3 RC 1"
+  alt="EvraUI v3 RC 1"
   href="/docs/changelog/v3-0-0-rc-1"
 />
 
@@ -25,28 +25,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm i @heroui/styles@rc @heroui/react@rc
+    npm i @evraui/styles@rc @evraui/react@rc
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm add @heroui/styles@rc @heroui/react@rc
+    pnpm add @evraui/styles@rc @evraui/react@rc
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn add @heroui/styles@rc @heroui/react@rc
+    yarn add @evraui/styles@rc @evraui/react@rc
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun add @heroui/styles@rc @heroui/react@rc
+    bun add @evraui/styles@rc @evraui/react@rc
     ```
   </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI MCP Server](/docs/ui-for-agents/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update EvraUI to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [EvraUI MCP Server](/docs/ui-for-agents/mcp-server).
 </Callout>
 
 ## What's New
@@ -183,7 +183,7 @@ New `ButtonGroup.Separator` sub-component adds an explicit visual divider betwee
 
 ### Table & ListBox Virtualization
 
-Table and ListBox now support virtualization via React Aria's `Virtualizer` for large datasets. `Virtualizer`, `TableLayout`, and `ListLayout` are re-exported from `@heroui/react`.
+Table and ListBox now support virtualization via React Aria's `Virtualizer` for large datasets. `Virtualizer`, `TableLayout`, and `ListLayout` are re-exported from `@evraui/react`.
 
 <ComponentPreview
   name="table-virtualization"
@@ -203,14 +203,14 @@ Focus rings on grouped buttons now use `ring-inset` so they stay within button b
 
 ### Granular Component Imports
 
-`@heroui/react` now supports per-component subpath entrypoints for more explicit imports ([#6301](https://github.com/heroui-inc/heroui/pull/6301)):
+`@evraui/react` now supports per-component subpath entrypoints for more explicit imports ([#6301](https://github.com/ezhilselvan1109/evraui/pull/6301)):
 
 ```tsx
 // Before: root entrypoint
-import { Button } from "@heroui/react";
+import { Button } from "@evraui/react";
 
 // After: granular subpath import
-import { Button } from "@heroui/react/button";
+import { Button } from "@evraui/react/button";
 ```
 
 ## Dependencies
@@ -229,17 +229,17 @@ Upgraded `react-aria-components` from v1.15.1 to v1.16.0 and related packages:
 
 ## Bug Fixes
 
-- **InputGroup**: Focus styles now trigger only when the actual input/textarea is focused (`:has([data-slot]:focus)`) instead of any focusable child via `:focus-within` ([#6274](https://github.com/heroui-inc/heroui/pull/6274))
-- **Avatar**: Fallback element inherits `border-radius` from the parent instead of hardcoding `rounded-full`, so `className` overrides apply correctly ([#6300](https://github.com/heroui-inc/heroui/pull/6300))
-- **Modal & AlertDialog**: Backdrop click events no longer propagate through portals to parent elements ([#6297](https://github.com/heroui-inc/heroui/pull/6297))
-- **Table**: Fixed header rounding and background color bleeding in Firefox ([#6298](https://github.com/heroui-inc/heroui/pull/6298))
+- **InputGroup**: Focus styles now trigger only when the actual input/textarea is focused (`:has([data-slot]:focus)`) instead of any focusable child via `:focus-within` ([#6274](https://github.com/ezhilselvan1109/evraui/pull/6274))
+- **Avatar**: Fallback element inherits `border-radius` from the parent instead of hardcoding `rounded-full`, so `className` overrides apply correctly ([#6300](https://github.com/ezhilselvan1109/evraui/pull/6300))
+- **Modal & AlertDialog**: Backdrop click events no longer propagate through portals to parent elements ([#6297](https://github.com/ezhilselvan1109/evraui/pull/6297))
+- **Table**: Fixed header rounding and background color bleeding in Firefox ([#6298](https://github.com/ezhilselvan1109/evraui/pull/6298))
 
 ## Links
 
 - [Component Docs](/docs/react/components)
-- [Figma Kit V3](https://www.figma.com/community/file/1546526812159103429/heroui-figma-kit-v3)
-- [GitHub Repository](https://github.com/heroui-inc/heroui)
-- [GitHub PR #6285](https://github.com/heroui-inc/heroui/pull/6285)
+- [Figma Kit V3](https://www.figma.com/community/file/1546526812159103429/evraui-figma-kit-v3)
+- [GitHub Repository](https://github.com/ezhilselvan1109/evraui)
+- [GitHub PR #6285](https://github.com/ezhilselvan1109/evraui/pull/6285)
 
 ## Contributors
 

@@ -1,4 +1,4 @@
-import {Button} from "@heroui/react";
+import {Button} from "@evraui/react";
 
 export function Sizes() {
   return (

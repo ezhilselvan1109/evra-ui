@@ -162,8 +162,8 @@ export async function getRedirects(): Promise<Redirect[]> {
   // project domain configuration, which must route `www` to this deployment for
   // the application-level permanent status to take effect.
   redirects.push({
-    destination: "https://heroui.com/:path*",
-    has: [{type: "host", value: "www.heroui.com"}],
+    destination: "https://evraui.com/:path*",
+    has: [{type: "host", value: "www.evraui.com"}],
     permanent: true,
     source: "/:path*",
   });
@@ -175,9 +175,9 @@ export async function getRedirects(): Promise<Redirect[]> {
     source: "/en",
   });
 
-  // HeroUI Agents product page lives on heroui.pro. Docs and npm still link to
-  // heroui.com/agents, so send those legacy paths to the live product URL.
-  const agentsProductUrl = "https://heroui.pro/agents";
+  // EvraUI Agents product page lives on evraui.pro. Docs and npm still link to
+  // evraui.com/agents, so send those legacy paths to the live product URL.
+  const agentsProductUrl = "https://evraui.pro/agents";
 
   redirects.push(
     {
@@ -453,7 +453,7 @@ export async function getRedirects(): Promise<Redirect[]> {
       },
       {
         destination: "/docs/react/migration",
-        source: "/docs/guide/nextui-to-heroui",
+        source: "/docs/guide/nextui-to-evraui",
       },
     ]),
     ...localizedDocsRedirect(

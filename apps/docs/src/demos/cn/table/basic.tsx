@@ -1,4 +1,4 @@
-import {Table} from "@heroui/react";
+import {Table} from "@evraui/react";
 
 export function Basic() {
   return (

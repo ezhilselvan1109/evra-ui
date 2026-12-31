@@ -1,10 +1,10 @@
 "use client";
 
 import type {ImageLoadingStatus} from "../../utils/use-image-loading-status";
-import type {AvatarVariants} from "@heroui/styles";
+import type {AvatarVariants} from "@evraui/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {avatarVariants} from "@heroui/styles";
+import {avatarVariants} from "@evraui/styles";
 import React, {createContext, use} from "react";
 
 import {useIsomorphicLayoutEffect} from "../../hooks/use-isomorphic-layout-effect";
@@ -76,7 +76,7 @@ const AvatarRoot = ({
   );
 };
 
-AvatarRoot.displayName = "HeroUI.Avatar";
+AvatarRoot.displayName = "EvraUI.Avatar";
 
 /* -------------------------------------------------------------------------------------------------
  * Avatar Image
@@ -131,7 +131,7 @@ const AvatarImage = ({
   );
 };
 
-AvatarImage.displayName = "HeroUI.Avatar.Image";
+AvatarImage.displayName = "EvraUI.Avatar.Image";
 
 /* -------------------------------------------------------------------------------------------------
  * Avatar Fallback
@@ -169,7 +169,7 @@ const AvatarFallback = ({asChild, className, color, delayMs, ...props}: AvatarFa
   );
 };
 
-AvatarFallback.displayName = "HeroUI.Avatar.Fallback";
+AvatarFallback.displayName = "EvraUI.Avatar.Fallback";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

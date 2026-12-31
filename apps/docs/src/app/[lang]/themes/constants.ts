@@ -39,14 +39,14 @@ export type TabLabel = (typeof tabLabels)[number];
 
 export const tabs = tabLabels.map((label) => ({disabled: false, label}));
 
-export const HEROUI_PRO_URL = env.NEXT_PUBLIC_PRO_URL ?? "https://heroui.pro";
+export const EVRAUI_PRO_URL = env.NEXT_PUBLIC_PRO_URL ?? "https://evraui.pro";
 
 export const iframeTabs: Record<string, string> = {
-  chat: `${HEROUI_PRO_URL}/templates/chat`,
-  crm: `${HEROUI_PRO_URL}/templates/crm`,
-  dashboard: `${HEROUI_PRO_URL}/templates/dashboard`,
-  finances: `${HEROUI_PRO_URL}/templates/finances`,
-  mail: `${HEROUI_PRO_URL}/templates/email`,
+  chat: `${EVRAUI_PRO_URL}/templates/chat`,
+  crm: `${EVRAUI_PRO_URL}/templates/crm`,
+  dashboard: `${EVRAUI_PRO_URL}/templates/dashboard`,
+  finances: `${EVRAUI_PRO_URL}/templates/finances`,
+  mail: `${EVRAUI_PRO_URL}/templates/email`,
 };
 
 /**

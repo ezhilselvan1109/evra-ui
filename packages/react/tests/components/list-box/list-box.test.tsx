@@ -1,6 +1,6 @@
 import type {Key, Selection} from "react-aria-components";
 
-import {User, render, screen} from "@heroui/testing/helpers";
+import {User, render, screen} from "@evraui/testing/helpers";
 
 import {Header} from "@/components/header";
 import {Label} from "@/components/label";
