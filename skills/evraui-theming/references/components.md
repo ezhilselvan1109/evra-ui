@@ -18,7 +18,7 @@ node scripts/list_component_classes.mjs modal --css     # plus the raw CSS
 | Import order of all components | `node_modules/@evraui/styles/dist/components/index.css`                                  |
 | Class ↔ prop mapping           | `node_modules/@evraui/styles/dist/components/<name>/<name>.styles.js` (variant function) |
 | Human docs                     | `https://evraui.com/docs/react/components/<name>.mdx` → "CSS Classes" section            |
-| Latest source                  | `https://github.com/ezhilselvan1109/evraui/tree/v3/packages/styles/components`                |
+| Latest source                  | `https://github.com/ezhilselvan1109/evraui/tree/main/packages/styles/components`                |
 
 `<name>` is kebab-case: `button`, `date-picker`, `list-box-item`, `alert-dialog`.
 

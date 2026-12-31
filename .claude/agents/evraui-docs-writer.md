@@ -245,7 +245,7 @@ You can extend EvraUI components by wrapping them and adding your own custom var
 
 ### CSS Classes
 
-The ComponentName component uses these CSS classes ([View source styles](https://github.com/ezhilselvan1109/evraui/blob/v3/packages/styles/components/component-name.css)):
+The ComponentName component uses these CSS classes ([View source styles](https://github.com/ezhilselvan1109/evraui/blob/main/packages/styles/components/component-name.css)):
 
 #### Base & Size Classes
 

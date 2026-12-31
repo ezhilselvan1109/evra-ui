@@ -15,7 +15,7 @@ export const siteConfig = {
   figmaCommunityFile: "https://www.figma.com/community/file/1546526812159103429",
   fullName: "EvraUI v3 (Previously NextUI) - Beautiful by default, customizable by design.",
   githubRawUrl:
-    "https://raw.githubusercontent.com/ezhilselvan1109/evraui/refs/heads/v3/apps/docs/content/docs",
+    "https://raw.githubusercontent.com/ezhilselvan1109/evraui/refs/heads/main/apps/docs/content/docs",
   githubRepo: "ezhilselvan1109/evraui",
   githubUrl: "https://github.com/ezhilselvan1109/evraui",
   links: {

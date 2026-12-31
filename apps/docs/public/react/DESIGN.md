@@ -5,7 +5,7 @@ styles: "@evraui/styles"
 modes:
   - light
   - dark
-source: "https://github.com/ezhilselvan1109/evraui/blob/v3/packages/styles/themes/default/variables.css"
+source: "https://github.com/ezhilselvan1109/evraui/blob/main/packages/styles/themes/default/variables.css"
 ---
 
 # EvraUI Default Theme
@@ -146,8 +146,8 @@ Use the scale consistently. Inner media and nested surfaces should have a visibl
 
 ## Source of Truth
 
-- Default theme variables: https://github.com/ezhilselvan1109/evraui/blob/v3/packages/styles/themes/default/variables.css
-- Tailwind token mappings: https://github.com/ezhilselvan1109/evraui/blob/v3/packages/styles/themes/shared/theme.css
+- Default theme variables: https://github.com/ezhilselvan1109/evraui/blob/main/packages/styles/themes/default/variables.css
+- Tailwind token mappings: https://github.com/ezhilselvan1109/evraui/blob/main/packages/styles/themes/shared/theme.css
 - Component documentation: https://evraui.com/docs/react/components
 - Colors: https://evraui.com/docs/react/getting-started/colors
 - Theming: https://evraui.com/docs/react/getting-started/theming

@@ -11,7 +11,7 @@
  */
 
 const API_BASE = process.env.EVRAUI_API_BASE || "https://mcp-api.evraui.com";
-const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/ezhilselvan1109/evraui/refs/heads/v3";
+const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/ezhilselvan1109/evraui/refs/heads/main";
 const APP_PARAM = "app=react-skills";
 
 /**
@@ -76,7 +76,7 @@ async function fetchGithubFallback(component) {
         return {
           component,
           filePath: path,
-          githubUrl: `https://github.com/ezhilselvan1109/evraui/blob/v3/${path}`,
+          githubUrl: `https://github.com/ezhilselvan1109/evraui/blob/main/${path}`,
           source: "fallback",
           sourceCode: content,
         };

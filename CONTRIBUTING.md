@@ -2,7 +2,7 @@
 
 Hello!, I am very excited that you are interested in contributing with EvraUI. However, before submitting your contribution, be sure to take a moment and read the following guidelines.
 
-- [Code of Conduct](https://github.com/ezhilselvan1109/evraui/blob/v3/CODE_OF_CONDUCT.md)
+- [Code of Conduct](https://github.com/ezhilselvan1109/evraui/blob/main/CODE_OF_CONDUCT.md)
 - [Reporting issues and feature requests](#reporting-issues-and-feature-requests)
 - [Tooling](#tooling)
 - [Commit Convention](#commit-convention)
