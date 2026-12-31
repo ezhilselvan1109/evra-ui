@@ -109,6 +109,10 @@ See [CONTRIBUTING.md](https://github.com/ezhilselvan1109/evraui/blob/main/CONTRI
 
 Please adhere to this project's [CODE_OF_CONDUCT](https://github.com/ezhilselvan1109/evraui/blob/main/CODE_OF_CONDUCT.md).
 
+## Attribution
+
+EvraUI is based on [HeroUI](https://github.com/heroui-inc/heroui) (Copyright 2025 NextUI Inc.). See [NOTICE](https://github.com/ezhilselvan1109/evraui/blob/main/NOTICE) for details.
+
 ## License
 
 [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)

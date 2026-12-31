@@ -1,0 +1,13 @@
+EvraUI
+Copyright 2027 EvraUI contributors
+
+This project is a derivative work based on HeroUI (https://github.com/heroui-inc/heroui).
+
+Original work:
+Copyright 2025 NextUI Inc.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modifications:
+- Rebranded package names, scopes, CSS outputs/keyframes, documentation, skills,
+  and repository references from HeroUI to EvraUI.
+- Updated repository target references to github.com/ezhilselvan1109/evraui* (main branch).
