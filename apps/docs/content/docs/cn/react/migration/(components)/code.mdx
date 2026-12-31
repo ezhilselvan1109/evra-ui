@@ -1,0 +1,131 @@
+---
+title: Code
+description: Code 从 HeroUI v2 到 v3 的迁移指南。
+---
+
+<Callout type="info">
+  Code 组件在 HeroUI v3 中已重命名为 `Typography.Code`。完整的 API 参考与样式指南请参阅 [v3 Typography 文档](/docs/react/components/typography)。
+</Callout>
+
+## 结构变化
+
+在 v2 中，`Code` 是独立组件：
+
+```tsx
+import { Code } from "@heroui/react";
+
+export default function App() {
+  return <Code>npm install @heroui/react</Code>;
+}
+```
+
+在 v3 中，请使用 `Typography.Code`，它同样渲染原生 `<code>` 元素：
+
+```tsx
+import { Typography } from "@heroui/react";
+
+export default function App() {
+  return <Typography.Code>npm install @heroui/react</Typography.Code>;
+}
+```
+
+## 主要变化
+
+### 1. 组件名称
+
+**v2：** `Code`  
+**v3：** `Typography.Code`
+
+### 2. 变体映射
+
+`Typography.Code` 没有 `size` 与 `radius` prop，`color` 也仅支持 `default` 与 `muted`。v2 的其他变体请使用 Tailwind CSS 类：
+
+| v2 变体 | v3 对应 | 说明 |
+| --- | --- | --- |
+| `color="default"` | - | 默认样式 |
+| `color="primary"` | `bg-accent-soft text-accent-soft-foreground` | `primary` 已重命名为 `accent` |
+| `color="secondary"` | `color="muted"` | 已移除 secondary 颜色，改用弱化文本 |
+| `color="success"` | `bg-success-soft text-success-soft-foreground` | 颜色名相同 |
+| `color="warning"` | `bg-warning-soft text-warning-soft-foreground` | 颜色名相同 |
+| `color="danger"` | `bg-danger-soft text-danger-soft-foreground` | 颜色名相同 |
+| `size="sm"` | - | 默认字号（`text-sm`） |
+| `size="md"` | `text-base` | Tailwind 字号 |
+| `size="lg"` | `text-lg` | Tailwind 字号 |
+| `radius="none"` | `rounded-none` | Tailwind 圆角 |
+| `radius="sm"` | `rounded-sm` | Tailwind 圆角 |
+| `radius="md"` | - | 默认圆角（`rounded-md`） |
+| `radius="lg"` | `rounded-lg` | Tailwind 圆角 |
+| `radius="full"` | `rounded-full` | Tailwind 圆角 |
+
+### 3. 文本换行
+
+v2 默认应用 `whitespace-nowrap`。v3 允许较长的代码换行；若要保留 v2 的行为，请添加 `whitespace-nowrap`。
+
+## 迁移示例
+
+### 颜色
+
+<Tabs items={["v2", "v3"]}>
+  <Tab value="v2">
+    ```tsx
+    <Code color="primary">Primary</Code>
+    <Code color="success">Success</Code>
+    <Code color="warning">Warning</Code>
+    <Code color="danger">Danger</Code>
+    ```
+  </Tab>
+  <Tab value="v3">
+    ```tsx
+    <Typography.Code className="bg-accent-soft text-accent-soft-foreground">Primary</Typography.Code>
+    <Typography.Code className="bg-success-soft text-success-soft-foreground">Success</Typography.Code>
+    <Typography.Code className="bg-warning-soft text-warning-soft-foreground">Warning</Typography.Code>
+    <Typography.Code className="bg-danger-soft text-danger-soft-foreground">Danger</Typography.Code>
+    ```
+  </Tab>
+</Tabs>
+
+### 组合变体
+
+<Tabs items={["v2", "v3"]}>
+  <Tab value="v2">
+    ```tsx
+    <Code color="primary" size="md" radius="lg">
+      npm install @heroui/react
+    </Code>
+    ```
+  </Tab>
+  <Tab value="v3">
+    ```tsx
+    <Typography.Code className="rounded-lg bg-accent-soft text-accent-soft-foreground text-base">
+      npm install @heroui/react
+    </Typography.Code>
+    ```
+  </Tab>
+</Tabs>
+
+### 在文本中使用
+
+<Tabs items={["v2", "v3"]}>
+  <Tab value="v2">
+    ```tsx
+    <p>
+      Install HeroUI with <Code>npm install @heroui/react</Code>
+    </p>
+    ```
+  </Tab>
+  <Tab value="v3">
+    ```tsx
+    <Typography.Paragraph>
+      Install HeroUI with <Typography.Code>npm install @heroui/react</Typography.Code>
+    </Typography.Paragraph>
+    ```
+  </Tab>
+</Tabs>
+
+## 总结
+
+1. **组件重命名**：`Code` → `Typography.Code`
+2. **导入调整**：从 `@heroui/react` 导入 `Typography`，而非 `Code`
+3. **color prop 变化**：仅保留 `default` 与 `muted`，其他颜色使用 soft 颜色类
+4. **移除 size 与 radius prop**：改用 Tailwind CSS 类
+5. **颜色映射**：v3 中 `primary` 对应 `accent`
