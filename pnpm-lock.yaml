@@ -225,7 +225,7 @@ importers:
       '@eslint/js':
         specifier: 9.39.5
         version: 9.39.5
-      '@heroui/standard':
+      '@evraui/standard':
         specifier: workspace:*
         version: link:packages/standard
       '@next/eslint-plugin-next':
@@ -348,6 +348,9 @@ importers:
 
   apps/docs:
     dependencies:
+      '@evraui/react':
+        specifier: workspace:*
+        version: link:../../packages/react
       '@fuma-translate/react':
         specifier: 1.0.2
         version: 1.0.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -360,9 +363,6 @@ importers:
       '@heroui/agent':
         specifier: 1.0.0-beta.14
         version: 1.0.0-beta.14(react@19.3.1)
-      '@heroui/react':
-        specifier: workspace:*
-        version: link:../../packages/react
       '@iconify-json/gravity-ui':
         specifier: 1.2.15
         version: 1.2.15
@@ -472,10 +472,10 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@heroui/standard':
+      '@evraui/standard':
         specifier: workspace:*
         version: link:../../packages/standard
-      '@heroui/styles':
+      '@evraui/styles':
         specifier: workspace:*
         version: link:../../packages/styles
       '@tailwindcss/postcss':
@@ -517,7 +517,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@heroui/styles':
+      '@evraui/styles':
         specifier: workspace:*
         version: link:../styles
       input-otp:
@@ -527,10 +527,10 @@ importers:
         specifier: 4.1.0
         version: 4.1.0
     devDependencies:
-      '@heroui/standard':
+      '@evraui/standard':
         specifier: workspace:*
         version: link:../standard
-      '@heroui/testing':
+      '@evraui/testing':
         specifier: workspace:*
         version: link:../testing
       '@iconify/react':
@@ -595,15 +595,15 @@ importers:
 
   packages/storybook:
     dependencies:
+      '@evraui/react':
+        specifier: workspace:*
+        version: link:../react
+      '@evraui/styles':
+        specifier: workspace:*
+        version: link:../styles
       '@gravity-ui/icons':
         specifier: 2.23.1
         version: 2.23.1(react@19.3.1)
-      '@heroui/react':
-        specifier: workspace:*
-        version: link:../react
-      '@heroui/styles':
-        specifier: workspace:*
-        version: link:../styles
       '@iconify/react':
         specifier: 6.0.4
         version: 6.0.4(react@19.3.1)
@@ -629,7 +629,7 @@ importers:
         specifier: 4.1.0
         version: 4.1.0
     devDependencies:
-      '@heroui/standard':
+      '@evraui/standard':
         specifier: workspace:*
         version: link:../standard
       '@storybook/addon-a11y':
@@ -690,7 +690,7 @@ importers:
         specifier: 1.4.0
         version: 1.4.0
     devDependencies:
-      '@heroui/standard':
+      '@evraui/standard':
         specifier: workspace:*
         version: link:../standard
       '@tailwindcss/cli':
@@ -742,7 +742,7 @@ importers:
         specifier: 2.3.0
         version: 2.3.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.1)
     devDependencies:
-      '@heroui/standard':
+      '@evraui/standard':
         specifier: workspace:*
         version: link:../standard
       '@types/react':
